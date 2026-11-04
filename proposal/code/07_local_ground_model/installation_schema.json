@@ -1,0 +1,738 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "soilsens-ampacity/installation_schema/1.0",
+  "title": "SoilSens-Ampacity installation and local-ground configuration",
+  "description": "One configuration describes: cable construction(s) and losses; every cable's position and circuit; duct and backfill geometry; material models; SEPARATE local (disturbed) states for backfill and nearby native soil; the background (undisturbed) environment and where it is applied; domain boundaries; previous and future loading. Every numeric parameter carries a 'basis' (sourced | derived | assumed | scenario) and a 'source'. No silent defaults: a missing parameter is a validation error.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "case_id",
+    "solver_support",
+    "cable_types",
+    "cables",
+    "materials",
+    "installation",
+    "local_state",
+    "background",
+    "domain",
+    "loading"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "case_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string"
+    },
+    "case_kind": {
+      "enum": [
+        "experimental_reconstruction",
+        "reference_scenario",
+        "demonstration"
+      ],
+      "description": "Experimental reconstructions use only the experiment's own measurements. Reference scenarios are selected cases, not observed installations."
+    },
+    "solver_support": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "enum": [
+          "radial_single_cable",
+          "cross_section_2d"
+        ]
+      },
+      "description": "Which solver can represent this configuration. A solver must refuse configurations it is not listed for."
+    },
+    "cable_types": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "$ref": "#/$defs/cableType"
+      }
+    },
+    "cables": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "cable_id",
+          "cable_type",
+          "circuit",
+          "phase",
+          "position"
+        ],
+        "properties": {
+          "cable_id": {
+            "type": "string"
+          },
+          "cable_type": {
+            "type": "string"
+          },
+          "circuit": {
+            "type": "string"
+          },
+          "phase": {
+            "type": "string"
+          },
+          "position": {
+            "type": "object",
+            "required": [
+              "x_m",
+              "depth_m",
+              "depth_reference"
+            ],
+            "properties": {
+              "x_m": {
+                "$ref": "#/$defs/sourcedNumber"
+              },
+              "depth_m": {
+                "$ref": "#/$defs/sourcedNumber"
+              },
+              "depth_reference": {
+                "enum": [
+                  "cable_axis_below_grade",
+                  "cable_bundle_underside_below_grade",
+                  "conductor_centre_below_grade",
+                  "duct_lower_outer_edge_below_grade",
+                  "cover_to_conduit_top"
+                ],
+                "description": "Cover, duct centre and cable centre are different quantities; the reference must be explicit."
+              }
+            }
+          },
+          "duct_ref": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "load_scale": {
+            "type": "number",
+            "description": "Current relative to the circuit current (1.0 default for series loops)."
+          }
+        }
+      }
+    },
+    "materials": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "$ref": "#/$defs/material"
+      }
+    },
+    "installation": {
+      "type": "object",
+      "required": [
+        "burial",
+        "backfill",
+        "native_soil"
+      ],
+      "properties": {
+        "burial": {
+          "type": "object",
+          "required": [
+            "depth_m",
+            "reference"
+          ],
+          "properties": {
+            "depth_m": {
+              "$ref": "#/$defs/sourcedNumber"
+            },
+            "reference": {
+              "type": "string"
+            }
+          }
+        },
+        "ducts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/duct"
+          }
+        },
+        "backfill": {
+          "$ref": "#/$defs/backfillGeometry"
+        },
+        "native_soil": {
+          "type": "object",
+          "required": [
+            "material_ref"
+          ],
+          "properties": {
+            "material_ref": {
+              "type": "string"
+            }
+          }
+        },
+        "surface": {
+          "type": "object",
+          "properties": {
+            "condition": {
+              "enum": [
+                "isothermal_background",
+                "air_coupled"
+              ]
+            },
+            "note": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "local_state": {
+      "type": "object",
+      "description": "Local (disturbed-region) states are SEPARATE variables from the background environment and are never overwritten by it.",
+      "required": [
+        "backfill",
+        "native_near",
+        "moisture_transport"
+      ],
+      "properties": {
+        "backfill": {
+          "$ref": "#/$defs/localRegionState"
+        },
+        "native_near": {
+          "$ref": "#/$defs/localRegionState"
+        },
+        "moisture_transport": {
+          "enum": [
+            "not_implemented",
+            "implemented"
+          ],
+          "description": "While 'not_implemented', moisture values are labelled scenarios and no dry-out time may be reported."
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "background": {
+      "type": "object",
+      "description": "Undisturbed environment (measurements or SoilSens forecast). It is applied at the domain boundary only, never at the cable surface.",
+      "required": [
+        "temperature",
+        "applied_at"
+      ],
+      "properties": {
+        "temperature": {
+          "$ref": "#/$defs/series"
+        },
+        "moisture": {
+          "$ref": "#/$defs/series"
+        },
+        "applied_at": {
+          "type": "object",
+          "required": [
+            "location",
+            "depth_m",
+            "rationale"
+          ],
+          "properties": {
+            "location": {
+              "enum": [
+                "far_boundary",
+                "far_boundary_and_surface"
+              ],
+              "description": "'cable_surface' and 'backfill' are not allowed."
+            },
+            "depth_m": {
+              "$ref": "#/$defs/sourcedNumber"
+            },
+            "rationale": {
+              "type": "string",
+              "minLength": 20
+            }
+          }
+        }
+      }
+    },
+    "domain": {
+      "type": "object",
+      "required": [
+        "far_radius_m",
+        "far_boundary",
+        "rationale"
+      ],
+      "properties": {
+        "far_radius_m": {
+          "$ref": "#/$defs/sourcedNumber"
+        },
+        "far_boundary": {
+          "enum": [
+            "dirichlet_background"
+          ]
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 20
+        },
+        "depth_vs_distance_note": {
+          "type": "string",
+          "description": "Depth below ground and distance from the cable are different quantities; a sensor at 1 m depth is not automatically a distant boundary."
+        }
+      }
+    },
+    "loading": {
+      "type": "object",
+      "required": [
+        "previous",
+        "future"
+      ],
+      "properties": {
+        "previous": {
+          "$ref": "#/$defs/loadProfile"
+        },
+        "future": {
+          "$ref": "#/$defs/loadProfile"
+        }
+      }
+    },
+    "status": {
+      "enum": [
+        "runnable",
+        "schema_example_only"
+      ],
+      "description": "schema_example_only configurations show the structure for solvers that do not exist yet and must not be run."
+    }
+  },
+  "$defs": {
+    "sourcedNumber": {
+      "type": "object",
+      "required": [
+        "value",
+        "unit",
+        "basis",
+        "source"
+      ],
+      "properties": {
+        "value": {
+          "type": "number"
+        },
+        "unit": {
+          "type": "string"
+        },
+        "basis": {
+          "enum": [
+            "sourced",
+            "derived",
+            "assumed",
+            "scenario"
+          ]
+        },
+        "source": {
+          "type": "string",
+          "minLength": 3
+        }
+      }
+    },
+    "series": {
+      "type": "object",
+      "required": [
+        "t_h",
+        "values",
+        "unit",
+        "basis",
+        "source"
+      ],
+      "properties": {
+        "t_h": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 1
+        },
+        "values": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 1
+        },
+        "unit": {
+          "type": "string"
+        },
+        "basis": {
+          "enum": [
+            "sourced",
+            "derived",
+            "assumed",
+            "scenario",
+            "measured",
+            "forecast",
+            "reference_profile"
+          ]
+        },
+        "source": {
+          "type": "string",
+          "minLength": 3
+        }
+      }
+    },
+    "loadProfile": {
+      "type": "object",
+      "required": [
+        "current_A",
+        "basis",
+        "source"
+      ],
+      "properties": {
+        "current_A": {
+          "$ref": "#/$defs/series"
+        },
+        "basis": {
+          "enum": [
+            "measured",
+            "reference_profile",
+            "scenario"
+          ]
+        },
+        "source": {
+          "type": "string"
+        }
+      }
+    },
+    "layer": {
+      "type": "object",
+      "required": [
+        "name",
+        "r_inner_m",
+        "r_outer_m",
+        "material_ref"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "r_inner_m": {
+          "$ref": "#/$defs/sourcedNumber"
+        },
+        "r_outer_m": {
+          "$ref": "#/$defs/sourcedNumber"
+        },
+        "material_ref": {
+          "type": "string"
+        }
+      }
+    },
+    "cableType": {
+      "type": "object",
+      "required": [
+        "construction",
+        "conductor",
+        "layers",
+        "T_max_C",
+        "losses"
+      ],
+      "properties": {
+        "construction": {
+          "enum": [
+            "single_core_MV",
+            "single_core_HV",
+            "multicore_LV",
+            "other"
+          ],
+          "description": "A multicore cable is NOT silently converted to one equivalent conductor; the 2D solver needs a documented model."
+        },
+        "n_conductors": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "conductor": {
+          "type": "object",
+          "required": [
+            "material_ref",
+            "area_m2",
+            "R_dc_ref_ohm_per_m",
+            "T_ref_C",
+            "alpha_per_K"
+          ],
+          "properties": {
+            "material_ref": {
+              "type": "string"
+            },
+            "area_m2": {
+              "$ref": "#/$defs/sourcedNumber"
+            },
+            "R_dc_ref_ohm_per_m": {
+              "$ref": "#/$defs/sourcedNumber"
+            },
+            "T_ref_C": {
+              "$ref": "#/$defs/sourcedNumber"
+            },
+            "alpha_per_K": {
+              "$ref": "#/$defs/sourcedNumber"
+            }
+          }
+        },
+        "layers": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/layer"
+          },
+          "description": "From the outside of the conductor to the outer surface of the jacket, concentric."
+        },
+        "T_max_C": {
+          "$ref": "#/$defs/sourcedNumber"
+        },
+        "losses": {
+          "type": "object",
+          "required": [
+            "skin_proximity_factor_Y",
+            "screen_loss_factor_lambda1",
+            "dielectric_W_per_m"
+          ],
+          "properties": {
+            "skin_proximity_factor_Y": {
+              "$ref": "#/$defs/sourcedNumber"
+            },
+            "dielectric_W_per_m": {
+              "$ref": "#/$defs/sourcedNumber"
+            },
+            "note": {
+              "type": "string"
+            },
+            "screen_loss_factor_lambda1": {
+              "$ref": "#/$defs/sourcedNumber",
+              "description": "screen loss as a fraction of conductor loss (IEC lambda_1); zero for open screens"
+            }
+          }
+        }
+      }
+    },
+    "duct": {
+      "type": "object",
+      "required": [
+        "duct_id",
+        "inner_diameter_m",
+        "wall_m",
+        "wall_material_ref",
+        "interior"
+      ],
+      "properties": {
+        "duct_id": {
+          "type": "string"
+        },
+        "inner_diameter_m": {
+          "$ref": "#/$defs/sourcedNumber"
+        },
+        "wall_m": {
+          "$ref": "#/$defs/sourcedNumber"
+        },
+        "wall_material_ref": {
+          "type": "string"
+        },
+        "interior": {
+          "enum": [
+            "air_effective_conduction_radiation",
+            "grout",
+            "air_with_convection_not_implemented"
+          ]
+        },
+        "interior_material_ref": {
+          "type": "string"
+        }
+      }
+    },
+    "backfillGeometry": {
+      "type": "object",
+      "required": [
+        "shape",
+        "material_ref"
+      ],
+      "properties": {
+        "shape": {
+          "enum": [
+            "circle_equivalent",
+            "rectangle"
+          ]
+        },
+        "outer_radius_m": {
+          "$ref": "#/$defs/sourcedNumber"
+        },
+        "width_m": {
+          "$ref": "#/$defs/sourcedNumber"
+        },
+        "height_m": {
+          "$ref": "#/$defs/sourcedNumber"
+        },
+        "centre_offset_m": {
+          "$ref": "#/$defs/sourcedNumber"
+        },
+        "material_ref": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "localRegionState": {
+      "type": "object",
+      "required": [
+        "T_initial_C",
+        "theta",
+        "state_label"
+      ],
+      "properties": {
+        "T_initial_C": {
+          "$ref": "#/$defs/sourcedNumber"
+        },
+        "theta": {
+          "$ref": "#/$defs/sourcedNumber"
+        },
+        "state_label": {
+          "enum": [
+            "scenario",
+            "measured_near_cable",
+            "initialised_from_history"
+          ],
+          "description": "While moisture transport is not implemented a moisture value is a scenario or a measurement, never a prediction."
+        }
+      }
+    },
+    "material": {
+      "type": "object",
+      "required": [
+        "kind",
+        "conductivity",
+        "heat_capacity"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "conductor",
+            "insulation",
+            "duct",
+            "air",
+            "backfill",
+            "native_soil"
+          ]
+        },
+        "conductivity": {
+          "oneOf": [
+            {
+              "type": "object",
+              "required": [
+                "type",
+                "k_W_per_mK"
+              ],
+              "properties": {
+                "type": {
+                  "const": "constant"
+                },
+                "k_W_per_mK": {
+                  "$ref": "#/$defs/sourcedNumber"
+                }
+              }
+            },
+            {
+              "type": "object",
+              "required": [
+                "type",
+                "dataset_material_id",
+                "curve_type",
+                "gap_policy"
+              ],
+              "properties": {
+                "type": {
+                  "const": "measured_curve"
+                },
+                "dataset_material_id": {
+                  "type": "string"
+                },
+                "curve_type": {
+                  "const": "thermal_conductivity_dryout"
+                },
+                "gap_policy": {
+                  "enum": [
+                    "error",
+                    "interpolate_labelled"
+                  ]
+                }
+              }
+            },
+            {
+              "type": "object",
+              "required": [
+                "type",
+                "porosity",
+                "dry_bulk_density_kg_per_m3",
+                "quartz_proxy"
+              ],
+              "properties": {
+                "type": {
+                  "const": "johansen_approximation"
+                },
+                "porosity": {
+                  "$ref": "#/$defs/sourcedNumber"
+                },
+                "dry_bulk_density_kg_per_m3": {
+                  "$ref": "#/$defs/sourcedNumber"
+                },
+                "quartz_proxy": {
+                  "$ref": "#/$defs/sourcedNumber"
+                },
+                "coarse": {
+                  "type": "boolean"
+                }
+              }
+            }
+          ]
+        },
+        "heat_capacity": {
+          "oneOf": [
+            {
+              "type": "object",
+              "required": [
+                "type",
+                "Cv_J_per_m3K"
+              ],
+              "properties": {
+                "type": {
+                  "const": "constant_volumetric"
+                },
+                "Cv_J_per_m3K": {
+                  "$ref": "#/$defs/sourcedNumber"
+                }
+              }
+            },
+            {
+              "type": "object",
+              "required": [
+                "type",
+                "dry_bulk_density_kg_per_m3",
+                "solid_specific_heat_20C_J_per_kgK",
+                "solid_specific_heat_70C_J_per_kgK"
+              ],
+              "properties": {
+                "type": {
+                  "const": "bulk_porous"
+                },
+                "dry_bulk_density_kg_per_m3": {
+                  "$ref": "#/$defs/sourcedNumber"
+                },
+                "solid_specific_heat_20C_J_per_kgK": {
+                  "$ref": "#/$defs/sourcedNumber"
+                },
+                "solid_specific_heat_70C_J_per_kgK": {
+                  "$ref": "#/$defs/sourcedNumber"
+                },
+                "note": {
+                  "type": "string",
+                  "const": "Cv_bulk = rho_dry * c_solid(T) + theta * rho_w * c_w; grain-density based 'volumetric' values are NOT used"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}
