@@ -1,0 +1,17 @@
+run,subset,n,n_loaded,signed_bias_C,MAE_C,RMSE_C,P90_abs_C,mean_meas_C,mean_model_C
+"stage3_complete | MF_IV silt | undisturbed, theta=0.273",all loaded rows (I>50 A),5598,5598,-11.214,11.214,11.307,13.155,50.751,39.537
+"stage3_complete | MF_IV silt | undisturbed, theta=0.273",quasi-steady rows,3980,5598,-11.302,11.302,11.392,13.121,50.936,39.634
+"stage3_complete | MF_IV silt | dense-curve lower edge, theta=0.128",all loaded rows (I>50 A),5598,5598,-5.891,5.891,6.071,7.846,50.751,44.860
+"stage3_complete | MF_IV silt | dense-curve lower edge, theta=0.128",quasi-steady rows,3980,5598,-5.967,5.967,6.144,7.814,50.936,44.970
+"stage3_complete | MF_IV sand | undisturbed, theta=0.118",all loaded rows (I>50 A),5598,5598,-22.216,22.216,22.346,24.333,65.829,43.612
+"stage3_complete | MF_IV sand | undisturbed, theta=0.118",quasi-steady rows,2629,5598,-22.663,22.663,22.703,24.341,66.538,43.874
+"stage3_complete | MF_IV sand | near-cable (inside curve gap, interpolated), theta=0.019",all loaded rows (I>50 A),5598,5598,26.840,26.840,26.998,29.206,65.829,92.669
+"stage3_complete | MF_IV sand | near-cable (inside curve gap, interpolated), theta=0.019",quasi-steady rows,2629,5598,26.202,26.202,26.243,28.259,66.538,92.739
+"stage3_complete | MF_IV loam | undisturbed, theta=0.294",all loaded rows (I>50 A),5598,5598,-35.775,35.775,35.808,37.804,81.603,45.828
+"stage3_complete | MF_IV loam | undisturbed, theta=0.294",quasi-steady rows,1085,5598,-35.527,35.527,35.560,37.771,81.743,46.216
+"stage3_complete | MF_IV loam | dense-curve lower edge, theta=0.190",all loaded rows (I>50 A),5598,5598,-29.704,29.704,29.744,31.777,81.603,51.899
+"stage3_complete | MF_IV loam | dense-curve lower edge, theta=0.190",quasi-steady rows,1085,5598,-29.459,29.459,29.500,31.747,81.743,52.284
+"stage3_complete | MF_IV fbf | curve median, theta=0.260",all loaded rows (I>50 A),5598,5598,-3.417,3.417,3.624,4.945,45.053,41.636
+"stage3_complete | MF_IV fbf | curve median, theta=0.260",quasi-steady rows,3942,5598,-3.575,3.575,3.749,4.943,45.287,41.712
+"stage3_complete | MF_IV fbf | dense-curve lower edge, theta=0.134",all loaded rows (I>50 A),5598,5598,3.731,3.731,3.931,5.562,45.053,48.784
+"stage3_complete | MF_IV fbf | dense-curve lower edge, theta=0.134",quasi-steady rows,3942,5598,3.573,3.573,3.755,5.232,45.287,48.860

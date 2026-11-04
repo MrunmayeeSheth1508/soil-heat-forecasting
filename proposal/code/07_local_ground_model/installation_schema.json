@@ -49,14 +49,12 @@
     },
     "cable_types": {
       "type": "object",
-      "minProperties": 1,
       "additionalProperties": {
         "$ref": "#/$defs/cableType"
       }
     },
     "cables": {
       "type": "array",
-      "minItems": 1,
       "items": {
         "type": "object",
         "required": [
@@ -181,6 +179,76 @@
               "type": "string"
             }
           }
+        },
+        "heat_bodies": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "centre_x_m",
+              "centre_depth_m",
+              "radius_m",
+              "material_ref",
+              "power_W_per_m"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "centre_x_m": {
+                "$ref": "#/$defs/sourcedNumber"
+              },
+              "centre_depth_m": {
+                "$ref": "#/$defs/sourcedNumber"
+              },
+              "radius_m": {
+                "$ref": "#/$defs/sourcedNumber"
+              },
+              "material_ref": {
+                "type": "string"
+              },
+              "power_W_per_m": {
+                "$ref": "#/$defs/series"
+              }
+            }
+          }
+        },
+        "fixed_temperature_regions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "kind",
+              "centre_x_m",
+              "centre_depth_m",
+              "radius_m",
+              "temperature_C"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "kind": {
+                "enum": [
+                  "outside_circle"
+                ]
+              },
+              "centre_x_m": {
+                "$ref": "#/$defs/sourcedNumber"
+              },
+              "centre_depth_m": {
+                "$ref": "#/$defs/sourcedNumber"
+              },
+              "radius_m": {
+                "$ref": "#/$defs/sourcedNumber"
+              },
+              "temperature_C": {
+                "$ref": "#/$defs/series"
+              }
+            }
+          }
         }
       }
     },
@@ -215,7 +283,6 @@
       "type": "object",
       "description": "Undisturbed environment (measurements or SoilSens forecast). It is applied at the domain boundary only, never at the cable surface.",
       "required": [
-        "temperature",
         "applied_at"
       ],
       "properties": {
@@ -248,13 +315,65 @@
               "minLength": 20
             }
           }
+        },
+        "temperature_profile": {
+          "type": "object",
+          "required": [
+            "depths_m",
+            "t_h",
+            "values",
+            "unit",
+            "basis",
+            "source"
+          ],
+          "properties": {
+            "depths_m": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 1
+            },
+            "t_h": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 1
+            },
+            "values": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                }
+              },
+              "description": "values[depth_index][time_index]"
+            },
+            "unit": {
+              "type": "string"
+            },
+            "basis": {
+              "enum": [
+                "measured",
+                "forecast",
+                "scenario",
+                "derived",
+                "assumed"
+              ]
+            },
+            "source": {
+              "type": "string",
+              "minLength": 3
+            }
+          }
         }
       }
     },
     "domain": {
       "type": "object",
       "required": [
-        "far_radius_m",
         "far_boundary",
         "rationale"
       ],
@@ -264,7 +383,8 @@
         },
         "far_boundary": {
           "enum": [
-            "dirichlet_background"
+            "dirichlet_background",
+            "cross_section_boundaries"
           ]
         },
         "rationale": {
@@ -274,6 +394,67 @@
         "depth_vs_distance_note": {
           "type": "string",
           "description": "Depth below ground and distance from the cable are different quantities; a sensor at 1 m depth is not automatically a distant boundary."
+        },
+        "cross_section": {
+          "type": "object",
+          "required": [
+            "x_min_m",
+            "x_max_m",
+            "depth_max_m",
+            "top",
+            "bottom",
+            "left",
+            "right",
+            "h_fine_m",
+            "h_max_m"
+          ],
+          "properties": {
+            "x_min_m": {
+              "$ref": "#/$defs/sourcedNumber"
+            },
+            "x_max_m": {
+              "$ref": "#/$defs/sourcedNumber"
+            },
+            "depth_max_m": {
+              "$ref": "#/$defs/sourcedNumber"
+            },
+            "top": {
+              "enum": [
+                "dirichlet_profile",
+                "adiabatic"
+              ]
+            },
+            "bottom": {
+              "enum": [
+                "dirichlet_profile",
+                "adiabatic"
+              ]
+            },
+            "left": {
+              "enum": [
+                "dirichlet_profile",
+                "adiabatic"
+              ]
+            },
+            "right": {
+              "enum": [
+                "dirichlet_profile",
+                "adiabatic"
+              ]
+            },
+            "h_fine_m": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "h_max_m": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "boundary_rationale": {
+              "type": "string",
+              "minLength": 20
+            }
+          }
         }
       }
     },
@@ -298,6 +479,38 @@
         "schema_example_only"
       ],
       "description": "schema_example_only configurations show the structure for solvers that do not exist yet and must not be run."
+    },
+    "probes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "kind"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "point",
+              "duct_wall_outer_ring_mean",
+              "duct_wall_mean",
+              "column_x"
+            ]
+          },
+          "x_m": {
+            "type": "number"
+          },
+          "depth_m": {
+            "type": "number"
+          },
+          "duct_id": {
+            "type": "string"
+          }
+        }
+      }
     }
   },
   "$defs": {
@@ -537,6 +750,12 @@
         },
         "interior_material_ref": {
           "type": "string"
+        },
+        "centre_x_m": {
+          "$ref": "#/$defs/sourcedNumber"
+        },
+        "centre_depth_m": {
+          "$ref": "#/$defs/sourcedNumber"
         }
       }
     },
@@ -570,6 +789,9 @@
         },
         "note": {
           "type": "string"
+        },
+        "top_depth_m": {
+          "$ref": "#/$defs/sourcedNumber"
         }
       }
     },
