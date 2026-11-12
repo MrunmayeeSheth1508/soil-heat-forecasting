@@ -2,9 +2,27 @@ import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from streamlit.testing.v1 import AppTest
+import ast
 
 APP = str(Path(__file__).resolve().parents[1] / "app" / "main.py")
-pages = ["1 Soil observations", "2 Forecasts", "3 Installation", "4 Simulation & ampacity", "5 Evidence", "6 Export"]
+
+# Extract WORKSPACES list from source (avoids encoding issues and running the full app)
+src = open(APP, encoding="utf-8").read()
+tree = ast.parse(src)
+pages = None
+for node in ast.walk(tree):
+    if isinstance(node, ast.Assign):
+        for t in node.targets:
+            if isinstance(t, ast.Name) and t.id == "WORKSPACES":
+                pages = ast.literal_eval(node.value)
+                break
+    if pages:
+        break
+
+if not pages:
+    raise RuntimeError("Could not extract WORKSPACES list from main.py")
+
+print("Testing workspaces:", pages)
 bad = 0
 for p in pages:
     at = AppTest.from_file(APP, default_timeout=180)
