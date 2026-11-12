@@ -1,0 +1,75 @@
+"""
+forecasting/inference.py - load saved GRU weights and forecast one (station, issue). No training happens here.
+Models: 'persistence', 'GRU_V1'..'GRU_V4' (weights in soilsens/models/gru_<variant>.pt, scaler in models/cache/scaler.pkl).
+The result always carries the preceding 168 h of observations, the 72 h forecast, and (clearly separate) the recorded
+future for retrospective evaluation. The recorded future is never an input.
+"""
+from __future__ import annotations
+
+import pickle
+from pathlib import Path
+from typing import Dict
+
+import numpy as np
+import pandas as pd
+
+from ..data.loader import DEPTHS_CM
+from . import data as D
+
+MODELS = Path(__file__).resolve().parents[2] / "models"
+_cache: Dict[str, object] = {}
+
+
+def _scaler() -> D.Scaler:
+    if "sc" not in _cache:
+        _cache["sc"] = pickle.load(open(MODELS / "cache" / "scaler.pkl", "rb"))
+    return _cache["sc"]
+
+
+def _gru(variant: str):
+    import torch
+    from .train import make_model
+    if variant not in _cache:
+        ck = torch.load(MODELS / f"gru_{variant}.pt", map_location="cpu", weights_only=False)
+        m = make_model(ck["n_feat"], ck["hidden"]); m.load_state_dict(ck["state_dict"]); m.eval()
+        _cache[variant] = (m, ck)
+    return _cache[variant]
+
+
+def available_models():
+    out = ["persistence"]
+    out += [f"GRU_{v}" for v in D.VARIANTS if (MODELS / f"gru_{v}.pt").exists()]
+    return out
+
+
+def forecast_issue(station: str, issue, model: str = "GRU_V3") -> dict:
+    issue = pd.Timestamp(issue)
+    st = D.load_arrays(station)
+    ii = D.issue_indices(st, (2012, 2021), issues=pd.DatetimeIndex([issue]))
+    if len(ii) != 1:
+        raise ValueError(f"{station} {issue}: no complete 168 h history + 72 h horizon in the archive")
+    i = int(ii[0])
+    sc = _scaler()
+    b = D.build(st, ii, sc, "V4")
+    T0 = st.ST[i]
+    if model == "persistence":
+        dT = np.zeros((D.HORIZON, 5), np.float32)
+        last_sm = pd.DataFrame(st.SM).ffill(limit=24).to_numpy()[i]
+        M = np.repeat(last_sm[None, :], D.HORIZON, 0)
+    elif model.startswith("GRU_"):
+        import torch
+        v = model.split("_")[1]
+        net, ck = _gru(v)
+        nf = ck["n_feat"]
+        with torch.no_grad():
+            pT, pM = net(torch.from_numpy(np.ascontiguousarray(b["X"][:, :, :nf])))
+        dT = pT.numpy()[0] * sc.dT_sd[None, :]
+        M = pM.numpy()[0] * sc.sm_sd[None, :] + sc.sm_mu[None, :]
+    else:
+        raise ValueError(f"unknown model {model}")
+    T = T0[None, :] + dT                              # NaN where no valid issue-time temperature
+    hist_idx = np.arange(i - D.HIST + 1, i + 1); fut_idx = np.arange(i + 1, i + D.HORIZON + 1)
+    return dict(station=station, issue=issue, model=model, depths_cm=DEPTHS_CM,
+                hist_time=st.index[hist_idx], hist_T=st.ST[hist_idx], hist_M=st.SM[hist_idx], hist_P=st.P[hist_idx],
+                fut_time=st.index[fut_idx], fc_T=T.astype(float), fc_M=M.astype(float),
+                recorded_T=st.ST[fut_idx], recorded_M=st.SM[fut_idx], recorded_P=st.P[fut_idx])

@@ -1,0 +1,5 @@
+mode,description,feasible,I_star_A,peak_T_conductor_C,status
+fixed_reference,Fixed 25 °C (conservative worst-case),True,517.7,60.4,ok
+persistence,Persistence (last observed background T),True,573.6,43.6,ok
+trained_forecast,GRU V3 forecast,True,573.5,43.6,ok
+observed_future,Recorded future (retrospective diagnostic — not a forecast),True,573.5,43.7,ok

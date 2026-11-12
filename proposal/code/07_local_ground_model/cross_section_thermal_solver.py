@@ -77,7 +77,191 @@ class Grid:
 
 # ----------------------------------------------------------------------------------------------- model assembly
 class Model:
-    pass
+    """Container for the assembled 2D cross-section model.
+
+    Attributes are set by build_model() via __dict__.update().
+    The step-by-step interface below exposes a clean, stable API so that external
+    scripts (evaluate_mf_iii_coupled.py, matched_comparison.py) do not reach into
+    private attributes.
+
+    Public attributes (read-only after build_model()):
+        grid                  -- Grid object (xc, yc, Nx, Ny, ...)
+        region_array          -- (Ny, Nx) str array of region labels
+        cable_footprint_mask  -- (Ny, Nx) bool: True where any cable footprint lies
+
+    State attributes (mutable during stepping):
+        T         -- (Ntot,) current temperature vector; set by initialise() or thermal_step()
+        T_initial -- (Ntot,) temperature at t0; set by initialise()
+    """
+
+    # ------------------------------------------------------------------ convenience properties
+    @property
+    def grid(self):
+        """Grid object -- xc/yc cell-centres, dx/dy spacings, Nx/Ny dimensions."""
+        return self.g
+
+    @property
+    def region_array(self):
+        """(Ny, Nx) string array of region labels (native, backfill, cable:id, ...)."""
+        return self.region
+
+    @property
+    def cable_footprint_mask(self):
+        """(Ny, Nx) bool mask: True for cells inside any cable's outer circle."""
+        if not hasattr(self, "_allfoot"):
+            af = np.zeros((self.g.Ny, self.g.Nx), bool)
+            for m in self.foot:
+                af |= m
+            self._allfoot = af
+        return self._allfoot
+
+    # ------------------------------------------------------------------ state initialisation
+    def initialise(self, t0: float) -> "np.ndarray":
+        """Set T and T_initial from the background profile at time t0 (hours).
+
+        Returns the initial temperature vector (Ntot,).
+        """
+        T = initial_state(self, t0)
+        self.T = T.copy()
+        self.T_initial = T.copy()
+        return self.T
+
+    # ------------------------------------------------------------------ conductivity update
+    def update_k_from_theta(self, theta_field: "np.ndarray") -> None:
+        """Recompute the ground conductivity field from a new moisture field and
+        invalidate the LU cache so the next thermal_step() refactorises.
+
+        Parameters
+        ----------
+        theta_field : (Ny, Nx) array of volumetric moisture content (m3/m3).
+            Values for cells in regions without a moisture-dependent k curve
+            are ignored (conductivity recomputed from material definition only).
+
+        Background rule: this method updates LOCAL cell states only.
+        It must NOT be called with background-derived moisture values applied
+        to the entire field -- only locally measured or evolved values.
+        """
+        g = self.g
+        mats = self.cfg["materials"]
+        new_k = self.k.copy()
+        for i in range(g.Ny):
+            for j in range(g.Nx):
+                m_ref = self.mat[i, j]
+                M = mats[m_ref]
+                theta = float(theta_field[i, j]) if theta_field is not None else None
+                if M.get("conductivity", {}).get("type") == "measured_curve" and theta is not None:
+                    new_k[i, j] = R.conductivity(M, theta)
+        # footprint cells keep artificially high k (isothermal surface)
+        new_k[self.cable_footprint_mask] = 1.0e3
+        self.k = new_k
+        self._lu = {}   # invalidate factorisation cache
+
+    # ------------------------------------------------------------------ single time step
+    def thermal_step(
+        self,
+        I: float,
+        t_old: float,
+        t_new: float,
+        dt_s: "float | None" = None,
+        picard: int = 4,
+    ) -> "np.ndarray":
+        """Advance the temperature field from t_old to t_new for a constant current I.
+
+        Parameters
+        ----------
+        I      : cable current (A).  Scaled per cable by cable load_scale.
+        t_old  : start of step (hours).
+        t_new  : end of step (hours).
+        dt_s   : time step (seconds).  Defaults to (t_new - t_old) * 3600.
+        picard : Picard iterations for temperature-dependent conductor loss.
+
+        Returns
+        -------
+        T_new : (Ntot,) updated temperature vector (also stored in self.T).
+
+        Background rule: Dirichlet-profile boundary values are evaluated from
+        cfg["background"] at t_new -- this is the ONLY path by which background
+        conditions enter the domain.  self.T interior cells are never overwritten
+        by background values.
+
+        Raises
+        ------
+        RuntimeError if self.T has not been set (call initialise() first).
+        RuntimeError if Picard iteration does not converge.
+        """
+        if not hasattr(self, "T"):
+            raise RuntimeError("Call model.initialise(t0) before thermal_step().")
+        g = self.g
+        if dt_s is None:
+            dt_s = (t_new - t_old) * 3600.0
+
+        lu = _lu(self, dt_s)
+        free = self.free
+        scales = [float(c.get("load_scale", 1.0)) for c in self.cfg["cables"]]
+        Ic = [I * s for s in scales]
+        cond_w = [
+            ch["area"][ch["is_cond"]] / ch["area"][ch["is_cond"]].sum()
+            for ch in self.chains
+        ]
+        TD_new = _fixed_values(self, t_new) if len(self.fixed_idx) else np.zeros(0)
+        bnd = _bnd_rhs(self, t_new)
+        fixed_rhs = (-(self.K_FD @ TD_new)) if self.K_FD is not None else 0.0
+
+        Tn = self.T.copy()
+        Tf = Tn[free].copy()
+        converged = False
+        for _ in range(picard):
+            Tc = [
+                float((Tn[ch["idx"][ch["is_cond"]]] * w).sum())
+                for ch, w in zip(self.chains, cond_w)
+            ]
+            S, _gen = _sources(self, Ic, Tc, 0.5 * (t_old + t_new))
+            rhs = (self.C[free] / dt_s) * self.T[free] + S[free] + bnd[free] + fixed_rhs
+            Tf = lu.solve(rhs)
+            if np.max(np.abs(Tf - Tn[free])) < 1e-8:
+                converged = True
+                Tn[free] = Tf
+                if len(self.fixed_idx):
+                    Tn[self.fixed_idx] = TD_new
+                break
+            Tn[free] = Tf
+            if len(self.fixed_idx):
+                Tn[self.fixed_idx] = TD_new
+
+        if not converged:
+            residual = float(np.max(np.abs(Tf - Tn[free])))
+            raise RuntimeError(
+                f"thermal_step: Picard iteration did not converge at t={t_new:.3f} h "
+                f"(I={I:.1f} A, max_residual={residual:.2e}). "
+                "Reduce dt_s or increase picard."
+            )
+
+        self.T = Tn
+        return self.T
+
+    # ------------------------------------------------------------------ conductor temperature
+    def conductor_temperatures(self) -> dict:
+        """Return {cable_id: T_conductor_C} from the current self.T.
+
+        Uses conductivity-weighted average of conductor-layer nodes.
+        """
+        if not hasattr(self, "T"):
+            raise RuntimeError("Call initialise() before conductor_temperatures().")
+        out = {}
+        for ch in self.chains:
+            w = ch["area"][ch["is_cond"]] / ch["area"][ch["is_cond"]].sum()
+            out[ch["cable"]["cable_id"]] = float(
+                (self.T[ch["idx"][ch["is_cond"]]] * w).sum()
+            )
+        return out
+
+    # ------------------------------------------------------------------ temperature field on grid
+    def T_field(self) -> "np.ndarray":
+        """Return the ground temperature as a (Ny, Nx) array from self.T."""
+        if not hasattr(self, "T"):
+            raise RuntimeError("Call initialise() before T_field().")
+        return self.T[: self.g.N].reshape(self.g.Ny, self.g.Nx)
+
 
 
 def _series_at(s, t):

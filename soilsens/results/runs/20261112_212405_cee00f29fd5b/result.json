@@ -1,0 +1,41 @@
+{
+ "station": "NE_Lincoln_8_ENE",
+ "issue": "2018-05-08 00:00:00",
+ "mode": "observed_future",
+ "mode_label": "Subsequently observed (retrospective diagnostic - NOT a forecast)",
+ "model": null,
+ "installation": "PGE_ref_30in",
+ "installation_label": "PG&E reference single cable, 4 in Sch 40 PVC duct, 30 in cover, circle-equivalent backfill",
+ "burial_depth_m": 0.81915,
+ "T_limit_C": 90.0,
+ "prior_A": 250.0,
+ "proposed_A": 400.0,
+ "background_provenance": "recorded future observations (retrospective diagnostic only)",
+ "scope": "thermal-only radial model; local moisture is a declared scenario; forecast moisture is not applied to any local cell",
+ "status": "ok",
+ "search": {
+  "feasible": true,
+  "I_star_A": 573.5025024414062,
+  "peak_C": 89.98919696956361,
+  "monotone_ok": true,
+  "note": "thermal-only radial model; local moisture states are scenarios; whole-window constraint, not hourly maxima"
+ },
+ "proposed": {
+  "peak_C": 43.65144581751901,
+  "t_peak_h": 72.00000000000477,
+  "min_margin_C": 46.34855418248099
+ },
+ "verification": {
+  "peak_at_I_star_C": 89.98919696956361,
+  "peak_at_I_star_plus_1A_C": 90.35781450259671,
+  "satisfies_limit": true,
+  "plus_1A_exceeds": true,
+  "max_step_C": 9.030071460570866
+ },
+ "I_star_A": 573.5025024414062,
+ "limit_peak_C": 89.98919696956361,
+ "t_peak_h": 72.00000000000477,
+ "min_margin_C": 0.010803030436392191,
+ "runtime_s": 10.0,
+ "config_hash": "cee00f29fd5b"
+}

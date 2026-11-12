@@ -1,0 +1,830 @@
+{
+ "schema_version": "1.0",
+ "case_id": "PGE_ref_30in_forecast_informed",
+ "status": "runnable",
+ "case_kind": "reference_scenario",
+ "description": "Southwire 350 kcmil Cu in a 4 in Sch 40 PVC duct, finite fluidized-backfill region, nearby native sand, background at the far boundary. A selected reference SCENARIO: no measured utility load or cable temperature exists for it.",
+ "solver_support": [
+  "radial_single_cable"
+ ],
+ "cable_types": {
+  "SW350": {
+   "construction": "single_core_MV",
+   "n_conductors": 1,
+   "conductor": {
+    "material_ref": "copper",
+    "area_m2": {
+     "value": 0.0001773,
+     "unit": "m2",
+     "basis": "derived",
+     "source": "350 kcmil x 0.5067 mm2/kcmil"
+    },
+    "R_dc_ref_ohm_per_m": {
+     "value": 0.00010171,
+     "unit": "ohm/m",
+     "basis": "sourced",
+     "source": "Southwire SPEC 46319 rev 1.000.009 (3 Oct 2025), Table 1/2 (0.10171 ohm/km at 25 C)"
+    },
+    "T_ref_C": {
+     "value": 25.0,
+     "unit": "C",
+     "basis": "sourced",
+     "source": "Southwire SPEC 46319 rev 1.000.009 (3 Oct 2025), Table 1/2"
+    },
+    "alpha_per_K": {
+     "value": 0.00393,
+     "unit": "1/K",
+     "basis": "assumed",
+     "source": "copper temperature coefficient, standard value"
+    }
+   },
+   "layers": [
+    {
+     "name": "insulation",
+     "r_inner_m": {
+      "value": 0.007823199999999999,
+      "unit": "m",
+      "basis": "sourced",
+      "source": "Southwire SPEC 46319 rev 1.000.009 (3 Oct 2025), Table 1/2 conductor OD 0.616 in"
+     },
+     "r_outer_m": {
+      "value": 0.0139954,
+      "unit": "m",
+      "basis": "sourced",
+      "source": "Southwire SPEC 46319 rev 1.000.009 (3 Oct 2025), Table 1/2 OD over insulation 1.102 in"
+     },
+     "material_ref": "EPR"
+    },
+    {
+     "name": "shield_layer",
+     "r_inner_m": {
+      "value": 0.0139954,
+      "unit": "m",
+      "basis": "sourced",
+      "source": "Southwire SPEC 46319 rev 1.000.009 (3 Oct 2025), Table 1/2"
+     },
+     "r_outer_m": {
+      "value": 0.014757399999999999,
+      "unit": "m",
+      "basis": "sourced",
+      "source": "Southwire SPEC 46319 rev 1.000.009 (3 Oct 2025), Table 1/2 OD over shield 1.162 in"
+     },
+     "material_ref": "EPR"
+    },
+    {
+     "name": "jacket",
+     "r_inner_m": {
+      "value": 0.014757399999999999,
+      "unit": "m",
+      "basis": "sourced",
+      "source": "Southwire SPEC 46319 rev 1.000.009 (3 Oct 2025), Table 1/2"
+     },
+     "r_outer_m": {
+      "value": 0.0170434,
+      "unit": "m",
+      "basis": "sourced",
+      "source": "Southwire SPEC 46319 rev 1.000.009 (3 Oct 2025), Table 1/2 overall OD 1.342 in"
+     },
+     "material_ref": "PVC"
+    }
+   ],
+   "T_max_C": {
+    "value": 105.0,
+    "unit": "C",
+    "basis": "sourced",
+    "source": "Southwire SPEC 46319 rev 1.000.009 (3 Oct 2025), Table 1/2 normal operation"
+   },
+   "losses": {
+    "skin_proximity_factor_Y": {
+     "value": 0.0074,
+     "unit": "-",
+     "basis": "derived",
+     "source": "earlier prototype ys_factor/yp_factor at 90 C"
+    },
+    "screen_loss_factor_lambda1": {
+     "value": 0.0,
+     "unit": "-",
+     "basis": "assumed",
+     "source": "screen assumed to carry no circulating current (single-point bonded); not established"
+    },
+    "dielectric_W_per_m": {
+     "value": 0.0,
+     "unit": "W/m",
+     "basis": "assumed",
+     "source": "negligible at 15 kV; Bates App. A gives about 0.36 W/m, not included"
+    }
+   }
+  }
+ },
+ "cables": [
+  {
+   "cable_id": "C1",
+   "cable_type": "SW350",
+   "circuit": "A",
+   "phase": "single",
+   "duct_ref": "D1",
+   "load_scale": 1.0,
+   "position": {
+    "x_m": {
+     "value": 0.0,
+     "unit": "m",
+     "basis": "assumed",
+     "source": "single cable on the axis"
+    },
+    "depth_m": {
+     "value": 0.81915,
+     "unit": "m",
+     "basis": "derived",
+     "source": "cover + duct OD/2, concentric assumption (cover 30 in = 0.762 m, EDS 038193)"
+    },
+    "depth_reference": "cable_axis_below_grade"
+   }
+  }
+ ],
+ "materials": {
+  "copper": {
+   "kind": "conductor",
+   "conductivity": {
+    "type": "constant",
+    "k_W_per_mK": {
+     "value": 390.0,
+     "unit": "W/mK",
+     "basis": "assumed",
+     "source": "copper"
+    }
+   },
+   "heat_capacity": {
+    "type": "constant_volumetric",
+    "Cv_J_per_m3K": {
+     "value": 3450000.0,
+     "unit": "J/m3K",
+     "basis": "assumed",
+     "source": "copper, 385 J/kgK x 8960 kg/m3"
+    }
+   }
+  },
+  "EPR": {
+   "kind": "insulation",
+   "conductivity": {
+    "type": "constant",
+    "k_W_per_mK": {
+     "value": 0.2857142857142857,
+     "unit": "W/mK",
+     "basis": "assumed",
+     "source": "350 C cm/W, N-M Table 6 via Bates"
+    }
+   },
+   "heat_capacity": {
+    "type": "constant_volumetric",
+    "Cv_J_per_m3K": {
+     "value": 2400000.0,
+     "unit": "J/m3K",
+     "basis": "assumed",
+     "source": "polymer insulation typical value"
+    }
+   }
+  },
+  "PVC": {
+   "kind": "insulation",
+   "conductivity": {
+    "type": "constant",
+    "k_W_per_mK": {
+     "value": 0.2,
+     "unit": "W/mK",
+     "basis": "assumed",
+     "source": "500 C cm/W, N-M Table 6 via Bates"
+    }
+   },
+   "heat_capacity": {
+    "type": "constant_volumetric",
+    "Cv_J_per_m3K": {
+     "value": 2000000.0,
+     "unit": "J/m3K",
+     "basis": "assumed",
+     "source": "PVC typical value"
+    }
+   }
+  },
+  "PVC_duct": {
+   "kind": "duct",
+   "conductivity": {
+    "type": "constant",
+    "k_W_per_mK": {
+     "value": 0.20833333333333334,
+     "unit": "W/mK",
+     "basis": "assumed",
+     "source": "480 C cm/W, N-M Table 6 via Bates"
+    }
+   },
+   "heat_capacity": {
+    "type": "constant_volumetric",
+    "Cv_J_per_m3K": {
+     "value": 2000000.0,
+     "unit": "J/m3K",
+     "basis": "assumed",
+     "source": "PVC typical value"
+    }
+   }
+  },
+  "duct_air": {
+   "kind": "air",
+   "conductivity": {
+    "type": "constant",
+    "k_W_per_mK": {
+     "value": 0.1605,
+     "unit": "W/mK",
+     "basis": "assumed",
+     "source": "effective conductivity of a CONCENTRIC air annulus reproducing conduction (k=0.026) in parallel with linearised radiation (eps 0.9, 60 C); natural convection omitted"
+    }
+   },
+   "heat_capacity": {
+    "type": "constant_volumetric",
+    "Cv_J_per_m3K": {
+     "value": 1200.0,
+     "unit": "J/m3K",
+     "basis": "assumed",
+     "source": "air"
+    }
+   }
+  },
+  "backfill_FBF": {
+   "kind": "backfill",
+   "conductivity": {
+    "type": "measured_curve",
+    "dataset_material_id": "DARM_FBF",
+    "curve_type": "thermal_conductivity_dryout",
+    "gap_policy": "error"
+   },
+   "heat_capacity": {
+    "type": "bulk_porous",
+    "dry_bulk_density_kg_per_m3": {
+     "value": 1640.0,
+     "unit": "kg/m3",
+     "basis": "sourced",
+     "source": "Darmstadt fluidized backfill dry density 1.64 g/cm3 (Basic Bedding Properties)"
+    },
+    "solid_specific_heat_20C_J_per_kgK": {
+     "value": 750.0,
+     "unit": "J/kgK",
+     "basis": "sourced",
+     "source": "0.75 J/gK at 20 C (Basic Bedding Properties)"
+    },
+    "solid_specific_heat_70C_J_per_kgK": {
+     "value": 890.0,
+     "unit": "J/kgK",
+     "basis": "sourced",
+     "source": "0.89 J/gK at 70 C (Basic Bedding Properties)"
+    },
+    "note": "Cv_bulk = rho_dry * c_solid(T) + theta * rho_w * c_w; grain-density based 'volumetric' values are NOT used"
+   }
+  },
+  "native_sand": {
+   "kind": "native_soil",
+   "conductivity": {
+    "type": "johansen_approximation",
+    "porosity": {
+     "value": 0.4,
+     "unit": "-",
+     "basis": "assumed",
+     "source": "earlier prototype default; Wilson descriptors not used"
+    },
+    "dry_bulk_density_kg_per_m3": {
+     "value": 1550.0,
+     "unit": "kg/m3",
+     "basis": "assumed",
+     "source": "earlier prototype default"
+    },
+    "quartz_proxy": {
+     "value": 0.5,
+     "unit": "-",
+     "basis": "assumed",
+     "source": "earlier prototype default (sand-fraction proxy)"
+    },
+    "coarse": true
+   },
+   "heat_capacity": {
+    "type": "bulk_porous",
+    "dry_bulk_density_kg_per_m3": {
+     "value": 1550.0,
+     "unit": "kg/m3",
+     "basis": "assumed",
+     "source": "as above"
+    },
+    "solid_specific_heat_20C_J_per_kgK": {
+     "value": 800.0,
+     "unit": "J/kgK",
+     "basis": "assumed",
+     "source": "V4 chapter 16.6 constant c_s = 800"
+    },
+    "solid_specific_heat_70C_J_per_kgK": {
+     "value": 800.0,
+     "unit": "J/kgK",
+     "basis": "assumed",
+     "source": "V4 chapter 16.6 constant c_s = 800"
+    }
+   }
+  }
+ },
+ "installation": {
+  "burial": {
+   "depth_m": {
+    "value": 0.81915,
+    "unit": "m",
+    "basis": "derived",
+    "source": "cover + duct OD/2"
+   },
+   "reference": "cable axis below grade; cover to duct top 0.762 m (EDS 038193)"
+  },
+  "ducts": [
+   {
+    "duct_id": "D1",
+    "inner_diameter_m": {
+     "value": 0.1006,
+     "unit": "m",
+     "basis": "sourced",
+     "source": "PG&E EDS 038193 Rev16 / EDS 062288 Rev21 4 in Sch 40 PVC ID 100.6 mm"
+    },
+    "wall_m": {
+     "value": 0.00685,
+     "unit": "m",
+     "basis": "sourced",
+     "source": "PG&E EDS 038193 Rev16 / EDS 062288 Rev21 OD 114.3 mm"
+    },
+    "wall_material_ref": "PVC_duct",
+    "interior": "air_effective_conduction_radiation",
+    "interior_material_ref": "duct_air"
+   }
+  ],
+  "backfill": {
+   "shape": "circle_equivalent",
+   "outer_radius_m": {
+    "value": 0.3,
+    "unit": "m",
+    "basis": "assumed",
+    "source": "equivalent radius of the backfill envelope; trench width/height not specified in the sources; a labelled approximation of a rectangular trench"
+   },
+   "material_ref": "backfill_FBF",
+   "note": "radial approximation; the 2D solver must use the real trench shape"
+  },
+  "native_soil": {
+   "material_ref": "native_sand"
+  },
+  "surface": {
+   "condition": "isothermal_background",
+   "note": "radial far radius stands in for the surface (R_far = 2 L reproduces the image-source steady resistance for a homogeneous soil)"
+  }
+ },
+ "local_state": {
+  "backfill": {
+   "T_initial_C": {
+    "value": 10.170209999999999,
+    "unit": "C",
+    "basis": "scenario",
+    "source": "set equal to the background at the start of the previous-load history"
+   },
+   "theta": {
+    "value": 0.26,
+    "unit": "m3/m3",
+    "basis": "scenario",
+    "source": "median of the DARM_FBF conductivity curve; a scenario, not a measurement or a forecast"
+   },
+   "state_label": "scenario"
+  },
+  "native_near": {
+   "T_initial_C": {
+    "value": 10.170209999999999,
+    "unit": "C",
+    "basis": "scenario",
+    "source": "set equal to the background at the start of the previous-load history"
+   },
+   "theta": {
+    "value": 0.15,
+    "unit": "m3/m3",
+    "basis": "scenario",
+    "source": "scenario; independent of the background moisture series"
+   },
+   "state_label": "scenario"
+  },
+  "moisture_transport": "not_implemented",
+  "note": "backfill and nearby native soil keep their own temperature and moisture; neither is overwritten by the background"
+ },
+ "background": {
+  "temperature": {
+   "t_h": [
+    -96.0,
+    -95.0,
+    -94.0,
+    -93.0,
+    -92.0,
+    -91.0,
+    -90.0,
+    -89.0,
+    -88.0,
+    -87.0,
+    -86.0,
+    -85.0,
+    -84.0,
+    -83.0,
+    -82.0,
+    -81.0,
+    -80.0,
+    -79.0,
+    -78.0,
+    -77.0,
+    -76.0,
+    -75.0,
+    -74.0,
+    -73.0,
+    -72.0,
+    -71.0,
+    -70.0,
+    -69.0,
+    -68.0,
+    -67.0,
+    -66.0,
+    -65.0,
+    -64.0,
+    -63.0,
+    -62.0,
+    -61.0,
+    -60.0,
+    -59.0,
+    -58.0,
+    -57.0,
+    -56.0,
+    -55.0,
+    -54.0,
+    -53.0,
+    -52.0,
+    -51.0,
+    -50.0,
+    -49.0,
+    -48.0,
+    -47.0,
+    -46.0,
+    -45.0,
+    -44.0,
+    -43.0,
+    -42.0,
+    -41.0,
+    -40.0,
+    -39.0,
+    -38.0,
+    -37.0,
+    -36.0,
+    -35.0,
+    -34.0,
+    -33.0,
+    -32.0,
+    -31.0,
+    -30.0,
+    -29.0,
+    -28.0,
+    -27.0,
+    -26.0,
+    -25.0,
+    -24.0,
+    -23.0,
+    -22.0,
+    -21.0,
+    -20.0,
+    -19.0,
+    -18.0,
+    -17.0,
+    -16.0,
+    -15.0,
+    -14.0,
+    -13.0,
+    -12.0,
+    -11.0,
+    -10.0,
+    -9.0,
+    -8.0,
+    -7.0,
+    -6.0,
+    -5.0,
+    -4.0,
+    -3.0,
+    -2.0,
+    -1.0,
+    0.0,
+    1.0,
+    2.0,
+    3.0,
+    4.0,
+    5.0,
+    6.0,
+    7.0,
+    8.0,
+    9.0,
+    10.0,
+    11.0,
+    12.0,
+    13.0,
+    14.0,
+    15.0,
+    16.0,
+    17.0,
+    18.0,
+    19.0,
+    20.0,
+    21.0,
+    22.0,
+    23.0,
+    24.0,
+    25.0,
+    26.0,
+    27.0,
+    28.0,
+    29.0,
+    30.0,
+    31.0,
+    32.0,
+    33.0,
+    34.0,
+    35.0,
+    36.0,
+    37.0,
+    38.0,
+    39.0,
+    40.0,
+    41.0,
+    42.0,
+    43.0,
+    44.0,
+    45.0,
+    46.0,
+    47.0,
+    48.0,
+    49.0,
+    50.0,
+    51.0,
+    52.0,
+    53.0,
+    54.0,
+    55.0,
+    56.0,
+    57.0,
+    58.0,
+    59.0,
+    60.0,
+    61.0,
+    62.0,
+    63.0,
+    64.0,
+    65.0,
+    66.0,
+    67.0,
+    68.0,
+    69.0,
+    70.0,
+    71.0,
+    72.0
+   ],
+   "values": [
+    10.170209999999999,
+    10.10638,
+    10.170209999999999,
+    10.170209999999999,
+    10.170209999999999,
+    10.170209999999999,
+    10.170209999999999,
+    10.170209999999999,
+    10.170209999999999,
+    10.23404,
+    10.19787,
+    10.23404,
+    10.23404,
+    10.20638,
+    10.27021,
+    10.30638,
+    10.30638,
+    10.30638,
+    10.30638,
+    10.30638,
+    10.30638,
+    10.30638,
+    10.378720000000001,
+    10.378720000000001,
+    10.378720000000001,
+    10.44255,
+    10.40638,
+    10.50638,
+    10.50638,
+    10.50638,
+    10.50638,
+    10.50638,
+    10.50638,
+    10.50638,
+    10.47021,
+    10.50638,
+    10.50638,
+    10.50638,
+    10.50638,
+    10.50638,
+    10.57021,
+    10.64255,
+    10.60638,
+    10.64255,
+    10.57021,
+    10.60638,
+    10.64255,
+    10.60638,
+    10.60638,
+    10.678719999999998,
+    10.64255,
+    10.60638,
+    10.70638,
+    10.74255,
+    10.670209999999999,
+    10.70638,
+    10.77021,
+    10.80638,
+    10.70638,
+    10.73404,
+    10.74255,
+    10.73404,
+    10.77021,
+    10.77021,
+    10.80638,
+    10.90638,
+    10.842550000000001,
+    10.97872,
+    10.97872,
+    10.878720000000001,
+    10.97872,
+    10.94255,
+    10.97872,
+    10.97872,
+    11.01489,
+    10.94255,
+    10.97872,
+    10.97872,
+    10.94255,
+    11.04255,
+    10.97872,
+    11.00638,
+    11.04255,
+    11.04255,
+    11.07872,
+    11.04255,
+    11.04255,
+    11.07872,
+    11.07872,
+    11.114889999999999,
+    11.178719999999998,
+    11.178719999999998,
+    11.21489,
+    11.21489,
+    11.251059999999999,
+    11.27872,
+    11.35106,
+    11.352226775954128,
+    11.357719422258654,
+    11.370707604515825,
+    11.377248935854269,
+    11.380184000004308,
+    11.388469261659713,
+    11.406207898098462,
+    11.459901109609168,
+    11.477969849991492,
+    11.497598772060615,
+    11.525099868890786,
+    11.543364733839985,
+    11.563609345409262,
+    11.584418928357115,
+    11.599661245030067,
+    11.616763594294659,
+    11.642170738335393,
+    11.65420535421093,
+    11.660821571437612,
+    11.679884269633497,
+    11.692951733648382,
+    11.705058603408004,
+    11.72250790455714,
+    11.732635073395274,
+    11.746922793923401,
+    11.77076050612622,
+    11.78553805121173,
+    11.794568274900103,
+    11.811586479077118,
+    11.820370178536207,
+    11.827839308533633,
+    11.84436139002744,
+    11.857207770004518,
+    11.864457866797718,
+    11.883693338340823,
+    11.898210777311643,
+    11.909790117556906,
+    11.923194422889592,
+    11.941496604332256,
+    11.958416869385555,
+    11.967741064122269,
+    11.978970734753876,
+    11.997639142623479,
+    12.01341352455667,
+    12.012692416439526,
+    12.026129007016522,
+    12.027940783290878,
+    12.041876098016898,
+    12.05246976351799,
+    12.064826249331752,
+    12.06941671042606,
+    12.08589872345856,
+    12.094780429501748,
+    12.114667207183867,
+    12.122010352115606,
+    12.132875667291618,
+    12.134299418698241,
+    12.149713129142034,
+    12.14586224358947,
+    12.158456564286393,
+    12.167903386886334,
+    12.1766975145119,
+    12.182884600526894,
+    12.195105063173312,
+    12.202401558341727,
+    12.21145080319191,
+    12.224204943609685,
+    12.220795652868276,
+    12.22875636444077,
+    12.23320981921148,
+    12.2328763646935,
+    12.251861606352653
+   ],
+   "unit": "C",
+   "basis": "scenario",
+   "source": "GRU_V3 forecast issued 2018-05-08 08:00:00"
+  },
+  "moisture": {
+   "t_h": [
+    0.0,
+    400.0
+   ],
+   "values": [
+    0.15,
+    0.15
+   ],
+   "unit": "m3/m3",
+   "basis": "scenario",
+   "source": "constant demonstration; used by NO local cell"
+  },
+  "applied_at": {
+   "location": "far_boundary",
+   "depth_m": {
+    "value": 0.81915,
+    "unit": "m",
+    "basis": "derived",
+    "source": "cable depth"
+   },
+   "rationale": "background temperature at cable depth is imposed only at the far radius, where the cable's own heating is assumed negligible within the assessment window; it is not imposed at the cable or backfill"
+  }
+ },
+ "domain": {
+  "far_radius_m": {
+   "value": 1.6383,
+   "unit": "m",
+   "basis": "derived",
+   "source": "2 x burial depth: radial steady resistance then equals the image-source resistance for a homogeneous soil"
+  },
+  "far_boundary": "dirichlet_background",
+  "rationale": "R_far = 2L emulates the isothermal ground surface at distance L above the cable; the diffusion length sqrt(4 alpha t) for 30 days (about 2 m) is comparable to L, so the far boundary is NOT negligibly far in time; this is a stated approximation of the radial foundation",
+  "depth_vs_distance_note": "background sensors at 50/100 cm are depth below ground; they are not a distance-from-cable statement"
+ },
+ "loading": {
+  "previous": {
+   "current_A": {
+    "t_h": [
+     -96.0,
+     0.0
+    ],
+    "values": [
+     250.0,
+     250.0
+    ],
+    "unit": "A",
+    "basis": "scenario",
+    "source": "declared prior loading for the assessment"
+   },
+   "basis": "reference_profile",
+   "source": "scenario"
+  },
+  "future": {
+   "current_A": {
+    "t_h": [
+     0.0,
+     72.0
+    ],
+    "values": [
+     250.0,
+     250.0
+    ],
+    "unit": "A",
+    "basis": "scenario",
+    "source": "proposed constant loading"
+   },
+   "basis": "scenario",
+   "source": "scenario"
+  }
+ }
+}
