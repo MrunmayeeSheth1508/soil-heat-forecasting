@@ -3,7 +3,6 @@ __pycache__/
 *.pyc
 
 # Large / regenerable data (see README "Data not included")
-data/phase3_processed_hourly/
 data/uscrn_soil_sip/
 proposal/results/dynamic_ampacity/ampacity_timeseries_*.csv
 proposal/results/dynamic_ampacity/ampacity_plot_*.png
