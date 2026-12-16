@@ -1,0 +1,728 @@
+station,issue,admissible,reason
+CO_Montrose_11_ENE,2018-01-06 08:00:00,False,"environment: moisture missing at depth(s) [5, 10, 20, 50] cm inside the required window (p"
+CA_Merced_23_WSW,2018-01-06 08:00:00,True,
+CO_Dinosaur_2_E,2018-01-08 08:00:00,False,"environment: moisture missing at depth(s) [10, 20] cm inside the required window (persiste"
+ND_Northgate_5_ESE,2018-01-10 08:00:00,False,"environment: moisture missing at depth(s) [5, 10, 20, 50] cm inside the required window (p"
+CO_La_Junta_17_WSW,2018-01-10 08:00:00,False,"environment: moisture missing at depth(s) [5, 10, 20] cm inside the required window (persi"
+CO_Cortez_8_SE,2018-01-10 08:00:00,True,
+TX_Muleshoe_19_S,2018-01-11 08:00:00,False,"environment: moisture missing at depth(s) [10, 50] cm inside the required window (persiste"
+KS_Oakley_19_SSW,2018-01-11 08:00:00,False,"environment: moisture missing at depth(s) [5, 10, 20] cm inside the required window (persi"
+PA_Avondale_2_N,2018-01-14 08:00:00,False,"environment: moisture missing at depth(s) [5, 10, 20] cm inside the required window (persi"
+CO_Dinosaur_2_E,2018-01-15 08:00:00,False,environment: moisture missing at depth(s) [10] cm inside the required window (persistence)
+CA_Yosemite_Village_12_W,2018-01-18 08:00:00,True,
+CO_Montrose_11_ENE,2018-01-21 08:00:00,False,"environment: moisture missing at depth(s) [5, 10, 20, 50] cm inside the required window (p"
+PA_Avondale_2_N,2018-01-23 08:00:00,False,"environment: moisture missing at depth(s) [5, 10, 20] cm inside the required window (persi"
+MO_Chillicothe_22_ENE,2018-01-26 08:00:00,False,"environment: moisture missing at depth(s) [10, 50, 100] cm inside the required window (per"
+CA_Yosemite_Village_12_W,2018-01-31 08:00:00,True,
+CA_Santa_Barbara_11_W,2018-01-31 08:00:00,False,environment: moisture missing at depth(s) [100] cm inside the required window (persistence
+CO_Dinosaur_2_E,2018-02-01 08:00:00,False,"environment: moisture missing at depth(s) [5, 10, 20] cm inside the required window (persi"
+CO_Montrose_11_ENE,2018-02-01 08:00:00,False,"environment: moisture missing at depth(s) [5, 10, 20, 50] cm inside the required window (p"
+CO_Cortez_8_SE,2018-02-01 08:00:00,False,"environment: moisture missing at depth(s) [5, 10, 20] cm inside the required window (persi"
+NM_Los_Alamos_13_W,2018-02-02 08:00:00,False,"environment: moisture missing at depth(s) [20, 50, 100] cm inside the required window (per"
+CA_Merced_23_WSW,2018-02-03 08:00:00,True,
+SC_McClellanville_7_NE,2018-02-12 08:00:00,True,
+AL_Gadsden_19_N,2018-02-12 08:00:00,True,
+RI_Kingston_1_W,2018-02-13 08:00:00,False,"environment: moisture missing at depth(s) [5, 10, 20] cm inside the required window (persi"
+PA_Avondale_2_N,2018-02-13 08:00:00,False,environment: moisture missing at depth(s) [10] cm inside the required window (persistence)
+AL_Fairhope_3_NE,2018-02-16 08:00:00,True,
+NC_Asheville_8_SSW,2018-02-16 08:00:00,False,environment: moisture missing at depth(s) [5] cm inside the required window (persistence);
+GA_Watkinsville_5_SSE,2018-02-16 08:00:00,True,
+LA_Lafayette_13_SE,2018-02-17 08:00:00,True,
+AL_Selma_13_WNW,2018-02-17 08:00:00,False,environment: moisture missing at depth(s) [50] cm inside the required window (persistence)
+AL_Gadsden_19_N,2018-02-20 08:00:00,True,
+IN_Bedford_5_WNW,2018-02-22 08:00:00,False,environment: observed temperature history has missing values inside the required window; n
+NC_Durham_11_W,2018-02-23 08:00:00,True,
+NC_Asheville_8_SSW,2018-02-23 08:00:00,False,environment: moisture missing at depth(s) [5] cm inside the required window (persistence);
+RI_Kingston_1_W,2018-02-23 08:00:00,True,
+SC_McClellanville_7_NE,2018-02-23 08:00:00,True,
+GA_Watkinsville_5_SSE,2018-02-23 08:00:00,True,
+KS_Oakley_19_SSW,2018-03-04 08:00:00,True,
+CO_La_Junta_17_WSW,2018-03-05 08:00:00,True,
+CA_Santa_Barbara_11_W,2018-04-10 08:00:00,True,
+MO_Chillicothe_22_ENE,2018-04-14 08:00:00,False,"environment: moisture missing at depth(s) [50, 100] cm inside the required window (persist"
+MT_Lewistown_42_WSW,2018-04-29 08:00:00,True,
+ND_Northgate_5_ESE,2018-04-30 08:00:00,False,"environment: moisture missing at depth(s) [50, 100] cm inside the required window (persist"
+PA_Avondale_2_N,2018-05-04 08:00:00,True,
+RI_Kingston_1_W,2018-05-05 08:00:00,True,
+SD_Pierre_24_S,2018-05-08 08:00:00,True,
+NE_Lincoln_8_ENE,2018-05-08 08:00:00,False,environment: moisture missing at depth(s) [20] cm inside the required window (persistence)
+CO_La_Junta_17_WSW,2018-05-08 08:00:00,True,
+AR_Batesville_8_WNW,2018-05-09 08:00:00,True,
+NM_Los_Alamos_13_W,2018-05-09 08:00:00,True,
+OK_Goodwell_2_E,2018-05-09 08:00:00,True,
+CO_Montrose_11_ENE,2018-05-09 08:00:00,True,
+CO_Cortez_8_SE,2018-05-09 08:00:00,True,
+CO_Dinosaur_2_E,2018-05-10 08:00:00,True,
+LA_Lafayette_13_SE,2018-05-10 08:00:00,True,
+AL_Fairhope_3_NE,2018-05-10 08:00:00,True,
+KS_Oakley_19_SSW,2018-05-11 08:00:00,True,
+MO_Chillicothe_22_ENE,2018-05-11 08:00:00,False,"environment: moisture missing at depth(s) [50, 100] cm inside the required window (persist"
+AL_Selma_13_WNW,2018-05-12 08:00:00,True,
+IN_Bedford_5_WNW,2018-05-13 08:00:00,True,
+AL_Gadsden_19_N,2018-05-13 08:00:00,True,
+NC_Durham_11_W,2018-05-14 08:00:00,False,environment: observed temperature history has missing values inside the required window; n
+NC_Asheville_8_SSW,2018-05-15 08:00:00,False,environment: moisture missing at depth(s) [5] cm inside the required window (persistence);
+CO_Cortez_8_SE,2018-05-21 08:00:00,True,
+NE_Lincoln_8_ENE,2018-05-25 08:00:00,False,environment: moisture missing at depth(s) [20] cm inside the required window (persistence)
+ND_Northgate_5_ESE,2018-05-25 08:00:00,True,
+SD_Pierre_24_S,2018-05-26 08:00:00,True,
+IN_Bedford_5_WNW,2018-05-26 08:00:00,True,
+WY_Sundance_8_NNW,2018-05-27 08:00:00,True,
+CO_La_Junta_17_WSW,2018-05-27 08:00:00,True,
+MT_Lewistown_42_WSW,2018-05-27 08:00:00,True,
+CO_Cortez_8_SE,2018-05-27 08:00:00,True,
+MT_Wolf_Point_34_NE,2018-05-27 08:00:00,False,"environment: moisture missing at depth(s) [20, 50] cm inside the required window (persiste"
+SD_Buffalo_13_ESE,2018-05-27 08:00:00,True,
+CO_Montrose_11_ENE,2018-05-27 08:00:00,True,
+MO_Chillicothe_22_ENE,2018-05-28 08:00:00,False,"environment: moisture missing at depth(s) [50, 100] cm inside the required window (persist"
+KS_Oakley_19_SSW,2018-05-29 08:00:00,True,
+IL_Champaign_9_SW,2018-05-29 08:00:00,False,environment: moisture missing at depth(s) [100] cm inside the required window (persistence
+OK_Goodwell_2_E,2018-05-29 08:00:00,True,
+OK_Goodwell_2_SE,2018-05-29 08:00:00,True,
+LA_Lafayette_13_SE,2018-05-30 08:00:00,True,
+AR_Batesville_8_WNW,2018-05-31 08:00:00,True,
+SD_Pierre_24_S,2018-06-05 08:00:00,True,
+CO_La_Junta_17_WSW,2018-06-05 08:00:00,True,
+CO_Cortez_8_SE,2018-06-06 08:00:00,True,
+CO_Montrose_11_ENE,2018-06-07 08:00:00,True,
+NM_Los_Alamos_13_W,2018-06-08 08:00:00,True,
+CO_Dinosaur_2_E,2018-06-08 08:00:00,True,
+KS_Oakley_19_SSW,2018-06-09 08:00:00,True,
+CA_Santa_Barbara_11_W,2018-06-11 08:00:00,True,
+MO_Chillicothe_22_ENE,2018-06-12 08:00:00,False,"environment: moisture missing at depth(s) [50, 100] cm inside the required window (persist"
+AR_Batesville_8_WNW,2018-06-14 08:00:00,True,
+ND_Northgate_5_ESE,2018-06-14 08:00:00,True,
+OK_Goodwell_2_SE,2018-06-16 08:00:00,True,
+NE_Lincoln_8_ENE,2018-06-16 08:00:00,False,environment: moisture missing at depth(s) [20] cm inside the required window (persistence)
+CO_Dinosaur_2_E,2018-06-16 08:00:00,True,
+MO_Chillicothe_22_ENE,2018-06-18 08:00:00,False,"environment: moisture missing at depth(s) [50, 100] cm inside the required window (persist"
+RI_Kingston_1_W,2018-06-18 08:00:00,True,
+IL_Champaign_9_SW,2018-06-19 08:00:00,False,environment: moisture missing at depth(s) [100] cm inside the required window (persistence
+CO_Montrose_11_ENE,2018-06-29 08:00:00,True,
+CO_Dinosaur_2_E,2018-06-29 08:00:00,True,
+NM_Los_Alamos_13_W,2018-06-29 08:00:00,True,
+PA_Avondale_2_N,2018-07-03 08:00:00,True,
+RI_Kingston_1_W,2018-07-05 08:00:00,True,
+CO_Montrose_11_ENE,2018-07-08 08:00:00,True,
+CO_Dinosaur_2_E,2018-07-09 08:00:00,True,
+CA_Santa_Barbara_11_W,2018-07-09 08:00:00,True,
+MT_Wolf_Point_34_NE,2018-07-10 08:00:00,False,"environment: moisture missing at depth(s) [20, 50] cm inside the required window (persiste"
+MT_Wolf_Point_29_ENE,2018-07-10 08:00:00,True,
+SD_Pierre_24_S,2018-07-12 08:00:00,True,
+MO_Chillicothe_22_ENE,2018-07-12 08:00:00,False,"environment: moisture missing at depth(s) [50, 100] cm inside the required window (persist"
+AR_Batesville_8_WNW,2018-07-14 08:00:00,True,
+NM_Los_Alamos_13_W,2018-07-22 08:00:00,True,
+CO_Cortez_8_SE,2018-07-22 08:00:00,True,
+CO_La_Junta_17_WSW,2018-07-22 08:00:00,True,
+LA_Lafayette_13_SE,2018-07-24 08:00:00,True,
+RI_Kingston_1_W,2018-08-07 08:00:00,True,
+MO_Chillicothe_22_ENE,2018-08-07 08:00:00,False,"environment: moisture missing at depth(s) [50, 100] cm inside the required window (persist"
+PA_Avondale_2_N,2018-08-08 08:00:00,True,
+CO_Cortez_8_SE,2018-08-09 08:00:00,True,
+NM_Los_Alamos_13_W,2018-08-09 08:00:00,True,
+CA_Santa_Barbara_11_W,2018-08-09 08:00:00,True,
+ND_Northgate_5_ESE,2018-08-11 08:00:00,True,
+SC_McClellanville_7_NE,2018-08-11 08:00:00,True,
+SD_Buffalo_13_ESE,2018-08-11 08:00:00,True,
+MT_Lewistown_42_WSW,2018-08-12 08:00:00,True,
+MT_Wolf_Point_34_NE,2018-08-12 08:00:00,False,"environment: moisture missing at depth(s) [20, 50] cm inside the required window (persiste"
+MT_Wolf_Point_29_ENE,2018-08-12 08:00:00,True,
+SD_Pierre_24_S,2018-08-12 08:00:00,True,
+NE_Lincoln_8_ENE,2018-08-14 08:00:00,False,environment: moisture missing at depth(s) [20] cm inside the required window (persistence)
+CO_Dinosaur_2_E,2018-08-16 08:00:00,True,
+RI_Kingston_1_W,2018-08-18 08:00:00,True,
+OK_Goodwell_2_SE,2018-08-28 08:00:00,True,
+MO_Chillicothe_22_ENE,2018-08-29 08:00:00,False,"environment: moisture missing at depth(s) [50, 100] cm inside the required window (persist"
+RI_Kingston_1_W,2018-08-30 08:00:00,True,
+OK_Goodwell_2_E,2018-08-31 08:00:00,True,
+IL_Champaign_9_SW,2018-09-06 08:00:00,False,environment: moisture missing at depth(s) [100] cm inside the required window (persistence
+PA_Avondale_2_N,2018-09-06 08:00:00,True,
+RI_Kingston_1_W,2018-09-07 08:00:00,True,
+GA_Watkinsville_5_SSE,2018-09-10 08:00:00,True,
+CO_Dinosaur_2_E,2018-09-13 08:00:00,True,
+CO_Montrose_11_ENE,2018-09-14 08:00:00,True,
+CO_La_Junta_17_WSW,2018-09-15 08:00:00,True,
+NM_Los_Alamos_13_W,2018-09-17 08:00:00,True,
+LA_Lafayette_13_SE,2018-09-18 08:00:00,True,
+CO_Cortez_8_SE,2018-09-18 08:00:00,True,
+AL_Gadsden_19_N,2018-09-19 08:00:00,True,
+GA_Watkinsville_5_SSE,2018-09-19 08:00:00,False,environment: observed temperature history has missing values inside the required window; n
+IL_Champaign_9_SW,2018-09-19 08:00:00,False,environment: moisture missing at depth(s) [100] cm inside the required window (persistence
+SC_McClellanville_7_NE,2018-09-21 08:00:00,True,
+AR_Batesville_8_WNW,2018-09-21 08:00:00,True,
+MO_Chillicothe_22_ENE,2018-09-21 08:00:00,False,"environment: moisture missing at depth(s) [50, 100] cm inside the required window (persist"
+NE_Lincoln_8_ENE,2018-09-21 08:00:00,False,environment: moisture missing at depth(s) [20] cm inside the required window (persistence)
+IN_Bedford_5_WNW,2018-09-21 08:00:00,True,
+CA_Yosemite_Village_12_W,2018-09-29 08:00:00,True,
+SC_McClellanville_7_NE,2018-09-29 08:00:00,True,
+CO_Dinosaur_2_E,2018-10-02 08:00:00,True,
+OK_Goodwell_2_SE,2018-10-04 08:00:00,True,
+OK_Goodwell_2_E,2018-10-04 08:00:00,True,
+LA_Lafayette_13_SE,2018-10-05 08:00:00,False,environment: observed temperature history has missing values inside the required window; n
+GA_Watkinsville_5_SSE,2018-10-06 08:00:00,True,
+NC_Asheville_8_SSW,2018-10-06 08:00:00,False,"environment: moisture missing at depth(s) [5, 10, 50] cm inside the required window (persi"
+IN_Bedford_5_WNW,2018-10-06 08:00:00,False,environment: moisture missing at depth(s) [100] cm inside the required window (persistence
+MS_Newton_5_ENE,2018-10-07 08:00:00,False,"environment: moisture missing at depth(s) [50, 100] cm inside the required window (persist"
+IL_Champaign_9_SW,2018-10-07 08:00:00,False,environment: moisture missing at depth(s) [100] cm inside the required window (persistence
+SC_McClellanville_7_NE,2018-10-07 08:00:00,True,
+AL_Gadsden_19_N,2018-10-07 08:00:00,True,
+PA_Avondale_2_N,2018-10-10 08:00:00,True,
+RI_Kingston_1_W,2018-10-11 08:00:00,False,environment: observed temperature history has missing values inside the required window; n
+SC_McClellanville_7_NE,2018-10-21 08:00:00,True,
+MT_Lewistown_42_WSW,2018-10-21 08:00:00,True,
+CA_Yosemite_Village_12_W,2018-11-05 08:00:00,True,
+SD_Pierre_24_S,2018-12-18 08:00:00,False,environment: moisture missing at depth(s) [5] cm inside the required window (persistence);
+MT_Lewistown_42_WSW,2018-12-18 08:00:00,False,"environment: moisture missing at depth(s) [5, 10, 20] cm inside the required window (persi"
+WY_Sundance_8_NNW,2018-12-19 08:00:00,False,environment: moisture missing at depth(s) [5] cm inside the required window (persistence);
+ND_Northgate_5_ESE,2018-12-19 08:00:00,False,"environment: moisture missing at depth(s) [5, 10, 20, 50] cm inside the required window (p"
+MT_Wolf_Point_34_NE,2018-12-20 08:00:00,False,"environment: moisture missing at depth(s) [5, 10, 20, 50] cm inside the required window (p"
+SD_Buffalo_13_ESE,2018-12-20 08:00:00,False,"environment: moisture missing at depth(s) [5, 10, 20] cm inside the required window (persi"
+MT_Wolf_Point_29_ENE,2018-12-22 08:00:00,False,"environment: moisture missing at depth(s) [5, 10, 20, 50] cm inside the required window (p"
+IN_Bedford_5_WNW,2019-01-01 08:00:00,False,environment: moisture missing at depth(s) [100] cm inside the required window (persistence
+MT_Wolf_Point_34_NE,2019-01-03 08:00:00,False,"environment: moisture missing at depth(s) [5, 10, 20, 50, 100] cm inside the required wind"
+MT_Wolf_Point_29_ENE,2019-01-04 08:00:00,False,"environment: moisture missing at depth(s) [5, 10, 20, 50] cm inside the required window (p"
+ND_Northgate_5_ESE,2019-01-05 08:00:00,False,"environment: moisture missing at depth(s) [5, 10, 20, 50] cm inside the required window (p"
+MT_Lewistown_42_WSW,2019-01-06 08:00:00,False,"environment: moisture missing at depth(s) [5, 10, 20] cm inside the required window (persi"
+SD_Buffalo_13_ESE,2019-01-06 08:00:00,False,"environment: moisture missing at depth(s) [5, 10, 20] cm inside the required window (persi"
+WY_Sundance_8_NNW,2019-01-06 08:00:00,False,"environment: moisture missing at depth(s) [5, 10, 20] cm inside the required window (persi"
+NE_Lincoln_8_ENE,2019-01-06 08:00:00,False,"environment: moisture missing at depth(s) [5, 10, 20] cm inside the required window (persi"
+MO_Chillicothe_22_ENE,2019-01-07 08:00:00,False,"environment: moisture missing at depth(s) [50, 100] cm inside the required window (persist"
+CO_La_Junta_17_WSW,2019-01-07 08:00:00,False,"environment: moisture missing at depth(s) [5, 10] cm inside the required window (persisten"
+AR_Batesville_8_WNW,2019-01-08 08:00:00,True,
+AL_Gadsden_19_N,2019-01-09 08:00:00,True,
+MT_Lewistown_42_WSW,2019-01-13 08:00:00,False,"environment: moisture missing at depth(s) [5, 10, 20] cm inside the required window (persi"
+CA_Yosemite_Village_12_W,2019-01-29 08:00:00,True,
+NC_Asheville_8_SSW,2019-02-07 08:00:00,False,"environment: moisture missing at depth(s) [5, 50, 100] cm inside the required window (pers"
+GA_Watkinsville_5_SSE,2019-02-08 08:00:00,True,
+SC_McClellanville_7_NE,2019-02-08 08:00:00,True,
+AL_Gadsden_19_N,2019-02-08 08:00:00,False,environment: observed temperature history has missing values inside the required window; n
+LA_Lafayette_13_SE,2019-02-08 08:00:00,False,environment: observed temperature history has missing values inside the required window; n
+AL_Fairhope_3_NE,2019-02-08 08:00:00,True,
+AR_Batesville_8_WNW,2019-02-08 08:00:00,True,
+AL_Selma_13_WNW,2019-02-08 08:00:00,True,
+AL_Fairhope_3_NE,2019-02-22 08:00:00,True,
+AL_Selma_13_WNW,2019-02-24 08:00:00,True,
+RI_Kingston_1_W,2019-04-04 08:00:00,True,
+CA_Santa_Barbara_11_W,2019-04-10 08:00:00,True,
+AL_Selma_13_WNW,2019-04-14 08:00:00,True,
+CA_Yosemite_Village_12_W,2019-04-26 08:00:00,True,
+MS_Newton_5_ENE,2019-05-19 08:00:00,True,
+NC_Durham_11_W,2019-05-21 08:00:00,True,
+NC_Asheville_8_SSW,2019-05-22 08:00:00,True,
+GA_Watkinsville_5_SSE,2019-05-22 08:00:00,False,environment: observed temperature history has missing values inside the required window; n
+AL_Gadsden_19_N,2019-05-25 08:00:00,True,
+AL_Selma_13_WNW,2019-05-25 08:00:00,True,
+AR_Batesville_8_WNW,2019-05-26 08:00:00,True,
+IN_Bedford_5_WNW,2019-05-26 08:00:00,False,environment: moisture missing at depth(s) [100] cm inside the required window (persistence
+LA_Lafayette_13_SE,2019-05-26 08:00:00,True,
+SC_McClellanville_7_NE,2019-05-26 08:00:00,True,
+NC_Durham_11_W,2019-05-27 08:00:00,True,
+AL_Fairhope_3_NE,2019-05-27 08:00:00,True,
+LA_Lafayette_13_SE,2019-06-03 08:00:00,True,
+MT_Wolf_Point_34_NE,2019-06-03 08:00:00,True,
+ND_Northgate_5_ESE,2019-06-07 08:00:00,True,
+TX_Port_Aransas_32_NNE,2019-06-09 08:00:00,True,
+CA_Merced_23_WSW,2019-06-13 08:00:00,False,environment: observed temperature history has missing values inside the required window; n
+IL_Champaign_9_SW,2019-06-30 08:00:00,False,environment: moisture missing at depth(s) [100] cm inside the required window (persistence
+NE_Lincoln_8_ENE,2019-07-01 08:00:00,False,environment: moisture missing at depth(s) [20] cm inside the required window (persistence)
+AL_Fairhope_3_NE,2019-07-07 08:00:00,True,
+MS_Newton_5_ENE,2019-07-08 08:00:00,False,environment: moisture missing at depth(s) [100] cm inside the required window (persistence
+LA_Lafayette_13_SE,2019-07-08 08:00:00,True,
+AZ_Elgin_5_S,2019-07-12 08:00:00,True,
+TX_Port_Aransas_32_NNE,2019-07-14 08:00:00,True,
+NC_Durham_11_W,2019-07-16 08:00:00,True,
+GA_Watkinsville_5_SSE,2019-07-18 08:00:00,True,
+TX_Muleshoe_19_S,2019-07-21 08:00:00,True,
+OK_Goodwell_2_SE,2019-07-21 08:00:00,True,
+PA_Avondale_2_N,2019-07-21 08:00:00,True,
+MO_Chillicothe_22_ENE,2019-07-21 08:00:00,True,
+KS_Oakley_19_SSW,2019-07-21 08:00:00,True,
+SC_McClellanville_7_NE,2019-08-10 08:00:00,True,
+OK_Goodwell_2_SE,2019-08-12 08:00:00,True,
+AL_Fairhope_3_NE,2019-08-13 08:00:00,True,
+AL_Selma_13_WNW,2019-08-15 08:00:00,True,
+AL_Gadsden_19_N,2019-08-17 08:00:00,True,
+NM_Los_Alamos_13_W,2019-08-17 08:00:00,True,
+CA_Merced_23_WSW,2019-08-17 08:00:00,False,environment: observed temperature history has missing values inside the required window; n
+AZ_Elgin_5_S,2019-08-17 08:00:00,True,
+CO_Montrose_11_ENE,2019-08-17 08:00:00,True,
+MS_Newton_5_ENE,2019-08-18 08:00:00,False,environment: moisture missing at depth(s) [100] cm inside the required window (persistence
+NC_Asheville_8_SSW,2019-08-18 08:00:00,True,
+TX_Muleshoe_19_S,2019-08-18 08:00:00,True,
+NC_Durham_11_W,2019-08-18 08:00:00,True,
+CO_La_Junta_17_WSW,2019-08-18 08:00:00,True,
+OK_Goodwell_2_E,2019-08-20 08:00:00,True,
+PA_Avondale_2_N,2019-08-21 08:00:00,True,
+IN_Bedford_5_WNW,2019-08-21 08:00:00,False,environment: moisture missing at depth(s) [100] cm inside the required window (persistence
+CO_Dinosaur_2_E,2019-08-22 08:00:00,True,
+AR_Batesville_8_WNW,2019-08-22 08:00:00,True,
+CO_Cortez_8_SE,2019-08-29 08:00:00,True,
+CO_Montrose_11_ENE,2019-09-03 08:00:00,True,
+CO_La_Junta_17_WSW,2019-09-03 08:00:00,True,
+CO_Dinosaur_2_E,2019-09-05 08:00:00,True,
+AL_Fairhope_3_NE,2019-09-05 08:00:00,True,
+LA_Lafayette_13_SE,2019-09-06 08:00:00,True,
+GA_Watkinsville_5_SSE,2019-09-07 08:00:00,False,environment: observed temperature history has missing values inside the required window; n
+MS_Newton_5_ENE,2019-09-08 08:00:00,False,environment: moisture missing at depth(s) [100] cm inside the required window (persistence
+AL_Selma_13_WNW,2019-09-08 08:00:00,False,environment: moisture missing at depth(s) [100] cm inside the required window (persistence
+AL_Gadsden_19_N,2019-09-10 08:00:00,True,
+SC_McClellanville_7_NE,2019-09-11 08:00:00,True,
+NC_Asheville_8_SSW,2019-09-12 08:00:00,False,environment: moisture missing at depth(s) [50] cm inside the required window (persistence)
+IN_Bedford_5_WNW,2019-09-13 08:00:00,False,environment: moisture missing at depth(s) [100] cm inside the required window (persistence
+NC_Durham_11_W,2019-09-13 08:00:00,True,
+AR_Batesville_8_WNW,2019-09-18 08:00:00,True,
+ND_Northgate_5_ESE,2019-09-18 08:00:00,True,
+NC_Durham_11_W,2019-09-24 08:00:00,True,
+PA_Avondale_2_N,2019-09-24 08:00:00,True,
+AL_Fairhope_3_NE,2019-09-26 08:00:00,True,
+NC_Asheville_8_SSW,2019-09-26 08:00:00,False,environment: moisture missing at depth(s) [50] cm inside the required window (persistence)
+GA_Watkinsville_5_SSE,2019-09-26 08:00:00,True,
+AL_Selma_13_WNW,2019-09-28 08:00:00,True,
+AL_Gadsden_19_N,2019-09-28 08:00:00,True,
+MS_Newton_5_ENE,2019-09-28 08:00:00,False,environment: moisture missing at depth(s) [100] cm inside the required window (persistence
+SC_McClellanville_7_NE,2019-09-28 08:00:00,True,
+IN_Bedford_5_WNW,2019-09-30 08:00:00,False,environment: moisture missing at depth(s) [100] cm inside the required window (persistence
+TX_Port_Aransas_32_NNE,2019-10-01 08:00:00,True,
+CO_La_Junta_17_WSW,2019-10-01 08:00:00,True,
+AR_Batesville_8_WNW,2019-10-02 08:00:00,False,environment: observed temperature history has missing values inside the required window; n
+MO_Chillicothe_22_ENE,2019-10-02 08:00:00,True,
+LA_Lafayette_13_SE,2019-10-03 08:00:00,True,
+IL_Champaign_9_SW,2019-10-03 08:00:00,False,environment: moisture missing at depth(s) [100] cm inside the required window (persistence
+CA_Santa_Barbara_11_W,2019-10-25 08:00:00,False,environment: observed temperature history has missing values inside the required window; n
+SC_McClellanville_7_NE,2019-10-29 08:00:00,True,
+CA_Yosemite_Village_12_W,2019-11-08 08:00:00,False,environment: observed temperature history has missing values inside the required window; n
+NM_Los_Alamos_13_W,2019-11-14 08:00:00,True,
+CA_Yosemite_Village_12_W,2019-11-19 08:00:00,False,environment: observed temperature history has missing values inside the required window; n
+LA_Lafayette_13_SE,2019-12-01 08:00:00,True,
+KS_Oakley_19_SSW,2019-12-22 08:00:00,False,environment: moisture missing at depth(s) [5] cm inside the required window (persistence);
+MT_Lewistown_42_WSW,2019-12-23 08:00:00,False,"environment: moisture missing at depth(s) [5, 10, 20] cm inside the required window (persi"
+MT_Wolf_Point_34_NE,2019-12-23 08:00:00,False,"environment: moisture missing at depth(s) [5, 10, 20, 50, 100] cm inside the required wind"
+ND_Northgate_5_ESE,2019-12-23 08:00:00,False,"environment: moisture missing at depth(s) [5, 10, 20] cm inside the required window (persi"
+NE_Lincoln_8_ENE,2019-12-24 08:00:00,True,
+WY_Sundance_8_NNW,2019-12-24 08:00:00,False,"environment: moisture missing at depth(s) [5, 10] cm inside the required window (persisten"
+OK_Goodwell_2_SE,2019-12-25 08:00:00,True,
+OK_Goodwell_2_E,2019-12-25 08:00:00,True,
+TX_Muleshoe_19_S,2019-12-25 08:00:00,True,
+IL_Champaign_9_SW,2019-12-26 08:00:00,False,environment: moisture missing at depth(s) [100] cm inside the required window (persistence
+MO_Chillicothe_22_ENE,2019-12-26 08:00:00,True,
+IN_Bedford_5_WNW,2019-12-26 08:00:00,False,environment: moisture missing at depth(s) [100] cm inside the required window (persistence
+AR_Batesville_8_WNW,2019-12-26 08:00:00,True,
+NC_Durham_11_W,2019-12-31 08:00:00,True,
+SD_Buffalo_13_ESE,2020-01-03 08:00:00,False,"environment: moisture missing at depth(s) [5, 10, 20] cm inside the required window (persi"
+ND_Northgate_5_ESE,2020-01-06 08:00:00,False,"environment: moisture missing at depth(s) [5, 10, 20] cm inside the required window (persi"
+KS_Oakley_19_SSW,2020-01-08 08:00:00,True,
+CO_La_Junta_17_WSW,2020-01-09 08:00:00,False,environment: moisture missing at depth(s) [5] cm inside the required window (persistence);
+AR_Batesville_8_WNW,2020-01-11 08:00:00,True,
+IN_Bedford_5_WNW,2020-01-12 08:00:00,False,environment: moisture missing at depth(s) [100] cm inside the required window (persistence
+NC_Durham_11_W,2020-01-15 08:00:00,True,
+NC_Asheville_8_SSW,2020-01-16 08:00:00,False,environment: moisture missing at depth(s) [50] cm inside the required window (persistence)
+AL_Fairhope_3_NE,2020-01-16 08:00:00,True,
+LA_Lafayette_13_SE,2020-01-17 08:00:00,True,
+SC_McClellanville_7_NE,2020-01-17 08:00:00,True,
+CA_Santa_Barbara_11_W,2020-01-30 08:00:00,True,
+IN_Bedford_5_WNW,2020-02-05 08:00:00,False,environment: moisture missing at depth(s) [100] cm inside the required window (persistence
+PA_Avondale_2_N,2020-02-08 08:00:00,True,
+RI_Kingston_1_W,2020-02-11 08:00:00,True,
+AL_Fairhope_3_NE,2020-02-13 08:00:00,True,
+SC_McClellanville_7_NE,2020-02-13 08:00:00,False,environment: observed temperature history has missing values inside the required window; n
+GA_Watkinsville_5_SSE,2020-02-14 08:00:00,False,environment: observed temperature history has missing values inside the required window; n
+CA_Yosemite_Village_12_W,2020-02-28 08:00:00,True,
+CA_Merced_23_WSW,2020-02-29 08:00:00,False,environment: moisture missing at depth(s) [100] cm inside the required window (persistence
+CA_Yosemite_Village_12_W,2020-03-06 08:00:00,True,
+LA_Lafayette_13_SE,2020-03-16 08:00:00,True,
+TX_Port_Aransas_32_NNE,2020-03-25 08:00:00,True,
+LA_Lafayette_13_SE,2020-03-26 08:00:00,True,
+AL_Selma_13_WNW,2020-03-28 08:00:00,True,
+AL_Fairhope_3_NE,2020-03-28 08:00:00,True,
+NC_Asheville_8_SSW,2020-03-30 08:00:00,False,environment: moisture missing at depth(s) [50] cm inside the required window (persistence)
+NC_Durham_11_W,2020-03-30 08:00:00,True,
+AL_Fairhope_3_NE,2020-04-10 08:00:00,True,
+TX_Port_Aransas_32_NNE,2020-04-10 08:00:00,True,
+LA_Lafayette_13_SE,2020-04-10 08:00:00,True,
+SC_McClellanville_7_NE,2020-04-10 08:00:00,False,environment: observed temperature history has missing values inside the required window; n
+TX_Port_Aransas_32_NNE,2020-04-23 08:00:00,True,
+LA_Lafayette_13_SE,2020-04-24 08:00:00,True,
+CA_Santa_Barbara_11_W,2020-04-25 08:00:00,True,
+NM_Los_Alamos_13_W,2020-04-29 08:00:00,True,
+AZ_Elgin_5_S,2020-04-30 08:00:00,True,
+CO_Montrose_11_ENE,2020-05-01 08:00:00,True,
+CO_Cortez_8_SE,2020-05-01 08:00:00,True,
+CO_La_Junta_17_WSW,2020-05-04 08:00:00,True,
+TX_Muleshoe_19_S,2020-05-04 08:00:00,True,
+CA_Santa_Barbara_11_W,2020-05-06 08:00:00,False,environment: observed temperature history has missing values inside the required window; n
+CA_Yosemite_Village_12_W,2020-05-10 08:00:00,True,
+TX_Port_Aransas_32_NNE,2020-05-19 08:00:00,True,
+NM_Los_Alamos_13_W,2020-05-19 08:00:00,True,
+CO_Montrose_11_ENE,2020-05-20 08:00:00,True,
+CO_Cortez_8_SE,2020-05-20 08:00:00,True,
+CO_Dinosaur_2_E,2020-05-20 08:00:00,True,
+TX_Muleshoe_19_S,2020-05-21 08:00:00,True,
+WY_Sundance_8_NNW,2020-05-21 08:00:00,True,
+CO_La_Junta_17_WSW,2020-05-21 08:00:00,True,
+ND_Northgate_5_ESE,2020-05-22 08:00:00,True,
+SD_Buffalo_13_ESE,2020-05-23 08:00:00,True,
+LA_Lafayette_13_SE,2020-05-25 08:00:00,True,
+CA_Merced_23_WSW,2020-05-28 08:00:00,False,environment: moisture missing at depth(s) [100] cm inside the required window (persistence
+CA_Yosemite_Village_12_W,2020-05-29 08:00:00,True,
+CO_Cortez_8_SE,2020-05-30 08:00:00,True,
+CO_Montrose_11_ENE,2020-05-31 08:00:00,True,
+CO_La_Junta_17_WSW,2020-06-01 08:00:00,True,
+KS_Oakley_19_SSW,2020-06-02 08:00:00,True,
+CO_Dinosaur_2_E,2020-06-02 08:00:00,True,
+NE_Lincoln_8_ENE,2020-06-04 08:00:00,False,environment: moisture missing at depth(s) [20] cm inside the required window (persistence)
+OK_Goodwell_2_SE,2020-06-05 08:00:00,True,
+IN_Bedford_5_WNW,2020-06-07 08:00:00,False,environment: moisture missing at depth(s) [100] cm inside the required window (persistence
+NC_Asheville_8_SSW,2020-06-08 08:00:00,False,environment: moisture missing at depth(s) [50] cm inside the required window (persistence)
+CA_Santa_Barbara_11_W,2020-06-09 08:00:00,True,
+TX_Port_Aransas_32_NNE,2020-06-09 08:00:00,True,
+TX_Muleshoe_19_S,2020-06-09 08:00:00,True,
+SD_Buffalo_13_ESE,2020-06-17 08:00:00,True,
+ND_Northgate_5_ESE,2020-06-28 08:00:00,True,
+MT_Wolf_Point_29_ENE,2020-06-28 08:00:00,False,environment: observed temperature history has missing values inside the required window; n
+MT_Wolf_Point_34_NE,2020-06-28 08:00:00,True,
+SD_Buffalo_13_ESE,2020-06-30 08:00:00,True,
+PA_Avondale_2_N,2020-07-07 08:00:00,True,
+AZ_Elgin_5_S,2020-07-07 08:00:00,True,
+TX_Muleshoe_19_S,2020-07-11 08:00:00,True,
+NM_Los_Alamos_13_W,2020-07-11 08:00:00,True,
+CO_Montrose_11_ENE,2020-07-13 08:00:00,True,
+LA_Lafayette_13_SE,2020-07-13 08:00:00,True,
+CO_Cortez_8_SE,2020-07-13 08:00:00,True,
+CO_Dinosaur_2_E,2020-07-14 08:00:00,True,
+TX_Port_Aransas_32_NNE,2020-07-16 08:00:00,True,
+GA_Watkinsville_5_SSE,2020-07-19 08:00:00,True,
+NC_Durham_11_W,2020-07-20 08:00:00,True,
+NC_Asheville_8_SSW,2020-07-20 08:00:00,False,environment: moisture missing at depth(s) [50] cm inside the required window (persistence)
+CO_Montrose_11_ENE,2020-07-22 08:00:00,True,
+PA_Avondale_2_N,2020-07-22 08:00:00,False,environment: observed temperature history has missing values inside the required window; n
+TX_Port_Aransas_32_NNE,2020-07-25 08:00:00,True,
+NC_Durham_11_W,2020-07-28 08:00:00,True,
+RI_Kingston_1_W,2020-07-29 08:00:00,True,
+PA_Avondale_2_N,2020-07-29 08:00:00,False,environment: observed temperature history has missing values inside the required window; n
+AZ_Elgin_5_S,2020-08-01 08:00:00,True,
+NM_Los_Alamos_13_W,2020-08-01 08:00:00,False,environment: observed temperature history has missing values inside the required window; n
+CO_Montrose_11_ENE,2020-08-03 08:00:00,True,
+CO_Cortez_8_SE,2020-08-03 08:00:00,True,
+CO_Dinosaur_2_E,2020-08-04 08:00:00,True,
+CO_La_Junta_17_WSW,2020-08-12 08:00:00,True,
+TX_Muleshoe_19_S,2020-08-13 08:00:00,True,
+RI_Kingston_1_W,2020-08-13 08:00:00,True,
+SD_Pierre_24_S,2020-08-14 08:00:00,True,
+SD_Sioux_Falls_14_NNE,2020-08-14 08:00:00,True,
+CO_Dinosaur_2_E,2020-08-14 08:00:00,True,
+GA_Watkinsville_5_SSE,2020-08-14 08:00:00,True,
+CO_Cortez_8_SE,2020-08-15 08:00:00,True,
+CA_Santa_Barbara_11_W,2020-08-16 08:00:00,True,
+CA_Merced_23_WSW,2020-08-17 08:00:00,False,environment: moisture missing at depth(s) [100] cm inside the required window (persistence
+CA_Yosemite_Village_12_W,2020-08-17 08:00:00,True,
+MT_Lewistown_42_WSW,2020-08-19 08:00:00,True,
+MT_Wolf_Point_29_ENE,2020-08-20 08:00:00,True,
+SD_Buffalo_13_ESE,2020-08-20 08:00:00,True,
+WY_Sundance_8_NNW,2020-08-20 08:00:00,True,
+MT_Wolf_Point_34_NE,2020-08-20 08:00:00,True,
+ND_Northgate_5_ESE,2020-08-21 08:00:00,True,
+TX_Port_Aransas_32_NNE,2020-08-21 08:00:00,True,
+TX_Muleshoe_19_S,2020-08-22 08:00:00,True,
+SD_Pierre_24_S,2020-08-23 08:00:00,True,
+SD_Sioux_Falls_14_NNE,2020-08-24 08:00:00,True,
+CO_La_Junta_17_WSW,2020-08-25 08:00:00,True,
+RI_Kingston_1_W,2020-08-25 08:00:00,True,
+LA_Lafayette_13_SE,2020-08-26 08:00:00,True,
+SC_McClellanville_7_NE,2020-08-29 08:00:00,True,
+TX_Muleshoe_19_S,2020-08-30 08:00:00,True,
+TX_Port_Aransas_32_NNE,2020-08-30 08:00:00,True,
+LA_Lafayette_13_SE,2020-09-06 08:00:00,False,environment: moisture missing at depth(s) [100] cm inside the required window (persistence
+CO_Cortez_8_SE,2020-09-06 08:00:00,True,
+NM_Los_Alamos_13_W,2020-09-06 08:00:00,True,
+CO_Montrose_11_ENE,2020-09-07 08:00:00,True,
+CA_Yosemite_Village_12_W,2020-09-08 08:00:00,True,
+TX_Port_Aransas_32_NNE,2020-09-17 08:00:00,False,environment: observed temperature history has missing values inside the required window; n
+AZ_Elgin_5_S,2020-09-21 08:00:00,True,
+SD_Buffalo_13_ESE,2020-09-25 08:00:00,True,
+WY_Sundance_8_NNW,2020-09-25 08:00:00,True,
+CO_Montrose_11_ENE,2020-09-26 08:00:00,True,
+NM_Los_Alamos_13_W,2020-09-27 08:00:00,True,
+TX_Muleshoe_19_S,2020-09-28 08:00:00,True,
+CA_Yosemite_Village_12_W,2020-09-30 08:00:00,True,
+CO_Cortez_8_SE,2020-10-05 08:00:00,True,
+CO_Montrose_11_ENE,2020-10-07 08:00:00,True,
+CO_Dinosaur_2_E,2020-10-07 08:00:00,True,
+NM_Los_Alamos_13_W,2020-10-07 08:00:00,True,
+CO_La_Junta_17_WSW,2020-10-08 08:00:00,True,
+MT_Lewistown_42_WSW,2020-10-08 08:00:00,True,
+WY_Sundance_8_NNW,2020-10-08 08:00:00,True,
+TX_Muleshoe_19_S,2020-10-08 08:00:00,True,
+OK_Goodwell_2_SE,2020-10-09 08:00:00,True,
+MT_Wolf_Point_29_ENE,2020-10-09 08:00:00,True,
+NE_Lincoln_8_ENE,2020-10-09 08:00:00,True,
+SD_Sioux_Falls_14_NNE,2020-10-10 08:00:00,True,
+MO_Chillicothe_22_ENE,2020-10-10 08:00:00,True,
+SD_Pierre_24_S,2020-10-10 08:00:00,True,
+SD_Buffalo_13_ESE,2020-10-11 08:00:00,True,
+IL_Champaign_9_SW,2020-10-12 08:00:00,False,environment: moisture missing at depth(s) [100] cm inside the required window (persistence
+IN_Bedford_5_WNW,2020-10-12 08:00:00,False,environment: moisture missing at depth(s) [100] cm inside the required window (persistence
+AZ_Elgin_5_S,2020-10-15 08:00:00,True,
+CA_Yosemite_Village_12_W,2020-10-16 08:00:00,True,
+AL_Fairhope_3_NE,2020-10-23 08:00:00,True,
+NC_Durham_11_W,2020-10-25 08:00:00,True,
+CA_Yosemite_Village_12_W,2020-11-02 08:00:00,False,environment: observed temperature history has missing values inside the required window; n
+MT_Wolf_Point_29_ENE,2020-11-04 08:00:00,True,
+MT_Wolf_Point_34_NE,2020-11-04 08:00:00,True,
+ND_Northgate_5_ESE,2020-11-05 08:00:00,True,
+CO_Dinosaur_2_E,2020-11-05 08:00:00,True,
+SD_Pierre_24_S,2020-11-05 08:00:00,True,
+SD_Sioux_Falls_14_NNE,2020-11-05 08:00:00,True,
+SD_Buffalo_13_ESE,2020-11-05 08:00:00,True,
+WY_Sundance_8_NNW,2020-11-05 08:00:00,True,
+CO_Cortez_8_SE,2020-11-05 08:00:00,True,
+AZ_Elgin_5_S,2020-11-05 08:00:00,True,
+MT_Lewistown_42_WSW,2020-11-06 08:00:00,True,
+IL_Champaign_9_SW,2020-11-06 08:00:00,False,environment: moisture missing at depth(s) [100] cm inside the required window (persistence
+NE_Lincoln_8_ENE,2020-11-06 08:00:00,True,
+NM_Los_Alamos_13_W,2020-11-06 08:00:00,True,
+CO_Montrose_11_ENE,2020-11-06 08:00:00,True,
+MO_Chillicothe_22_ENE,2020-11-07 08:00:00,True,
+RI_Kingston_1_W,2020-11-08 08:00:00,False,environment: observed temperature history has missing values inside the required window; n
+CO_La_Junta_17_WSW,2020-11-08 08:00:00,True,
+IN_Bedford_5_WNW,2020-11-08 08:00:00,False,environment: moisture missing at depth(s) [100] cm inside the required window (persistence
+TX_Muleshoe_19_S,2020-11-09 08:00:00,True,
+NC_Durham_11_W,2020-11-09 08:00:00,True,
+PA_Avondale_2_N,2020-11-09 08:00:00,True,
+AR_Batesville_8_WNW,2020-11-10 08:00:00,False,environment: observed temperature history has missing values inside the required window; n
+AL_Fairhope_3_NE,2020-11-12 08:00:00,True,
+AL_Gadsden_19_N,2020-11-12 08:00:00,True,
+GA_Watkinsville_5_SSE,2020-11-13 08:00:00,True,
+NC_Asheville_8_SSW,2020-11-13 08:00:00,False,environment: moisture missing at depth(s) [50] cm inside the required window (persistence)
+LA_Lafayette_13_SE,2020-11-14 08:00:00,True,
+AZ_Elgin_5_S,2020-11-19 08:00:00,True,
+NM_Los_Alamos_13_W,2020-11-19 08:00:00,True,
+CO_La_Junta_17_WSW,2020-11-20 08:00:00,True,
+CO_Montrose_11_ENE,2020-11-20 08:00:00,True,
+CO_Cortez_8_SE,2020-11-21 08:00:00,True,
+AL_Fairhope_3_NE,2020-11-26 08:00:00,True,
+RI_Kingston_1_W,2020-11-27 08:00:00,True,
+MT_Lewistown_42_WSW,2020-12-06 08:00:00,False,"environment: moisture missing at depth(s) [5, 10] cm inside the required window (persisten"
+SD_Pierre_24_S,2020-12-09 08:00:00,True,
+WY_Sundance_8_NNW,2020-12-09 08:00:00,False,"environment: moisture missing at depth(s) [5, 10, 20] cm inside the required window (persi"
+CO_Cortez_8_SE,2020-12-10 08:00:00,True,
+MT_Wolf_Point_34_NE,2020-12-10 08:00:00,False,"environment: moisture missing at depth(s) [5, 10, 20, 50] cm inside the required window (p"
+SD_Buffalo_13_ESE,2020-12-10 08:00:00,False,"environment: moisture missing at depth(s) [5, 10, 20] cm inside the required window (persi"
+SD_Sioux_Falls_14_NNE,2020-12-11 08:00:00,True,
+IN_Bedford_5_WNW,2020-12-13 08:00:00,False,environment: moisture missing at depth(s) [100] cm inside the required window (persistence
+IL_Champaign_9_SW,2020-12-13 08:00:00,False,environment: moisture missing at depth(s) [100] cm inside the required window (persistence
+ND_Northgate_5_ESE,2020-12-20 08:00:00,False,"environment: moisture missing at depth(s) [5, 10, 20, 50] cm inside the required window (p"
+MT_Wolf_Point_34_NE,2020-12-21 08:00:00,False,"environment: moisture missing at depth(s) [5, 10, 20, 50, 100] cm inside the required wind"
+SD_Pierre_24_S,2020-12-22 08:00:00,True,
+SD_Buffalo_13_ESE,2020-12-22 08:00:00,False,"environment: moisture missing at depth(s) [5, 10, 20] cm inside the required window (persi"
+SD_Sioux_Falls_14_NNE,2020-12-23 08:00:00,False,environment: moisture missing at depth(s) [5] cm inside the required window (persistence);
+MT_Lewistown_42_WSW,2020-12-23 08:00:00,False,"environment: moisture missing at depth(s) [5, 10] cm inside the required window (persisten"
+NE_Lincoln_8_ENE,2020-12-24 08:00:00,True,
+MO_Chillicothe_22_ENE,2020-12-24 08:00:00,True,
+OK_Goodwell_2_SE,2020-12-26 08:00:00,True,
+WY_Sundance_8_NNW,2020-12-27 08:00:00,False,"environment: moisture missing at depth(s) [5, 10, 20] cm inside the required window (persi"
+TX_Muleshoe_19_S,2020-12-30 08:00:00,True,
+MT_Wolf_Point_29_ENE,2021-01-03 08:00:00,False,"environment: moisture missing at depth(s) [5, 10, 20, 50] cm inside the required window (p"
+SD_Buffalo_13_ESE,2021-01-03 08:00:00,False,"environment: moisture missing at depth(s) [5, 10, 20, 50] cm inside the required window (p"
+MT_Wolf_Point_34_NE,2021-01-04 08:00:00,False,"environment: moisture missing at depth(s) [5, 10, 20, 50, 100] cm inside the required wind"
+ND_Northgate_5_ESE,2021-01-04 08:00:00,False,"environment: moisture missing at depth(s) [5, 10, 20, 50] cm inside the required window (p"
+SD_Pierre_24_S,2021-01-05 08:00:00,True,
+MT_Wolf_Point_29_ENE,2021-01-14 08:00:00,False,"environment: moisture missing at depth(s) [5, 10, 20, 50] cm inside the required window (p"
+MT_Wolf_Point_34_NE,2021-01-14 08:00:00,False,"environment: moisture missing at depth(s) [5, 10, 20, 50, 100] cm inside the required wind"
+SD_Pierre_24_S,2021-01-14 08:00:00,True,
+SD_Buffalo_13_ESE,2021-01-14 08:00:00,False,"environment: moisture missing at depth(s) [5, 10, 20, 50] cm inside the required window (p"
+CA_Yosemite_Village_12_W,2021-01-17 08:00:00,True,
+CA_Santa_Barbara_11_W,2021-01-17 08:00:00,True,
+AZ_Elgin_5_S,2021-01-19 08:00:00,True,
+AL_Selma_13_WNW,2021-02-28 08:00:00,True,
+LA_Lafayette_13_SE,2021-03-01 08:00:00,True,
+AL_Gadsden_19_N,2021-03-01 08:00:00,True,
+AL_Fairhope_3_NE,2021-03-01 08:00:00,True,
+MT_Wolf_Point_34_NE,2021-03-04 08:00:00,False,"environment: moisture missing at depth(s) [5, 10, 20, 50, 100] cm inside the required wind"
+MT_Wolf_Point_29_ENE,2021-03-04 08:00:00,False,"environment: moisture missing at depth(s) [5, 10, 20, 50, 100] cm inside the required wind"
+PA_Avondale_2_N,2021-03-13 08:00:00,True,
+RI_Kingston_1_W,2021-03-13 08:00:00,False,environment: moisture missing at depth(s) [5] cm inside the required window (persistence);
+LA_Lafayette_13_SE,2021-03-17 08:00:00,True,
+RI_Kingston_1_W,2021-03-27 08:00:00,True,
+CA_Yosemite_Village_12_W,2021-04-03 08:00:00,True,
+SD_Buffalo_13_ESE,2021-04-04 08:00:00,True,
+SD_Pierre_24_S,2021-04-05 08:00:00,True,
+MT_Wolf_Point_34_NE,2021-04-05 08:00:00,False,environment: moisture missing at depth(s) [50] cm inside the required window (persistence)
+SD_Sioux_Falls_14_NNE,2021-04-05 08:00:00,True,
+NM_Los_Alamos_13_W,2021-04-05 08:00:00,True,
+CO_Cortez_8_SE,2021-04-05 08:00:00,True,
+MT_Lewistown_42_WSW,2021-04-05 08:00:00,True,
+CO_La_Junta_17_WSW,2021-04-05 08:00:00,True,
+CO_Montrose_11_ENE,2021-04-06 08:00:00,False,environment: moisture missing at depth(s) [5] cm inside the required window (persistence);
+CO_Dinosaur_2_E,2021-04-06 08:00:00,True,
+MO_Chillicothe_22_ENE,2021-04-07 08:00:00,True,
+IL_Champaign_9_SW,2021-04-07 08:00:00,True,
+CA_Santa_Barbara_11_W,2021-04-09 08:00:00,True,
+NC_Durham_11_W,2021-04-09 08:00:00,True,
+LA_Lafayette_13_SE,2021-04-13 08:00:00,False,environment: observed temperature history has missing values inside the required window; n
+TX_Port_Aransas_32_NNE,2021-04-14 08:00:00,True,
+GA_Watkinsville_5_SSE,2021-04-15 08:00:00,False,environment: observed temperature history has missing values inside the required window; n
+PA_Avondale_2_N,2021-04-30 08:00:00,True,
+AZ_Elgin_5_S,2021-05-08 08:00:00,True,
+CO_Montrose_11_ENE,2021-05-17 08:00:00,True,
+ND_Northgate_5_ESE,2021-05-19 08:00:00,True,
+MT_Wolf_Point_34_NE,2021-05-19 08:00:00,True,
+CO_Dinosaur_2_E,2021-05-20 08:00:00,True,
+SD_Sioux_Falls_14_NNE,2021-05-24 08:00:00,True,
+PA_Avondale_2_N,2021-05-24 08:00:00,True,
+SD_Pierre_24_S,2021-05-24 08:00:00,True,
+NC_Durham_11_W,2021-05-25 08:00:00,True,
+IN_Bedford_5_WNW,2021-05-26 08:00:00,False,environment: moisture missing at depth(s) [100] cm inside the required window (persistence
+GA_Watkinsville_5_SSE,2021-05-26 08:00:00,True,
+NC_Asheville_8_SSW,2021-05-26 08:00:00,False,environment: moisture missing at depth(s) [50] cm inside the required window (persistence)
+CA_Yosemite_Village_12_W,2021-06-03 08:00:00,True,
+ND_Northgate_5_ESE,2021-06-04 08:00:00,True,
+MT_Wolf_Point_34_NE,2021-06-05 08:00:00,True,
+MT_Lewistown_42_WSW,2021-06-06 08:00:00,True,
+SD_Buffalo_13_ESE,2021-06-06 08:00:00,False,environment: observed temperature history has missing values inside the required window; n
+WY_Sundance_8_NNW,2021-06-06 08:00:00,True,
+SD_Sioux_Falls_14_NNE,2021-06-06 08:00:00,True,
+CO_Dinosaur_2_E,2021-06-06 08:00:00,True,
+SD_Pierre_24_S,2021-06-06 08:00:00,True,
+CO_Cortez_8_SE,2021-06-07 08:00:00,True,
+CO_Montrose_11_ENE,2021-06-07 08:00:00,True,
+PA_Avondale_2_N,2021-06-08 08:00:00,True,
+RI_Kingston_1_W,2021-06-10 08:00:00,True,
+TX_Muleshoe_19_S,2021-06-11 08:00:00,True,
+NM_Los_Alamos_13_W,2021-06-12 08:00:00,True,
+CA_Santa_Barbara_11_W,2021-06-12 08:00:00,True,
+AZ_Elgin_5_S,2021-06-14 08:00:00,True,
+CO_Cortez_8_SE,2021-06-15 08:00:00,True,
+MT_Lewistown_42_WSW,2021-06-16 08:00:00,True,
+LA_Lafayette_13_SE,2021-06-16 08:00:00,True,
+CO_Dinosaur_2_E,2021-06-16 08:00:00,True,
+AL_Fairhope_3_NE,2021-06-16 08:00:00,True,
+CO_La_Junta_17_WSW,2021-06-17 08:00:00,True,
+WY_Sundance_8_NNW,2021-06-17 08:00:00,True,
+ND_Northgate_5_ESE,2021-06-18 08:00:00,True,
+CA_Yosemite_Village_12_W,2021-06-19 08:00:00,True,
+SD_Buffalo_13_ESE,2021-06-20 08:00:00,True,
+MT_Wolf_Point_34_NE,2021-06-24 08:00:00,True,
+RI_Kingston_1_W,2021-07-01 08:00:00,False,environment: observed temperature history has missing values inside the required window; n
+MT_Lewistown_42_WSW,2021-07-02 08:00:00,True,
+MT_Wolf_Point_34_NE,2021-07-03 08:00:00,True,
+ND_Northgate_5_ESE,2021-07-03 08:00:00,True,
+SD_Buffalo_13_ESE,2021-07-05 08:00:00,True,
+SD_Pierre_24_S,2021-07-06 08:00:00,True,
+SD_Sioux_Falls_14_NNE,2021-07-06 08:00:00,True,
+CO_Montrose_11_ENE,2021-07-08 08:00:00,True,
+CO_Cortez_8_SE,2021-07-09 08:00:00,True,
+CO_Dinosaur_2_E,2021-07-09 08:00:00,True,
+CA_Yosemite_Village_12_W,2021-07-11 08:00:00,True,
+MT_Wolf_Point_34_NE,2021-07-18 08:00:00,True,
+ND_Northgate_5_ESE,2021-07-18 08:00:00,True,
+SD_Buffalo_13_ESE,2021-07-21 08:00:00,True,
+CO_Montrose_11_ENE,2021-07-21 08:00:00,True,
+MT_Lewistown_42_WSW,2021-07-23 08:00:00,True,
+CO_Montrose_11_ENE,2021-08-11 08:00:00,True,
+PA_Avondale_2_N,2021-08-11 08:00:00,False,environment: observed temperature history has missing values inside the required window; n
+OK_Goodwell_2_SE,2021-08-12 08:00:00,True,
+AR_Batesville_8_WNW,2021-08-12 08:00:00,True,
+SD_Buffalo_13_ESE,2021-08-12 08:00:00,True,
+CO_La_Junta_17_WSW,2021-08-12 08:00:00,True,
+NC_Durham_11_W,2021-08-13 08:00:00,True,
+IN_Bedford_5_WNW,2021-08-13 08:00:00,False,environment: moisture missing at depth(s) [100] cm inside the required window (persistence
+NC_Asheville_8_SSW,2021-08-13 08:00:00,True,
+CA_Yosemite_Village_12_W,2021-08-14 08:00:00,True,
+CO_Cortez_8_SE,2021-08-14 08:00:00,True,
+RI_Kingston_1_W,2021-08-15 08:00:00,True,
+SD_Pierre_24_S,2021-08-15 08:00:00,True,
+CO_Dinosaur_2_E,2021-08-15 08:00:00,True,
+ND_Northgate_5_ESE,2021-08-17 08:00:00,True,
+WY_Sundance_8_NNW,2021-08-17 08:00:00,True,
+MT_Lewistown_42_WSW,2021-08-17 08:00:00,True,
+MT_Wolf_Point_34_NE,2021-08-17 08:00:00,True,
+SD_Sioux_Falls_14_NNE,2021-08-19 08:00:00,True,
+OK_Goodwell_2_SE,2021-08-23 08:00:00,True,
+LA_Lafayette_13_SE,2021-08-24 08:00:00,True,
+CO_La_Junta_17_WSW,2021-08-25 08:00:00,True,
+AR_Batesville_8_WNW,2021-08-25 08:00:00,True,
+IN_Bedford_5_WNW,2021-08-25 08:00:00,True,
+PA_Avondale_2_N,2021-08-26 08:00:00,False,environment: observed temperature history has missing values inside the required window; n
+MS_Newton_5_ENE,2021-08-26 08:00:00,True,
+RI_Kingston_1_W,2021-08-27 08:00:00,True,
+NE_Lincoln_8_ENE,2021-08-27 08:00:00,False,environment: observed temperature history has missing values inside the required window; n
+CA_Yosemite_Village_12_W,2021-08-31 08:00:00,True,
+CA_Yosemite_Village_12_W,2021-09-08 08:00:00,True,
+NM_Los_Alamos_13_W,2021-09-09 08:00:00,True,
+CO_Cortez_8_SE,2021-09-10 08:00:00,True,
+CO_Montrose_11_ENE,2021-09-11 08:00:00,True,
+CO_La_Junta_17_WSW,2021-09-12 08:00:00,True,
+OK_Goodwell_2_SE,2021-09-13 08:00:00,True,
+MT_Wolf_Point_34_NE,2021-09-27 08:00:00,True,
+SD_Buffalo_13_ESE,2021-09-27 08:00:00,True,
+ND_Northgate_5_ESE,2021-09-27 08:00:00,True,
+MT_Lewistown_42_WSW,2021-09-28 08:00:00,True,
+WY_Sundance_8_NNW,2021-09-28 08:00:00,True,
+SD_Sioux_Falls_14_NNE,2021-09-29 08:00:00,True,
+NE_Lincoln_8_ENE,2021-09-29 08:00:00,True,
+MO_Chillicothe_22_ENE,2021-09-29 08:00:00,False,"environment: moisture missing at depth(s) [50, 100] cm inside the required window (persist"
+SD_Pierre_24_S,2021-09-29 08:00:00,True,
+IL_Champaign_9_SW,2021-10-02 08:00:00,True,
+MT_Lewistown_42_WSW,2021-10-06 08:00:00,True,
+SD_Buffalo_13_ESE,2021-10-06 08:00:00,True,
+MT_Wolf_Point_34_NE,2021-10-06 08:00:00,True,
+WY_Sundance_8_NNW,2021-10-07 08:00:00,True,
+TX_Muleshoe_19_S,2021-10-10 08:00:00,True,
+OK_Goodwell_2_SE,2021-10-10 08:00:00,True,
+MO_Chillicothe_22_ENE,2021-10-11 08:00:00,False,"environment: moisture missing at depth(s) [50, 100] cm inside the required window (persist"
+IN_Bedford_5_WNW,2021-10-12 08:00:00,True,
+RI_Kingston_1_W,2021-10-17 08:00:00,True,
+RI_Kingston_1_W,2021-10-23 08:00:00,True,
+LA_Lafayette_13_SE,2021-10-26 08:00:00,True,
+TX_Muleshoe_19_S,2021-10-27 08:00:00,True,
+ND_Northgate_5_ESE,2021-11-07 08:00:00,True,
+SD_Buffalo_13_ESE,2021-11-07 08:00:00,True,
+NM_Los_Alamos_13_W,2021-11-08 08:00:00,True,
+TX_Muleshoe_19_S,2021-11-09 08:00:00,True,
+CA_Santa_Barbara_11_W,2021-11-14 08:00:00,True,
+NM_Los_Alamos_13_W,2021-11-15 08:00:00,True,
+CA_Yosemite_Village_12_W,2021-11-15 08:00:00,False,environment: observed temperature history has missing values inside the required window; n
+NC_Asheville_8_SSW,2021-11-19 08:00:00,True,
+SD_Buffalo_13_ESE,2021-11-30 08:00:00,False,environment: moisture missing at depth(s) [5] cm inside the required window (persistence);
+MT_Wolf_Point_34_NE,2021-11-30 08:00:00,False,"environment: moisture missing at depth(s) [5, 20, 50] cm inside the required window (persi"
+CA_Yosemite_Village_12_W,2021-11-30 08:00:00,False,environment: observed temperature history has missing values inside the required window; n
+NM_Los_Alamos_13_W,2021-12-01 08:00:00,True,
+MT_Lewistown_42_WSW,2021-12-02 08:00:00,True,
+CO_Cortez_8_SE,2021-12-02 08:00:00,True,
+WY_Sundance_8_NNW,2021-12-02 08:00:00,False,environment: moisture missing at depth(s) [5] cm inside the required window (persistence);
+CO_Dinosaur_2_E,2021-12-03 08:00:00,True,
+CO_La_Junta_17_WSW,2021-12-03 08:00:00,True,
+NE_Lincoln_8_ENE,2021-12-03 08:00:00,False,environment: moisture missing at depth(s) [20] cm inside the required window (persistence)
+SD_Pierre_24_S,2021-12-03 08:00:00,True,
+CO_Montrose_11_ENE,2021-12-03 08:00:00,True,
+AR_Batesville_8_WNW,2021-12-03 08:00:00,True,
+TX_Port_Aransas_32_NNE,2021-12-05 08:00:00,True,
+NC_Durham_11_W,2021-12-05 08:00:00,True,
+MO_Chillicothe_22_ENE,2021-12-06 08:00:00,False,environment: moisture missing at depth(s) [100] cm inside the required window (persistence
+TX_Muleshoe_19_S,2021-12-06 08:00:00,True,
+OK_Goodwell_2_SE,2021-12-06 08:00:00,True,
+OK_Goodwell_2_SE,2021-12-13 08:00:00,True,
+SD_Buffalo_13_ESE,2021-12-15 08:00:00,False,"environment: moisture missing at depth(s) [5, 10] cm inside the required window (persisten"
+IL_Champaign_9_SW,2021-12-15 08:00:00,True,
+NE_Lincoln_8_ENE,2021-12-16 08:00:00,False,environment: moisture missing at depth(s) [20] cm inside the required window (persistence)
+TX_Muleshoe_19_S,2021-12-16 08:00:00,True,
+NC_Asheville_8_SSW,2021-12-17 08:00:00,True,
+LA_Lafayette_13_SE,2021-12-17 08:00:00,True,
+TX_Port_Aransas_32_NNE,2021-12-17 08:00:00,True,
+OK_Goodwell_2_SE,2021-12-24 08:00:00,True,
+TX_Muleshoe_19_S,2021-12-24 08:00:00,True,
+SD_Buffalo_13_ESE,2021-12-24 08:00:00,False,"environment: moisture missing at depth(s) [5, 10, 20] cm inside the required window (persi"
+SD_Pierre_24_S,2021-12-24 08:00:00,False,environment: moisture missing at depth(s) [5] cm inside the required window (persistence);
+CO_La_Junta_17_WSW,2021-12-24 08:00:00,False,environment: moisture missing at depth(s) [5] cm inside the required window (persistence);
+NE_Lincoln_8_ENE,2021-12-25 08:00:00,False,"environment: moisture missing at depth(s) [5, 20] cm inside the required window (persisten"
+MO_Chillicothe_22_ENE,2021-12-26 08:00:00,False,environment: moisture missing at depth(s) [100] cm inside the required window (persistence
+AR_Batesville_8_WNW,2021-12-27 08:00:00,True,
+IN_Bedford_5_WNW,2021-12-28 08:00:00,True,
+NC_Asheville_8_SSW,2021-12-28 08:00:00,True,
+IL_Champaign_9_SW,2021-12-28 08:00:00,True,
+MS_Newton_5_ENE,2021-12-29 08:00:00,False,MS_Newton_5_ENE 2021-12-29 08:00:00: no complete 168 h history + 72 h horizon in the archi
+LA_Lafayette_13_SE,2021-12-29 08:00:00,False,LA_Lafayette_13_SE 2021-12-29 08:00:00: no complete 168 h history + 72 h horizon in the ar
+AL_Gadsden_19_N,2021-12-29 08:00:00,False,AL_Gadsden_19_N 2021-12-29 08:00:00: no complete 168 h history + 72 h horizon in the archi
+NC_Durham_11_W,2021-12-30 08:00:00,False,NC_Durham_11_W 2021-12-30 08:00:00: no complete 168 h history + 72 h horizon in the archiv
+AL_Selma_13_WNW,2021-12-30 08:00:00,False,AL_Selma_13_WNW 2021-12-30 08:00:00: no complete 168 h history + 72 h horizon in the archi
+SC_McClellanville_7_NE,2021-12-30 08:00:00,False,SC_McClellanville_7_NE 2021-12-30 08:00:00: no complete 168 h history + 72 h horizon in th

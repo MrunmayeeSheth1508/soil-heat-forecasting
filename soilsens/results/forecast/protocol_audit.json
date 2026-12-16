@@ -1,0 +1,105 @@
+{
+ "split_boundaries": {
+  "train": {
+   "n": 14069,
+   "first_issue": "2012-01-09 08:00:00",
+   "last_issue": "2015-12-31 08:00:00",
+   "targets_crossing_into_next_split": 39,
+   "fraction": 0.002772052029284242,
+   "note": "targets reach into the validation years; harmless for evaluation, but a purge gap is the cleaner protocol"
+  },
+  "val": {
+   "n": 6711,
+   "first_issue": "2016-01-01 08:00:00",
+   "last_issue": "2017-12-29 08:00:00",
+   "targets_crossing_into_next_split": 37,
+   "fraction": 0.005513336313515124,
+   "note": "targets of these issues lie partly in the next split; for 'val' this means 2018 observations (the retrospective evaluation period) enter early stopping through the last <=3 days of 2017"
+  },
+  "eval_all": {
+   "n": 17999,
+   "first_issue": "2018-01-01 08:00:00",
+   "last_issue": "2021-12-26 08:00:00"
+  },
+  "eval_spell": {
+   "n": 779,
+   "first_issue": "2018-01-06 08:00:00",
+   "last_issue": "2021-12-28 08:00:00"
+  }
+ },
+ "causal_perturbation_test": {
+  "issues_checked": 36,
+  "max_abs_difference_in_inputs": 0.0,
+  "passed": true,
+  "perturbation": "ST+37 C, SM+0.3, rain=999 mm/h, air/solar/RH +50 for every hour after the issue"
+ },
+ "valid_target_fraction": {
+  "train": {
+   "T5": 0.9938013836567394,
+   "M5": 0.8771076677644308,
+   "T10": 0.9936365215880462,
+   "M10": 0.9015339082774579,
+   "T20": 0.9938734491119167,
+   "M20": 0.9035596386065503,
+   "T50": 0.9934943650737239,
+   "M50": 0.8717846960614748,
+   "T100": 0.9843104619296957,
+   "M100": 0.7904909138294596,
+   "issue_time_T_valid_all_depths": 0.9863529746250622
+  },
+  "val": {
+   "T5": 0.9880254639977483,
+   "M5": 0.8795054553883342,
+   "T10": 0.9882241427838209,
+   "M10": 0.9060704647427937,
+   "T20": 0.9879675160184771,
+   "M20": 0.8960144207685558,
+   "T50": 0.9796312852861803,
+   "M50": 0.8274805874269442,
+   "T100": 0.9518079769532608,
+   "M100": 0.8406534048576964,
+   "issue_time_T_valid_all_depths": 0.9494859186410372
+  },
+  "eval_all": {
+   "T5": 0.9789108654184492,
+   "M5": 0.8641606632467236,
+   "T10": 0.9908660049015069,
+   "M10": 0.8974171404584206,
+   "T20": 0.991067404979289,
+   "M20": 0.8994195665191276,
+   "T50": 0.9416124969905736,
+   "M50": 0.8530875172077461,
+   "T100": 0.9317269169274837,
+   "M100": 0.8368497323925403,
+   "issue_time_T_valid_all_depths": 0.9124395799766654
+  },
+  "eval_spell": {
+   "T5": 0.9854870917130224,
+   "M5": 0.9175581229496506,
+   "T10": 0.9932962487519612,
+   "M10": 0.9319997147339895,
+   "T20": 0.9945442875481386,
+   "M20": 0.9227998858935957,
+   "T50": 0.9510947083155042,
+   "M50": 0.8897090286692341,
+   "T100": 0.9522892597347026,
+   "M100": 0.8724682641563257,
+   "issue_time_T_valid_all_depths": 0.9281129653401797
+  }
+ },
+ "raw_moisture_nonpositive_readings_total": 685,
+ "raw_moisture_nonpositive_top5_stations": {
+  "CA_Merced_23_WSW": 347,
+  "CA_Yosemite_Village_12_W": 312,
+  "TX_Port_Aransas_32_NNE": 23,
+  "RI_Kingston_1_W": 3,
+  "AL_Fairhope_3_NE": 0
+ },
+ "eval_spell_vs_original_inventory": {
+  "inventory_val_issues": 833,
+  "eval_spell_issues": 779,
+  "in_both": 779,
+  "only_in_inventory": 54,
+  "only_in_eval_spell": 0
+ }
+}

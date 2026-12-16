@@ -127,34 +127,50 @@ class Model:
         return self.T
 
     # ------------------------------------------------------------------ conductivity update
-    def update_k_from_theta(self, theta_field: "np.ndarray") -> None:
-        """Recompute the ground conductivity field from a new moisture field and
-        invalidate the LU cache so the next thermal_step() refactorises.
+    def update_properties(self, theta_field: "np.ndarray", dry_policy: str = "error") -> None:
+        """Recompute conductivity k AND bulk heat capacity Cv of every ground cell from a new LOCAL moisture field,
+        then RE-ASSEMBLE the conductance matrix and capacity vector (the previous implementation changed self.k only,
+        so the stored matrix, and hence the temperature solve, never saw the change).
 
-        Parameters
-        ----------
-        theta_field : (Ny, Nx) array of volumetric moisture content (m3/m3).
-            Values for cells in regions without a moisture-dependent k curve
-            are ignored (conductivity recomputed from material definition only).
-
-        Background rule: this method updates LOCAL cell states only.
-        It must NOT be called with background-derived moisture values applied
-        to the entire field -- only locally measured or evolved values.
+        theta_field : (Ny, Nx) volumetric moisture (m3/m3). Only backfill/native cells use it; cable footprints keep
+                      their isothermal surface treatment; duct cells keep their constant properties.
+        dry_policy  : "error" (default) -> a theta outside the measured conductivity curve or inside an unsampled gap
+                      raises ValueError (never interpolated silently); other values are passed through unchanged
+                      because the curve guard is a property of the material configuration.
+        Background rule: pass only locally measured/evolved moisture, never the background profile.
         """
         g = self.g
         mats = self.cfg["materials"]
         new_k = self.k.copy()
+        new_Cv = self.Cv.copy()
+        cache = {}
         for i in range(g.Ny):
             for j in range(g.Nx):
+                kind = str(self.region[i, j]).split(":")[0]
+                if kind not in ("backfill", "native"):
+                    continue
                 m_ref = self.mat[i, j]
-                M = mats[m_ref]
-                theta = float(theta_field[i, j]) if theta_field is not None else None
-                if M.get("conductivity", {}).get("type") == "measured_curve" and theta is not None:
-                    new_k[i, j] = R.conductivity(M, theta)
-        # footprint cells keep artificially high k (isothermal surface)
+                th = round(float(theta_field[i, j]), 6)
+                key = (m_ref, th)
+                if key not in cache:
+                    M = mats[m_ref]
+                    need = (M.get("conductivity", {}).get("type") != "constant"
+                            or M.get("heat_capacity", {}).get("type") != "constant_volumetric")
+                    cache[key] = (R.conductivity(M, th), R.heat_capacity(M, th, T_CAP_REF)) if need else (new_k[i, j], new_Cv[i, j])
+                new_k[i, j], new_Cv[i, j] = cache[key]
         new_k[self.cable_footprint_mask] = 1.0e3
-        self.k = new_k
-        self._lu = {}   # invalidate factorisation cache
+        new_Cv[self.cable_footprint_mask] = 1.0
+        self.k, self.Cv = new_k, new_Cv
+        T_keep = self.T.copy() if hasattr(self, "T") else None
+        T0_keep = self.T_initial.copy() if hasattr(self, "T_initial") else None
+        _assemble(self)                      # rebuilds K, C, factorisation cache
+        if T_keep is not None:
+            self.T = T_keep
+            self.T_initial = T0_keep
+
+    def update_k_from_theta(self, theta_field: "np.ndarray") -> None:
+        """Backward-compatible name. Now a real update (k and Cv, matrix re-assembled)."""
+        self.update_properties(theta_field)
 
     # ------------------------------------------------------------------ single time step
     def thermal_step(
@@ -164,6 +180,8 @@ class Model:
         t_new: float,
         dt_s: "float | None" = None,
         picard: int = 4,
+        C_prev: "np.ndarray | None" = None,
+        S_extra: "np.ndarray | None" = None,
     ) -> "np.ndarray":
         """Advance the temperature field from t_old to t_new for a constant current I.
 
@@ -174,6 +192,10 @@ class Model:
         t_new  : end of step (hours).
         dt_s   : time step (seconds).  Defaults to (t_new - t_old) * 3600.
         picard : Picard iterations for temperature-dependent conductor loss.
+        C_prev : capacity vector that belongs to the OLD temperature (enthalpy form: (C_new T_new - C_prev T_old)/dt).
+                 Defaults to the current capacity (valid only when moisture did not change during the step).
+        S_extra: extra heat source per node (W per metre of cable route), e.g. liquid-borne enthalpy and latent heat
+                 supplied by the moisture solver. Must be zero at fixed nodes.
 
         Returns
         -------
@@ -216,7 +238,10 @@ class Model:
                 for ch, w in zip(self.chains, cond_w)
             ]
             S, _gen = _sources(self, Ic, Tc, 0.5 * (t_old + t_new))
-            rhs = (self.C[free] / dt_s) * self.T[free] + S[free] + bnd[free] + fixed_rhs
+            if S_extra is not None:
+                S = S + S_extra
+            Cold = self.C if C_prev is None else C_prev
+            rhs = (Cold[free] / dt_s) * self.T[free] + S[free] + bnd[free] + fixed_rhs
             Tf = lu.solve(rhs)
             if np.max(np.abs(Tf - Tn[free])) < 1e-8:
                 converged = True
