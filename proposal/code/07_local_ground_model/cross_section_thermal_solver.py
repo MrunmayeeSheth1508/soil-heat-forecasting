@@ -294,6 +294,14 @@ def _series_at(s, t):
     return R._series_lin(t, s)
 
 
+# Cable footprints are painted on a Cartesian grid, so their area (and hence the radius at which the ground starts) is snapped to the
+# cell size: r_eff = sqrt(A_cells / pi) differs from the true outer radius r_s (large at coarse cells, and non-monotone in the mesh).
+# With FOOTPRINT_AREA_CORRECTION the missing/extra radial conduction resistance ln(r_eff/r_s)/(2 pi k_ring) between the cable surface and
+# the isothermal footprint is added to G_surf (series), so the ground sees the cable at its true radius to first order.  Default OFF
+# (historical behaviour, kept for reproducibility); the CoupledModel switches it on explicitly.
+FOOTPRINT_AREA_CORRECTION = False
+
+
 def build_model(cfg, refine=1.0):
     R.validate_config(cfg)
     if "cross_section_2d" not in cfg["solver_support"]:
@@ -418,7 +426,18 @@ def build_model(cfg, refine=1.0):
             Gc[i] = 2 * math.pi / (math.log(rf / nodes_r[i]) / ks[i] + math.log(nodes_r[i + 1] / rf) / ks[i + 1])
         r_s = edges_all[-1][1]
         G_surf = 2 * math.pi * ks[-1] / math.log(r_s / nodes_r[-1])
-        chains.append(dict(cable=cab, ct=ct, idx=np.arange(off, off + n_c), G=Gc, G_surf=G_surf, C=Cs, area=areas, is_cond=isc, foot=foot[ci], n=n_c))
+        G_surf_raw = G_surf; r_eff = math.sqrt(float((g.DX * g.DY)[foot[ci]].sum()) / math.pi); R_corr = 0.0
+        if FOOTPRINT_AREA_CORRECTION:
+            from scipy.ndimage import binary_dilation
+            ring = binary_dilation(foot[ci], iterations=1) & ~allfoot & ~fixed
+            k_ring = float(k[ring].mean()) if ring.any() else float(k[~allfoot].mean())
+            R_corr = math.log(r_eff / r_s) / (2 * math.pi * k_ring)
+            if 1.0 / G_surf + R_corr > 0:
+                G_surf = 1.0 / (1.0 / G_surf + R_corr)
+            else:
+                R_corr = 0.0
+        chains.append(dict(cable=cab, ct=ct, idx=np.arange(off, off + n_c), G=Gc, G_surf=G_surf, C=Cs, area=areas, is_cond=isc, foot=foot[ci], n=n_c,
+                           G_surf_raw=G_surf_raw, r_eff_m=r_eff, r_s_m=r_s, R_footprint_corr=R_corr))
         off += n_c
     Ntot = off
     mdl = Model()

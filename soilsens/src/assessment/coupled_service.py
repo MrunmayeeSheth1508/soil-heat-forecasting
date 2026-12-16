@@ -79,7 +79,7 @@ def build_case(env: E.Environment, *, arrangement="single_ducted", cable_id=None
 
 
 def make_model(env, cfg, hmap, *, transport=True, vapour=True, vapour_storage=True, thermal_liquid=False, use_surface=False, backfill_init="equilibrium",
-               native_proxy="sand", gravity=True, balanced=True, refine=1.0, native_init="background", e_pot_mm_h=0.0, k_scale=1.0, K_scale=1.0):
+               native_proxy="sand", gravity=True, balanced=True, refine=1.0, native_init="background", e_pot_mm_h=0.0, k_scale=1.0, K_scale=1.0, footprint_correction=True):
     names = set(hmap.values())
     mats = {n: hyd(n, K_scale=K_scale) if K_scale != 1.0 else hyd(n) for n in names}
     native = mats[native_proxy]
@@ -93,7 +93,7 @@ def make_model(env, cfg, hmap, *, transport=True, vapour=True, vapour_storage=Tr
     th0 = _clip_init if native_init == "background" else None
     sf = None
     m = C.CoupledModel(cfg, hmap, mats, refine=refine, transport=transport, vapour=vapour, vapour_storage=vapour_storage, thermal_liquid=thermal_liquid,
-                       gravity=gravity, far_head=far, theta_native0=th0, backfill_init=backfill_init, balanced=balanced, k_scale=k_scale)
+                       gravity=gravity, far_head=far, theta_native0=th0, backfill_init=backfill_init, balanced=balanced, k_scale=k_scale, footprint_correction=footprint_correction)
     if use_surface and transport:
         top_row_mean = lambda: float(m.hy.theta[0][m.hy.active[0]].mean())
         sf = SF.SurfaceWater(env.t_h, env.rain_mm_h, native, top_row_mean, e_pot_mm_h=e_pot_mm_h)
@@ -108,7 +108,7 @@ def assess_coupled(station, issue, mode, model="GRU_V3", *, T_limit_C=90.0, prio
     case_kw = {k: kw.pop(k) for k in list(kw) if k in ("arrangement", "cable_id", "burial_m", "backfill_material", "backfill_width_m", "h_fine_m", "h_max_m",
                                                       "native_proxy", "x_half_m", "depth_m", "circuit_spacing_m")}
     model_kw = {k: kw.pop(k) for k in list(kw) if k in ("transport", "vapour", "vapour_storage", "thermal_liquid", "use_surface", "backfill_init", "gravity",
-                                                      "balanced", "refine", "native_init", "e_pot_mm_h", "k_scale", "K_scale")}
+                                                      "balanced", "refine", "native_init", "e_pot_mm_h", "k_scale", "K_scale", "footprint_correction")}
     scen = kw.pop("scenario", None)
     out = dict(station=station, issue=str(pd.Timestamp(issue)), mode=mode, model=model if mode == "trained_forecast" else None, T_limit_C=T_limit_C,
                prior_A=prior_A, case=case_kw, physics=model_kw, scenario=scen, tag=tag, status="ok", scope=C.COUPLED_SCOPE)

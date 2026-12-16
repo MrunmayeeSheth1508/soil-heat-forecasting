@@ -112,7 +112,7 @@ def forecast_issue(station: str, issue, model: str = "GRU_V3") -> dict:
         v = model.split("_")[1]
         pk = _lgbm(v)
         pT, pM = BL.predict_lgbm(pk["models"], b, pk["nf"])
-        dT = pT[0] * sc.dT_sd[None, :]; M = pM[0] * sc.sm_sd[None, :] + sc.sm_mu[None, :]
+        dT = pT[0]; M = pM[0]            # LightGBM was fitted on PHYSICAL targets (deg C change, m3/m3): no rescaling (a double rescale was a bug fixed 2026-12-17)
     else:
         raise ValueError(f"unknown model {model}; available: {available_models()}")
     T = T0[None, :] + dT                              # NaN where no valid issue-time temperature

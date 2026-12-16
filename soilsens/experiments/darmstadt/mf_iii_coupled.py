@@ -42,7 +42,16 @@ CLEAR_GAP = 0.07
 SECTION_W, BED_H, DOMAIN_H = 3.5, 2.5, 3.0
 WARM_H = 96.0
 THETA_INIT = "undisturbed"
-OVERRIDABLE = ("AXIS_DEPTH", "CLEAR_GAP", "SECTION_W", "BED_H", "DOMAIN_H", "WARM_H")
+# --- diagnostic hypothesis parameters (all default to the base model). They are fitted ONLY in hypothesis_tests.py on a calibration window.
+FOOTPRINT_CORR = True   # cable-footprint area correction (base2 and earlier results were produced with it OFF)
+PRESCRIBE_MOISTURE = False   # DIAGNOSTIC ONLY: drive ground conductivity near the cables with the MEASURED same-run moisture (no transport, no free parameter)
+PRESCRIBE_R = 0.10          # m from any cable surface: zone that takes the measured near-cable (about 10 cm) sensor value
+CONTACT_R = 0.0     # K m/W, extra series thermal resistance between the cable surface and the ground
+LOSS_MULT = 1.0     # multiplier on all heat generation (1 = conductor losses only, as the base model)
+DRY_MULT = 1.0      # multiplier on ground conductivity inside DRY_R of a cable (dry crust)
+DRY_R = 0.05        # m, radius of that annulus beyond the cable outer surface
+CAL_END_H = 336.0   # calibration window 24..CAL_END_H, validation window CAL_END_H..end
+OVERRIDABLE = ("AXIS_DEPTH", "CLEAR_GAP", "SECTION_W", "BED_H", "DOMAIN_H", "WARM_H", "CONTACT_R", "LOSS_MULT", "DRY_MULT", "DRY_R", "CAL_END_H")
 
 
 def trefoil_positions(cx, axis):
@@ -99,20 +108,43 @@ def run_one(bed, mode, t_end, dt_h, h_fine, tag):
               liquid_vapour=dict(transport=True, vapour=True, vapour_storage=True))[mode]
     hm = {bed: bed, "sand": "sand"}
     mats = {n: hyd(n) for n in set(hm.values())}
-    model = C.CoupledModel(cfg, hm, mats, refine=1.0, thermal_liquid=False, gravity=True, far_head=None, backfill_init="scenario", balanced=True, **kw)
+    model = C.CoupledModel(cfg, hm, mats, refine=1.0, thermal_liquid=False, gravity=True, far_head=None, backfill_init="scenario", balanced=True, footprint_correction=FOOTPRINT_CORR, **kw)
     g = model.g
+    if CONTACT_R > 0:
+        for ch in model.th.chains:
+            ch["G_surf"] = 1.0 / (1.0 / ch["G_surf"] + CONTACT_R)
+    if DRY_MULT != 1.0:
+        near = np.zeros((g.Ny, g.Nx), bool)
+        for cx_, cy_ in [(float(c["position"]["x_m"]["value"]), float(c["position"]["depth_m"]["value"])) for c in cfg["cables"]]:
+            near |= np.hypot(g.X - cx_, g.Y - cy_) <= D.R_S + DRY_R
+        mult = np.ones((g.Ny, g.Nx)); mult[near & model.ground] = DRY_MULT
+        model.k_field_mult = mult
     px, py = 0.0, AXIS_DEPTH
     probe = (np.hypot(g.X - px, g.Y - py) <= 0.03) & model.ground
     if not probe.any():
         d = np.hypot(g.X - px, g.Y - py); d[~model.ground] = 9; probe = d <= d.min() + 1e-9
-    I_fn = lambda t: float(np.interp(t, tI, I))
+    if PRESCRIBE_MOISTURE:
+        tm_, mv_ = D.ser_of(M, f"MF_III_CL_VWC_{bed}", "volumetric_water_content_pct"); mv_ = mv_ / 100.0
+        zone = np.zeros((g.Ny, g.Nx), bool)
+        for c_ in cfg["cables"]:
+            zone |= np.hypot(g.X - float(c_["position"]["x_m"]["value"]), g.Y - float(c_["position"]["depth_m"]["value"])) <= D.R_S + PRESCRIBE_R
+        zone &= model.ground
+        okc = model.tables.ok[bed]; th_valid = model.tables.th[okc]
+        th_lo, th_hi = float(th_valid.min()), float(th_valid.max())
+        clipped_hours = [0, 0]
+    I_fn = lambda t: float(np.interp(t, tI, I)) * float(np.sqrt(LOSS_MULT))
     model.initialise(t_start - WARM_H)
     rows = []
     status = "ok"; err = None
     try:
         n = int(round((t_end + WARM_H) / dt_h))
         for k in range(n):
-            model.step(I_fn(model.t_h + 0.5 * dt_h) if model.t_h >= t_start else I[0], dt_h)
+            if PRESCRIBE_MOISTURE:
+                th_t = float(np.interp(max(model.t_h, 0.0), tm_, mv_))
+                th_c = min(max(th_t, th_lo), th_hi); clipped_hours[0] += int(th_c != th_t); clipped_hours[1] += 1
+                fld = model.theta0.copy(); fld[zone] = th_c
+                model._apply_props(fld)
+            model.step(I_fn(model.t_h + 0.5 * dt_h) if model.t_h >= t_start else I[0] * float(np.sqrt(LOSS_MULT)), dt_h)
             if model.t_h >= t_start - 1e-9:
                 th_p = float((model.hy.theta[probe]).mean()) if model.transport else float(model.hy.theta[probe].mean())
                 rows.append((model.t_h, sheath_mean(model), th_p, float(np.mean(list(model.th.conductor_temperatures().values())))))
@@ -120,15 +152,18 @@ def run_one(bed, mode, t_end, dt_h, h_fine, tag):
         status, err = "failed", repr(e)
     res = pd.DataFrame(rows, columns=["t_h", "T_sheath_model_C", "theta_probe_model", "T_conductor_model_C"])
     runtime = time.time() - t0
+    pres_info = dict(prescribed_fraction_clipped=(clipped_hours[0] / max(clipped_hours[1], 1)), prescribed_valid_range=[th_lo, th_hi]) if PRESCRIBE_MOISTURE else {}
     summ = dict(bed=bed, mode=mode, tag=tag, status=status, error=err, runtime_s=round(runtime, 1), dt_h=dt_h, h_fine_m=h_fine, t_end_h=t_end,
-                n_cells=int(g.N), AXIS_DEPTH=AXIS_DEPTH, CLEAR_GAP=CLEAR_GAP, SECTION_W=SECTION_W, BED_H=BED_H, DOMAIN_H=DOMAIN_H, WARM_H=WARM_H, theta_init=THETA_INIT, **{k: v for k, v in meta.items() if k.startswith("theta")}, current_first_A=meta["current_first_A"])
+                n_cells=int(g.N), CONTACT_R=CONTACT_R, LOSS_MULT=LOSS_MULT, DRY_MULT=DRY_MULT, DRY_R=DRY_R, AXIS_DEPTH=AXIS_DEPTH, CLEAR_GAP=CLEAR_GAP, SECTION_W=SECTION_W, BED_H=BED_H, DOMAIN_H=DOMAIN_H, WARM_H=WARM_H, theta_init=THETA_INIT, footprint_corr=FOOTPRINT_CORR, prescribe_moisture=PRESCRIBE_MOISTURE, **pres_info, **{k: v for k, v in meta.items() if k.startswith("theta")}, current_first_A=meta["current_first_A"])
     if len(res):
         ts, sv = D.ser_of(T, f"MF_III_CL_sheath_{bed}", "temperature_C")
         sel = (ts >= 24.0) & (ts <= min(t_end, res.t_h.max()))
         ym = np.interp(ts[sel], res.t_h, res.T_sheath_model_C)
         e = ym - sv[sel]
         summ.update(n_scored=int(sel.sum()), sheath_bias_C=float(e.mean()), sheath_MAE_C=float(np.abs(e).mean()), sheath_RMSE_C=float(np.sqrt((e ** 2).mean())),
-                    sheath_P90_abs_C=float(np.quantile(np.abs(e), 0.9)), measured_sheath_mean_C=float(sv[sel].mean()), model_sheath_mean_C=float(ym.mean()),
+                    sheath_P90_abs_C=float(np.quantile(np.abs(e), 0.9)),
+                    sheath_MAE_cal_C=float(np.abs(e[ts[sel] <= CAL_END_H]).mean()), sheath_bias_cal_C=float(e[ts[sel] <= CAL_END_H].mean()),
+                    sheath_MAE_val_C=float(np.abs(e[ts[sel] > CAL_END_H]).mean()), sheath_bias_val_C=float(e[ts[sel] > CAL_END_H].mean()), measured_sheath_mean_C=float(sv[sel].mean()), model_sheath_mean_C=float(ym.mean()),
                     measured_sheath_max_C=float(sv[sel].max()), model_sheath_max_C=float(ym.max()))
         tm, mv = D.ser_of(M, f"MF_III_CL_VWC_{bed}", "volumetric_water_content_pct")
         mv = mv / 100.0
@@ -148,11 +183,15 @@ if __name__ == "__main__":
     ap.add_argument("--end", type=float, default=648.0); ap.add_argument("--dt", type=float, default=0.25)
     ap.add_argument("--hfine", type=float, default=0.006); ap.add_argument("--tag", default="base")
     ap.add_argument("--set", action="append", default=[], help="override a declared constant, e.g. --set CLEAR_GAP=0.03")
+    ap.add_argument("--no-footprint-corr", action="store_true")
+    ap.add_argument("--prescribe-moisture", action="store_true")
     ap.add_argument("--theta-init", default="undisturbed", choices=["undisturbed", "near"])
     a = ap.parse_args()
     for kv in a.set:
         k, v = kv.split("="); assert k in OVERRIDABLE, k; globals()[k] = float(v)
     globals()["THETA_INIT"] = a.theta_init
+    globals()["FOOTPRINT_CORR"] = not a.no_footprint_corr
+    globals()["PRESCRIBE_MOISTURE"] = a.prescribe_moisture
     f = OUT / f"mf_iii_summary_{a.tag}.csv"
     done = pd.read_csv(f) if f.exists() else pd.DataFrame()
     for bed in a.beds.split(","):

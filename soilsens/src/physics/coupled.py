@@ -35,6 +35,10 @@ COUPLED_SCOPE = ("reduced coupled heat-liquid-vapour model on the 2D cross-secti
                  "parameters are a declared proxy; calculated under stated assumptions, not a measured or certified rating")
 
 
+class CoupledInstability(RuntimeError):
+    """The sequential heat-water coupling produced a non-physical state."""
+
+
 class DryRangeUnsupported(RuntimeError):
     """Local moisture left the range over which the material's measured conductivity curve is defined (or entered a gap)."""
 
@@ -79,7 +83,7 @@ class Snapshot:
 class CoupledModel:
     def __init__(self, cfg: dict, hydraulic_map: dict, hydraulic_materials: dict, *, refine=1.0, transport=True, vapour=True,
                  vapour_storage=True, thermal_liquid=False, gravity=True, far_head=None, top_flux=None, theta0=None,
-                 theta_native0=None, backfill_init="scenario", surface=None, balanced=True, k_scale=1.0):
+                 theta_native0=None, backfill_init="scenario", surface=None, balanced=True, k_scale=1.0, footprint_correction=True):
         """hydraulic_map: config material id -> name in hydraulic_materials (HydraulicMaterial).
         surface: optional physics.surface.SurfaceWater; None keeps the top boundary CLOSED (the V4 reduced baseline)."""
         self.surface = surface
@@ -87,6 +91,8 @@ class CoupledModel:
         if surface is not None:
             top_flux = surface.flux
         self.cfg = cfg
+        X2D.FOOTPRINT_AREA_CORRECTION = bool(footprint_correction)
+        self.footprint_correction = bool(footprint_correction)
         self.th = X2D.build_model(cfg, refine)
         self.k_scale = float(k_scale)          # sensitivity: uniform multiplier on ground thermal conductivity (1.0 = as configured)
         self._k_base = self.th.k.copy()
@@ -155,6 +161,8 @@ class CoupledModel:
                                           f"the measured conductivity curve or inside an unsampled gap (not interpolated)")
             k[sel], Cv[sel] = kk, cc
         k[self.ground] = k[self.ground] * self.k_scale
+        if getattr(self, "k_field_mult", None) is not None:      # diagnostic hypothesis tests: spatially varying conductivity multiplier (e.g. a dry crust)
+            k = k * self.k_field_mult
         k[th.cable_footprint_mask] = 1.0e3; Cv[th.cable_footprint_mask] = 1.0
         T_keep, T0_keep = (th.T.copy() if hasattr(th, "T") else None), (th.T_initial.copy() if hasattr(th, "T_initial") else None)
         th.k, th.Cv = k, Cv
@@ -194,7 +202,33 @@ class CoupledModel:
         self._apply_props(self.hy.theta)
 
     # ------------------------------------------------------------------ stepping
-    def step(self, I, dt_h=1.0):
+    def step(self, I, dt_h=1.0, _max_split=64):
+        """One coupled step. If the water solver does not converge or the explicit liquid-enthalpy coupling makes the temperature field
+        unphysical (found with large hydraulic conductivity: T below -200 C at a boundary cell), the step is rolled back and repeated with
+        2, 4, ... coupled sub-steps (standard time-step halving of the sequential coupling)."""
+        snap = self.snapshot()
+        n = 1
+        while True:
+            try:
+                d = None
+                for _ in range(n):
+                    d = self._step_once(I, dt_h / n)
+                    self._check_physical()
+                return d
+            except (H.HydroError, CoupledInstability, RuntimeError) as e:
+                if isinstance(e, DryRangeUnsupported):
+                    raise
+                self.restore(snap)
+                n *= 2
+                if n > _max_split:
+                    raise CoupledInstability(f"coupled step failed even with {n // 2} sub-steps: {e!r}")
+
+    def _check_physical(self):
+        T = self.th.T
+        if not np.all(np.isfinite(T)) or T.min() < -60.0 or T.max() > 500.0:
+            raise CoupledInstability(f"non-physical temperature field (min {np.nanmin(T):.1f}, max {np.nanmax(T):.1f} C)")
+
+    def _step_once(self, I, dt_h=1.0):
         t_old, t_new = self.t_h, self.t_h + dt_h
         dt_s = dt_h * 3600.0
         th = self.th
@@ -280,6 +314,18 @@ def find_current_limit(model: CoupledModel, T_limit_C, prior_A, *, shape_fn=None
         snap, warm = warm_up(model, prior_A, dt_h=dt_h)
     except DryRangeUnsupported as e:
         return {**out, "status": "dry_range_unsupported_during_prior_load", "error": str(e)}
+    except CoupledInstability as e:
+        # the prior-load warm-up diverged: if the last accepted state already exceeds the limit the initial state is infeasible by
+        # construction (not a numerical failure); otherwise report a genuine solver failure
+        try:
+            t_last = max(model.th.conductor_temperatures().values())
+        except Exception:
+            t_last = float("nan")
+        if t_last > T_limit_C:
+            return {**out, "status": "infeasible_initial_state_exceeds_limit", "T_conductor_last_accepted_C": float(t_last),
+                    "error": f"prior-load warm-up diverged above the limit ({e})"}
+        return {**out, "status": "infeasible_prior_load_diverged", "error": repr(e),
+                "note": "no converged thermal state exists under the declared prior load (thermal runaway of the temperature-dependent loss); not a rating"}
     except Exception as e:
         return {**out, "status": "solver_failure", "error": repr(e)}
     T_cond0 = warm[-1]["T_conductor_max_C"]
