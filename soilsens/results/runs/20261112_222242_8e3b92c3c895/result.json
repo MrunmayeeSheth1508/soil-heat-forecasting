@@ -1,0 +1,41 @@
+{
+ "station": "AL_Fairhope_3_NE",
+ "issue": "2018-02-16 08:00:00",
+ "mode": "fixed_reference",
+ "mode_label": "Fixed environmental reference (declared)",
+ "model": null,
+ "installation": "PGE_ref_30in",
+ "installation_label": "PG&E reference single cable, 4 in Sch 40 PVC duct, 30 in cover, circle-equivalent backfill",
+ "burial_depth_m": 0.81915,
+ "T_limit_C": 90.0,
+ "prior_A": 250.0,
+ "proposed_A": 250.0,
+ "background_provenance": "declared constant 25.0 C (scenario); not a measurement or forecast",
+ "scope": "thermal-only radial model; local moisture is a declared scenario; forecast moisture is not applied to any local cell",
+ "status": "ok",
+ "search": {
+  "feasible": true,
+  "I_star_A": 517.7304077148438,
+  "peak_C": 89.99452877034017,
+  "monotone_ok": true,
+  "note": "thermal-only radial model; local moisture states are scenarios; whole-window constraint, not hourly maxima"
+ },
+ "proposed": {
+  "peak_C": 37.95822799423237,
+  "t_peak_h": 72.00000000000477,
+  "min_margin_C": 52.04177200576763
+ },
+ "verification": {
+  "peak_at_I_star_C": 89.99452877034017,
+  "peak_at_I_star_plus_1A_C": 90.30808596386562,
+  "satisfies_limit": true,
+  "plus_1A_exceeds": true,
+  "max_step_C": 7.339290171181297
+ },
+ "I_star_A": 517.7304077148438,
+ "limit_peak_C": 89.99452877034017,
+ "t_peak_h": 72.00000000000477,
+ "min_margin_C": 0.005471229659832488,
+ "runtime_s": 16.1,
+ "config_hash": "8e3b92c3c895"
+}
