@@ -36,9 +36,39 @@ def _gru(variant: str):
     return _cache[variant]
 
 
+SEEDS = (20260001, 20260002, 20260003)
+
+
+def _gru_seed(variant: str, seed: int):
+    import torch
+    from .train import make_model
+    key = f"{variant}_s{seed}"
+    if key not in _cache:
+        ck = torch.load(MODELS / "multiseed" / f"gru_{variant}_s{seed}.pt", map_location="cpu", weights_only=False)
+        m = make_model(ck["n_feat"], ck["hidden"]); m.load_state_dict(ck["state_dict"]); m.eval()
+        _cache[key] = (m, ck)
+    return _cache[key]
+
+
+def _lgbm(variant: str):
+    key = f"lgbm_{variant}"
+    if key not in _cache:
+        _cache[key] = pickle.load(open(MODELS / "lgbm" / f"lgbm_{variant}.pkl", "rb"))
+    return _cache[key]
+
+
 def available_models():
+    """Explicit model identifiers (all are saved checkpoints; nothing is trained here):
+    persistence | GRU_V1..V4 (original 18-epoch checkpoints) | GRUs_V<k>_s<seed> (multiseed, <=60 epochs) |
+    GRUens_V<k> (mean of the three multiseed GRUs) | LGBM_V<k> (anchor-lead LightGBM)."""
     out = ["persistence"]
     out += [f"GRU_{v}" for v in D.VARIANTS if (MODELS / f"gru_{v}.pt").exists()]
+    for v in D.VARIANTS:
+        out += [f"GRUs_{v}_s{s}" for s in SEEDS if (MODELS / "multiseed" / f"gru_{v}_s{s}.pt").exists()]
+        if all((MODELS / "multiseed" / f"gru_{v}_s{s}.pt").exists() for s in SEEDS):
+            out.append(f"GRUens_{v}")
+        if (MODELS / "lgbm" / f"lgbm_{v}.pkl").exists():
+            out.append(f"LGBM_{v}")
     return out
 
 
@@ -65,8 +95,26 @@ def forecast_issue(station: str, issue, model: str = "GRU_V3") -> dict:
             pT, pM = net(torch.from_numpy(np.ascontiguousarray(b["X"][:, :, :nf])))
         dT = pT.numpy()[0] * sc.dT_sd[None, :]
         M = pM.numpy()[0] * sc.sm_sd[None, :] + sc.sm_mu[None, :]
+    elif model.startswith("GRUs_") or model.startswith("GRUens_"):
+        import torch
+        parts = model.split("_")
+        v = parts[1]
+        seeds = (int(parts[2][1:]),) if model.startswith("GRUs_") else SEEDS
+        dTs, Ms = [], []
+        for sd in seeds:
+            net, ck = _gru_seed(v, sd)
+            with torch.no_grad():
+                pT, pM = net(torch.from_numpy(np.ascontiguousarray(b["X"][:, :, :ck["n_feat"]])))
+            dTs.append(pT.numpy()[0] * sc.dT_sd[None, :]); Ms.append(pM.numpy()[0] * sc.sm_sd[None, :] + sc.sm_mu[None, :])
+        dT, M = np.mean(dTs, 0), np.mean(Ms, 0)
+    elif model.startswith("LGBM_"):
+        from . import baselines as BL
+        v = model.split("_")[1]
+        pk = _lgbm(v)
+        pT, pM = BL.predict_lgbm(pk["models"], b, pk["nf"])
+        dT = pT[0] * sc.dT_sd[None, :]; M = pM[0] * sc.sm_sd[None, :] + sc.sm_mu[None, :]
     else:
-        raise ValueError(f"unknown model {model}")
+        raise ValueError(f"unknown model {model}; available: {available_models()}")
     T = T0[None, :] + dT                              # NaN where no valid issue-time temperature
     hist_idx = np.arange(i - D.HIST + 1, i + 1); fut_idx = np.arange(i + 1, i + D.HORIZON + 1)
     return dict(station=station, issue=issue, model=model, depths_cm=DEPTHS_CM,

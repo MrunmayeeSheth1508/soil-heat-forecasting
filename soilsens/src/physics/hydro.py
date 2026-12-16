@@ -161,25 +161,45 @@ class HydraulicMaterial:
             "tortuosity": "assumed 0.66 (De Vries)", "beta_thermal": "assumed 4 (thermal vapour enhancement), not fitted",
             "pore_connectivity": "0.5 (Mualem), assumed"}
 
-    # --- vectorised relations
+    # --- vectorised relations.  Monotone cubic (PCHIP) interpolation of the measured/derived tables: the functions are C1, so
+    #     the exact analytic derivatives used in the Newton Jacobian are continuous (piecewise-linear tables made the Newton
+    #     iteration cycle across segment kinks in near-steady states; see PROGRESS.md "Newton kinks").
+    def _smooth(self):
+        if getattr(self, "_sm", None) is None:
+            from scipy.interpolate import PchipInterpolator
+            self._sm = dict(th_of_psi=PchipInterpolator(self.psi_tab, self.th_tab, extrapolate=False),
+                            psi_of_th=PchipInterpolator(self.th_tab, self.psi_tab, extrapolate=False),
+                            logK=PchipInterpolator(self.th_tab, np.log10(np.maximum(self.K_tab, 1e-22)), extrapolate=False))
+            self._sm["C"] = self._sm["th_of_psi"].derivative()
+            self._sm["dlogK"] = self._sm["logK"].derivative()
+        return self._sm
+
     def psi_of(self, theta):
-        return np.interp(theta, self.th_tab, self.psi_tab)
+        """exact inverse of theta_of: PCHIP inverse as the first guess, then Newton polishing on theta_of (so theta_of(psi_of(t)) == t)."""
+        s = self._smooth()
+        th = np.clip(theta, self.th_tab[0], self.th_tab[-1])
+        p = s["psi_of_th"](th)
+        for _ in range(6):
+            f = s["th_of_psi"](np.clip(p, self.psi_tab[0], self.psi_tab[-1])) - th
+            c = np.maximum(s["C"](np.clip(p, self.psi_tab[0], self.psi_tab[-1])), 1e-12)
+            p = np.clip(p - f / c, self.psi_tab[0], self.psi_tab[-1])
+        return p
 
     def theta_of(self, psi):
-        return np.interp(psi, self.psi_tab, self.th_tab)
+        return self._smooth()["th_of_psi"](np.clip(psi, self.psi_tab[0], self.psi_tab[-1]))
 
     def C_of(self, psi):
-        """exact slope d theta/d psi of the piecewise-linear retention table (consistent with theta_of, so the Jacobian is exact)."""
-        i = np.clip(np.searchsorted(self.psi_tab, psi) - 1, 0, len(self.psi_tab) - 2)
-        return (self.th_tab[i + 1] - self.th_tab[i]) / (self.psi_tab[i + 1] - self.psi_tab[i])
+        """d theta / d psi of the smooth retention interpolant (consistent with theta_of, so the Jacobian is exact)."""
+        return self._smooth()["C"](np.clip(psi, self.psi_tab[0], self.psi_tab[-1]))
 
     def dK_of(self, theta):
-        """exact slope dK/dtheta of the piecewise-linear K table."""
-        i = np.clip(np.searchsorted(self.th_tab, theta) - 1, 0, len(self.th_tab) - 2)
-        return (self.K_tab[i + 1] - self.K_tab[i]) / (self.th_tab[i + 1] - self.th_tab[i])
+        """dK/dtheta of the smooth (log-K PCHIP) conductivity interpolant."""
+        s = self._smooth(); th = np.clip(theta, self.th_tab[0], self.th_tab[-1])
+        return np.log(10.0) * 10.0 ** s["logK"](th) * s["dlogK"](th)
 
     def K_of(self, theta):
-        return np.interp(theta, self.th_tab, self.K_tab)
+        s = self._smooth(); th = np.clip(theta, self.th_tab[0], self.th_tab[-1])
+        return 10.0 ** s["logK"](th)
 
     def D_air(self, T_C, theta):
         TK = np.asarray(T_C, float) + 273.15
@@ -461,6 +481,11 @@ class HydroGrid:
         for it in range(1, max_iter + 1):
             du = splu(J).solve(-R).reshape(self.Ny, self.Nx)
             du = np.where(self.active, du, 0.0)
+            if float(np.max(np.abs(du))) < 1e-9 and r0 < 1e-5:
+                # the full Newton correction is below 1 nm of pressure head: converged to the representable floor of the
+                # residual (the scaled residual cannot fall further because the update itself is negligible)
+                self.last_trace.append((it, 0.0, r0, 0.0)); self.last_resvec = R / scale
+                break
             alpha, accepted = 1.0, False
             for _bt in range(12):
                 u_try = np.clip(u + alpha * du, lo, hi)

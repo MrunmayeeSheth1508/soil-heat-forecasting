@@ -1,0 +1,218 @@
+[
+ {
+  "id": "pilot|ND_Northgate_5_ESE|2018-05-25 08:00:00|fixed_reference|thermal_only",
+  "station": "ND_Northgate_5_ESE",
+  "issue": "2018-05-25 08:00:00",
+  "mode": "fixed_reference",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "pilot"
+ },
+ {
+  "id": "pilot|ND_Northgate_5_ESE|2018-05-25 08:00:00|fixed_reference|liquid_vapour",
+  "station": "ND_Northgate_5_ESE",
+  "issue": "2018-05-25 08:00:00",
+  "mode": "fixed_reference",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "pilot"
+ },
+ {
+  "id": "pilot|ND_Northgate_5_ESE|2018-05-25 08:00:00|persistence|thermal_only",
+  "station": "ND_Northgate_5_ESE",
+  "issue": "2018-05-25 08:00:00",
+  "mode": "persistence",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "pilot"
+ },
+ {
+  "id": "pilot|ND_Northgate_5_ESE|2018-05-25 08:00:00|persistence|liquid_vapour",
+  "station": "ND_Northgate_5_ESE",
+  "issue": "2018-05-25 08:00:00",
+  "mode": "persistence",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "pilot"
+ },
+ {
+  "id": "pilot|ND_Northgate_5_ESE|2018-05-25 08:00:00|trained_forecast|thermal_only",
+  "station": "ND_Northgate_5_ESE",
+  "issue": "2018-05-25 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "pilot"
+ },
+ {
+  "id": "pilot|ND_Northgate_5_ESE|2018-05-25 08:00:00|trained_forecast|liquid_vapour",
+  "station": "ND_Northgate_5_ESE",
+  "issue": "2018-05-25 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "pilot"
+ },
+ {
+  "id": "pilot|ND_Northgate_5_ESE|2018-05-25 08:00:00|observed_future|thermal_only",
+  "station": "ND_Northgate_5_ESE",
+  "issue": "2018-05-25 08:00:00",
+  "mode": "observed_future",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "pilot"
+ },
+ {
+  "id": "pilot|ND_Northgate_5_ESE|2018-05-25 08:00:00|observed_future|liquid_vapour",
+  "station": "ND_Northgate_5_ESE",
+  "issue": "2018-05-25 08:00:00",
+  "mode": "observed_future",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "pilot"
+ },
+ {
+  "id": "pilot|AR_Batesville_8_WNW|2018-05-09 08:00:00|fixed_reference|thermal_only",
+  "station": "AR_Batesville_8_WNW",
+  "issue": "2018-05-09 08:00:00",
+  "mode": "fixed_reference",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "pilot"
+ },
+ {
+  "id": "pilot|AR_Batesville_8_WNW|2018-05-09 08:00:00|fixed_reference|liquid_vapour",
+  "station": "AR_Batesville_8_WNW",
+  "issue": "2018-05-09 08:00:00",
+  "mode": "fixed_reference",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "pilot"
+ },
+ {
+  "id": "pilot|AR_Batesville_8_WNW|2018-05-09 08:00:00|persistence|thermal_only",
+  "station": "AR_Batesville_8_WNW",
+  "issue": "2018-05-09 08:00:00",
+  "mode": "persistence",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "pilot"
+ },
+ {
+  "id": "pilot|AR_Batesville_8_WNW|2018-05-09 08:00:00|persistence|liquid_vapour",
+  "station": "AR_Batesville_8_WNW",
+  "issue": "2018-05-09 08:00:00",
+  "mode": "persistence",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "pilot"
+ },
+ {
+  "id": "pilot|AR_Batesville_8_WNW|2018-05-09 08:00:00|trained_forecast|thermal_only",
+  "station": "AR_Batesville_8_WNW",
+  "issue": "2018-05-09 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "pilot"
+ },
+ {
+  "id": "pilot|AR_Batesville_8_WNW|2018-05-09 08:00:00|trained_forecast|liquid_vapour",
+  "station": "AR_Batesville_8_WNW",
+  "issue": "2018-05-09 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "pilot"
+ },
+ {
+  "id": "pilot|AR_Batesville_8_WNW|2018-05-09 08:00:00|observed_future|thermal_only",
+  "station": "AR_Batesville_8_WNW",
+  "issue": "2018-05-09 08:00:00",
+  "mode": "observed_future",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "pilot"
+ },
+ {
+  "id": "pilot|AR_Batesville_8_WNW|2018-05-09 08:00:00|observed_future|liquid_vapour",
+  "station": "AR_Batesville_8_WNW",
+  "issue": "2018-05-09 08:00:00",
+  "mode": "observed_future",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "pilot"
+ },
+ {
+  "id": "pilot|OK_Goodwell_2_SE|2018-05-29 08:00:00|fixed_reference|thermal_only",
+  "station": "OK_Goodwell_2_SE",
+  "issue": "2018-05-29 08:00:00",
+  "mode": "fixed_reference",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "pilot"
+ },
+ {
+  "id": "pilot|OK_Goodwell_2_SE|2018-05-29 08:00:00|fixed_reference|liquid_vapour",
+  "station": "OK_Goodwell_2_SE",
+  "issue": "2018-05-29 08:00:00",
+  "mode": "fixed_reference",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "pilot"
+ },
+ {
+  "id": "pilot|OK_Goodwell_2_SE|2018-05-29 08:00:00|persistence|thermal_only",
+  "station": "OK_Goodwell_2_SE",
+  "issue": "2018-05-29 08:00:00",
+  "mode": "persistence",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "pilot"
+ },
+ {
+  "id": "pilot|OK_Goodwell_2_SE|2018-05-29 08:00:00|persistence|liquid_vapour",
+  "station": "OK_Goodwell_2_SE",
+  "issue": "2018-05-29 08:00:00",
+  "mode": "persistence",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "pilot"
+ },
+ {
+  "id": "pilot|OK_Goodwell_2_SE|2018-05-29 08:00:00|trained_forecast|thermal_only",
+  "station": "OK_Goodwell_2_SE",
+  "issue": "2018-05-29 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "pilot"
+ },
+ {
+  "id": "pilot|OK_Goodwell_2_SE|2018-05-29 08:00:00|trained_forecast|liquid_vapour",
+  "station": "OK_Goodwell_2_SE",
+  "issue": "2018-05-29 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "pilot"
+ },
+ {
+  "id": "pilot|OK_Goodwell_2_SE|2018-05-29 08:00:00|observed_future|thermal_only",
+  "station": "OK_Goodwell_2_SE",
+  "issue": "2018-05-29 08:00:00",
+  "mode": "observed_future",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "pilot"
+ },
+ {
+  "id": "pilot|OK_Goodwell_2_SE|2018-05-29 08:00:00|observed_future|liquid_vapour",
+  "station": "OK_Goodwell_2_SE",
+  "issue": "2018-05-29 08:00:00",
+  "mode": "observed_future",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "pilot"
+ }
+]
