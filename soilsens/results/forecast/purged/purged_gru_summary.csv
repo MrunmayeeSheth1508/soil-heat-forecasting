@@ -1,3 +1,5 @@
 variant,epochs_run,best_epoch,hit_epoch_cap,best_val_loss,minutes
 V1,45,37,False,1.2172680764559825,8.1
 V2,49,41,False,1.183653598564772,6.6
+V3,49,41,False,0.7907694470285833,8.3
+V4,44,36,False,0.7921349508232938,6.1

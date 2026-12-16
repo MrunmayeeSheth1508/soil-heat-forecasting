@@ -1,0 +1,461 @@
+variable,depth_cm,variant,comparison,model_a,model_b,mean_diff_b_minus_a,ci_low,ci_high,n_issues,n_cells
+temperature,5,V1,persistence minus GRU ens,GRU_V1[3-seed ens],persistence,1.23538,1.10942,1.35338,770,55274
+temperature,5,V1,persistence minus LGBM,LGBM_V1,persistence,0.86231,0.78579,0.93736,770,55274
+temperature,5,V1,persistence minus GRU purged,GRU_V1[purged],persistence,1.21396,1.09950,1.32575,770,55274
+temperature,5,V1,persistence minus LGBM purged,LGBM_V1[purged],persistence,0.85878,0.78299,0.93404,770,55274
+temperature,5,V1,original ens minus purged,GRU_V1[purged],GRU_V1[3-seed ens],-0.02142,-0.04918,0.00960,770,55274
+temperature,5,V1,LGBM minus GRU ens,GRU_V1[3-seed ens],LGBM_V1,0.37307,0.31060,0.43432,770,55274
+temperature,5,V1,LGBM purged minus GRU purged,GRU_V1[purged],LGBM_V1[purged],0.35518,0.30200,0.41262,770,55274
+temperature,5,V2,persistence minus GRU ens,GRU_V2[3-seed ens],persistence,1.24028,1.11946,1.35375,770,55274
+temperature,5,V2,persistence minus LGBM,LGBM_V2,persistence,0.86982,0.79462,0.94446,770,55274
+temperature,5,V2,persistence minus GRU purged,GRU_V2[purged],persistence,1.21107,1.09490,1.32408,770,55274
+temperature,5,V2,persistence minus LGBM purged,LGBM_V2[purged],persistence,0.86733,0.79206,0.94225,770,55274
+temperature,5,V2,original ens minus purged,GRU_V2[purged],GRU_V2[3-seed ens],-0.02921,-0.04880,-0.00707,770,55274
+temperature,5,V2,LGBM minus GRU ens,GRU_V2[3-seed ens],LGBM_V2,0.37047,0.31054,0.42999,770,55274
+temperature,5,V2,LGBM purged minus GRU purged,GRU_V2[purged],LGBM_V2[purged],0.34374,0.29000,0.40271,770,55274
+temperature,5,V3,persistence minus GRU ens,GRU_V3[3-seed ens],persistence,1.25246,1.13165,1.36810,770,55274
+temperature,5,V3,persistence minus LGBM,LGBM_V3,persistence,0.83395,0.75824,0.90757,770,55274
+temperature,5,V3,persistence minus GRU purged,GRU_V3[purged],persistence,1.26235,1.14082,1.37695,770,55274
+temperature,5,V3,persistence minus LGBM purged,LGBM_V3[purged],persistence,0.83500,0.75958,0.90835,770,55274
+temperature,5,V3,original ens minus purged,GRU_V3[purged],GRU_V3[3-seed ens],0.00988,-0.00899,0.02888,770,55274
+temperature,5,V3,LGBM minus GRU ens,GRU_V3[3-seed ens],LGBM_V3,0.41851,0.35655,0.48264,770,55274
+temperature,5,V3,LGBM purged minus GRU purged,GRU_V3[purged],LGBM_V3[purged],0.42735,0.36920,0.48882,770,55274
+temperature,5,V4,persistence minus GRU ens,GRU_V4[3-seed ens],persistence,1.25077,1.12561,1.37064,770,55274
+temperature,5,V4,persistence minus LGBM,LGBM_V4,persistence,0.83998,0.76528,0.91434,770,55274
+temperature,5,V4,persistence minus GRU purged,GRU_V4[purged],persistence,1.24873,1.12885,1.36897,770,55274
+temperature,5,V4,persistence minus LGBM purged,LGBM_V4[purged],persistence,0.84068,0.76719,0.91390,770,55274
+temperature,5,V4,original ens minus purged,GRU_V4[purged],GRU_V4[3-seed ens],-0.00204,-0.01763,0.01418,770,55274
+temperature,5,V4,LGBM minus GRU ens,GRU_V4[3-seed ens],LGBM_V4,0.41079,0.34435,0.47849,770,55274
+temperature,5,V4,LGBM purged minus GRU purged,GRU_V4[purged],LGBM_V4[purged],0.40805,0.34283,0.47391,770,55274
+temperature,5,V2,"V1 minus Vk (ablation, GRU ens)",GRU_V2[3-seed ens],GRU_V1[3-seed ens],0.00491,-0.01273,0.02248,770,55274
+temperature,5,V2,"V1 minus Vk (ablation, GRU purged)",GRU_V2[purged],GRU_V1[purged],-0.00289,-0.02711,0.02182,770,55274
+temperature,5,V3,"V1 minus Vk (ablation, GRU ens)",GRU_V3[3-seed ens],GRU_V1[3-seed ens],0.01708,-0.00219,0.03594,770,55274
+temperature,5,V3,"V1 minus Vk (ablation, GRU purged)",GRU_V3[purged],GRU_V1[purged],0.04839,0.02174,0.07288,770,55274
+temperature,5,V4,"V1 minus Vk (ablation, GRU ens)",GRU_V4[3-seed ens],GRU_V1[3-seed ens],0.01539,-0.00506,0.03626,770,55274
+temperature,5,V4,"V1 minus Vk (ablation, GRU purged)",GRU_V4[purged],GRU_V1[purged],0.03477,0.00061,0.06705,770,55274
+temperature,5,V2_vs_V1,stepwise rainfall (V1 minus V2) [GRU purged],GRU_V2[purged],GRU_V1[purged],-0.00289,-0.02711,0.02182,770,55274
+temperature,5,V2_vs_V1,stepwise rainfall (V1 minus V2) [LGBM purged],LGBM_V2[purged],LGBM_V1[purged],0.00855,-0.00060,0.01901,770,55274
+temperature,5,V2_vs_V1,stepwise rainfall (V1 minus V2) [GRU ens],GRU_V2[3-seed ens],GRU_V1[3-seed ens],0.00491,-0.01273,0.02248,770,55274
+temperature,5,V2_vs_V1,stepwise rainfall (V1 minus V2) [LGBM orig],LGBM_V2,LGBM_V1,0.00751,-0.00125,0.01596,770,55274
+temperature,5,V3_vs_V2,stepwise current moisture (V2 minus V3) [GRU purged],GRU_V3[purged],GRU_V2[purged],0.05127,0.02934,0.07308,770,55274
+temperature,5,V3_vs_V2,stepwise current moisture (V2 minus V3) [LGBM purged],LGBM_V3[purged],LGBM_V2[purged],-0.03233,-0.04724,-0.01807,770,55274
+temperature,5,V3_vs_V2,stepwise current moisture (V2 minus V3) [GRU ens],GRU_V3[3-seed ens],GRU_V2[3-seed ens],0.01218,-0.00365,0.02892,770,55274
+temperature,5,V3_vs_V2,stepwise current moisture (V2 minus V3) [LGBM orig],LGBM_V3,LGBM_V2,-0.03587,-0.05083,-0.02162,770,55274
+temperature,5,V4_vs_V3,stepwise moisture history (V3 minus V4) [GRU purged],GRU_V4[purged],GRU_V3[purged],-0.01362,-0.03840,0.01163,770,55274
+temperature,5,V4_vs_V3,stepwise moisture history (V3 minus V4) [LGBM purged],LGBM_V4[purged],LGBM_V3[purged],0.00568,-0.00144,0.01245,770,55274
+temperature,5,V4_vs_V3,stepwise moisture history (V3 minus V4) [GRU ens],GRU_V4[3-seed ens],GRU_V3[3-seed ens],-0.00169,-0.01728,0.01356,770,55274
+temperature,5,V4_vs_V3,stepwise moisture history (V3 minus V4) [LGBM orig],LGBM_V4,LGBM_V3,0.00603,-0.00145,0.01296,770,55274
+temperature,10,V1,persistence minus GRU ens,GRU_V1[3-seed ens],persistence,0.65736,0.58046,0.72655,776,55712
+temperature,10,V1,persistence minus LGBM,LGBM_V1,persistence,0.57256,0.50928,0.63016,776,55712
+temperature,10,V1,persistence minus GRU purged,GRU_V1[purged],persistence,0.63975,0.57297,0.70118,776,55712
+temperature,10,V1,persistence minus LGBM purged,LGBM_V1[purged],persistence,0.57490,0.51315,0.63176,776,55712
+temperature,10,V1,original ens minus purged,GRU_V1[purged],GRU_V1[3-seed ens],-0.01761,-0.04310,0.01092,776,55712
+temperature,10,V1,LGBM minus GRU ens,GRU_V1[3-seed ens],LGBM_V1,0.08479,0.04846,0.11792,776,55712
+temperature,10,V1,LGBM purged minus GRU purged,GRU_V1[purged],LGBM_V1[purged],0.06485,0.03581,0.09379,776,55712
+temperature,10,V2,persistence minus GRU ens,GRU_V2[3-seed ens],persistence,0.67075,0.59673,0.73842,776,55712
+temperature,10,V2,persistence minus LGBM,LGBM_V2,persistence,0.58139,0.52064,0.63909,776,55712
+temperature,10,V2,persistence minus GRU purged,GRU_V2[purged],persistence,0.64630,0.57590,0.70759,776,55712
+temperature,10,V2,persistence minus LGBM purged,LGBM_V2[purged],persistence,0.57392,0.51075,0.63162,776,55712
+temperature,10,V2,original ens minus purged,GRU_V2[purged],GRU_V2[3-seed ens],-0.02445,-0.04075,-0.00713,776,55712
+temperature,10,V2,LGBM minus GRU ens,GRU_V2[3-seed ens],LGBM_V2,0.08937,0.05619,0.12102,776,55712
+temperature,10,V2,LGBM purged minus GRU purged,GRU_V2[purged],LGBM_V2[purged],0.07238,0.04301,0.10109,776,55712
+temperature,10,V3,persistence minus GRU ens,GRU_V3[3-seed ens],persistence,0.68529,0.61201,0.75268,776,55712
+temperature,10,V3,persistence minus LGBM,LGBM_V3,persistence,0.54438,0.48024,0.60342,776,55712
+temperature,10,V3,persistence minus GRU purged,GRU_V3[purged],persistence,0.68941,0.61740,0.75561,776,55712
+temperature,10,V3,persistence minus LGBM purged,LGBM_V3[purged],persistence,0.54847,0.48409,0.60582,776,55712
+temperature,10,V3,original ens minus purged,GRU_V3[purged],GRU_V3[3-seed ens],0.00412,-0.01008,0.01770,776,55712
+temperature,10,V3,LGBM minus GRU ens,GRU_V3[3-seed ens],LGBM_V3,0.14091,0.10634,0.17523,776,55712
+temperature,10,V3,LGBM purged minus GRU purged,GRU_V3[purged],LGBM_V3[purged],0.14094,0.10790,0.17530,776,55712
+temperature,10,V4,persistence minus GRU ens,GRU_V4[3-seed ens],persistence,0.68330,0.60733,0.75338,776,55712
+temperature,10,V4,persistence minus LGBM,LGBM_V4,persistence,0.54578,0.48048,0.60420,776,55712
+temperature,10,V4,persistence minus GRU purged,GRU_V4[purged],persistence,0.67289,0.59926,0.74235,776,55712
+temperature,10,V4,persistence minus LGBM purged,LGBM_V4[purged],persistence,0.54686,0.48291,0.60590,776,55712
+temperature,10,V4,original ens minus purged,GRU_V4[purged],GRU_V4[3-seed ens],-0.01041,-0.02603,0.00519,776,55712
+temperature,10,V4,LGBM minus GRU ens,GRU_V4[3-seed ens],LGBM_V4,0.13752,0.09924,0.17563,776,55712
+temperature,10,V4,LGBM purged minus GRU purged,GRU_V4[purged],LGBM_V4[purged],0.12603,0.09094,0.16110,776,55712
+temperature,10,V2,"V1 minus Vk (ablation, GRU ens)",GRU_V2[3-seed ens],GRU_V1[3-seed ens],0.01340,-0.00149,0.02857,776,55712
+temperature,10,V2,"V1 minus Vk (ablation, GRU purged)",GRU_V2[purged],GRU_V1[purged],0.00655,-0.01195,0.02593,776,55712
+temperature,10,V3,"V1 minus Vk (ablation, GRU ens)",GRU_V3[3-seed ens],GRU_V1[3-seed ens],0.02793,0.01290,0.04412,776,55712
+temperature,10,V3,"V1 minus Vk (ablation, GRU purged)",GRU_V3[purged],GRU_V1[purged],0.04966,0.02575,0.07328,776,55712
+temperature,10,V4,"V1 minus Vk (ablation, GRU ens)",GRU_V4[3-seed ens],GRU_V1[3-seed ens],0.02595,0.00922,0.04208,776,55712
+temperature,10,V4,"V1 minus Vk (ablation, GRU purged)",GRU_V4[purged],GRU_V1[purged],0.03314,0.00443,0.06067,776,55712
+temperature,10,V2_vs_V1,stepwise rainfall (V1 minus V2) [GRU purged],GRU_V2[purged],GRU_V1[purged],0.00655,-0.01195,0.02593,776,55712
+temperature,10,V2_vs_V1,stepwise rainfall (V1 minus V2) [LGBM purged],LGBM_V2[purged],LGBM_V1[purged],-0.00098,-0.00941,0.00805,776,55712
+temperature,10,V2_vs_V1,stepwise rainfall (V1 minus V2) [GRU ens],GRU_V2[3-seed ens],GRU_V1[3-seed ens],0.01340,-0.00149,0.02857,776,55712
+temperature,10,V2_vs_V1,stepwise rainfall (V1 minus V2) [LGBM orig],LGBM_V2,LGBM_V1,0.00883,0.00108,0.01662,776,55712
+temperature,10,V3_vs_V2,stepwise current moisture (V2 minus V3) [GRU purged],GRU_V3[purged],GRU_V2[purged],0.04310,0.02391,0.06228,776,55712
+temperature,10,V3_vs_V2,stepwise current moisture (V2 minus V3) [LGBM purged],LGBM_V3[purged],LGBM_V2[purged],-0.02545,-0.03900,-0.01250,776,55712
+temperature,10,V3_vs_V2,stepwise current moisture (V2 minus V3) [GRU ens],GRU_V3[3-seed ens],GRU_V2[3-seed ens],0.01453,0.00131,0.02816,776,55712
+temperature,10,V3_vs_V2,stepwise current moisture (V2 minus V3) [LGBM orig],LGBM_V3,LGBM_V2,-0.03701,-0.05041,-0.02392,776,55712
+temperature,10,V4_vs_V3,stepwise moisture history (V3 minus V4) [GRU purged],GRU_V4[purged],GRU_V3[purged],-0.01651,-0.03702,0.00293,776,55712
+temperature,10,V4_vs_V3,stepwise moisture history (V3 minus V4) [LGBM purged],LGBM_V4[purged],LGBM_V3[purged],-0.00160,-0.00833,0.00548,776,55712
+temperature,10,V4_vs_V3,stepwise moisture history (V3 minus V4) [GRU ens],GRU_V4[3-seed ens],GRU_V3[3-seed ens],-0.00198,-0.01215,0.00856,776,55712
+temperature,10,V4_vs_V3,stepwise moisture history (V3 minus V4) [LGBM orig],LGBM_V4,LGBM_V3,0.00140,-0.00521,0.00793,776,55712
+temperature,20,V1,persistence minus GRU ens,GRU_V1[3-seed ens],persistence,0.26539,0.23114,0.29874,777,55782
+temperature,20,V1,persistence minus LGBM,LGBM_V1,persistence,0.22552,0.19766,0.25399,777,55782
+temperature,20,V1,persistence minus GRU purged,GRU_V1[purged],persistence,0.24106,0.21017,0.27134,777,55782
+temperature,20,V1,persistence minus LGBM purged,LGBM_V1[purged],persistence,0.22730,0.19853,0.25545,777,55782
+temperature,20,V1,original ens minus purged,GRU_V1[purged],GRU_V1[3-seed ens],-0.02433,-0.04042,-0.00690,777,55782
+temperature,20,V1,LGBM minus GRU ens,GRU_V1[3-seed ens],LGBM_V1,0.03987,0.02004,0.05976,777,55782
+temperature,20,V1,LGBM purged minus GRU purged,GRU_V1[purged],LGBM_V1[purged],0.01376,-0.00675,0.03300,777,55782
+temperature,20,V2,persistence minus GRU ens,GRU_V2[3-seed ens],persistence,0.26285,0.22933,0.29626,777,55782
+temperature,20,V2,persistence minus LGBM,LGBM_V2,persistence,0.23108,0.20289,0.25948,777,55782
+temperature,20,V2,persistence minus GRU purged,GRU_V2[purged],persistence,0.23602,0.20441,0.26758,777,55782
+temperature,20,V2,persistence minus LGBM purged,LGBM_V2[purged],persistence,0.23109,0.20253,0.25882,777,55782
+temperature,20,V2,original ens minus purged,GRU_V2[purged],GRU_V2[3-seed ens],-0.02682,-0.03800,-0.01594,777,55782
+temperature,20,V2,LGBM minus GRU ens,GRU_V2[3-seed ens],LGBM_V2,0.03177,0.01260,0.05061,777,55782
+temperature,20,V2,LGBM purged minus GRU purged,GRU_V2[purged],LGBM_V2[purged],0.00493,-0.01604,0.02426,777,55782
+temperature,20,V3,persistence minus GRU ens,GRU_V3[3-seed ens],persistence,0.27321,0.23881,0.30573,777,55782
+temperature,20,V3,persistence minus LGBM,LGBM_V3,persistence,0.23264,0.20431,0.26162,777,55782
+temperature,20,V3,persistence minus GRU purged,GRU_V3[purged],persistence,0.27151,0.23761,0.30490,777,55782
+temperature,20,V3,persistence minus LGBM purged,LGBM_V3[purged],persistence,0.23136,0.20252,0.26061,777,55782
+temperature,20,V3,original ens minus purged,GRU_V3[purged],GRU_V3[3-seed ens],-0.00170,-0.01080,0.00734,777,55782
+temperature,20,V3,LGBM minus GRU ens,GRU_V3[3-seed ens],LGBM_V3,0.04058,0.02088,0.05985,777,55782
+temperature,20,V3,LGBM purged minus GRU purged,GRU_V3[purged],LGBM_V3[purged],0.04016,0.02019,0.05956,777,55782
+temperature,20,V4,persistence minus GRU ens,GRU_V4[3-seed ens],persistence,0.27836,0.24523,0.31098,777,55782
+temperature,20,V4,persistence minus LGBM,LGBM_V4,persistence,0.23327,0.20379,0.26272,777,55782
+temperature,20,V4,persistence minus GRU purged,GRU_V4[purged],persistence,0.26746,0.23371,0.30094,777,55782
+temperature,20,V4,persistence minus LGBM purged,LGBM_V4[purged],persistence,0.23375,0.20478,0.26278,777,55782
+temperature,20,V4,original ens minus purged,GRU_V4[purged],GRU_V4[3-seed ens],-0.01090,-0.02295,0.00105,777,55782
+temperature,20,V4,LGBM minus GRU ens,GRU_V4[3-seed ens],LGBM_V4,0.04509,0.02474,0.06536,777,55782
+temperature,20,V4,LGBM purged minus GRU purged,GRU_V4[purged],LGBM_V4[purged],0.03371,0.01399,0.05301,777,55782
+temperature,20,V2,"V1 minus Vk (ablation, GRU ens)",GRU_V2[3-seed ens],GRU_V1[3-seed ens],-0.00254,-0.01357,0.00857,777,55782
+temperature,20,V2,"V1 minus Vk (ablation, GRU purged)",GRU_V2[purged],GRU_V1[purged],-0.00503,-0.01882,0.00902,777,55782
+temperature,20,V3,"V1 minus Vk (ablation, GRU ens)",GRU_V3[3-seed ens],GRU_V1[3-seed ens],0.00783,-0.00350,0.01944,777,55782
+temperature,20,V3,"V1 minus Vk (ablation, GRU purged)",GRU_V3[purged],GRU_V1[purged],0.03045,0.01323,0.04799,777,55782
+temperature,20,V4,"V1 minus Vk (ablation, GRU ens)",GRU_V4[3-seed ens],GRU_V1[3-seed ens],0.01297,0.00154,0.02490,777,55782
+temperature,20,V4,"V1 minus Vk (ablation, GRU purged)",GRU_V4[purged],GRU_V1[purged],0.02641,0.00892,0.04379,777,55782
+temperature,20,V2_vs_V1,stepwise rainfall (V1 minus V2) [GRU purged],GRU_V2[purged],GRU_V1[purged],-0.00503,-0.01882,0.00902,777,55782
+temperature,20,V2_vs_V1,stepwise rainfall (V1 minus V2) [LGBM purged],LGBM_V2[purged],LGBM_V1[purged],0.00379,-0.00196,0.00942,777,55782
+temperature,20,V2_vs_V1,stepwise rainfall (V1 minus V2) [GRU ens],GRU_V2[3-seed ens],GRU_V1[3-seed ens],-0.00254,-0.01357,0.00857,777,55782
+temperature,20,V2_vs_V1,stepwise rainfall (V1 minus V2) [LGBM orig],LGBM_V2,LGBM_V1,0.00557,-0.00023,0.01155,777,55782
+temperature,20,V3_vs_V2,stepwise current moisture (V2 minus V3) [GRU purged],GRU_V3[purged],GRU_V2[purged],0.03549,0.02061,0.05019,777,55782
+temperature,20,V3_vs_V2,stepwise current moisture (V2 minus V3) [LGBM purged],LGBM_V3[purged],LGBM_V2[purged],0.00026,-0.00615,0.00651,777,55782
+temperature,20,V3_vs_V2,stepwise current moisture (V2 minus V3) [GRU ens],GRU_V3[3-seed ens],GRU_V2[3-seed ens],0.01037,-0.00008,0.02112,777,55782
+temperature,20,V3_vs_V2,stepwise current moisture (V2 minus V3) [LGBM orig],LGBM_V3,LGBM_V2,0.00155,-0.00512,0.00823,777,55782
+temperature,20,V4_vs_V3,stepwise moisture history (V3 minus V4) [GRU purged],GRU_V4[purged],GRU_V3[purged],-0.00405,-0.01768,0.00970,777,55782
+temperature,20,V4_vs_V3,stepwise moisture history (V3 minus V4) [LGBM purged],LGBM_V4[purged],LGBM_V3[purged],0.00240,-0.00159,0.00687,777,55782
+temperature,20,V4_vs_V3,stepwise moisture history (V3 minus V4) [GRU ens],GRU_V4[3-seed ens],GRU_V3[3-seed ens],0.00515,-0.00174,0.01251,777,55782
+temperature,20,V4_vs_V3,stepwise moisture history (V3 minus V4) [LGBM orig],LGBM_V4,LGBM_V3,0.00063,-0.00343,0.00474,777,55782
+temperature,50,V1,persistence minus GRU ens,GRU_V1[3-seed ens],persistence,0.09056,0.07369,0.10688,743,53345
+temperature,50,V1,persistence minus LGBM,LGBM_V1,persistence,0.08790,0.07095,0.10554,743,53345
+temperature,50,V1,persistence minus GRU purged,GRU_V1[purged],persistence,0.08620,0.07043,0.10196,743,53345
+temperature,50,V1,persistence minus LGBM purged,LGBM_V1[purged],persistence,0.08699,0.06999,0.10496,743,53345
+temperature,50,V1,original ens minus purged,GRU_V1[purged],GRU_V1[3-seed ens],-0.00436,-0.00913,0.00046,743,53345
+temperature,50,V1,LGBM minus GRU ens,GRU_V1[3-seed ens],LGBM_V1,0.00266,-0.00697,0.01202,743,53345
+temperature,50,V1,LGBM purged minus GRU purged,GRU_V1[purged],LGBM_V1[purged],-0.00079,-0.01081,0.00946,743,53345
+temperature,50,V2,persistence minus GRU ens,GRU_V2[3-seed ens],persistence,0.09765,0.08026,0.11454,743,53345
+temperature,50,V2,persistence minus LGBM,LGBM_V2,persistence,0.08735,0.06970,0.10528,743,53345
+temperature,50,V2,persistence minus GRU purged,GRU_V2[purged],persistence,0.08803,0.07186,0.10530,743,53345
+temperature,50,V2,persistence minus LGBM purged,LGBM_V2[purged],persistence,0.08819,0.07039,0.10623,743,53345
+temperature,50,V2,original ens minus purged,GRU_V2[purged],GRU_V2[3-seed ens],-0.00962,-0.01531,-0.00421,743,53345
+temperature,50,V2,LGBM minus GRU ens,GRU_V2[3-seed ens],LGBM_V2,0.01030,0.00139,0.01916,743,53345
+temperature,50,V2,LGBM purged minus GRU purged,GRU_V2[purged],LGBM_V2[purged],-0.00016,-0.01009,0.00951,743,53345
+temperature,50,V3,persistence minus GRU ens,GRU_V3[3-seed ens],persistence,0.10518,0.08794,0.12262,743,53345
+temperature,50,V3,persistence minus LGBM,LGBM_V3,persistence,0.09061,0.07287,0.10844,743,53345
+temperature,50,V3,persistence minus GRU purged,GRU_V3[purged],persistence,0.09885,0.08139,0.11685,743,53345
+temperature,50,V3,persistence minus LGBM purged,LGBM_V3[purged],persistence,0.09063,0.07304,0.10855,743,53345
+temperature,50,V3,original ens minus purged,GRU_V3[purged],GRU_V3[3-seed ens],-0.00633,-0.01146,-0.00147,743,53345
+temperature,50,V3,LGBM minus GRU ens,GRU_V3[3-seed ens],LGBM_V3,0.01457,0.00607,0.02279,743,53345
+temperature,50,V3,LGBM purged minus GRU purged,GRU_V3[purged],LGBM_V3[purged],0.00822,-0.00122,0.01741,743,53345
+temperature,50,V4,persistence minus GRU ens,GRU_V4[3-seed ens],persistence,0.10572,0.08855,0.12324,743,53345
+temperature,50,V4,persistence minus LGBM,LGBM_V4,persistence,0.09203,0.07401,0.11038,743,53345
+temperature,50,V4,persistence minus GRU purged,GRU_V4[purged],persistence,0.09819,0.08089,0.11626,743,53345
+temperature,50,V4,persistence minus LGBM purged,LGBM_V4[purged],persistence,0.09147,0.07346,0.10971,743,53345
+temperature,50,V4,original ens minus purged,GRU_V4[purged],GRU_V4[3-seed ens],-0.00753,-0.01236,-0.00200,743,53345
+temperature,50,V4,LGBM minus GRU ens,GRU_V4[3-seed ens],LGBM_V4,0.01369,0.00535,0.02223,743,53345
+temperature,50,V4,LGBM purged minus GRU purged,GRU_V4[purged],LGBM_V4[purged],0.00672,-0.00235,0.01581,743,53345
+temperature,50,V2,"V1 minus Vk (ablation, GRU ens)",GRU_V2[3-seed ens],GRU_V1[3-seed ens],0.00710,0.00264,0.01177,743,53345
+temperature,50,V2,"V1 minus Vk (ablation, GRU purged)",GRU_V2[purged],GRU_V1[purged],0.00184,-0.00511,0.00856,743,53345
+temperature,50,V3,"V1 minus Vk (ablation, GRU ens)",GRU_V3[3-seed ens],GRU_V1[3-seed ens],0.01462,0.00868,0.02045,743,53345
+temperature,50,V3,"V1 minus Vk (ablation, GRU purged)",GRU_V3[purged],GRU_V1[purged],0.01265,0.00417,0.02083,743,53345
+temperature,50,V4,"V1 minus Vk (ablation, GRU ens)",GRU_V4[3-seed ens],GRU_V1[3-seed ens],0.01517,0.00973,0.02126,743,53345
+temperature,50,V4,"V1 minus Vk (ablation, GRU purged)",GRU_V4[purged],GRU_V1[purged],0.01199,0.00399,0.02017,743,53345
+temperature,50,V2_vs_V1,stepwise rainfall (V1 minus V2) [GRU purged],GRU_V2[purged],GRU_V1[purged],0.00184,-0.00511,0.00856,743,53345
+temperature,50,V2_vs_V1,stepwise rainfall (V1 minus V2) [LGBM purged],LGBM_V2[purged],LGBM_V1[purged],0.00120,-0.00195,0.00440,743,53345
+temperature,50,V2_vs_V1,stepwise rainfall (V1 minus V2) [GRU ens],GRU_V2[3-seed ens],GRU_V1[3-seed ens],0.00710,0.00264,0.01177,743,53345
+temperature,50,V2_vs_V1,stepwise rainfall (V1 minus V2) [LGBM orig],LGBM_V2,LGBM_V1,-0.00054,-0.00354,0.00235,743,53345
+temperature,50,V3_vs_V2,stepwise current moisture (V2 minus V3) [GRU purged],GRU_V3[purged],GRU_V2[purged],0.01081,0.00330,0.01785,743,53345
+temperature,50,V3_vs_V2,stepwise current moisture (V2 minus V3) [LGBM purged],LGBM_V3[purged],LGBM_V2[purged],0.00244,-0.00123,0.00598,743,53345
+temperature,50,V3_vs_V2,stepwise current moisture (V2 minus V3) [GRU ens],GRU_V3[3-seed ens],GRU_V2[3-seed ens],0.00752,0.00190,0.01313,743,53345
+temperature,50,V3_vs_V2,stepwise current moisture (V2 minus V3) [LGBM orig],LGBM_V3,LGBM_V2,0.00326,-0.00033,0.00675,743,53345
+temperature,50,V4_vs_V3,stepwise moisture history (V3 minus V4) [GRU purged],GRU_V4[purged],GRU_V3[purged],-0.00065,-0.00783,0.00620,743,53345
+temperature,50,V4_vs_V3,stepwise moisture history (V3 minus V4) [LGBM purged],LGBM_V4[purged],LGBM_V3[purged],0.00085,-0.00152,0.00339,743,53345
+temperature,50,V4_vs_V3,stepwise moisture history (V3 minus V4) [GRU ens],GRU_V4[3-seed ens],GRU_V3[3-seed ens],0.00055,-0.00336,0.00457,743,53345
+temperature,50,V4_vs_V3,stepwise moisture history (V3 minus V4) [LGBM orig],LGBM_V4,LGBM_V3,0.00142,-0.00130,0.00397,743,53345
+temperature,100,V1,persistence minus GRU ens,GRU_V1[3-seed ens],persistence,0.08900,0.07828,0.10038,744,53412
+temperature,100,V1,persistence minus LGBM,LGBM_V1,persistence,0.08182,0.07055,0.09381,744,53412
+temperature,100,V1,persistence minus GRU purged,GRU_V1[purged],persistence,0.08401,0.07322,0.09547,744,53412
+temperature,100,V1,persistence minus LGBM purged,LGBM_V1[purged],persistence,0.08205,0.07084,0.09397,744,53412
+temperature,100,V1,original ens minus purged,GRU_V1[purged],GRU_V1[3-seed ens],-0.00499,-0.00715,-0.00275,744,53412
+temperature,100,V1,LGBM minus GRU ens,GRU_V1[3-seed ens],LGBM_V1,0.00718,0.00146,0.01300,744,53412
+temperature,100,V1,LGBM purged minus GRU purged,GRU_V1[purged],LGBM_V1[purged],0.00197,-0.00424,0.00805,744,53412
+temperature,100,V2,persistence minus GRU ens,GRU_V2[3-seed ens],persistence,0.08797,0.07750,0.09938,744,53412
+temperature,100,V2,persistence minus LGBM,LGBM_V2,persistence,0.08072,0.06896,0.09305,744,53412
+temperature,100,V2,persistence minus GRU purged,GRU_V2[purged],persistence,0.08745,0.07684,0.09870,744,53412
+temperature,100,V2,persistence minus LGBM purged,LGBM_V2[purged],persistence,0.08000,0.06813,0.09246,744,53412
+temperature,100,V2,original ens minus purged,GRU_V2[purged],GRU_V2[3-seed ens],-0.00052,-0.00316,0.00207,744,53412
+temperature,100,V2,LGBM minus GRU ens,GRU_V2[3-seed ens],LGBM_V2,0.00725,0.00140,0.01330,744,53412
+temperature,100,V2,LGBM purged minus GRU purged,GRU_V2[purged],LGBM_V2[purged],0.00745,0.00134,0.01342,744,53412
+temperature,100,V3,persistence minus GRU ens,GRU_V3[3-seed ens],persistence,0.09081,0.07934,0.10255,744,53412
+temperature,100,V3,persistence minus LGBM,LGBM_V3,persistence,0.08044,0.06890,0.09255,744,53412
+temperature,100,V3,persistence minus GRU purged,GRU_V3[purged],persistence,0.08916,0.07784,0.10061,744,53412
+temperature,100,V3,persistence minus LGBM purged,LGBM_V3[purged],persistence,0.08157,0.07000,0.09358,744,53412
+temperature,100,V3,original ens minus purged,GRU_V3[purged],GRU_V3[3-seed ens],-0.00165,-0.00418,0.00068,744,53412
+temperature,100,V3,LGBM minus GRU ens,GRU_V3[3-seed ens],LGBM_V3,0.01037,0.00441,0.01624,744,53412
+temperature,100,V3,LGBM purged minus GRU purged,GRU_V3[purged],LGBM_V3[purged],0.00759,0.00130,0.01374,744,53412
+temperature,100,V4,persistence minus GRU ens,GRU_V4[3-seed ens],persistence,0.09322,0.08194,0.10506,744,53412
+temperature,100,V4,persistence minus LGBM,LGBM_V4,persistence,0.08247,0.07107,0.09448,744,53412
+temperature,100,V4,persistence minus GRU purged,GRU_V4[purged],persistence,0.09067,0.07917,0.10246,744,53412
+temperature,100,V4,persistence minus LGBM purged,LGBM_V4[purged],persistence,0.08224,0.07070,0.09434,744,53412
+temperature,100,V4,original ens minus purged,GRU_V4[purged],GRU_V4[3-seed ens],-0.00255,-0.00522,-0.00009,744,53412
+temperature,100,V4,LGBM minus GRU ens,GRU_V4[3-seed ens],LGBM_V4,0.01075,0.00473,0.01665,744,53412
+temperature,100,V4,LGBM purged minus GRU purged,GRU_V4[purged],LGBM_V4[purged],0.00843,0.00263,0.01399,744,53412
+temperature,100,V2,"V1 minus Vk (ablation, GRU ens)",GRU_V2[3-seed ens],GRU_V1[3-seed ens],-0.00104,-0.00296,0.00094,744,53412
+temperature,100,V2,"V1 minus Vk (ablation, GRU purged)",GRU_V2[purged],GRU_V1[purged],0.00343,0.00035,0.00646,744,53412
+temperature,100,V3,"V1 minus Vk (ablation, GRU ens)",GRU_V3[3-seed ens],GRU_V1[3-seed ens],0.00181,-0.00125,0.00504,744,53412
+temperature,100,V3,"V1 minus Vk (ablation, GRU purged)",GRU_V3[purged],GRU_V1[purged],0.00515,0.00100,0.00933,744,53412
+temperature,100,V4,"V1 minus Vk (ablation, GRU ens)",GRU_V4[3-seed ens],GRU_V1[3-seed ens],0.00422,0.00114,0.00756,744,53412
+temperature,100,V4,"V1 minus Vk (ablation, GRU purged)",GRU_V4[purged],GRU_V1[purged],0.00665,0.00317,0.00998,744,53412
+temperature,100,V2_vs_V1,stepwise rainfall (V1 minus V2) [GRU purged],GRU_V2[purged],GRU_V1[purged],0.00343,0.00035,0.00646,744,53412
+temperature,100,V2_vs_V1,stepwise rainfall (V1 minus V2) [LGBM purged],LGBM_V2[purged],LGBM_V1[purged],-0.00205,-0.00460,0.00039,744,53412
+temperature,100,V2_vs_V1,stepwise rainfall (V1 minus V2) [GRU ens],GRU_V2[3-seed ens],GRU_V1[3-seed ens],-0.00104,-0.00296,0.00094,744,53412
+temperature,100,V2_vs_V1,stepwise rainfall (V1 minus V2) [LGBM orig],LGBM_V2,LGBM_V1,-0.00110,-0.00354,0.00125,744,53412
+temperature,100,V3_vs_V2,stepwise current moisture (V2 minus V3) [GRU purged],GRU_V3[purged],GRU_V2[purged],0.00172,-0.00250,0.00614,744,53412
+temperature,100,V3_vs_V2,stepwise current moisture (V2 minus V3) [LGBM purged],LGBM_V3[purged],LGBM_V2[purged],0.00157,-0.00083,0.00380,744,53412
+temperature,100,V3_vs_V2,stepwise current moisture (V2 minus V3) [GRU ens],GRU_V3[3-seed ens],GRU_V2[3-seed ens],0.00285,-0.00029,0.00605,744,53412
+temperature,100,V3_vs_V2,stepwise current moisture (V2 minus V3) [LGBM orig],LGBM_V3,LGBM_V2,-0.00028,-0.00259,0.00188,744,53412
+temperature,100,V4_vs_V3,stepwise moisture history (V3 minus V4) [GRU purged],GRU_V4[purged],GRU_V3[purged],0.00150,-0.00163,0.00471,744,53412
+temperature,100,V4_vs_V3,stepwise moisture history (V3 minus V4) [LGBM purged],LGBM_V4[purged],LGBM_V3[purged],0.00067,-0.00112,0.00256,744,53412
+temperature,100,V4_vs_V3,stepwise moisture history (V3 minus V4) [GRU ens],GRU_V4[3-seed ens],GRU_V3[3-seed ens],0.00240,0.00025,0.00458,744,53412
+temperature,100,V4_vs_V3,stepwise moisture history (V3 minus V4) [LGBM orig],LGBM_V4,LGBM_V3,0.00203,0.00026,0.00394,744,53412
+moisture,5,V1,persistence minus GRU ens,GRU_V1[3-seed ens],persistence,-0.04415,-0.04826,-0.04002,725,51360
+moisture,5,V1,persistence minus LGBM,LGBM_V1,persistence,-0.04753,-0.05171,-0.04346,725,51360
+moisture,5,V1,persistence minus GRU purged,GRU_V1[purged],persistence,-0.04725,-0.05176,-0.04273,725,51360
+moisture,5,V1,persistence minus LGBM purged,LGBM_V1[purged],persistence,-0.04755,-0.05170,-0.04356,725,51360
+moisture,5,V1,original ens minus purged,GRU_V1[purged],GRU_V1[3-seed ens],-0.00310,-0.00526,-0.00098,725,51360
+moisture,5,V1,LGBM minus GRU ens,GRU_V1[3-seed ens],LGBM_V1,0.00338,-0.00015,0.00689,725,51360
+moisture,5,V1,LGBM purged minus GRU purged,GRU_V1[purged],LGBM_V1[purged],0.00029,-0.00354,0.00400,725,51360
+moisture,5,V2,persistence minus GRU ens,GRU_V2[3-seed ens],persistence,-0.03964,-0.04360,-0.03584,725,51360
+moisture,5,V2,persistence minus LGBM,LGBM_V2,persistence,-0.04367,-0.04786,-0.03969,725,51360
+moisture,5,V2,persistence minus GRU purged,GRU_V2[purged],persistence,-0.04165,-0.04562,-0.03786,725,51360
+moisture,5,V2,persistence minus LGBM purged,LGBM_V2[purged],persistence,-0.04382,-0.04794,-0.03984,725,51360
+moisture,5,V2,original ens minus purged,GRU_V2[purged],GRU_V2[3-seed ens],-0.00201,-0.00401,0.00021,725,51360
+moisture,5,V2,LGBM minus GRU ens,GRU_V2[3-seed ens],LGBM_V2,0.00403,0.00102,0.00678,725,51360
+moisture,5,V2,LGBM purged minus GRU purged,GRU_V2[purged],LGBM_V2[purged],0.00217,-0.00116,0.00534,725,51360
+moisture,5,V3,persistence minus GRU ens,GRU_V3[3-seed ens],persistence,-0.00242,-0.00341,-0.00150,725,51360
+moisture,5,V3,persistence minus LGBM,LGBM_V3,persistence,-0.00344,-0.00431,-0.00258,725,51360
+moisture,5,V3,persistence minus GRU purged,GRU_V3[purged],persistence,-0.00322,-0.00417,-0.00235,725,51360
+moisture,5,V3,persistence minus LGBM purged,LGBM_V3[purged],persistence,-0.00342,-0.00430,-0.00256,725,51360
+moisture,5,V3,original ens minus purged,GRU_V3[purged],GRU_V3[3-seed ens],-0.00079,-0.00119,-0.00039,725,51360
+moisture,5,V3,LGBM minus GRU ens,GRU_V3[3-seed ens],LGBM_V3,0.00102,0.00010,0.00188,725,51360
+moisture,5,V3,LGBM purged minus GRU purged,GRU_V3[purged],LGBM_V3[purged],0.00020,-0.00064,0.00097,725,51360
+moisture,5,V4,persistence minus GRU ens,GRU_V4[3-seed ens],persistence,-0.00054,-0.00125,0.00014,725,51360
+moisture,5,V4,persistence minus LGBM,LGBM_V4,persistence,-0.00222,-0.00294,-0.00151,725,51360
+moisture,5,V4,persistence minus GRU purged,GRU_V4[purged],persistence,-0.00150,-0.00233,-0.00069,725,51360
+moisture,5,V4,persistence minus LGBM purged,LGBM_V4[purged],persistence,-0.00203,-0.00272,-0.00136,725,51360
+moisture,5,V4,original ens minus purged,GRU_V4[purged],GRU_V4[3-seed ens],-0.00096,-0.00139,-0.00060,725,51360
+moisture,5,V4,LGBM minus GRU ens,GRU_V4[3-seed ens],LGBM_V4,0.00168,0.00093,0.00236,725,51360
+moisture,5,V4,LGBM purged minus GRU purged,GRU_V4[purged],LGBM_V4[purged],0.00053,-0.00028,0.00125,725,51360
+moisture,5,V2,"V1 minus Vk (ablation, GRU ens)",GRU_V2[3-seed ens],GRU_V1[3-seed ens],0.00451,0.00195,0.00695,725,51360
+moisture,5,V2,"V1 minus Vk (ablation, GRU purged)",GRU_V2[purged],GRU_V1[purged],0.00560,0.00221,0.00892,725,51360
+moisture,5,V3,"V1 minus Vk (ablation, GRU ens)",GRU_V3[3-seed ens],GRU_V1[3-seed ens],0.04172,0.03784,0.04571,725,51360
+moisture,5,V3,"V1 minus Vk (ablation, GRU purged)",GRU_V3[purged],GRU_V1[purged],0.04403,0.03966,0.04842,725,51360
+moisture,5,V4,"V1 minus Vk (ablation, GRU ens)",GRU_V4[3-seed ens],GRU_V1[3-seed ens],0.04361,0.03967,0.04760,725,51360
+moisture,5,V4,"V1 minus Vk (ablation, GRU purged)",GRU_V4[purged],GRU_V1[purged],0.04576,0.04137,0.05015,725,51360
+moisture,5,V2_vs_V1,stepwise rainfall (V1 minus V2) [GRU purged],GRU_V2[purged],GRU_V1[purged],0.00560,0.00221,0.00892,725,51360
+moisture,5,V2_vs_V1,stepwise rainfall (V1 minus V2) [LGBM purged],LGBM_V2[purged],LGBM_V1[purged],0.00372,0.00172,0.00572,725,51360
+moisture,5,V2_vs_V1,stepwise rainfall (V1 minus V2) [GRU ens],GRU_V2[3-seed ens],GRU_V1[3-seed ens],0.00451,0.00195,0.00695,725,51360
+moisture,5,V2_vs_V1,stepwise rainfall (V1 minus V2) [LGBM orig],LGBM_V2,LGBM_V1,0.00385,0.00190,0.00585,725,51360
+moisture,5,V3_vs_V2,stepwise current moisture (V2 minus V3) [GRU purged],GRU_V3[purged],GRU_V2[purged],0.03843,0.03486,0.04218,725,51360
+moisture,5,V3_vs_V2,stepwise current moisture (V2 minus V3) [LGBM purged],LGBM_V3[purged],LGBM_V2[purged],0.04040,0.03646,0.04434,725,51360
+moisture,5,V3_vs_V2,stepwise current moisture (V2 minus V3) [GRU ens],GRU_V3[3-seed ens],GRU_V2[3-seed ens],0.03722,0.03341,0.04085,725,51360
+moisture,5,V3_vs_V2,stepwise current moisture (V2 minus V3) [LGBM orig],LGBM_V3,LGBM_V2,0.04023,0.03626,0.04413,725,51360
+moisture,5,V4_vs_V3,stepwise moisture history (V3 minus V4) [GRU purged],GRU_V4[purged],GRU_V3[purged],0.00172,0.00114,0.00232,725,51360
+moisture,5,V4_vs_V3,stepwise moisture history (V3 minus V4) [LGBM purged],LGBM_V4[purged],LGBM_V3[purged],0.00140,0.00093,0.00192,725,51360
+moisture,5,V4_vs_V3,stepwise moisture history (V3 minus V4) [GRU ens],GRU_V4[3-seed ens],GRU_V3[3-seed ens],0.00189,0.00135,0.00249,725,51360
+moisture,5,V4_vs_V3,stepwise moisture history (V3 minus V4) [LGBM orig],LGBM_V4,LGBM_V3,0.00123,0.00073,0.00177,725,51360
+moisture,10,V1,persistence minus GRU ens,GRU_V1[3-seed ens],persistence,-0.04943,-0.05342,-0.04537,729,52041
+moisture,10,V1,persistence minus LGBM,LGBM_V1,persistence,-0.05320,-0.05748,-0.04906,729,52041
+moisture,10,V1,persistence minus GRU purged,GRU_V1[purged],persistence,-0.05271,-0.05708,-0.04832,729,52041
+moisture,10,V1,persistence minus LGBM purged,LGBM_V1[purged],persistence,-0.05332,-0.05753,-0.04906,729,52041
+moisture,10,V1,original ens minus purged,GRU_V1[purged],GRU_V1[3-seed ens],-0.00328,-0.00566,-0.00088,729,52041
+moisture,10,V1,LGBM minus GRU ens,GRU_V1[3-seed ens],LGBM_V1,0.00377,0.00014,0.00720,729,52041
+moisture,10,V1,LGBM purged minus GRU purged,GRU_V1[purged],LGBM_V1[purged],0.00060,-0.00328,0.00442,729,52041
+moisture,10,V2,persistence minus GRU ens,GRU_V2[3-seed ens],persistence,-0.04665,-0.05067,-0.04270,729,52041
+moisture,10,V2,persistence minus LGBM,LGBM_V2,persistence,-0.05062,-0.05473,-0.04664,729,52041
+moisture,10,V2,persistence minus GRU purged,GRU_V2[purged],persistence,-0.04572,-0.04958,-0.04184,729,52041
+moisture,10,V2,persistence minus LGBM purged,LGBM_V2[purged],persistence,-0.05054,-0.05450,-0.04654,729,52041
+moisture,10,V2,original ens minus purged,GRU_V2[purged],GRU_V2[3-seed ens],0.00093,-0.00121,0.00327,729,52041
+moisture,10,V2,LGBM minus GRU ens,GRU_V2[3-seed ens],LGBM_V2,0.00397,0.00088,0.00687,729,52041
+moisture,10,V2,LGBM purged minus GRU purged,GRU_V2[purged],LGBM_V2[purged],0.00482,0.00143,0.00814,729,52041
+moisture,10,V3,persistence minus GRU ens,GRU_V3[3-seed ens],persistence,-0.00135,-0.00205,-0.00070,729,52041
+moisture,10,V3,persistence minus LGBM,LGBM_V3,persistence,-0.00280,-0.00349,-0.00217,729,52041
+moisture,10,V3,persistence minus GRU purged,GRU_V3[purged],persistence,-0.00219,-0.00296,-0.00148,729,52041
+moisture,10,V3,persistence minus LGBM purged,LGBM_V3[purged],persistence,-0.00286,-0.00356,-0.00222,729,52041
+moisture,10,V3,original ens minus purged,GRU_V3[purged],GRU_V3[3-seed ens],-0.00084,-0.00123,-0.00046,729,52041
+moisture,10,V3,LGBM minus GRU ens,GRU_V3[3-seed ens],LGBM_V3,0.00145,0.00088,0.00200,729,52041
+moisture,10,V3,LGBM purged minus GRU purged,GRU_V3[purged],LGBM_V3[purged],0.00067,0.00005,0.00126,729,52041
+moisture,10,V4,persistence minus GRU ens,GRU_V4[3-seed ens],persistence,-0.00054,-0.00109,-0.00004,729,52041
+moisture,10,V4,persistence minus LGBM,LGBM_V4,persistence,-0.00205,-0.00259,-0.00150,729,52041
+moisture,10,V4,persistence minus GRU purged,GRU_V4[purged],persistence,-0.00046,-0.00103,0.00006,729,52041
+moisture,10,V4,persistence minus LGBM purged,LGBM_V4[purged],persistence,-0.00202,-0.00256,-0.00148,729,52041
+moisture,10,V4,original ens minus purged,GRU_V4[purged],GRU_V4[3-seed ens],0.00008,-0.00021,0.00034,729,52041
+moisture,10,V4,LGBM minus GRU ens,GRU_V4[3-seed ens],LGBM_V4,0.00151,0.00100,0.00202,729,52041
+moisture,10,V4,LGBM purged minus GRU purged,GRU_V4[purged],LGBM_V4[purged],0.00156,0.00105,0.00207,729,52041
+moisture,10,V2,"V1 minus Vk (ablation, GRU ens)",GRU_V2[3-seed ens],GRU_V1[3-seed ens],0.00278,0.00039,0.00521,729,52041
+moisture,10,V2,"V1 minus Vk (ablation, GRU purged)",GRU_V2[purged],GRU_V1[purged],0.00699,0.00357,0.01066,729,52041
+moisture,10,V3,"V1 minus Vk (ablation, GRU ens)",GRU_V3[3-seed ens],GRU_V1[3-seed ens],0.04808,0.04416,0.05194,729,52041
+moisture,10,V3,"V1 minus Vk (ablation, GRU purged)",GRU_V3[purged],GRU_V1[purged],0.05053,0.04627,0.05480,729,52041
+moisture,10,V4,"V1 minus Vk (ablation, GRU ens)",GRU_V4[3-seed ens],GRU_V1[3-seed ens],0.04889,0.04499,0.05281,729,52041
+moisture,10,V4,"V1 minus Vk (ablation, GRU purged)",GRU_V4[purged],GRU_V1[purged],0.05225,0.04772,0.05655,729,52041
+moisture,10,V2_vs_V1,stepwise rainfall (V1 minus V2) [GRU purged],GRU_V2[purged],GRU_V1[purged],0.00699,0.00357,0.01066,729,52041
+moisture,10,V2_vs_V1,stepwise rainfall (V1 minus V2) [LGBM purged],LGBM_V2[purged],LGBM_V1[purged],0.00278,0.00105,0.00449,729,52041
+moisture,10,V2_vs_V1,stepwise rainfall (V1 minus V2) [GRU ens],GRU_V2[3-seed ens],GRU_V1[3-seed ens],0.00278,0.00039,0.00521,729,52041
+moisture,10,V2_vs_V1,stepwise rainfall (V1 minus V2) [LGBM orig],LGBM_V2,LGBM_V1,0.00258,0.00097,0.00418,729,52041
+moisture,10,V3_vs_V2,stepwise current moisture (V2 minus V3) [GRU purged],GRU_V3[purged],GRU_V2[purged],0.04354,0.03971,0.04747,729,52041
+moisture,10,V3_vs_V2,stepwise current moisture (V2 minus V3) [LGBM purged],LGBM_V3[purged],LGBM_V2[purged],0.04768,0.04370,0.05148,729,52041
+moisture,10,V3_vs_V2,stepwise current moisture (V2 minus V3) [GRU ens],GRU_V3[3-seed ens],GRU_V2[3-seed ens],0.04530,0.04142,0.04934,729,52041
+moisture,10,V3_vs_V2,stepwise current moisture (V2 minus V3) [LGBM orig],LGBM_V3,LGBM_V2,0.04782,0.04385,0.05174,729,52041
+moisture,10,V4_vs_V3,stepwise moisture history (V3 minus V4) [GRU purged],GRU_V4[purged],GRU_V3[purged],0.00172,0.00112,0.00237,729,52041
+moisture,10,V4_vs_V3,stepwise moisture history (V3 minus V4) [LGBM purged],LGBM_V4[purged],LGBM_V3[purged],0.00083,0.00049,0.00120,729,52041
+moisture,10,V4_vs_V3,stepwise moisture history (V3 minus V4) [GRU ens],GRU_V4[3-seed ens],GRU_V3[3-seed ens],0.00081,0.00034,0.00132,729,52041
+moisture,10,V4_vs_V3,stepwise moisture history (V3 minus V4) [LGBM orig],LGBM_V4,LGBM_V3,0.00076,0.00039,0.00113,729,52041
+moisture,20,V1,persistence minus GRU ens,GRU_V1[3-seed ens],persistence,-0.06070,-0.06616,-0.05557,721,51595
+moisture,20,V1,persistence minus LGBM,LGBM_V1,persistence,-0.06519,-0.07023,-0.06029,721,51595
+moisture,20,V1,persistence minus GRU purged,GRU_V1[purged],persistence,-0.06531,-0.07106,-0.05975,721,51595
+moisture,20,V1,persistence minus LGBM purged,LGBM_V1[purged],persistence,-0.06529,-0.07019,-0.06024,721,51595
+moisture,20,V1,original ens minus purged,GRU_V1[purged],GRU_V1[3-seed ens],-0.00461,-0.00740,-0.00194,721,51595
+moisture,20,V1,LGBM minus GRU ens,GRU_V1[3-seed ens],LGBM_V1,0.00449,-0.00007,0.00861,721,51595
+moisture,20,V1,LGBM purged minus GRU purged,GRU_V1[purged],LGBM_V1[purged],-0.00002,-0.00459,0.00448,721,51595
+moisture,20,V2,persistence minus GRU ens,GRU_V2[3-seed ens],persistence,-0.06028,-0.06598,-0.05502,721,51595
+moisture,20,V2,persistence minus LGBM,LGBM_V2,persistence,-0.06318,-0.06825,-0.05835,721,51595
+moisture,20,V2,persistence minus GRU purged,GRU_V2[purged],persistence,-0.05882,-0.06438,-0.05376,721,51595
+moisture,20,V2,persistence minus LGBM purged,LGBM_V2[purged],persistence,-0.06339,-0.06841,-0.05853,721,51595
+moisture,20,V2,original ens minus purged,GRU_V2[purged],GRU_V2[3-seed ens],0.00146,-0.00097,0.00411,721,51595
+moisture,20,V2,LGBM minus GRU ens,GRU_V2[3-seed ens],LGBM_V2,0.00290,-0.00105,0.00652,721,51595
+moisture,20,V2,LGBM purged minus GRU purged,GRU_V2[purged],LGBM_V2[purged],0.00457,0.00026,0.00866,721,51595
+moisture,20,V3,persistence minus GRU ens,GRU_V3[3-seed ens],persistence,-0.00239,-0.00317,-0.00167,721,51595
+moisture,20,V3,persistence minus LGBM,LGBM_V3,persistence,-0.00215,-0.00277,-0.00161,721,51595
+moisture,20,V3,persistence minus GRU purged,GRU_V3[purged],persistence,-0.00316,-0.00406,-0.00235,721,51595
+moisture,20,V3,persistence minus LGBM purged,LGBM_V3[purged],persistence,-0.00215,-0.00278,-0.00160,721,51595
+moisture,20,V3,original ens minus purged,GRU_V3[purged],GRU_V3[3-seed ens],-0.00077,-0.00115,-0.00039,721,51595
+moisture,20,V3,LGBM minus GRU ens,GRU_V3[3-seed ens],LGBM_V3,-0.00025,-0.00086,0.00032,721,51595
+moisture,20,V3,LGBM purged minus GRU purged,GRU_V3[purged],LGBM_V3[purged],-0.00101,-0.00178,-0.00036,721,51595
+moisture,20,V4,persistence minus GRU ens,GRU_V4[3-seed ens],persistence,-0.00099,-0.00149,-0.00055,721,51595
+moisture,20,V4,persistence minus LGBM,LGBM_V4,persistence,-0.00135,-0.00175,-0.00093,721,51595
+moisture,20,V4,persistence minus GRU purged,GRU_V4[purged],persistence,-0.00143,-0.00192,-0.00098,721,51595
+moisture,20,V4,persistence minus LGBM purged,LGBM_V4[purged],persistence,-0.00128,-0.00168,-0.00088,721,51595
+moisture,20,V4,original ens minus purged,GRU_V4[purged],GRU_V4[3-seed ens],-0.00044,-0.00069,-0.00019,721,51595
+moisture,20,V4,LGBM minus GRU ens,GRU_V4[3-seed ens],LGBM_V4,0.00036,-0.00014,0.00080,721,51595
+moisture,20,V4,LGBM purged minus GRU purged,GRU_V4[purged],LGBM_V4[purged],-0.00015,-0.00065,0.00030,721,51595
+moisture,20,V2,"V1 minus Vk (ablation, GRU ens)",GRU_V2[3-seed ens],GRU_V1[3-seed ens],0.00042,-0.00229,0.00303,721,51595
+moisture,20,V2,"V1 minus Vk (ablation, GRU purged)",GRU_V2[purged],GRU_V1[purged],0.00649,0.00266,0.01037,721,51595
+moisture,20,V3,"V1 minus Vk (ablation, GRU ens)",GRU_V3[3-seed ens],GRU_V1[3-seed ens],0.05831,0.05324,0.06347,721,51595
+moisture,20,V3,"V1 minus Vk (ablation, GRU purged)",GRU_V3[purged],GRU_V1[purged],0.06215,0.05671,0.06750,721,51595
+moisture,20,V4,"V1 minus Vk (ablation, GRU ens)",GRU_V4[3-seed ens],GRU_V1[3-seed ens],0.05971,0.05462,0.06507,721,51595
+moisture,20,V4,"V1 minus Vk (ablation, GRU purged)",GRU_V4[purged],GRU_V1[purged],0.06388,0.05842,0.06946,721,51595
+moisture,20,V2_vs_V1,stepwise rainfall (V1 minus V2) [GRU purged],GRU_V2[purged],GRU_V1[purged],0.00649,0.00266,0.01037,721,51595
+moisture,20,V2_vs_V1,stepwise rainfall (V1 minus V2) [LGBM purged],LGBM_V2[purged],LGBM_V1[purged],0.00190,0.00036,0.00359,721,51595
+moisture,20,V2_vs_V1,stepwise rainfall (V1 minus V2) [GRU ens],GRU_V2[3-seed ens],GRU_V1[3-seed ens],0.00042,-0.00229,0.00303,721,51595
+moisture,20,V2_vs_V1,stepwise rainfall (V1 minus V2) [LGBM orig],LGBM_V2,LGBM_V1,0.00202,0.00050,0.00367,721,51595
+moisture,20,V3_vs_V2,stepwise current moisture (V2 minus V3) [GRU purged],GRU_V3[purged],GRU_V2[purged],0.05566,0.05071,0.06103,721,51595
+moisture,20,V3_vs_V2,stepwise current moisture (V2 minus V3) [LGBM purged],LGBM_V3[purged],LGBM_V2[purged],0.06124,0.05642,0.06620,721,51595
+moisture,20,V3_vs_V2,stepwise current moisture (V2 minus V3) [GRU ens],GRU_V3[3-seed ens],GRU_V2[3-seed ens],0.05788,0.05282,0.06327,721,51595
+moisture,20,V3_vs_V2,stepwise current moisture (V2 minus V3) [LGBM orig],LGBM_V3,LGBM_V2,0.06103,0.05615,0.06612,721,51595
+moisture,20,V4_vs_V3,stepwise moisture history (V3 minus V4) [GRU purged],GRU_V4[purged],GRU_V3[purged],0.00173,0.00108,0.00246,721,51595
+moisture,20,V4_vs_V3,stepwise moisture history (V3 minus V4) [LGBM purged],LGBM_V4[purged],LGBM_V3[purged],0.00087,0.00045,0.00141,721,51595
+moisture,20,V4_vs_V3,stepwise moisture history (V3 minus V4) [GRU ens],GRU_V4[3-seed ens],GRU_V3[3-seed ens],0.00140,0.00089,0.00195,721,51595
+moisture,20,V4_vs_V3,stepwise moisture history (V3 minus V4) [LGBM orig],LGBM_V4,LGBM_V3,0.00080,0.00039,0.00133,721,51595
+moisture,50,V1,persistence minus GRU ens,GRU_V1[3-seed ens],persistence,-0.06400,-0.06975,-0.05867,694,49694
+moisture,50,V1,persistence minus LGBM,LGBM_V1,persistence,-0.07473,-0.08037,-0.06931,694,49694
+moisture,50,V1,persistence minus GRU purged,GRU_V1[purged],persistence,-0.07059,-0.07697,-0.06465,694,49694
+moisture,50,V1,persistence minus LGBM purged,LGBM_V1[purged],persistence,-0.07445,-0.08005,-0.06906,694,49694
+moisture,50,V1,original ens minus purged,GRU_V1[purged],GRU_V1[3-seed ens],-0.00659,-0.00997,-0.00318,694,49694
+moisture,50,V1,LGBM minus GRU ens,GRU_V1[3-seed ens],LGBM_V1,0.01073,0.00562,0.01557,694,49694
+moisture,50,V1,LGBM purged minus GRU purged,GRU_V1[purged],LGBM_V1[purged],0.00386,-0.00146,0.00910,694,49694
+moisture,50,V2,persistence minus GRU ens,GRU_V2[3-seed ens],persistence,-0.06725,-0.07292,-0.06154,694,49694
+moisture,50,V2,persistence minus LGBM,LGBM_V2,persistence,-0.07484,-0.08042,-0.06953,694,49694
+moisture,50,V2,persistence minus GRU purged,GRU_V2[purged],persistence,-0.06723,-0.07315,-0.06142,694,49694
+moisture,50,V2,persistence minus LGBM purged,LGBM_V2[purged],persistence,-0.07493,-0.08048,-0.06947,694,49694
+moisture,50,V2,original ens minus purged,GRU_V2[purged],GRU_V2[3-seed ens],0.00002,-0.00333,0.00344,694,49694
+moisture,50,V2,LGBM minus GRU ens,GRU_V2[3-seed ens],LGBM_V2,0.00759,0.00275,0.01210,694,49694
+moisture,50,V2,LGBM purged minus GRU purged,GRU_V2[purged],LGBM_V2[purged],0.00769,0.00206,0.01292,694,49694
+moisture,50,V3,persistence minus GRU ens,GRU_V3[3-seed ens],persistence,-0.00221,-0.00298,-0.00155,694,49694
+moisture,50,V3,persistence minus LGBM,LGBM_V3,persistence,-0.00141,-0.00188,-0.00100,694,49694
+moisture,50,V3,persistence minus GRU purged,GRU_V3[purged],persistence,-0.00281,-0.00364,-0.00207,694,49694
+moisture,50,V3,persistence minus LGBM purged,LGBM_V3[purged],persistence,-0.00133,-0.00177,-0.00092,694,49694
+moisture,50,V3,original ens minus purged,GRU_V3[purged],GRU_V3[3-seed ens],-0.00060,-0.00090,-0.00029,694,49694
+moisture,50,V3,LGBM minus GRU ens,GRU_V3[3-seed ens],LGBM_V3,-0.00080,-0.00139,-0.00029,694,49694
+moisture,50,V3,LGBM purged minus GRU purged,GRU_V3[purged],LGBM_V3[purged],-0.00148,-0.00217,-0.00087,694,49694
+moisture,50,V4,persistence minus GRU ens,GRU_V4[3-seed ens],persistence,-0.00207,-0.00286,-0.00143,694,49694
+moisture,50,V4,persistence minus LGBM,LGBM_V4,persistence,-0.00085,-0.00121,-0.00054,694,49694
+moisture,50,V4,persistence minus GRU purged,GRU_V4[purged],persistence,-0.00335,-0.00415,-0.00268,694,49694
+moisture,50,V4,persistence minus LGBM purged,LGBM_V4[purged],persistence,-0.00084,-0.00120,-0.00054,694,49694
+moisture,50,V4,original ens minus purged,GRU_V4[purged],GRU_V4[3-seed ens],-0.00128,-0.00164,-0.00093,694,49694
+moisture,50,V4,LGBM minus GRU ens,GRU_V4[3-seed ens],LGBM_V4,-0.00122,-0.00188,-0.00070,694,49694
+moisture,50,V4,LGBM purged minus GRU purged,GRU_V4[purged],LGBM_V4[purged],-0.00251,-0.00320,-0.00193,694,49694
+moisture,50,V2,"V1 minus Vk (ablation, GRU ens)",GRU_V2[3-seed ens],GRU_V1[3-seed ens],-0.00325,-0.00620,-0.00037,694,49694
+moisture,50,V2,"V1 minus Vk (ablation, GRU purged)",GRU_V2[purged],GRU_V1[purged],0.00335,-0.00114,0.00795,694,49694
+moisture,50,V3,"V1 minus Vk (ablation, GRU ens)",GRU_V3[3-seed ens],GRU_V1[3-seed ens],0.06179,0.05666,0.06722,694,49694
+moisture,50,V3,"V1 minus Vk (ablation, GRU purged)",GRU_V3[purged],GRU_V1[purged],0.06778,0.06193,0.07374,694,49694
+moisture,50,V4,"V1 minus Vk (ablation, GRU ens)",GRU_V4[3-seed ens],GRU_V1[3-seed ens],0.06193,0.05682,0.06744,694,49694
+moisture,50,V4,"V1 minus Vk (ablation, GRU purged)",GRU_V4[purged],GRU_V1[purged],0.06724,0.06126,0.07336,694,49694
+moisture,50,V2_vs_V1,stepwise rainfall (V1 minus V2) [GRU purged],GRU_V2[purged],GRU_V1[purged],0.00335,-0.00114,0.00795,694,49694
+moisture,50,V2_vs_V1,stepwise rainfall (V1 minus V2) [LGBM purged],LGBM_V2[purged],LGBM_V1[purged],-0.00048,-0.00181,0.00087,694,49694
+moisture,50,V2_vs_V1,stepwise rainfall (V1 minus V2) [GRU ens],GRU_V2[3-seed ens],GRU_V1[3-seed ens],-0.00325,-0.00620,-0.00037,694,49694
+moisture,50,V2_vs_V1,stepwise rainfall (V1 minus V2) [LGBM orig],LGBM_V2,LGBM_V1,-0.00011,-0.00140,0.00126,694,49694
+moisture,50,V3_vs_V2,stepwise current moisture (V2 minus V3) [GRU purged],GRU_V3[purged],GRU_V2[purged],0.06443,0.05889,0.07040,694,49694
+moisture,50,V3_vs_V2,stepwise current moisture (V2 minus V3) [LGBM purged],LGBM_V3[purged],LGBM_V2[purged],0.07360,0.06818,0.07902,694,49694
+moisture,50,V3_vs_V2,stepwise current moisture (V2 minus V3) [GRU ens],GRU_V3[3-seed ens],GRU_V2[3-seed ens],0.06504,0.05958,0.07063,694,49694
+moisture,50,V3_vs_V2,stepwise current moisture (V2 minus V3) [LGBM orig],LGBM_V3,LGBM_V2,0.07343,0.06811,0.07886,694,49694
+moisture,50,V4_vs_V3,stepwise moisture history (V3 minus V4) [GRU purged],GRU_V4[purged],GRU_V3[purged],-0.00055,-0.00109,-0.00004,694,49694
+moisture,50,V4_vs_V3,stepwise moisture history (V3 minus V4) [LGBM purged],LGBM_V4[purged],LGBM_V3[purged],0.00048,0.00027,0.00072,694,49694
+moisture,50,V4_vs_V3,stepwise moisture history (V3 minus V4) [GRU ens],GRU_V4[3-seed ens],GRU_V3[3-seed ens],0.00014,-0.00013,0.00040,694,49694
+moisture,50,V4_vs_V3,stepwise moisture history (V3 minus V4) [LGBM orig],LGBM_V4,LGBM_V3,0.00056,0.00033,0.00080,694,49694
+moisture,100,V1,persistence minus GRU ens,GRU_V1[3-seed ens],persistence,-0.06948,-0.07525,-0.06371,684,48935
+moisture,100,V1,persistence minus LGBM,LGBM_V1,persistence,-0.07925,-0.08526,-0.07317,684,48935
+moisture,100,V1,persistence minus GRU purged,GRU_V1[purged],persistence,-0.07513,-0.08129,-0.06871,684,48935
+moisture,100,V1,persistence minus LGBM purged,LGBM_V1[purged],persistence,-0.07901,-0.08504,-0.07299,684,48935
+moisture,100,V1,original ens minus purged,GRU_V1[purged],GRU_V1[3-seed ens],-0.00565,-0.00895,-0.00238,684,48935
+moisture,100,V1,LGBM minus GRU ens,GRU_V1[3-seed ens],LGBM_V1,0.00976,0.00469,0.01447,684,48935
+moisture,100,V1,LGBM purged minus GRU purged,GRU_V1[purged],LGBM_V1[purged],0.00388,-0.00143,0.00893,684,48935
+moisture,100,V2,persistence minus GRU ens,GRU_V2[3-seed ens],persistence,-0.07494,-0.08138,-0.06858,684,48935
+moisture,100,V2,persistence minus LGBM,LGBM_V2,persistence,-0.08036,-0.08662,-0.07424,684,48935
+moisture,100,V2,persistence minus GRU purged,GRU_V2[purged],persistence,-0.07727,-0.08385,-0.07073,684,48935
+moisture,100,V2,persistence minus LGBM purged,LGBM_V2[purged],persistence,-0.08066,-0.08693,-0.07469,684,48935
+moisture,100,V2,original ens minus purged,GRU_V2[purged],GRU_V2[3-seed ens],-0.00234,-0.00569,0.00110,684,48935
+moisture,100,V2,LGBM minus GRU ens,GRU_V2[3-seed ens],LGBM_V2,0.00543,0.00031,0.01035,684,48935
+moisture,100,V2,LGBM purged minus GRU purged,GRU_V2[purged],LGBM_V2[purged],0.00339,-0.00181,0.00863,684,48935
+moisture,100,V3,persistence minus GRU ens,GRU_V3[3-seed ens],persistence,-0.00268,-0.00326,-0.00217,684,48935
+moisture,100,V3,persistence minus LGBM,LGBM_V3,persistence,-0.00111,-0.00154,-0.00071,684,48935
+moisture,100,V3,persistence minus GRU purged,GRU_V3[purged],persistence,-0.00366,-0.00442,-0.00300,684,48935
+moisture,100,V3,persistence minus LGBM purged,LGBM_V3[purged],persistence,-0.00111,-0.00154,-0.00072,684,48935
+moisture,100,V3,original ens minus purged,GRU_V3[purged],GRU_V3[3-seed ens],-0.00098,-0.00139,-0.00061,684,48935
+moisture,100,V3,LGBM minus GRU ens,GRU_V3[3-seed ens],LGBM_V3,-0.00158,-0.00202,-0.00114,684,48935
+moisture,100,V3,LGBM purged minus GRU purged,GRU_V3[purged],LGBM_V3[purged],-0.00255,-0.00319,-0.00195,684,48935
+moisture,100,V4,persistence minus GRU ens,GRU_V4[3-seed ens],persistence,-0.00198,-0.00239,-0.00157,684,48935
+moisture,100,V4,persistence minus LGBM,LGBM_V4,persistence,-0.00067,-0.00097,-0.00041,684,48935
+moisture,100,V4,persistence minus GRU purged,GRU_V4[purged],persistence,-0.00365,-0.00414,-0.00315,684,48935
+moisture,100,V4,persistence minus LGBM purged,LGBM_V4[purged],persistence,-0.00064,-0.00093,-0.00038,684,48935
+moisture,100,V4,original ens minus purged,GRU_V4[purged],GRU_V4[3-seed ens],-0.00167,-0.00203,-0.00129,684,48935
+moisture,100,V4,LGBM minus GRU ens,GRU_V4[3-seed ens],LGBM_V4,-0.00131,-0.00167,-0.00094,684,48935
+moisture,100,V4,LGBM purged minus GRU purged,GRU_V4[purged],LGBM_V4[purged],-0.00300,-0.00348,-0.00254,684,48935
+moisture,100,V2,"V1 minus Vk (ablation, GRU ens)",GRU_V2[3-seed ens],GRU_V1[3-seed ens],-0.00545,-0.00844,-0.00236,684,48935
+moisture,100,V2,"V1 minus Vk (ablation, GRU purged)",GRU_V2[purged],GRU_V1[purged],-0.00214,-0.00620,0.00193,684,48935
+moisture,100,V3,"V1 minus Vk (ablation, GRU ens)",GRU_V3[3-seed ens],GRU_V1[3-seed ens],0.06680,0.06100,0.07256,684,48935
+moisture,100,V3,"V1 minus Vk (ablation, GRU purged)",GRU_V3[purged],GRU_V1[purged],0.07147,0.06512,0.07776,684,48935
+moisture,100,V4,"V1 minus Vk (ablation, GRU ens)",GRU_V4[3-seed ens],GRU_V1[3-seed ens],0.06751,0.06172,0.07332,684,48935
+moisture,100,V4,"V1 minus Vk (ablation, GRU purged)",GRU_V4[purged],GRU_V1[purged],0.07149,0.06521,0.07767,684,48935
+moisture,100,V2_vs_V1,stepwise rainfall (V1 minus V2) [GRU purged],GRU_V2[purged],GRU_V1[purged],-0.00214,-0.00620,0.00193,684,48935
+moisture,100,V2_vs_V1,stepwise rainfall (V1 minus V2) [LGBM purged],LGBM_V2[purged],LGBM_V1[purged],-0.00165,-0.00304,-0.00014,684,48935
+moisture,100,V2_vs_V1,stepwise rainfall (V1 minus V2) [GRU ens],GRU_V2[3-seed ens],GRU_V1[3-seed ens],-0.00545,-0.00844,-0.00236,684,48935
+moisture,100,V2_vs_V1,stepwise rainfall (V1 minus V2) [LGBM orig],LGBM_V2,LGBM_V1,-0.00112,-0.00255,0.00044,684,48935
+moisture,100,V3_vs_V2,stepwise current moisture (V2 minus V3) [GRU purged],GRU_V3[purged],GRU_V2[purged],0.07361,0.06696,0.08034,684,48935
+moisture,100,V3_vs_V2,stepwise current moisture (V2 minus V3) [LGBM purged],LGBM_V3[purged],LGBM_V2[purged],0.07955,0.07347,0.08570,684,48935
+moisture,100,V3_vs_V2,stepwise current moisture (V2 minus V3) [GRU ens],GRU_V3[3-seed ens],GRU_V2[3-seed ens],0.07225,0.06586,0.07875,684,48935
+moisture,100,V3_vs_V2,stepwise current moisture (V2 minus V3) [LGBM orig],LGBM_V3,LGBM_V2,0.07926,0.07312,0.08533,684,48935
+moisture,100,V4_vs_V3,stepwise moisture history (V3 minus V4) [GRU purged],GRU_V4[purged],GRU_V3[purged],0.00002,-0.00058,0.00067,684,48935
+moisture,100,V4_vs_V3,stepwise moisture history (V3 minus V4) [LGBM purged],LGBM_V4[purged],LGBM_V3[purged],0.00047,0.00024,0.00070,684,48935
+moisture,100,V4_vs_V3,stepwise moisture history (V3 minus V4) [GRU ens],GRU_V4[3-seed ens],GRU_V3[3-seed ens],0.00071,0.00042,0.00100,684,48935
+moisture,100,V4_vs_V3,stepwise moisture history (V3 minus V4) [LGBM orig],LGBM_V4,LGBM_V3,0.00044,0.00021,0.00067,684,48935

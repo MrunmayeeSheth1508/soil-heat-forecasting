@@ -128,14 +128,42 @@ for var in ("temperature", "moisture"):
         for v in VARIANTS:
             for a, b, lab in ((f"GRU_{v}[3-seed ens]", "persistence", "persistence minus GRU ens"), (f"LGBM_{v}", "persistence", "persistence minus LGBM"),
                               (f"GRU_{v}[purged]", "persistence", "persistence minus GRU purged"), (f"LGBM_{v}[purged]", "persistence", "persistence minus LGBM purged"),
-                              (f"GRU_{v}[purged]", f"GRU_{v}[3-seed ens]", "original ens minus purged"), (f"GRU_{v}[3-seed ens]", f"LGBM_{v}", "LGBM minus GRU ens")):
+                              (f"GRU_{v}[purged]", f"GRU_{v}[3-seed ens]", "original ens minus purged"), (f"GRU_{v}[3-seed ens]", f"LGBM_{v}", "LGBM minus GRU ens"),
+                              (f"GRU_{v}[purged]", f"LGBM_{v}[purged]", "LGBM purged minus GRU purged")):
                 if a in P and b in P:
                     s, lo, hi, ni, nc = paired(a, b, var, di)
                     pairs.append(dict(variable=var, depth_cm=d, variant=v, comparison=lab, model_a=a, model_b=b, mean_diff_b_minus_a=s, ci_low=lo, ci_high=hi, n_issues=ni, n_cells=nc))
         for v in VARIANTS[1:]:
-            a, b = f"GRU_{v}[3-seed ens]", "GRU_V1[3-seed ens]"
-            if a in P and b in P:
-                s, lo, hi, ni, nc = paired(a, b, var, di)
-                pairs.append(dict(variable=var, depth_cm=d, variant=v, comparison="V1 minus Vk (ablation, ens)", model_a=a, model_b=b, mean_diff_b_minus_a=s, ci_low=lo, ci_high=hi, n_issues=ni, n_cells=nc))
+            for fam, tag in (("3-seed ens", "ens"), ("purged", "purged")):
+                a, b = f"GRU_{v}[{fam}]", f"GRU_V1[{fam}]"
+                if a in P and b in P:
+                    s, lo, hi, ni, nc = paired(a, b, var, di)
+                    pairs.append(dict(variable=var, depth_cm=d, variant=v, comparison=f"V1 minus Vk (ablation, GRU {tag})", model_a=a, model_b=b, mean_diff_b_minus_a=s, ci_low=lo, ci_high=hi, n_issues=ni, n_cells=nc))
+        for (v_prev, v_cur, step_name) in (("V1", "V2", "rainfall (V1 minus V2)"), ("V2", "V3", "current moisture (V2 minus V3)"), ("V3", "V4", "moisture history (V3 minus V4)")):
+            for prefix, suffix, tag in (("GRU", "[purged]", "GRU purged"), ("LGBM", "[purged]", "LGBM purged"), ("GRU", "[3-seed ens]", "GRU ens"), ("LGBM", "", "LGBM orig")):
+                a, b = f"{prefix}_{v_cur}{suffix}", f"{prefix}_{v_prev}{suffix}"
+                if a in P and b in P:
+                    s, lo, hi, ni, nc = paired(a, b, var, di)
+                    pairs.append(dict(variable=var, depth_cm=d, variant=f"{v_cur}_vs_{v_prev}", comparison=f"stepwise {step_name} [{tag}]", model_a=a, model_b=b, mean_diff_b_minus_a=s, ci_low=lo, ci_high=hi, n_issues=ni, n_cells=nc))
 pd.DataFrame(pairs).to_csv(OUT / f"{SET}_paired_differences.csv", index=False, float_format="%.5f")
+
+# station-level performance (Priority 1.4) for primary models
+st_arr = pd.Series(e["station"]).astype(str).values
+uniq_st = np.unique(st_arr)
+st_rows = []
+KEY_MODELS = [k for k in ("persistence", "GRU_V1[purged]", "GRU_V2[purged]", "GRU_V3[purged]", "GRU_V4[purged]",
+                          "LGBM_V1[purged]", "LGBM_V2[purged]", "LGBM_V3[purged]", "LGBM_V4[purged]",
+                          "GRU_V3[3-seed ens]", "GRU_V4[3-seed ens]") if k in P]
+for name in KEY_MODELS:
+    pdT, pM = P[name]
+    for var, y, m, pred in (("temperature", yT, mT, pdT), ("moisture", yM, mM, pM)):
+        err = np.where(m, pred - y, np.nan)
+        for stn in uniq_st:
+            sel = st_arr == stn
+            for di, d in enumerate(DEPTHS):
+                x = err[sel, :, di]; x = x[np.isfinite(x)]
+                if len(x):
+                    st_rows.append(dict(station=stn, model=name, variable=var, depth_cm=d, n_valid=len(x),
+                                        MAE=float(np.abs(x).mean()), RMSE=float(np.sqrt((x ** 2).mean())), bias=float(x.mean())))
+pd.DataFrame(st_rows).to_csv(OUT / f"{SET}_by_station.csv", index=False, float_format="%.5f")
 print("written", OUT)
