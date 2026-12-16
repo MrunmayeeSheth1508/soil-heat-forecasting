@@ -88,7 +88,7 @@ class HydraulicMaterial:
     """
 
     def __init__(self, name, dataset_id, theta_s, theta_r=0.001, K_s=None, tortuosity=0.66, beta_thermal=4.0, n_tab=600,
-                 psi_sat_m=-0.01, specific_storage=1e-4, psi_max_pos=20.0):
+                 psi_sat_m=-0.01, specific_storage=1e-4, psi_max_pos=20.0, K_scale=1.0):
         from scipy.optimize import least_squares
         self.name, self.dataset_id = name, dataset_id
         self.theta_s, self.theta_r = float(theta_s), float(theta_r)
@@ -110,7 +110,16 @@ class HydraulicMaterial:
             ux = np.r_[self.theta_r + 2e-4, ux]; uls = np.r_[uls[0] + slope * (self.theta_r + 2e-4 - ux[1]), uls]
         th = np.linspace(ux[0], ux[-1], n_tab)
         lsu = np.interp(th, ux, uls)
-        lsu = np.minimum.accumulate(lsu) - np.arange(n_tab) * 1e-10
+        # The measured curve is only monotone as an envelope: plateaus (equal suction over a range of theta) mean INFINITE capacity
+        # (dtheta/dpsi up to 1e7 1/m was found for sand and the fluidized backfill) and made the Newton iteration stall.  The nearest
+        # curve with log10-suction falling at least KAPPA per unit theta is used (isotonic regression of ls + KAPPA*theta); the
+        # maximum departure from the measured envelope is stored in self.retention_smoothing_max_dlog10.
+        from sklearn.isotonic import IsotonicRegression
+        KAPPA = 0.05
+        g_ = IsotonicRegression(increasing=False).fit_transform(th, lsu + KAPPA * th)
+        ls_new = g_ - KAPPA * th
+        self.retention_smoothing_max_dlog10 = float(np.max(np.abs(ls_new - lsu)))
+        lsu = ls_new - np.arange(n_tab) * 1e-10
         # positive-pressure (saturated) branch: theta = theta_s + Ss*psi, so saturated cells can hold extra water under pressure
         # instead of the iteration degenerating. Ss is an ASSUMED small specific storage (1/m).
         self.Ss = float(specific_storage)
@@ -149,7 +158,8 @@ class HydraulicMaterial:
         else:
             Ks = K_s or 1e-6
             logK = np.log10(Ks * K_vg(th)); self.measured_K_range = None
-        self.K_tab = 10.0 ** np.maximum(logK, -22)
+        self.K_tab = 10.0 ** np.maximum(logK, -22) * float(K_scale)     # K_scale: sensitivity multiplier on unsaturated hydraulic conductivity
+        self.K_scale = float(K_scale)
         self.dK_tab = np.gradient(self.K_tab, self.th_tab)
         self.measured_retention_range = (float(r_th.min()), float(r_th.max()))
         self.assumptions = {
@@ -479,7 +489,10 @@ class HydroGrid:
         R, J, scale = self._newton_system(u, T, m_n, vap_rhs, t_h, dt)
         r0 = float(np.abs(R).max()) / scale
         for it in range(1, max_iter + 1):
-            du = splu(J).solve(-R).reshape(self.Ny, self.Nx)
+            try:
+                du = splu(J).solve(-R).reshape(self.Ny, self.Nx)
+            except RuntimeError as e:           # singular Jacobian: let the caller halve the sub-step instead of aborting
+                raise HydroConvergenceError(f"singular Newton Jacobian ({e})")
             du = np.where(self.active, du, 0.0)
             if float(np.max(np.abs(du))) < 1e-9 and r0 < 1e-5:
                 # the full Newton correction is below 1 nm of pressure head: converged to the representable floor of the

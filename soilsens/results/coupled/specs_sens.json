@@ -1,0 +1,1400 @@
+[
+ {
+  "id": "sens|AR_Batesville_8_WNW|2018-05-09 08:00:00|base|thermal_only",
+  "station": "AR_Batesville_8_WNW",
+  "issue": "2018-05-09 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "sens",
+  "factor": "base"
+ },
+ {
+  "id": "sens|AR_Batesville_8_WNW|2018-05-09 08:00:00|base|liquid_vapour",
+  "station": "AR_Batesville_8_WNW",
+  "issue": "2018-05-09 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "sens",
+  "factor": "base"
+ },
+ {
+  "id": "sens|AR_Batesville_8_WNW|2018-05-09 08:00:00|theta_x0.8|thermal_only",
+  "station": "AR_Batesville_8_WNW",
+  "issue": "2018-05-09 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "sens",
+  "factor": "theta_x0.8",
+  "kw": {
+   "scenario": {
+    "theta_scale": 0.8
+   }
+  }
+ },
+ {
+  "id": "sens|AR_Batesville_8_WNW|2018-05-09 08:00:00|theta_x0.8|liquid_vapour",
+  "station": "AR_Batesville_8_WNW",
+  "issue": "2018-05-09 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "sens",
+  "factor": "theta_x0.8",
+  "kw": {
+   "scenario": {
+    "theta_scale": 0.8
+   }
+  }
+ },
+ {
+  "id": "sens|AR_Batesville_8_WNW|2018-05-09 08:00:00|theta_x1.2|thermal_only",
+  "station": "AR_Batesville_8_WNW",
+  "issue": "2018-05-09 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "sens",
+  "factor": "theta_x1.2",
+  "kw": {
+   "scenario": {
+    "theta_scale": 1.2
+   }
+  }
+ },
+ {
+  "id": "sens|AR_Batesville_8_WNW|2018-05-09 08:00:00|theta_x1.2|liquid_vapour",
+  "station": "AR_Batesville_8_WNW",
+  "issue": "2018-05-09 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "sens",
+  "factor": "theta_x1.2",
+  "kw": {
+   "scenario": {
+    "theta_scale": 1.2
+   }
+  }
+ },
+ {
+  "id": "sens|AR_Batesville_8_WNW|2018-05-09 08:00:00|dT_-2|thermal_only",
+  "station": "AR_Batesville_8_WNW",
+  "issue": "2018-05-09 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "sens",
+  "factor": "dT_-2",
+  "kw": {
+   "scenario": {
+    "dT": -2.0
+   }
+  }
+ },
+ {
+  "id": "sens|AR_Batesville_8_WNW|2018-05-09 08:00:00|dT_-2|liquid_vapour",
+  "station": "AR_Batesville_8_WNW",
+  "issue": "2018-05-09 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "sens",
+  "factor": "dT_-2",
+  "kw": {
+   "scenario": {
+    "dT": -2.0
+   }
+  }
+ },
+ {
+  "id": "sens|AR_Batesville_8_WNW|2018-05-09 08:00:00|dT_+2|thermal_only",
+  "station": "AR_Batesville_8_WNW",
+  "issue": "2018-05-09 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "sens",
+  "factor": "dT_+2",
+  "kw": {
+   "scenario": {
+    "dT": 2.0
+   }
+  }
+ },
+ {
+  "id": "sens|AR_Batesville_8_WNW|2018-05-09 08:00:00|dT_+2|liquid_vapour",
+  "station": "AR_Batesville_8_WNW",
+  "issue": "2018-05-09 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "sens",
+  "factor": "dT_+2",
+  "kw": {
+   "scenario": {
+    "dT": 2.0
+   }
+  }
+ },
+ {
+  "id": "sens|AR_Batesville_8_WNW|2018-05-09 08:00:00|kscale_0.85|thermal_only",
+  "station": "AR_Batesville_8_WNW",
+  "issue": "2018-05-09 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "sens",
+  "factor": "kscale_0.85",
+  "kw": {
+   "k_scale": 0.85
+  }
+ },
+ {
+  "id": "sens|AR_Batesville_8_WNW|2018-05-09 08:00:00|kscale_0.85|liquid_vapour",
+  "station": "AR_Batesville_8_WNW",
+  "issue": "2018-05-09 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "sens",
+  "factor": "kscale_0.85",
+  "kw": {
+   "k_scale": 0.85
+  }
+ },
+ {
+  "id": "sens|AR_Batesville_8_WNW|2018-05-09 08:00:00|kscale_1.15|thermal_only",
+  "station": "AR_Batesville_8_WNW",
+  "issue": "2018-05-09 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "sens",
+  "factor": "kscale_1.15",
+  "kw": {
+   "k_scale": 1.15
+  }
+ },
+ {
+  "id": "sens|AR_Batesville_8_WNW|2018-05-09 08:00:00|kscale_1.15|liquid_vapour",
+  "station": "AR_Batesville_8_WNW",
+  "issue": "2018-05-09 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "sens",
+  "factor": "kscale_1.15",
+  "kw": {
+   "k_scale": 1.15
+  }
+ },
+ {
+  "id": "sens|AR_Batesville_8_WNW|2018-05-09 08:00:00|Kscale_0.1|liquid_vapour",
+  "station": "AR_Batesville_8_WNW",
+  "issue": "2018-05-09 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "sens",
+  "factor": "Kscale_0.1",
+  "kw": {
+   "K_scale": 0.1
+  }
+ },
+ {
+  "id": "sens|AR_Batesville_8_WNW|2018-05-09 08:00:00|Kscale_10|liquid_vapour",
+  "station": "AR_Batesville_8_WNW",
+  "issue": "2018-05-09 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "sens",
+  "factor": "Kscale_10",
+  "kw": {
+   "K_scale": 10.0
+  }
+ },
+ {
+  "id": "sens|AR_Batesville_8_WNW|2018-05-09 08:00:00|prior_150A|thermal_only",
+  "station": "AR_Batesville_8_WNW",
+  "issue": "2018-05-09 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "sens",
+  "factor": "prior_150A",
+  "prior_A": 150.0
+ },
+ {
+  "id": "sens|AR_Batesville_8_WNW|2018-05-09 08:00:00|prior_150A|liquid_vapour",
+  "station": "AR_Batesville_8_WNW",
+  "issue": "2018-05-09 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "sens",
+  "factor": "prior_150A",
+  "prior_A": 150.0
+ },
+ {
+  "id": "sens|AR_Batesville_8_WNW|2018-05-09 08:00:00|prior_350A|thermal_only",
+  "station": "AR_Batesville_8_WNW",
+  "issue": "2018-05-09 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "sens",
+  "factor": "prior_350A",
+  "prior_A": 350.0
+ },
+ {
+  "id": "sens|AR_Batesville_8_WNW|2018-05-09 08:00:00|prior_350A|liquid_vapour",
+  "station": "AR_Batesville_8_WNW",
+  "issue": "2018-05-09 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "sens",
+  "factor": "prior_350A",
+  "prior_A": 350.0
+ },
+ {
+  "id": "sens|AR_Batesville_8_WNW|2018-05-09 08:00:00|dt_0.5h|thermal_only",
+  "station": "AR_Batesville_8_WNW",
+  "issue": "2018-05-09 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "sens",
+  "factor": "dt_0.5h",
+  "dt_h": 0.5
+ },
+ {
+  "id": "sens|AR_Batesville_8_WNW|2018-05-09 08:00:00|dt_0.5h|liquid_vapour",
+  "station": "AR_Batesville_8_WNW",
+  "issue": "2018-05-09 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "sens",
+  "factor": "dt_0.5h",
+  "dt_h": 0.5
+ },
+ {
+  "id": "sens|AR_Batesville_8_WNW|2018-05-09 08:00:00|mesh_refine_1.5|thermal_only",
+  "station": "AR_Batesville_8_WNW",
+  "issue": "2018-05-09 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "sens",
+  "factor": "mesh_refine_1.5",
+  "kw": {
+   "refine": 1.5
+  }
+ },
+ {
+  "id": "sens|AR_Batesville_8_WNW|2018-05-09 08:00:00|mesh_refine_1.5|liquid_vapour",
+  "station": "AR_Batesville_8_WNW",
+  "issue": "2018-05-09 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "sens",
+  "factor": "mesh_refine_1.5",
+  "kw": {
+   "refine": 1.5
+  }
+ },
+ {
+  "id": "sens|AR_Batesville_8_WNW|2018-05-09 08:00:00|resid_0|thermal_only",
+  "station": "AR_Batesville_8_WNW",
+  "issue": "2018-05-09 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "sens",
+  "factor": "resid_0",
+  "residual": {
+   "seed": 100
+  }
+ },
+ {
+  "id": "sens|AR_Batesville_8_WNW|2018-05-09 08:00:00|resid_0|liquid_vapour",
+  "station": "AR_Batesville_8_WNW",
+  "issue": "2018-05-09 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "sens",
+  "factor": "resid_0",
+  "residual": {
+   "seed": 100
+  }
+ },
+ {
+  "id": "sens|AR_Batesville_8_WNW|2018-05-09 08:00:00|resid_1|thermal_only",
+  "station": "AR_Batesville_8_WNW",
+  "issue": "2018-05-09 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "sens",
+  "factor": "resid_1",
+  "residual": {
+   "seed": 101
+  }
+ },
+ {
+  "id": "sens|AR_Batesville_8_WNW|2018-05-09 08:00:00|resid_1|liquid_vapour",
+  "station": "AR_Batesville_8_WNW",
+  "issue": "2018-05-09 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "sens",
+  "factor": "resid_1",
+  "residual": {
+   "seed": 101
+  }
+ },
+ {
+  "id": "sens|AR_Batesville_8_WNW|2018-05-09 08:00:00|resid_2|thermal_only",
+  "station": "AR_Batesville_8_WNW",
+  "issue": "2018-05-09 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "sens",
+  "factor": "resid_2",
+  "residual": {
+   "seed": 102
+  }
+ },
+ {
+  "id": "sens|AR_Batesville_8_WNW|2018-05-09 08:00:00|resid_2|liquid_vapour",
+  "station": "AR_Batesville_8_WNW",
+  "issue": "2018-05-09 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "sens",
+  "factor": "resid_2",
+  "residual": {
+   "seed": 102
+  }
+ },
+ {
+  "id": "sens|AR_Batesville_8_WNW|2018-05-09 08:00:00|resid_3|thermal_only",
+  "station": "AR_Batesville_8_WNW",
+  "issue": "2018-05-09 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "sens",
+  "factor": "resid_3",
+  "residual": {
+   "seed": 103
+  }
+ },
+ {
+  "id": "sens|AR_Batesville_8_WNW|2018-05-09 08:00:00|resid_3|liquid_vapour",
+  "station": "AR_Batesville_8_WNW",
+  "issue": "2018-05-09 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "sens",
+  "factor": "resid_3",
+  "residual": {
+   "seed": 103
+  }
+ },
+ {
+  "id": "sens|AR_Batesville_8_WNW|2018-05-09 08:00:00|resid_4|thermal_only",
+  "station": "AR_Batesville_8_WNW",
+  "issue": "2018-05-09 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "sens",
+  "factor": "resid_4",
+  "residual": {
+   "seed": 104
+  }
+ },
+ {
+  "id": "sens|AR_Batesville_8_WNW|2018-05-09 08:00:00|resid_4|liquid_vapour",
+  "station": "AR_Batesville_8_WNW",
+  "issue": "2018-05-09 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "sens",
+  "factor": "resid_4",
+  "residual": {
+   "seed": 104
+  }
+ },
+ {
+  "id": "sens|AR_Batesville_8_WNW|2018-05-09 08:00:00|resid_5|thermal_only",
+  "station": "AR_Batesville_8_WNW",
+  "issue": "2018-05-09 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "sens",
+  "factor": "resid_5",
+  "residual": {
+   "seed": 105
+  }
+ },
+ {
+  "id": "sens|AR_Batesville_8_WNW|2018-05-09 08:00:00|resid_5|liquid_vapour",
+  "station": "AR_Batesville_8_WNW",
+  "issue": "2018-05-09 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "sens",
+  "factor": "resid_5",
+  "residual": {
+   "seed": 105
+  }
+ },
+ {
+  "id": "sens|ND_Northgate_5_ESE|2018-05-25 08:00:00|base|thermal_only",
+  "station": "ND_Northgate_5_ESE",
+  "issue": "2018-05-25 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "sens",
+  "factor": "base"
+ },
+ {
+  "id": "sens|ND_Northgate_5_ESE|2018-05-25 08:00:00|base|liquid_vapour",
+  "station": "ND_Northgate_5_ESE",
+  "issue": "2018-05-25 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "sens",
+  "factor": "base"
+ },
+ {
+  "id": "sens|ND_Northgate_5_ESE|2018-05-25 08:00:00|theta_x0.8|thermal_only",
+  "station": "ND_Northgate_5_ESE",
+  "issue": "2018-05-25 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "sens",
+  "factor": "theta_x0.8",
+  "kw": {
+   "scenario": {
+    "theta_scale": 0.8
+   }
+  }
+ },
+ {
+  "id": "sens|ND_Northgate_5_ESE|2018-05-25 08:00:00|theta_x0.8|liquid_vapour",
+  "station": "ND_Northgate_5_ESE",
+  "issue": "2018-05-25 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "sens",
+  "factor": "theta_x0.8",
+  "kw": {
+   "scenario": {
+    "theta_scale": 0.8
+   }
+  }
+ },
+ {
+  "id": "sens|ND_Northgate_5_ESE|2018-05-25 08:00:00|theta_x1.2|thermal_only",
+  "station": "ND_Northgate_5_ESE",
+  "issue": "2018-05-25 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "sens",
+  "factor": "theta_x1.2",
+  "kw": {
+   "scenario": {
+    "theta_scale": 1.2
+   }
+  }
+ },
+ {
+  "id": "sens|ND_Northgate_5_ESE|2018-05-25 08:00:00|theta_x1.2|liquid_vapour",
+  "station": "ND_Northgate_5_ESE",
+  "issue": "2018-05-25 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "sens",
+  "factor": "theta_x1.2",
+  "kw": {
+   "scenario": {
+    "theta_scale": 1.2
+   }
+  }
+ },
+ {
+  "id": "sens|ND_Northgate_5_ESE|2018-05-25 08:00:00|dT_-2|thermal_only",
+  "station": "ND_Northgate_5_ESE",
+  "issue": "2018-05-25 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "sens",
+  "factor": "dT_-2",
+  "kw": {
+   "scenario": {
+    "dT": -2.0
+   }
+  }
+ },
+ {
+  "id": "sens|ND_Northgate_5_ESE|2018-05-25 08:00:00|dT_-2|liquid_vapour",
+  "station": "ND_Northgate_5_ESE",
+  "issue": "2018-05-25 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "sens",
+  "factor": "dT_-2",
+  "kw": {
+   "scenario": {
+    "dT": -2.0
+   }
+  }
+ },
+ {
+  "id": "sens|ND_Northgate_5_ESE|2018-05-25 08:00:00|dT_+2|thermal_only",
+  "station": "ND_Northgate_5_ESE",
+  "issue": "2018-05-25 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "sens",
+  "factor": "dT_+2",
+  "kw": {
+   "scenario": {
+    "dT": 2.0
+   }
+  }
+ },
+ {
+  "id": "sens|ND_Northgate_5_ESE|2018-05-25 08:00:00|dT_+2|liquid_vapour",
+  "station": "ND_Northgate_5_ESE",
+  "issue": "2018-05-25 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "sens",
+  "factor": "dT_+2",
+  "kw": {
+   "scenario": {
+    "dT": 2.0
+   }
+  }
+ },
+ {
+  "id": "sens|ND_Northgate_5_ESE|2018-05-25 08:00:00|kscale_0.85|thermal_only",
+  "station": "ND_Northgate_5_ESE",
+  "issue": "2018-05-25 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "sens",
+  "factor": "kscale_0.85",
+  "kw": {
+   "k_scale": 0.85
+  }
+ },
+ {
+  "id": "sens|ND_Northgate_5_ESE|2018-05-25 08:00:00|kscale_0.85|liquid_vapour",
+  "station": "ND_Northgate_5_ESE",
+  "issue": "2018-05-25 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "sens",
+  "factor": "kscale_0.85",
+  "kw": {
+   "k_scale": 0.85
+  }
+ },
+ {
+  "id": "sens|ND_Northgate_5_ESE|2018-05-25 08:00:00|kscale_1.15|thermal_only",
+  "station": "ND_Northgate_5_ESE",
+  "issue": "2018-05-25 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "sens",
+  "factor": "kscale_1.15",
+  "kw": {
+   "k_scale": 1.15
+  }
+ },
+ {
+  "id": "sens|ND_Northgate_5_ESE|2018-05-25 08:00:00|kscale_1.15|liquid_vapour",
+  "station": "ND_Northgate_5_ESE",
+  "issue": "2018-05-25 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "sens",
+  "factor": "kscale_1.15",
+  "kw": {
+   "k_scale": 1.15
+  }
+ },
+ {
+  "id": "sens|ND_Northgate_5_ESE|2018-05-25 08:00:00|Kscale_0.1|liquid_vapour",
+  "station": "ND_Northgate_5_ESE",
+  "issue": "2018-05-25 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "sens",
+  "factor": "Kscale_0.1",
+  "kw": {
+   "K_scale": 0.1
+  }
+ },
+ {
+  "id": "sens|ND_Northgate_5_ESE|2018-05-25 08:00:00|Kscale_10|liquid_vapour",
+  "station": "ND_Northgate_5_ESE",
+  "issue": "2018-05-25 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "sens",
+  "factor": "Kscale_10",
+  "kw": {
+   "K_scale": 10.0
+  }
+ },
+ {
+  "id": "sens|ND_Northgate_5_ESE|2018-05-25 08:00:00|prior_150A|thermal_only",
+  "station": "ND_Northgate_5_ESE",
+  "issue": "2018-05-25 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "sens",
+  "factor": "prior_150A",
+  "prior_A": 150.0
+ },
+ {
+  "id": "sens|ND_Northgate_5_ESE|2018-05-25 08:00:00|prior_150A|liquid_vapour",
+  "station": "ND_Northgate_5_ESE",
+  "issue": "2018-05-25 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "sens",
+  "factor": "prior_150A",
+  "prior_A": 150.0
+ },
+ {
+  "id": "sens|ND_Northgate_5_ESE|2018-05-25 08:00:00|prior_350A|thermal_only",
+  "station": "ND_Northgate_5_ESE",
+  "issue": "2018-05-25 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "sens",
+  "factor": "prior_350A",
+  "prior_A": 350.0
+ },
+ {
+  "id": "sens|ND_Northgate_5_ESE|2018-05-25 08:00:00|prior_350A|liquid_vapour",
+  "station": "ND_Northgate_5_ESE",
+  "issue": "2018-05-25 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "sens",
+  "factor": "prior_350A",
+  "prior_A": 350.0
+ },
+ {
+  "id": "sens|ND_Northgate_5_ESE|2018-05-25 08:00:00|dt_0.5h|thermal_only",
+  "station": "ND_Northgate_5_ESE",
+  "issue": "2018-05-25 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "sens",
+  "factor": "dt_0.5h",
+  "dt_h": 0.5
+ },
+ {
+  "id": "sens|ND_Northgate_5_ESE|2018-05-25 08:00:00|dt_0.5h|liquid_vapour",
+  "station": "ND_Northgate_5_ESE",
+  "issue": "2018-05-25 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "sens",
+  "factor": "dt_0.5h",
+  "dt_h": 0.5
+ },
+ {
+  "id": "sens|ND_Northgate_5_ESE|2018-05-25 08:00:00|mesh_refine_1.5|thermal_only",
+  "station": "ND_Northgate_5_ESE",
+  "issue": "2018-05-25 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "sens",
+  "factor": "mesh_refine_1.5",
+  "kw": {
+   "refine": 1.5
+  }
+ },
+ {
+  "id": "sens|ND_Northgate_5_ESE|2018-05-25 08:00:00|mesh_refine_1.5|liquid_vapour",
+  "station": "ND_Northgate_5_ESE",
+  "issue": "2018-05-25 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "sens",
+  "factor": "mesh_refine_1.5",
+  "kw": {
+   "refine": 1.5
+  }
+ },
+ {
+  "id": "sens|ND_Northgate_5_ESE|2018-05-25 08:00:00|resid_0|thermal_only",
+  "station": "ND_Northgate_5_ESE",
+  "issue": "2018-05-25 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "sens",
+  "factor": "resid_0",
+  "residual": {
+   "seed": 100
+  }
+ },
+ {
+  "id": "sens|ND_Northgate_5_ESE|2018-05-25 08:00:00|resid_0|liquid_vapour",
+  "station": "ND_Northgate_5_ESE",
+  "issue": "2018-05-25 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "sens",
+  "factor": "resid_0",
+  "residual": {
+   "seed": 100
+  }
+ },
+ {
+  "id": "sens|ND_Northgate_5_ESE|2018-05-25 08:00:00|resid_1|thermal_only",
+  "station": "ND_Northgate_5_ESE",
+  "issue": "2018-05-25 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "sens",
+  "factor": "resid_1",
+  "residual": {
+   "seed": 101
+  }
+ },
+ {
+  "id": "sens|ND_Northgate_5_ESE|2018-05-25 08:00:00|resid_1|liquid_vapour",
+  "station": "ND_Northgate_5_ESE",
+  "issue": "2018-05-25 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "sens",
+  "factor": "resid_1",
+  "residual": {
+   "seed": 101
+  }
+ },
+ {
+  "id": "sens|ND_Northgate_5_ESE|2018-05-25 08:00:00|resid_2|thermal_only",
+  "station": "ND_Northgate_5_ESE",
+  "issue": "2018-05-25 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "sens",
+  "factor": "resid_2",
+  "residual": {
+   "seed": 102
+  }
+ },
+ {
+  "id": "sens|ND_Northgate_5_ESE|2018-05-25 08:00:00|resid_2|liquid_vapour",
+  "station": "ND_Northgate_5_ESE",
+  "issue": "2018-05-25 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "sens",
+  "factor": "resid_2",
+  "residual": {
+   "seed": 102
+  }
+ },
+ {
+  "id": "sens|ND_Northgate_5_ESE|2018-05-25 08:00:00|resid_3|thermal_only",
+  "station": "ND_Northgate_5_ESE",
+  "issue": "2018-05-25 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "sens",
+  "factor": "resid_3",
+  "residual": {
+   "seed": 103
+  }
+ },
+ {
+  "id": "sens|ND_Northgate_5_ESE|2018-05-25 08:00:00|resid_3|liquid_vapour",
+  "station": "ND_Northgate_5_ESE",
+  "issue": "2018-05-25 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "sens",
+  "factor": "resid_3",
+  "residual": {
+   "seed": 103
+  }
+ },
+ {
+  "id": "sens|ND_Northgate_5_ESE|2018-05-25 08:00:00|resid_4|thermal_only",
+  "station": "ND_Northgate_5_ESE",
+  "issue": "2018-05-25 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "sens",
+  "factor": "resid_4",
+  "residual": {
+   "seed": 104
+  }
+ },
+ {
+  "id": "sens|ND_Northgate_5_ESE|2018-05-25 08:00:00|resid_4|liquid_vapour",
+  "station": "ND_Northgate_5_ESE",
+  "issue": "2018-05-25 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "sens",
+  "factor": "resid_4",
+  "residual": {
+   "seed": 104
+  }
+ },
+ {
+  "id": "sens|ND_Northgate_5_ESE|2018-05-25 08:00:00|resid_5|thermal_only",
+  "station": "ND_Northgate_5_ESE",
+  "issue": "2018-05-25 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "sens",
+  "factor": "resid_5",
+  "residual": {
+   "seed": 105
+  }
+ },
+ {
+  "id": "sens|ND_Northgate_5_ESE|2018-05-25 08:00:00|resid_5|liquid_vapour",
+  "station": "ND_Northgate_5_ESE",
+  "issue": "2018-05-25 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "sens",
+  "factor": "resid_5",
+  "residual": {
+   "seed": 105
+  }
+ },
+ {
+  "id": "sens|OK_Goodwell_2_SE|2018-05-29 08:00:00|base|thermal_only",
+  "station": "OK_Goodwell_2_SE",
+  "issue": "2018-05-29 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "sens",
+  "factor": "base"
+ },
+ {
+  "id": "sens|OK_Goodwell_2_SE|2018-05-29 08:00:00|base|liquid_vapour",
+  "station": "OK_Goodwell_2_SE",
+  "issue": "2018-05-29 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "sens",
+  "factor": "base"
+ },
+ {
+  "id": "sens|OK_Goodwell_2_SE|2018-05-29 08:00:00|theta_x0.8|thermal_only",
+  "station": "OK_Goodwell_2_SE",
+  "issue": "2018-05-29 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "sens",
+  "factor": "theta_x0.8",
+  "kw": {
+   "scenario": {
+    "theta_scale": 0.8
+   }
+  }
+ },
+ {
+  "id": "sens|OK_Goodwell_2_SE|2018-05-29 08:00:00|theta_x0.8|liquid_vapour",
+  "station": "OK_Goodwell_2_SE",
+  "issue": "2018-05-29 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "sens",
+  "factor": "theta_x0.8",
+  "kw": {
+   "scenario": {
+    "theta_scale": 0.8
+   }
+  }
+ },
+ {
+  "id": "sens|OK_Goodwell_2_SE|2018-05-29 08:00:00|theta_x1.2|thermal_only",
+  "station": "OK_Goodwell_2_SE",
+  "issue": "2018-05-29 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "sens",
+  "factor": "theta_x1.2",
+  "kw": {
+   "scenario": {
+    "theta_scale": 1.2
+   }
+  }
+ },
+ {
+  "id": "sens|OK_Goodwell_2_SE|2018-05-29 08:00:00|theta_x1.2|liquid_vapour",
+  "station": "OK_Goodwell_2_SE",
+  "issue": "2018-05-29 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "sens",
+  "factor": "theta_x1.2",
+  "kw": {
+   "scenario": {
+    "theta_scale": 1.2
+   }
+  }
+ },
+ {
+  "id": "sens|OK_Goodwell_2_SE|2018-05-29 08:00:00|dT_-2|thermal_only",
+  "station": "OK_Goodwell_2_SE",
+  "issue": "2018-05-29 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "sens",
+  "factor": "dT_-2",
+  "kw": {
+   "scenario": {
+    "dT": -2.0
+   }
+  }
+ },
+ {
+  "id": "sens|OK_Goodwell_2_SE|2018-05-29 08:00:00|dT_-2|liquid_vapour",
+  "station": "OK_Goodwell_2_SE",
+  "issue": "2018-05-29 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "sens",
+  "factor": "dT_-2",
+  "kw": {
+   "scenario": {
+    "dT": -2.0
+   }
+  }
+ },
+ {
+  "id": "sens|OK_Goodwell_2_SE|2018-05-29 08:00:00|dT_+2|thermal_only",
+  "station": "OK_Goodwell_2_SE",
+  "issue": "2018-05-29 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "sens",
+  "factor": "dT_+2",
+  "kw": {
+   "scenario": {
+    "dT": 2.0
+   }
+  }
+ },
+ {
+  "id": "sens|OK_Goodwell_2_SE|2018-05-29 08:00:00|dT_+2|liquid_vapour",
+  "station": "OK_Goodwell_2_SE",
+  "issue": "2018-05-29 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "sens",
+  "factor": "dT_+2",
+  "kw": {
+   "scenario": {
+    "dT": 2.0
+   }
+  }
+ },
+ {
+  "id": "sens|OK_Goodwell_2_SE|2018-05-29 08:00:00|kscale_0.85|thermal_only",
+  "station": "OK_Goodwell_2_SE",
+  "issue": "2018-05-29 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "sens",
+  "factor": "kscale_0.85",
+  "kw": {
+   "k_scale": 0.85
+  }
+ },
+ {
+  "id": "sens|OK_Goodwell_2_SE|2018-05-29 08:00:00|kscale_0.85|liquid_vapour",
+  "station": "OK_Goodwell_2_SE",
+  "issue": "2018-05-29 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "sens",
+  "factor": "kscale_0.85",
+  "kw": {
+   "k_scale": 0.85
+  }
+ },
+ {
+  "id": "sens|OK_Goodwell_2_SE|2018-05-29 08:00:00|kscale_1.15|thermal_only",
+  "station": "OK_Goodwell_2_SE",
+  "issue": "2018-05-29 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "sens",
+  "factor": "kscale_1.15",
+  "kw": {
+   "k_scale": 1.15
+  }
+ },
+ {
+  "id": "sens|OK_Goodwell_2_SE|2018-05-29 08:00:00|kscale_1.15|liquid_vapour",
+  "station": "OK_Goodwell_2_SE",
+  "issue": "2018-05-29 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "sens",
+  "factor": "kscale_1.15",
+  "kw": {
+   "k_scale": 1.15
+  }
+ },
+ {
+  "id": "sens|OK_Goodwell_2_SE|2018-05-29 08:00:00|Kscale_0.1|liquid_vapour",
+  "station": "OK_Goodwell_2_SE",
+  "issue": "2018-05-29 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "sens",
+  "factor": "Kscale_0.1",
+  "kw": {
+   "K_scale": 0.1
+  }
+ },
+ {
+  "id": "sens|OK_Goodwell_2_SE|2018-05-29 08:00:00|Kscale_10|liquid_vapour",
+  "station": "OK_Goodwell_2_SE",
+  "issue": "2018-05-29 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "sens",
+  "factor": "Kscale_10",
+  "kw": {
+   "K_scale": 10.0
+  }
+ },
+ {
+  "id": "sens|OK_Goodwell_2_SE|2018-05-29 08:00:00|prior_150A|thermal_only",
+  "station": "OK_Goodwell_2_SE",
+  "issue": "2018-05-29 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "sens",
+  "factor": "prior_150A",
+  "prior_A": 150.0
+ },
+ {
+  "id": "sens|OK_Goodwell_2_SE|2018-05-29 08:00:00|prior_150A|liquid_vapour",
+  "station": "OK_Goodwell_2_SE",
+  "issue": "2018-05-29 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "sens",
+  "factor": "prior_150A",
+  "prior_A": 150.0
+ },
+ {
+  "id": "sens|OK_Goodwell_2_SE|2018-05-29 08:00:00|prior_350A|thermal_only",
+  "station": "OK_Goodwell_2_SE",
+  "issue": "2018-05-29 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "sens",
+  "factor": "prior_350A",
+  "prior_A": 350.0
+ },
+ {
+  "id": "sens|OK_Goodwell_2_SE|2018-05-29 08:00:00|prior_350A|liquid_vapour",
+  "station": "OK_Goodwell_2_SE",
+  "issue": "2018-05-29 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "sens",
+  "factor": "prior_350A",
+  "prior_A": 350.0
+ },
+ {
+  "id": "sens|OK_Goodwell_2_SE|2018-05-29 08:00:00|dt_0.5h|thermal_only",
+  "station": "OK_Goodwell_2_SE",
+  "issue": "2018-05-29 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "sens",
+  "factor": "dt_0.5h",
+  "dt_h": 0.5
+ },
+ {
+  "id": "sens|OK_Goodwell_2_SE|2018-05-29 08:00:00|dt_0.5h|liquid_vapour",
+  "station": "OK_Goodwell_2_SE",
+  "issue": "2018-05-29 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "sens",
+  "factor": "dt_0.5h",
+  "dt_h": 0.5
+ },
+ {
+  "id": "sens|OK_Goodwell_2_SE|2018-05-29 08:00:00|mesh_refine_1.5|thermal_only",
+  "station": "OK_Goodwell_2_SE",
+  "issue": "2018-05-29 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "sens",
+  "factor": "mesh_refine_1.5",
+  "kw": {
+   "refine": 1.5
+  }
+ },
+ {
+  "id": "sens|OK_Goodwell_2_SE|2018-05-29 08:00:00|mesh_refine_1.5|liquid_vapour",
+  "station": "OK_Goodwell_2_SE",
+  "issue": "2018-05-29 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "sens",
+  "factor": "mesh_refine_1.5",
+  "kw": {
+   "refine": 1.5
+  }
+ },
+ {
+  "id": "sens|OK_Goodwell_2_SE|2018-05-29 08:00:00|resid_0|thermal_only",
+  "station": "OK_Goodwell_2_SE",
+  "issue": "2018-05-29 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "sens",
+  "factor": "resid_0",
+  "residual": {
+   "seed": 100
+  }
+ },
+ {
+  "id": "sens|OK_Goodwell_2_SE|2018-05-29 08:00:00|resid_0|liquid_vapour",
+  "station": "OK_Goodwell_2_SE",
+  "issue": "2018-05-29 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "sens",
+  "factor": "resid_0",
+  "residual": {
+   "seed": 100
+  }
+ },
+ {
+  "id": "sens|OK_Goodwell_2_SE|2018-05-29 08:00:00|resid_1|thermal_only",
+  "station": "OK_Goodwell_2_SE",
+  "issue": "2018-05-29 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "sens",
+  "factor": "resid_1",
+  "residual": {
+   "seed": 101
+  }
+ },
+ {
+  "id": "sens|OK_Goodwell_2_SE|2018-05-29 08:00:00|resid_1|liquid_vapour",
+  "station": "OK_Goodwell_2_SE",
+  "issue": "2018-05-29 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "sens",
+  "factor": "resid_1",
+  "residual": {
+   "seed": 101
+  }
+ },
+ {
+  "id": "sens|OK_Goodwell_2_SE|2018-05-29 08:00:00|resid_2|thermal_only",
+  "station": "OK_Goodwell_2_SE",
+  "issue": "2018-05-29 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "sens",
+  "factor": "resid_2",
+  "residual": {
+   "seed": 102
+  }
+ },
+ {
+  "id": "sens|OK_Goodwell_2_SE|2018-05-29 08:00:00|resid_2|liquid_vapour",
+  "station": "OK_Goodwell_2_SE",
+  "issue": "2018-05-29 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "sens",
+  "factor": "resid_2",
+  "residual": {
+   "seed": 102
+  }
+ },
+ {
+  "id": "sens|OK_Goodwell_2_SE|2018-05-29 08:00:00|resid_3|thermal_only",
+  "station": "OK_Goodwell_2_SE",
+  "issue": "2018-05-29 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "sens",
+  "factor": "resid_3",
+  "residual": {
+   "seed": 103
+  }
+ },
+ {
+  "id": "sens|OK_Goodwell_2_SE|2018-05-29 08:00:00|resid_3|liquid_vapour",
+  "station": "OK_Goodwell_2_SE",
+  "issue": "2018-05-29 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "sens",
+  "factor": "resid_3",
+  "residual": {
+   "seed": 103
+  }
+ },
+ {
+  "id": "sens|OK_Goodwell_2_SE|2018-05-29 08:00:00|resid_4|thermal_only",
+  "station": "OK_Goodwell_2_SE",
+  "issue": "2018-05-29 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "sens",
+  "factor": "resid_4",
+  "residual": {
+   "seed": 104
+  }
+ },
+ {
+  "id": "sens|OK_Goodwell_2_SE|2018-05-29 08:00:00|resid_4|liquid_vapour",
+  "station": "OK_Goodwell_2_SE",
+  "issue": "2018-05-29 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "sens",
+  "factor": "resid_4",
+  "residual": {
+   "seed": 104
+  }
+ },
+ {
+  "id": "sens|OK_Goodwell_2_SE|2018-05-29 08:00:00|resid_5|thermal_only",
+  "station": "OK_Goodwell_2_SE",
+  "issue": "2018-05-29 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "sens",
+  "factor": "resid_5",
+  "residual": {
+   "seed": 105
+  }
+ },
+ {
+  "id": "sens|OK_Goodwell_2_SE|2018-05-29 08:00:00|resid_5|liquid_vapour",
+  "station": "OK_Goodwell_2_SE",
+  "issue": "2018-05-29 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "sens",
+  "factor": "resid_5",
+  "residual": {
+   "seed": 105
+  }
+ }
+]

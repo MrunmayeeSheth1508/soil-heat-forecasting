@@ -29,6 +29,7 @@ from . import data as D
 
 ROOT = Path(__file__).resolve().parents[2]            # soilsens/
 CACHE = ROOT / "models" / "cache"
+CACHE_PURGED = ROOT / "models" / "cache_purged"      # strict chronological target-window separation (see scripts/build_purged_cache.py)
 MODELS = ROOT / "models"
 RES = ROOT / "results" / "forecast"
 TRAIN_Y, VAL_Y, EVAL_Y = (2012, 2015), (2016, 2017), (2018, 2021)
@@ -36,7 +37,7 @@ TRAIN_STRIDE, EVAL_STRIDE = 4, 3
 SEED = 20260001
 
 
-def _assemble(stations: Dict[str, D.StationArrays], sc: D.Scaler, years, stride, issues=None):
+def _assemble(stations: Dict[str, D.StationArrays], sc: D.Scaler, years, stride, issues=None, end_before=None):
     parts = []
     for name, st in stations.items():
         if issues is not None:
@@ -44,6 +45,8 @@ def _assemble(stations: Dict[str, D.StationArrays], sc: D.Scaler, years, stride,
             ii = D.issue_indices(st, years, issues=iss)
         else:
             ii = D.issue_indices(st, years, stride_days=stride)
+        if end_before is not None:            # purged protocol: the whole 72 h target window must end before the next split begins
+            ii = ii[(st.index[ii] + pd.Timedelta(hours=D.HORIZON)) < end_before]
         if len(ii) == 0:
             continue
         b = D.build(st, ii, sc, "V4")
@@ -53,14 +56,15 @@ def _assemble(stations: Dict[str, D.StationArrays], sc: D.Scaler, years, stride,
     return {k: np.concatenate([p[k] for p in parts]) for k in parts[0]}
 
 
-def build_all():
-    CACHE.mkdir(parents=True, exist_ok=True)
+def build_all(purge=False, cache=None):
+    CACHE_ = cache or (CACHE_PURGED if purge else CACHE)
+    CACHE_.mkdir(parents=True, exist_ok=True)
     stations = {s: D.load_arrays(s) for s in available_stations()}
-    sc = D.Scaler.fit(list(stations.values()), TRAIN_Y)
+    sc = D.Scaler.fit(list(stations.values()), TRAIN_Y, purge_end=pd.Timestamp("2016-01-01") if purge else None)
     inv = load_issue_inventory()
     inv_val = inv[inv["split"] == "val"]
-    sets = {"train": _assemble(stations, sc, TRAIN_Y, TRAIN_STRIDE),
-            "val": _assemble(stations, sc, VAL_Y, TRAIN_STRIDE),
+    sets = {"train": _assemble(stations, sc, TRAIN_Y, TRAIN_STRIDE, end_before=pd.Timestamp("2016-01-01") if purge else None),
+            "val": _assemble(stations, sc, VAL_Y, TRAIN_STRIDE, end_before=pd.Timestamp("2018-01-01") if purge else None),
             "eval_all": _assemble(stations, sc, EVAL_Y, EVAL_STRIDE),
             "eval_spell": _assemble(stations, sc, EVAL_Y, 1, issues=inv_val)}
     # causal moisture persistence reference (last valid reading within trailing 24 h, no future data)
@@ -69,14 +73,14 @@ def build_all():
         for name, t in zip(s["station"], s["time"]):
             pass
         s["SM0_persist"] = _persist_sm(stations, s)
-    pickle.dump(sc, open(CACHE / "scaler.pkl", "wb"))
+    pickle.dump(sc, open(CACHE_ / "scaler.pkl", "wb"))
     for nm, s in sets.items():
-        np.savez_compressed(CACHE / f"{nm}.npz", **s)
+        np.savez_compressed(CACHE_ / f"{nm}.npz", **s)
         print(nm, {k: v.shape for k, v in s.items() if k in ("X", "yT", "yM")}, flush=True)
     json.dump({"train_years": TRAIN_Y, "val_years": VAL_Y, "eval_years": EVAL_Y, "train_stride": TRAIN_STRIDE,
                "eval_stride": EVAL_STRIDE, "n": {k: int(len(v["idx"])) for k, v in sets.items()},
                "stations": len(stations), "issue_hour_LST": D.ISSUE_HOUR, "hist": D.HIST, "horizon": D.HORIZON},
-              open(CACHE / "build_info.json", "w"), indent=1)
+              open(CACHE_ / "build_info.json", "w"), indent=1)
 
 
 def _persist_sm(stations, s):
@@ -88,9 +92,10 @@ def _persist_sm(stations, s):
     return out
 
 
-def load_sets():
-    return {nm: dict(np.load(CACHE / f"{nm}.npz", allow_pickle=True)) for nm in ("train", "val", "eval_all", "eval_spell")}, \
-        pickle.load(open(CACHE / "scaler.pkl", "rb"))
+def load_sets(cache=None):
+    c = cache or CACHE
+    return {nm: dict(np.load(c / f"{nm}.npz", allow_pickle=True)) for nm in ("train", "val", "eval_all", "eval_spell")}, \
+        pickle.load(open(c / "scaler.pkl", "rb"))
 
 
 # ------------------------------------------------------------------------------------------------ model

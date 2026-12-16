@@ -90,7 +90,7 @@ class Scaler:
     sm_t_sd: np.ndarray          # per depth, std of moisture target (train)
 
     @staticmethod
-    def fit(stations: List[StationArrays], years: Tuple[int, int]) -> "Scaler":
+    def fit(stations: List[StationArrays], years: Tuple[int, int], purge_end: "Optional[pd.Timestamp]" = None) -> "Scaler":
         def pool(get):
             vals = []
             for s in stations:
@@ -101,6 +101,8 @@ class Scaler:
         dT = []
         for s in stations:
             ii = issue_indices(s, years, stride_days=3)
+            if purge_end is not None:          # purged protocol: the 24 h change must lie inside the training period
+                ii = ii[(s.index[ii] + pd.Timedelta(hours=24)) < purge_end]
             if len(ii):
                 dT.append(s.ST[ii + 24] - s.ST[ii])
         dT = np.vstack(dT)

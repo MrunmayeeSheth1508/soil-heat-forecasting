@@ -79,7 +79,7 @@ class Snapshot:
 class CoupledModel:
     def __init__(self, cfg: dict, hydraulic_map: dict, hydraulic_materials: dict, *, refine=1.0, transport=True, vapour=True,
                  vapour_storage=True, thermal_liquid=False, gravity=True, far_head=None, top_flux=None, theta0=None,
-                 theta_native0=None, backfill_init="scenario", surface=None, balanced=True):
+                 theta_native0=None, backfill_init="scenario", surface=None, balanced=True, k_scale=1.0):
         """hydraulic_map: config material id -> name in hydraulic_materials (HydraulicMaterial).
         surface: optional physics.surface.SurfaceWater; None keeps the top boundary CLOSED (the V4 reduced baseline)."""
         self.surface = surface
@@ -88,6 +88,8 @@ class CoupledModel:
             top_flux = surface.flux
         self.cfg = cfg
         self.th = X2D.build_model(cfg, refine)
+        self.k_scale = float(k_scale)          # sensitivity: uniform multiplier on ground thermal conductivity (1.0 = as configured)
+        self._k_base = self.th.k.copy()
         self.transport = transport
         g = self.th.g
         self.g = g
@@ -140,7 +142,7 @@ class CoupledModel:
     # ------------------------------------------------------------------ properties
     def _apply_props(self, theta):
         th = self.th
-        k, Cv = th.k.copy(), th.Cv.copy()
+        k, Cv = self._k_base.copy(), th.Cv.copy()
         mats = self.cfg["materials"]
         for nm in {self.th.mat[i, j] for i, j in zip(*np.where(self.ground))}:
             if nm not in self.tables.ok:
@@ -152,6 +154,7 @@ class CoupledModel:
                 raise DryRangeUnsupported(f"material {nm}: theta in [{th_eval[bad].min():.4f}, {th_eval[bad].max():.4f}] is outside "
                                           f"the measured conductivity curve or inside an unsampled gap (not interpolated)")
             k[sel], Cv[sel] = kk, cc
+        k[self.ground] = k[self.ground] * self.k_scale
         k[th.cable_footprint_mask] = 1.0e3; Cv[th.cable_footprint_mask] = 1.0
         T_keep, T0_keep = (th.T.copy() if hasattr(th, "T") else None), (th.T_initial.copy() if hasattr(th, "T_initial") else None)
         th.k, th.Cv = k, Cv

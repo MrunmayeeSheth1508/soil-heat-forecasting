@@ -41,6 +41,8 @@ AXIS_DEPTH = 0.623
 CLEAR_GAP = 0.07
 SECTION_W, BED_H, DOMAIN_H = 3.5, 2.5, 3.0
 WARM_H = 96.0
+THETA_INIT = "undisturbed"
+OVERRIDABLE = ("AXIS_DEPTH", "CLEAR_GAP", "SECTION_W", "BED_H", "DOMAIN_H", "WARM_H")
 
 
 def trefoil_positions(cx, axis):
@@ -57,6 +59,8 @@ def build(bed, t_start, t_end, h_fine, dt_h):
     m = (tI_s >= t_start - 1e-9) & (tI_s <= t_end + 1.0)
     tI_s, I_s = tI_s[m], I_s[m]
     th_und = float(M[(M.sensor_id == f"MF_III_CL_VWC_{bed}_undisturbed") & (M.elapsed_time_h <= 24)].volumetric_water_content_pct.mean() / 100)
+    if THETA_INIT == "near":     # sensitivity: start the bedding at the near-cable sensor's first-day mean instead of the undisturbed sensor
+        th_und = float(M[(M.sensor_id == f"MF_III_CL_VWC_{bed}") & (M.elapsed_time_h <= 24)].volumetric_water_content_pct.mean() / 100)
     sand_und = float(M[(M.sensor_id == "MF_III_CL_VWC_sand_undisturbed") & (M.elapsed_time_h <= 24)].volumetric_water_content_pct.mean() / 100)
     grid_t = np.arange(t_start - WARM_H - 2.0, t_end + 2.0, 0.5)
     prof = {"depths_m": [0.0, 0.8, 3.0], "t_h": grid_t.tolist(),
@@ -117,7 +121,7 @@ def run_one(bed, mode, t_end, dt_h, h_fine, tag):
     res = pd.DataFrame(rows, columns=["t_h", "T_sheath_model_C", "theta_probe_model", "T_conductor_model_C"])
     runtime = time.time() - t0
     summ = dict(bed=bed, mode=mode, tag=tag, status=status, error=err, runtime_s=round(runtime, 1), dt_h=dt_h, h_fine_m=h_fine, t_end_h=t_end,
-                n_cells=int(g.N), **{k: v for k, v in meta.items() if k.startswith("theta")}, current_first_A=meta["current_first_A"])
+                n_cells=int(g.N), AXIS_DEPTH=AXIS_DEPTH, CLEAR_GAP=CLEAR_GAP, SECTION_W=SECTION_W, BED_H=BED_H, DOMAIN_H=DOMAIN_H, WARM_H=WARM_H, theta_init=THETA_INIT, **{k: v for k, v in meta.items() if k.startswith("theta")}, current_first_A=meta["current_first_A"])
     if len(res):
         ts, sv = D.ser_of(T, f"MF_III_CL_sheath_{bed}", "temperature_C")
         sel = (ts >= 24.0) & (ts <= min(t_end, res.t_h.max()))
@@ -143,7 +147,12 @@ if __name__ == "__main__":
     ap.add_argument("--beds", default="sand,silt,loam"); ap.add_argument("--modes", default="thermal_only,liquid,liquid_vapour")
     ap.add_argument("--end", type=float, default=648.0); ap.add_argument("--dt", type=float, default=0.25)
     ap.add_argument("--hfine", type=float, default=0.006); ap.add_argument("--tag", default="base")
+    ap.add_argument("--set", action="append", default=[], help="override a declared constant, e.g. --set CLEAR_GAP=0.03")
+    ap.add_argument("--theta-init", default="undisturbed", choices=["undisturbed", "near"])
     a = ap.parse_args()
+    for kv in a.set:
+        k, v = kv.split("="); assert k in OVERRIDABLE, k; globals()[k] = float(v)
+    globals()["THETA_INIT"] = a.theta_init
     f = OUT / f"mf_iii_summary_{a.tag}.csv"
     done = pd.read_csv(f) if f.exists() else pd.DataFrame()
     for bed in a.beds.split(","):

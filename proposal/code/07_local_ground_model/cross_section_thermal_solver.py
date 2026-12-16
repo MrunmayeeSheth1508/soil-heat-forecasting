@@ -243,7 +243,8 @@ class Model:
             Cold = self.C if C_prev is None else C_prev
             rhs = (Cold[free] / dt_s) * self.T[free] + S[free] + bnd[free] + fixed_rhs
             Tf = lu.solve(rhs)
-            if np.max(np.abs(Tf - Tn[free])) < 1e-8:
+            last_res = float(np.max(np.abs(Tf - Tn[free])))
+            if last_res < 1e-8:
                 converged = True
                 Tn[free] = Tf
                 if len(self.fixed_idx):
@@ -254,7 +255,7 @@ class Model:
                 Tn[self.fixed_idx] = TD_new
 
         if not converged:
-            residual = float(np.max(np.abs(Tf - Tn[free])))
+            residual = last_res
             raise RuntimeError(
                 f"thermal_step: Picard iteration did not converge at t={t_new:.3f} h "
                 f"(I={I:.1f} A, max_residual={residual:.2e}). "
