@@ -1,0 +1,34 @@
+{
+ "train": {
+  "n": 14030,
+  "last_issue": "2015-12-27 08:00:00",
+  "targets_crossing_into_next_split": 0,
+  "n_original": 14069,
+  "n_purged": 14030,
+  "removed": 39
+ },
+ "val": {
+  "n": 6674,
+  "last_issue": "2017-12-25 08:00:00",
+  "targets_crossing_into_next_split": 0,
+  "n_original": 6711,
+  "n_purged": 6674,
+  "removed": 37
+ },
+ "eval_all": {
+  "n_original": 17999,
+  "n_purged": 17999,
+  "removed": 0
+ },
+ "eval_spell": {
+  "n_original": 779,
+  "n_purged": 779,
+  "removed": 0
+ },
+ "scaler_changed": {
+  "st_mu": 0.0,
+  "sm_mu": 0.0,
+  "dT_sd": 0.0,
+  "sm_sd": 0.0
+ }
+}

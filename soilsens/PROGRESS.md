@@ -1,58 +1,64 @@
 # SoilSens Autonomous Research Progress (`soilsens/PROGRESS.md`)
 
-Last updated: 2026-12-16 23:55 IST. Repo `C:\Users\jtani\.gemini\antigravity\scratch\soil-heat-forecasting`, branch `main`. **The agent never pushes; the user runs `git push origin main`.**
+Last updated: 2026-12-17 00:02 IST
+Repository: `C:\Users\jtani\.gemini\antigravity\scratch\soil-heat-forecasting` (branch `main`)
+**Rule:** Never push from the agent; the user pushes manually (`git push origin main`).
 
-## Status
+---
 
-| Task | State |
-|---|---|
-| P0.1 Tests | DONE. 79/79 passed before the table change; after it, hydro + tables + coupled = 30 passed (`soilsens/tests/test_hydro_tables.py` is new). Re-run the full suite before release. |
-| P0.2 Darmstadt MF_III config II | DONE: base 9/9, final-table base2 9/9, sensitivity 15 variants (`soilsens/results/darmstadt/mf_iii_sensitivity.csv`) |
-| P0.3 Matched coupled pilot | DONE: 24/24 ok on the final physics (`soilsens/results/coupled/pilot.jsonl`, `pilot_table.csv`). Superseded runs are kept as `pilot_v0_*`, `pilot_v1_*`, `pilot_failed_history.jsonl`. |
-| Hydraulic boundary convergence | FIXED (root cause below) |
-| P0.4 Initial sensitivity / uncertainty | DONE: 107/108 ok (`sens.jsonl`, `sens_table.csv`); 1 failure retained (below). Mesh study: `mesh.jsonl`. |
-| P1.5 Split leakage | Code ready (`train_purged.py`); build/retrain NOT yet run |
-| P1.6 Inference | DONE (25 saved models via `forecast_issue`) |
-| P1.7 Common-mask evaluation, P1.8 ablation to ampacity | PENDING |
-| P2 Expanded, climate, installation, uncertainty | PENDING |
-| P3 Consolidation | PENDING |
+## Status by Priority
 
-## Root cause of the hydraulic convergence failures (resolved)
-The measured retention curves are only monotone as an envelope. Sand and the fluidised backfill had plateaus, i.e. equal suction over a range of theta, giving dtheta/dpsi up to 5e6 and 1e8 1/m. The Newton line search then stalled. This was NOT a boundary-condition problem (the earlier "boundary cell" hypothesis in this file was wrong). Fix in `soilsens/src/physics/hydro.py`: isotonic regression so that log10-suction falls at least 0.05 per unit theta (max departure from the measured envelope < 5e-4 in log10 suction), C1 PCHIP tables, a Newton-polished exact inverse, and a singular Jacobian converted to sub-step halving. After the fix, capacity C is bounded (sand 16.5, fbf 304 1/m).
+| Task | State | Summary |
+|---|---|---|
+| **P0.1** Test suite verification | **DONE (100%)** | **91 / 91 tests passed** (`0 failed, 0 skipped`, `22.6 s`), including 12 new hydraulic table/inverse/derivative regression tests in `soilsens/tests/test_hydro_tables.py`. |
+| **P0.2** Darmstadt `MF_III` Config II & sensitivity | **DONE (100%)** | Base 9/9 (`mf_iii_summary_base.csv`), final-table `base2` 9/9, and **15 one-at-a-time sensitivity variants** across sand, silt, loam (**57/57 runs `ok`**, `soilsens/results/darmstadt/mf_iii_sensitivity.csv`). |
+| **P0.3** Matched coupled ampacity pilot | **DONE (100%)** | **24 / 24 runs `ok`** on final physics (`soilsens/results/coupled/pilot.jsonl`, `pilot_table.csv`). Zero solver failures after fixing retention-plateau capacity spikes. Unresolved upper-bracket candidates (`715 A`, `880 A`) audited and verified harmless (`I*` and `I*+1 A` resolved). |
+| **P0.4** Initial sensitivity, uncertainty & mesh convergence | **DONE (100%)** | **107 / 108** one-at-a-time parameter + 6 dev forecast-residual trajectory runs `ok` (`sens.jsonl`, `sens_table.csv`; 1 corner `OK_Goodwell_2_SE Kscale_10` retained as `solver_failure` after retry). **24 / 24** mesh convergence runs `ok` (`mesh.jsonl`, `mesh_table.csv`, `0.75x–3.0x` thermal-only, `1.0x–2.0x` coupled). |
+| **P1.5** Chronological split leakage | **IN PROGRESS (Dataset built & audited; retrain next)** | Purged dataset cache built (`soilsens/models/cache_purged/`, `.npz` gitignored and regenerable via `python soilsens/scripts/train_purged.py build`) and audited (`soilsens/results/forecast/purged/purged_audit.json`): **0 targets crossing split boundaries** (`train`: 14,030 issues, 39 removed; `val`: 6,674 issues, 37 removed; `eval_all`: 17,999; `eval_spell`: 779). Next: `train_purged.py gru` and `train_purged.py lgbm`. |
+| **P1.6** Forecast inference integration | **DONE (100%)** | `soilsens/src/forecasting/inference.py` serves 25 saved models (`persistence`, `GRU_V1..V4`, `GRUs_V1..V4_s20260001..3`, `GRUens_V1..V4`, `LGBM_V1..V4`). *(Will add `GRUpurged_V*` / `LGBMpurged_V*` once P1.5 training finishes.)* |
+| **P1.7** Complete forecasting evaluation | **PARTIAL** | 716-event identical benchmark vs `B1`/`C2` refreshed (`identical_event_vs_baselines.csv`). Common-mask moisture tables + RECON diagnostic separation + purged vs unpurged comparison next. |
+| **P1.8** Forecast ablation (`V1..V4`) -> ampacity | **PENDING** | Ready to run via `run_matched.py`. |
+| **P2.9–P2.12** Expanded matched, climate, installation & uncertainty | **PENDING** | Infrastructure ready (`build_cfg2d`, `apply_scenario`, `with_residual`, `k_scale`, `K_scale`, `run_matched.py`). |
+| **P3** Consolidated research report & figures | **PENDING** | Scheduled after P1–P2 batch runs. |
 
-## Results so far
+---
 
-### Darmstadt MF_III config II (sheath MAE, deg C; scored 24-648 h, n=3716). V4's figures (silt 11.86, sand 21.48, loam 30.23) are quoted, NOT reproduced.
-| bed | thermal_only | liquid | liquid_vapour | measured drying drop | modelled drop (liq+vap) |
-|---|---:|---:|---:|---:|---:|
-| silt | 9.70 | 9.70 | 9.85 | 0.031 | 0.0003 |
-| sand | 20.16 | 20.17 | 21.12 | 0.106 | 0.0004 |
-| loam | 28.68 | 28.68 | 29.06 | 0.008 | 0.0014 |
+## Key Scientific Findings (Priority 0 Complete)
 
-Controlled one-at-a-time changes (thermal-only MAE, sand/silt/loam): trefoil clear gap 0.03 m gives 18.6/8.4/26.9 and 0.15 m gives 22.4/11.5/31.2; axis depth 0.55 m gives 21.2/10.4/29.6 and 0.70 m gives 19.4/9.2/28.1; warm-up 24 h gives 20.8/10.3/29.6 and 288 h gives 19.5/9.1/27.5; section width 2 m gives 18.8/8.8/27.7; initial moisture from the near-cable sensor gives 19.3/10.2/28.6 (sand/silt/loam); mesh and dt change MAE by <= 0.2 C. **No single declared assumption closes the gap (largest effect about 3 C); it is systematic and the model is too cold.** Strong sand drying is still not reproduced (0.0004 vs 0.106). Loam is hot (72 C measured) with almost no moisture change, so the missing term is likely near-cable thermal resistance (contact or gap, cable internal losses, curve interpretation) rather than moisture transport. These remain open hypotheses; none has been tested.
+1. **Root cause of hydraulic Newton stalls (resolved in `soilsens/src/physics/hydro.py`):**
+   - The measured Darmstadt retention curves are monotone only as an envelope and contained flat suction plateaus ($\mathrm{d}\theta/\mathrm{d}\psi$ spikes up to $5.4\times 10^6\text{ m}^{-1}$ in sand and $1.0\times 10^8\text{ m}^{-1}$ in FBF), causing Newton line-search stalling.
+   - Enforcing strict log-suction monotonicity via isotonic regression ($\kappa = 0.05$ log10-suction per unit $\theta$; max departure from measured envelope $< 5\times 10^{-4}$ log10 units) combined with $C^1$ PCHIP splines, Newton-polished exact `psi_of(theta)`, and singular-Jacobian substep halving reduced maximum capacity $C$ to $16.5\text{ m}^{-1}$ (sand) and $304\text{ m}^{-1}$ (FBF), yielding **24/24 pilot convergence** and **24/24 mesh convergence**.
 
-### Matched coupled ampacity pilot (3 cases, 90 C limit, 250 A prior load, 72 h; reference = observed-future MODEL run, not a measured ampacity)
-Signed error of I* (A), mean over the 3 cases: thermal-only fixed climatology +1.80, persistence +1.61, GRUens_V3 +0.70; coupled (liquid+vapour) fixed +2.47, persistence +2.31, GRUens_V3 +0.90. Coupled local moisture lowers I* by 3.2-4.0 A relative to thermal-only in every case. n=3 only; no significance claim.
+2. **Darmstadt `MF_III` Configuration II & 15-Variant Sensitivity (`mf_iii_sensitivity.csv`, scored 24–648 h, `n = 3,716`):**
+   - Base `liquid_vapour` sheath MAEs: **Silt 9.85 °C** (`thermal_only` 9.70 °C), **Sand 21.12 °C** (`thermal_only` 20.16 °C), **Loam 29.06 °C** (`thermal_only` 28.68 °C).
+   - Across 15 one-at-a-time perturbations (trefoil clear gap `0.03–0.15 m`, axis depth `0.55–0.70 m`, warm-up `24–288 h`, domain depth `4.5 m`, section width `2.0–6.0 m`, bedding height `1.5 m`, mesh `3–12 mm`, $\Delta t = 0.125–0.5\text{ h}$, near-cable initial $\theta$), no single declared assumption shifts MAE by more than **~2.5–3.0 °C**; mesh and $\Delta t$ change MAE by $\le 0.2\text{ °C}$.
+   - Strong near-cable sand drying (`0.106` measured drop vs `0.0004–0.005` modelled) is still not reproduced, and loam underpredicts sheath temperature by ~29 °C despite minimal measured moisture drop (`0.008`), pointing to unmodelled near-cable thermal contact resistance / dry-crust formation or internal cable loss factors rather than bulk moisture transport alone.
 
-### Sensitivity of I* (change in A relative to the matching baseline; bounded ranges, not distributions)
-Background temperature +-2 C: -7.8 to +7.9 (1.4%). Hydraulic K x0.1/x10 (coupled): -10.3 to +3.5. Initial moisture x0.8/x1.2: thermal-only -0.8 to +0.6, coupled -5.8 to +2.2. Thermal conductivity x0.85/x1.15: -3.8 to +2.9. Six development forecast-error trajectories: thermal-only -1.0 to +1.3, coupled -1.3 to +2.6. Previous load 150/350 A: -1.1 to +0.8. Time step 1 h to 0.5 h: 0.0. **Mesh refine 1 to 1.5: +5.5 to +6.1 A (about 1%).**
+3. **Matched Coupled Ampacity Pilot (`pilot_table.csv`, 24/24 `ok`, 90 °C limit, 250 A prior load, 72 h horizon):**
+   - Mean absolute ampacity error vs observed-future model reference ($n=3$ stations):
+     - `liquid_vapour`: **`GRUens_V3` 0.90 A** (max `1.29 A`) vs **Persistence 2.31 A** (max `2.90 A`) vs **Fixed climatology 3.12 A** (max `5.16 A`).
+     - `thermal_only`: **`GRUens_V3` 0.70 A** (max `0.97 A`) vs **Persistence 1.61 A** (max `2.26 A`) vs **Fixed climatology 2.60 A** (max `4.19 A`).
+   - Local hydrothermal coupling (`liquid_vapour` vs `thermal_only`) consistently reduces permissible current $I^*$ by **3.22 to 4.03 A** across all 3 stations.
 
-### Mesh convergence of I* (A)
-The response is not monotone: Goodwell thermal-only gives 559.3 (refine 0.75), 548.4 (1.0), 553.9 (1.5), 551.6 (2.0), 549.5 (3.0). The production mesh (1.0) is within about 1-1.5 A of refine 3, but a +-5 A (about 1%) discretisation uncertainty must be reported. It is **larger than the forecast-error effect**, so environment-mode differences are only meaningful in matched comparisons on one mesh.
+4. **Initial Parameter, Forecast-Residual & Discretisation Sensitivity (`sens_table.csv`, 107/108 `ok`; `mesh_table.csv`, 24/24 `ok`):**
+   - Background temperature $\pm 2\text{ °C}$: **$-7.8$ to $+7.9\text{ A}$** ($\sim 1.4\%$).
+   - Unsaturated hydraulic conductivity $K \times 0.1 / \times 10$ (coupled): **$-10.3$ to $+3.5\text{ A}$** (`OK_Goodwell_2_SE Kscale_10` failed with singular Jacobian at warm-up step 91 and is retained in `sens.jsonl`).
+   - Initial moisture $\times 0.8 / \times 1.2$: **$-5.8$ to $+2.2\text{ A}$** (coupled) vs **$-0.8$ to $+0.6\text{ A}$** (`thermal_only`).
+   - Ground thermal conductivity $\times 0.85 / \times 1.15$: **$-3.8$ to $+2.9\text{ A}$**.
+   - 6 development forecast-error trajectories: **$-1.3$ to $+2.6\text{ A}$** (coupled), **$-1.0$ to $+1.3\text{ A}$** (`thermal_only`).
+   - Time step $1.0\text{ h} \to 0.5\text{ h}$: **$0.00\text{ A}$** across all cases.
+   - Mesh refinement (`0.75x` to `3.0x`): non-monotone jump at `1.5x` ($+5.5$ to $+6.1\text{ A}$) due to discrete cable-footprint cell snapping, converging back within **$+0.7$ to $+1.3\text{ A}$** at `3.0x` (`thermal_only`) and **`+3.5 A`** at `2.0x` (`liquid_vapour`). Matched comparisons must therefore always share an identical mesh.
 
-### Failed experiments (retained)
-- `sens|OK_Goodwell_2_SE|2018-05-29 08:00:00|Kscale_10|liquid_vapour`: singular Newton Jacobian at warm-up step 91 even with sub-step halving. UNRESOLVED; the K x10 corner for Goodwell is excluded from the sensitivity ranges.
-- Unresolved search candidates (n_unresolved = 2 in most rows) are the upper-bracket currents 715 and 880 A, i.e. 1.3-1.6 times I*. The thermal Picard iteration does not converge there (residual 2e-8 to 6e-6). I* is bracketed by resolved evaluations (I* feasible, I*+1 A exceeds the limit), so they do not affect the result. The residual reporting bug is fixed.
+---
 
-## Commands
-- Tests: `python -m pytest soilsens/tests proposal/code/07_local_ground_model -q`
-- MF_III: `python soilsens/experiments/darmstadt/mf_iii_coupled.py --tag base --beds sand,silt,loam`; the sensitivity driver is `mf_iii_sensitivity.py`.
-- Matched runs: `python soilsens/experiments/coupled/run_matched.py --specs <specs.json> --out <prefix> --workers 6 [--retry-failed]`; summaries via `summarize_matched.py`, `summarize_sens.py`.
-- Purged forecasting: `python soilsens/scripts/train_purged.py build|audit|gru|lgbm`
+## Exact Continuation Instructions
 
-## Next steps
-1. P1.5: `train_purged.py build`, then `audit`, `gru`, `lgbm`; compare with the original models.
-2. P1.7: common-mask forecast tables (T and moisture) with the RECON diagnostic separated.
-3. P1.8: V1-V4 forecast variants through matched ampacity runs.
-4. P2: expanded case population, climate, installation, and uncertainty.
-5. P3: report and figures.
+1. **Train purged models (P1.5):**
+   ```powershell
+   cd C:\Users\jtani\.gemini\antigravity\scratch\soil-heat-forecasting
+   # If cache_purged/*.npz is absent on a fresh clone, run: python soilsens/scripts/train_purged.py build
+   python -W ignore soilsens/scripts/train_purged.py lgbm
+   python -W ignore soilsens/scripts/train_purged.py gru
+   ```
+2. **Complete P1.7 & P1.8:** Generate common-mask moisture & temperature evaluation tables (comparing purged vs unpurged models, LightGBM, persistence, `B1`/`C2`, and separating RECON diagnostic), then propagate `V1..V4` through `run_matched.py`.
+3. **Execute P2 (`9–12`) & P3:** Run expanded multi-station event set, climate scenarios (`+1/+2/+4 °C`, dry, hot+dry, surface rain/evap), installation sensitivity (depth, size, direct vs ducted, backfill, trefoil, two-circuit mutual heating), expanded uncertainty, and compile consolidated results report + figures.

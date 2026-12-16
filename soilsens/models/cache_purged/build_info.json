@@ -1,0 +1,26 @@
+{
+ "train_years": [
+  2012,
+  2015
+ ],
+ "val_years": [
+  2016,
+  2017
+ ],
+ "eval_years": [
+  2018,
+  2021
+ ],
+ "train_stride": 4,
+ "eval_stride": 3,
+ "n": {
+  "train": 14030,
+  "val": 6674,
+  "eval_all": 17999,
+  "eval_spell": 779
+ },
+ "stations": 39,
+ "issue_hour_LST": 8,
+ "hist": 168,
+ "horizon": 72
+}

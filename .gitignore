@@ -4,6 +4,7 @@ __pycache__/
 
 # Large / regenerable data (see README "Data not included")
 data/uscrn_soil_sip/
+soilsens/models/cache_purged/*.npz
 proposal/results/dynamic_ampacity/ampacity_timeseries_*.csv
 proposal/results/dynamic_ampacity/ampacity_plot_*.png
 proposal/results/dynamic_ampacity_corrected_depth/ampacity_timeseries_*.csv
