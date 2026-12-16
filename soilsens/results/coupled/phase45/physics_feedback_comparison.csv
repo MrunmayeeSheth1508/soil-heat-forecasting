@@ -1,0 +1,11 @@
+case,env,liquid_only,liquid_vapour,liquid_vapour_thermalliq,thermal_only,delta_liquid_only_minus_thermal_A,delta_liquid_vapour_minus_thermal_A,delta_liquid_vapour_thermalliq_minus_thermal_A
+dry:RI_Kingston_1_W:2018-08-30,observed_future:None,534.692,534.961,534.961,533.618,1.074,1.343,1.343
+dry:RI_Kingston_1_W:2018-08-30,trained_forecast:GRUp_V3+PM,533.618,533.887,533.887,532.812,0.806,1.074,1.074
+hot:CO_La_Junta_17_WSW:2020-08-12,observed_future:None,523.413,523.413,523.413,524.219,-0.806,-0.806,-0.806
+hot:CO_La_Junta_17_WSW:2020-08-12,trained_forecast:GRUp_V3+PM,523.950,524.219,523.685,524.756,-0.806,-0.537,-1.071
+moist:CO_Montrose_11_ENE:2020-05-01,observed_future:None,581.260,581.260,581.582,592.539,-11.279,-11.279,-10.957
+moist:CO_Montrose_11_ENE:2020-05-01,trained_forecast:GRUp_V3+PM,581.260,581.260,581.582,592.539,-11.279,-11.279,-10.957
+ordinary:CO_Dinosaur_2_E:2018-09-13,observed_future:None,533.350,533.350,533.350,534.961,-1.611,-1.611,-1.611
+ordinary:CO_Dinosaur_2_E:2018-09-13,trained_forecast:GRUp_V3+PM,533.350,533.618,533.618,534.961,-1.611,-1.343,-1.343
+rain:NC_Asheville_8_SSW:2021-08-13,observed_future:None,530.127,529.824,529.817,530.396,-0.269,-0.571,-0.578
+rain:NC_Asheville_8_SSW:2021-08-13,trained_forecast:GRUp_V3+PM,530.127,530.396,530.396,530.664,-0.537,-0.269,-0.269
