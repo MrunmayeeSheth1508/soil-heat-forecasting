@@ -1,5 +1,5 @@
 {
-  "time_utc": "20261217T175220Z",
+  "time_utc": "20261217T175924Z",
   "ratings_completed": 36,
   "ratings_successful": 27,
   "workers": [
@@ -44,6 +44,13 @@
       ]
     },
     {
+      "pid": 27564,
+      "command": [
+        "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "soilsens/scripts/consolidate_surface_variants.py"
+      ]
+    },
+    {
       "pid": 5336,
       "command": [
         "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
@@ -57,6 +64,14 @@
         "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
         "-u",
         "soilsens/experiments/coupled/engineering_resolution_rating.py"
+      ]
+    },
+    {
+      "pid": 6184,
+      "command": [
+        "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:/Users/jtani/.codex/worktrees/soilsens-physics/soil-heat-forecasting/soilsens/scripts/monitor_completed_results.py"
       ]
     },
     {
@@ -137,14 +152,6 @@
         "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
         "-u",
         "C:/Users/jtani/Documents/Codex/2026-12-17/c-users-jtani-gemini-antigravity-scratch/work/framework/sustain_framework.py"
-      ]
-    },
-    {
-      "pid": 30392,
-      "command": [
-        "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
-        "-u",
-        "soilsens/experiments/coupled/rainfall_engineering.py"
       ]
     }
   ],

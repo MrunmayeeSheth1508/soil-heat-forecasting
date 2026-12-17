@@ -1,0 +1,3 @@
+{
+  "scope": "Same raw measured current, but each solver step uses its own exact intervalRMS. Halving dt changes both implicit integration and the heat-source binning. Union-time interpolation errors and common endpoint differences are distinguished. These are calculated conductor/sheath differences, not conductor measurements from MFIII. Full840h global peak differences and moisture errors remain in the primary convergence table."
+}

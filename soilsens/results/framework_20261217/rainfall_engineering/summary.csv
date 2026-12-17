@@ -1,2 +1,4 @@
 case,status,peak_C,future_input_rain_mm,source,error,final_theta_backfill,final_theta_near_cable,max_mass_relative,max_energy_defect_J_m,infiltrated_pre_and_future_m,runoff_pre_and_future_m
 observed_with_rain,ok,89.3918270115746,19.7,soilsens\results\framework_20261217\rainfall_engineering\observed_with_rain\COMPLETED.json,,0.1150434559074003,0.0978130001085181,9.088010124142794e-12,2.1181622287258506e-06,0.019699999999999995,0.0
+observed_without_future_rain,ok,89.45550460826257,0.0,soilsens\results\framework_20261217\rainfall_engineering\observed_without_future_rain\COMPLETED.json,,0.1147825217868306,0.0978096396265567,9.088010124142794e-12,2.1463201846927404e-06,0.0,0.0
+GRU_unavailable_future_rain,ok,89.10839283487643,0.0,soilsens\results\framework_20261217\rainfall_engineering\GRU_unavailable_future_rain\COMPLETED.json,,0.1147566656057546,0.0978378118120952,9.088010124142794e-12,2.085023879772052e-06,0.0,0.0

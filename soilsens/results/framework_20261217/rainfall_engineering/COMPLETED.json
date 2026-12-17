@@ -1,0 +1,6 @@
+{
+  "requested": 3,
+  "completed": 3,
+  "successful": 3,
+  "scope": "Matched72h surface-enabled scenarios on the same2cm vertical-cap grid, sand properties and identical observed96h history. Observed with/without future rain isolates rain information under the same observedT/theta background. GRU future rain is unavailable and set0 with its original label; this is not a dry-weather forecast. Evaporation demand unavailable and explicitly0, not inferred from future observations. Rain sensible enthalpy uses the existing local-soil-temperature approximation. Separate from the primary closed-surface45rating population; no unpaired main/open difference is attributed solely to rain."
+}

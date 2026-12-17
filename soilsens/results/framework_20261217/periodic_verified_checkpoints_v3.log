@@ -1,1 +1,3 @@
 BASELINE {'ratings': 35, 'replays': 21, 'quarter': False, 'cyclic': True, 'resolution': True, 'initialization': True, 'fine_rating': False, 'rainfall': False}
+CHECKPOINTING {'ratings': 36, 'replays': 22, 'quarter': True, 'cyclic': True, 'resolution': True, 'initialization': True, 'fine_rating': False, 'rainfall': False} C:\Users\jtani\.codex\worktrees\soilsens-physics\soil-heat-forecasting\soilsens\results\framework_20261217\periodic_checkpoint_20261217T175219Z.log
+CHECKPOINTING {'ratings': 36, 'replays': 24, 'quarter': True, 'cyclic': True, 'resolution': True, 'initialization': True, 'fine_rating': False, 'rainfall': True} C:\Users\jtani\.codex\worktrees\soilsens-physics\soil-heat-forecasting\soilsens\results\framework_20261217\periodic_checkpoint_20261217T175923Z.log

@@ -1,0 +1,9 @@
+{
+  "dt_h": 0.125,
+  "pre_h": 96.0,
+  "horizon_h": 72.0,
+  "prior_A": 250.0,
+  "tested_multiplier": 0.9620170593261719,
+  "source_rating": "soilsens/results/framework_20261217/waveform_current_search/COMPLETED.json",
+  "scope": "Full96h warmup and72h horizon with exact declared loading events. Numerical timestep only changes; physical parameters, forecast and shape amplitudes fixed. If this exposes a temperature-limit violation, a separate1h/.125h multiplier search is required and preserved. Original.25h rating is never overwritten."
+}

@@ -1,0 +1,7 @@
+observable,sample,max_abs_difference,worst_time_h,bias
+T_sheath_C,union_with_linear_interpolation,0.893547394878695,226.75,0.0008818050587483263
+T_sheath_C,common_output_endpoints,0.3859436319003038,87.5,0.00016902341899127226
+T_conductor_max_C,union_with_linear_interpolation,3.4772098043450583,190.75,0.001064518024553593
+T_conductor_max_C,common_output_endpoints,1.5182729891474196,188.0,-0.0022498427774252762
+theta_probe,union_with_linear_interpolation,0.0006391101191876858,758.25,3.441831775249608e-06
+theta_probe,common_output_endpoints,0.0006313834749901992,758.0,3.441258429467998e-06

@@ -1,1 +1,5 @@
 reference,comparison,observable,reference_minus_comparison_peak,max_abs_difference,time_mean_abs_difference,final_difference,meaning
+observed_with_rain,observed_without_future_rain,T_conductor_max_C,-0.0636775966879668,0.0636775966879668,0.009847832465639743,-0.0636775966879668,Future rain information only; same observed futureT/theta
+observed_with_rain,observed_without_future_rain,theta_near_cable_mean,0.0,3.3604819613952674e-06,2.926465214208619e-07,3.3604819613952674e-06,Future rain information only; same observed futureT/theta
+observed_with_rain,GRU_unavailable_future_rain,T_conductor_max_C,0.2834341766981794,0.2834341766981794,0.06714908359999004,0.2834341766981794,Combined forecast/background/rain information difference; not pure forecastT skill
+observed_with_rain,GRU_unavailable_future_rain,theta_near_cable_mean,0.0,2.4811703577098942e-05,3.0812531017085e-06,-2.4811703577098942e-05,Combined forecast/background/rain information difference; not pure forecastT skill
