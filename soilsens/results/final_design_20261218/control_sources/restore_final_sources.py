@@ -8,9 +8,9 @@ B=R/'soilsens/results/final_design_20261218'
 
 def main():
  p=argparse.ArgumentParser();p.add_argument('--restore',action='store_true',help='Explicitly overwrite source files from the checksummed verified archive. Stop running experiments first.');a=p.parse_args()
- manifest=json.loads((B/'VERIFIED_SOURCE_ARCHIVE.json').read_text())['files_sha256'];mismatch=[]
+ record=json.loads((B/'VERIFIED_SOURCE_ARCHIVE.json').read_text());manifest=record['files_sha256'];mismatch=[]
  for relative,sha in manifest.items():
-  source=B/'verified_sources'/relative;target=R/relative
+  source=B/record.get('archive_root','verified_sources')/relative;target=R/relative
   assert hashlib.sha256(source.read_bytes()).hexdigest()==sha,'Archived source checksum mismatch'
   if not target.exists() or hashlib.sha256(target.read_bytes()).hexdigest()!=sha:
    mismatch.append(relative)

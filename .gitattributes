@@ -10,3 +10,5 @@ soilsens/results/final_design_20261218/checkpoint_log.txt -text -diff
 soilsens/results/final_design_20261218/*.log -text -diff
 
 soilsens/results/final_design_20261218/logs/*.log -text -diff
+
+soilsens/results/final_design_20261218/verified_sources_*/** -text -diff

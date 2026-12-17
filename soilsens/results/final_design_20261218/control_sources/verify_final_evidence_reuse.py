@@ -31,13 +31,16 @@ def main():
   with np.load(p,allow_pickle=False) as z:
    if not all(k in z for k in ['t_h','T','theta','rain']):continue
    times=z['t_h'];assert times[0]==-96. and times[-1]==72.
+   # Old row[0] and final declared-start thermal references coincide exactly
+   # for this population; extra-buffer runs follow the explicit impact rule.
+   assert np.array_equal(np.array([np.interp(-96.,times,row) for row in z['T']]),z['T'][:,0])
    windows.append(dict(path=str(p.relative_to(R)),sha256=sha(p),initial_h=float(times[0]),final_h=float(times[-1])))
  comparisons=pd.read_csv(B/'Final_Matched_Equivalence.csv');closed=comparisons[comparisons.comparison.isin(['closed screening new API','closed reference new API','operational forecast through final API'])]
  assert len(closed)>=8 and closed.max_abs_difference.max()==0.
  forecast=json.loads((OLD/'FORECAST_SELECTION_POLICY.json').read_text())['selected_model_metadata']
  for name,expected in [(forecast['model_path'],forecast['model_sha256']),(forecast['scaler_path'],forecast['scaler_sha256'])]:assert sha(R/name)==expected
  result=dict(unchanged_numerical_dependencies=unchanged,hydraulic_ast_equal_after_removing_top_flux_branch=True,removed_branches_per_version=removed,
-  exact96h_environment_archives_checked=len(windows),input_archives=windows,complete_equivalence_comparisons=closed.to_dict('records'),forecast_checkpoint_scaler_unchanged=True,
+  exact96h_environment_archives_checked=len(windows),declared_thermal_start_equals_old_first_profile_for_all_checked_inputs=True,input_archives=windows,complete_equivalence_comparisons=closed.to_dict('records'),forecast_checkpoint_scaler_unchanged=True,
   scope='Supports reuse of closed, exact-window study evidence at its original material, information mode and numerical fidelity. It does not certify all possible states or field ampacity. Surface, ignored-waveform, shared-forecast-mode and extra-buffer initialization evidence follow separate impact rules. No old journal signature is migrated.')
  (B/'EVIDENCE_REUSE_VERIFICATION.json').write_text(json.dumps(result,indent=2))
  frame=pd.read_csv(B/'EVIDENCE_IMPACT_REGISTER.csv');mask=frame.evidence_group.eq('45-request closed-surface rating population /126fixed /32replays');frame.loc[mask,'status']='valid_final_compatible_screening';frame.loc[mask,'final_use']='Reuse with exact operator/window proof and complete72h production equivalence; preserve original screening/model-reference scope. See EVIDENCE_REUSE_VERIFICATION.json.';frame.to_csv(B/'EVIDENCE_IMPACT_REGISTER.csv',index=False);(B/'EVIDENCE_IMPACT_REGISTER.json').write_text(frame.to_json(orient='records',indent=2))

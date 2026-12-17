@@ -1,0 +1,32 @@
+{
+  "diagnostic": [
+    {
+      "case": "initialization48_full_buffer",
+      "peak_C": 77.16046504342049,
+      "declared_start_h": -48.0,
+      "native_moisture_start_h": -48.0,
+      "configured_initial_C": 16.65319,
+      "grid": {
+        "Nx": 55,
+        "Ny": 47,
+        "cells": 2585
+      }
+    },
+    {
+      "case": "initialization48_cropped",
+      "peak_C": 76.95150386656144,
+      "declared_start_h": -48.0,
+      "native_moisture_start_h": -48.0,
+      "configured_initial_C": 16.4617,
+      "grid": {
+        "Nx": 55,
+        "Ny": 47,
+        "cells": 2585
+      }
+    }
+  ],
+  "peak_buffer_difference_C": 0.2089611768590487,
+  "cause": "Local thermal reference was built from profile row0 despite a later declared warm-up start. Domain/grid are identical; native moisture already starts at-48h.",
+  "correction": "Assessment factory explicitly builds initial local thermal references at the declared start, including fractional times.",
+  "scope": "Diagnosed numerical/configuration defect, not a physical parameter fit. Before-correction runs are preserved; full corrected reruns use separate journals."
+}

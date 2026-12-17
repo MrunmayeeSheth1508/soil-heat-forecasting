@@ -10,6 +10,7 @@ B=R/'soilsens/results/final_design_20261218';OLD=R/'soilsens/results/framework_2
 def main():
  matrix=pd.read_csv(OLD/'consolidated/V4_Current_Requirement_Register.csv').fillna('')
  scope=json.loads((B/'FINAL_RESULTS_SCOPE.json').read_text()) if (B/'FINAL_RESULTS_SCOPE.json').exists() else {}
+ tests=json.loads((B/'CURRENT_VERIFICATION.json').read_text())['tests_passed']
  for i,row in matrix.iterrows():
   text=row['requirement'];matrix.loc[i,'final_adoption_impact']='Preserved original scope; see EVIDENCE_IMPACT_REGISTER.csv'
   if '45whole-horizon' in text:
@@ -23,7 +24,7 @@ def main():
    matrix.loc[i,'evidence']+='; soilsens/tests/test_final_design.py; soilsens/results/final_design_20261218/Final_Darmstadt_Matched_Metrics.csv'
    matrix.loc[i,'limitation']='Production correction adopted; moisture-front sensitivity and atmospheric-demand scenario remain. Full-period score only after completed840h.'
   elif 'Exact sources, commands' in text:
-   matrix.loc[i,'status']='final_source_frozen_verified231_targeted_stage'
+   matrix.loc[i,'status']='final_source_frozen_verified'+str(tests)+'_targeted_stage'
    matrix.loc[i,'limitation']='No UI changes or main merge. Source-bound journals, correction-branch pushes and explicit final/legacy evidence scope.'
   elif 'Declared native-moisture' in text:
    matrix.loc[i,'evidence']+='; soilsens/results/final_design_20261218/Final_Matched_Equivalence.csv'

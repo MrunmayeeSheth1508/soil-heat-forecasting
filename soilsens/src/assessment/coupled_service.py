@@ -68,12 +68,23 @@ def add_bedding(cfg, key):
 
 def build_case(env: E.Environment, *, arrangement="single_ducted", cable_id=None, burial_m=None, backfill_material="backfill_FBF",
                backfill_width_m=0.60, prior_A=250.0, future_A=250.0, h_fine_m=0.010, h_max_m=0.40, T_limit_C=None, native_proxy="sand",
-               x_half_m=None, depth_m=None, circuit_spacing_m=0.30, h_max_y_m=None):
+               x_half_m=None, depth_m=None, circuit_spacing_m=0.30, h_max_y_m=None, initial_time_h=None, horizon_h=None):
+    initial_time_h=float(env.t_h[0] if initial_time_h is None else initial_time_h)
+    horizon_h=float(env.t_h[-1] if horizon_h is None else horizon_h)
+    if not env.t_h[0]<=initial_time_h<=0. or not 0.<horizon_h<=env.t_h[-1]:
+        raise ValueError("Declared thermal initialization/assessment window is outside supplied environment")
     depths, Tp = env.T_profile()
     cfg = INS.build_cfg2d(env.t_h, Tp, depths, prior_A=prior_A, future_A=future_A, arrangement=arrangement, cable_id=cable_id, burial_m=burial_m,
                           backfill_material=backfill_material if backfill_material in ("backfill_FBF", "native_sand") else "backfill_FBF",
                           backfill_width_m=backfill_width_m, h_fine_m=h_fine_m, h_max_m=h_max_m, T_limit_C=T_limit_C,
-                          x_half_m=x_half_m, depth_m=depth_m, circuit_spacing_m=circuit_spacing_m, pre_h=-float(env.t_h[0]), horizon_h=float(env.t_h[-1]))
+                          x_half_m=x_half_m, depth_m=depth_m, circuit_spacing_m=circuit_spacing_m, pre_h=-initial_time_h, horizon_h=horizon_h)
+    # The builder's generic state uses its first profile column. A supplied
+    # environment can contain an older unused buffer, so pin both local thermal
+    # references to the actual declared warm-up start before model creation.
+    burial=float(C.R.val(cfg["installation"]["burial"]["depth_m"]))
+    temperature=float(env.T_at(burial,initial_time_h))
+    for key in ("backfill","native_near"):
+        cfg["local_state"][key]["T_initial_C"].update(value=temperature,source="Background at declared warm-up start t="+str(initial_time_h)+" h")
     if h_max_y_m is not None:cfg["domain"]["cross_section"]["h_max_y_m"]=h_max_y_m
     bf_h = "fbf"
     if backfill_material in BED:
@@ -190,9 +201,9 @@ def assess_coupled(station, issue, mode, model="GRU_V3", *, T_limit_C=90.0, prio
         out["assessment_source_sha256"]=_LOADED_ASSESSMENT_SOURCE_SHA256
         out["source_fingerprint_scope"]="Imported module versions captured at service import; later checkout edits do not change this execution identity"
         native_proxy = case_kw.get("native_proxy", "sand")
-        cfg, hmap = build_case(env, prior_A=prior_A, future_A=prior_A if proposed_A is None else proposed_A, T_limit_C=T_limit_C, **case_kw)
+        cfg, hmap = build_case(env, prior_A=prior_A, future_A=prior_A if proposed_A is None else proposed_A, T_limit_C=T_limit_C, initial_time_h=-float(pre_h), horizon_h=float(horizon_h), **case_kw)
         mdl, flags, sf = make_model(env, cfg, hmap, native_proxy=native_proxy, initial_time_h=-float(pre_h), **model_kw)
-        out["initialization"]=dict(native_moisture_time_h=-float(pre_h) if model_kw.get("native_init","background")=="background" else None,thermal_start_h=-float(pre_h),native_mode=model_kw.get("native_init","background"),scope="Declared warm-up start for background initialization; scenario water retains its configured state")
+        out["initialization"]=dict(native_moisture_time_h=-float(pre_h) if model_kw.get("native_init","background")=="background" else None,thermal_start_h=-float(pre_h),thermal_reference_time_h=-float(pre_h),native_mode=model_kw.get("native_init","background"),scope="Declared warm-up start for background initialization; scenario water retains its configured state")
         cfg=mdl.cfg
         out["environment"]["hydraulic_boundary_flags"] = flags
         active_hydraulic_names=sorted(set(mdl.hy.mat_names[mdl.hy.active].tolist()))

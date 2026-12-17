@@ -1,0 +1,123 @@
+"""Consolidated final-system report; never marks incomplete experiments complete."""
+from pathlib import Path
+import sys,json,hashlib,datetime
+import numpy as np,pandas as pd
+import matplotlib;matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+R=Path(r'C:/Users/jtani/.codex/worktrees/soilsens-physics/soil-heat-forecasting')
+if not R.exists():R=Path(__file__).resolve().parents[4]
+B=R/'soilsens/results/final_design_20261218';OLD=R/'soilsens/results/framework_20261217/consolidated'
+
+
+def md(frame):
+ def val(x):return f'{x:.6g}' if isinstance(x,(float,np.floating)) else str(x)
+ if frame.empty:return 'No complete records yet.'
+ return '| '+' | '.join(frame.columns)+' |\n| '+' | '.join(['---']*len(frame.columns))+' |\n'+'\n'.join('| '+' | '.join(val(v) for v in row)+' |' for row in frame.itertuples(index=False,name=None))
+
+
+def main():
+ verification=json.loads((B/'CURRENT_VERIFICATION.json').read_text());register=pd.read_csv(B/'Final_Engineering_Register.csv');equivalence=pd.read_csv(B/'Final_Matched_Equivalence.csv')
+ main_complete=(B/'ENGINEERING_COMPLETED.json').exists();physical_complete=json.loads((B/'FINAL_RESULTS_SCOPE.json').read_text())['physical_reference840h_complete'];replays_complete=(B/'REFERENCE_REPLAYS_COMPLETED.json').exists();initialization_complete=(B/'INITIALIZATION_REVALIDATION_COMPLETED.json').exists();complete=main_complete and physical_complete and replays_complete and initialization_complete
+ now=datetime.datetime.now(datetime.timezone.utc).isoformat();status='Targeted adoption/revalidation stage completed' if complete else 'Targeted adoption/revalidation is still running'
+ adopted=pd.read_csv(B/'DESIGN_ADOPTION_REGISTER.csv')
+ forecasts=pd.read_csv(OLD/'Forecast_Overall.csv');forecast=forecasts[(forecasts.split=='eval_all')&(forecasts.stratum=='all')&forecasts.model.isin(['persistence','LGBMp_V3','GRUr_V4','GRUr_V4+PM','GRUr_V4+VM'])]
+ forecast=forecast[['model','variable','issues','n','MAE','RMSE','bias']]
+ forecast.to_csv(B/'Final_Forecast_Metrics_Unchanged_Model.csv',index=False)
+ fixed=pd.read_csv(OLD/'Fixed_Current_Matched_Summary.csv');ratings=pd.read_csv(OLD/'Ampacity_Matched_Complete_Case_Summary.csv');replays=pd.read_csv(OLD/'Ampacity_Matched_Replay_Summary.csv')
+ for name,f in [('Final_Compatible_Screening_Fixed',fixed),('Final_Compatible_Screening_Ratings',ratings),('Final_Compatible_Screening_Replays',replays)]:
+  f=f.copy();f['physical_profile']='sand_closed_screening_v2 compatible';f['evidence_status']='Reused unchanged operators/input windows, with production equivalence';f.to_csv(B/(name+'.csv'),index=False)
+ newratings=register[register.case.str.endswith('_rating')].copy();newreplays=register[register.case.str.endswith('_observed_replay')].copy()
+ physical_text='The final reference840h run is not complete and is not scored. Historical full840h controls remain explicitly versioned.'
+ if physical_complete:
+  p=pd.read_csv(B/'Final_Darmstadt_Matched_Metrics.csv');physical_text=md(p[p.window=='full'][['case','temperature_n','temperature_MAE','temperature_RMSE','temperature_bias','temperature_peak_error','moisture_MAE','moisture_RMSE','drying_recovery_pct','rewetting_delta']])
+ fig,axes=plt.subplots(1,3,figsize=(13,4),layout='constrained')
+ for ax,var,label in [(axes[0],'T','Environmental temperature MAE (°C)'),(axes[1],'M','Environmental moisture MAE (m³/m³)')]:
+  f=forecast[forecast.variable==var];ax.bar(f.model,f.MAE);ax.set_ylabel(label);ax.tick_params(axis='x',rotation=55);ax.grid(axis='y',alpha=.2)
+ f=ratings[ratings['mode'].isin(['fixed_reference','persistence','LGBMp_V3','GRUr_V4'])];axes[2].bar(f['mode'],f.current_MAE_A);axes[2].set_ylabel('Screening model-reference current MAE (A)');axes[2].tick_params(axis='x',rotation=55);axes[2].grid(axis='y',alpha=.2)
+ fig.suptitle('Retained forecasting and final-compatible closed screening evidence\n17999retrospective forecast issues; four complete matched rating cases; different evidence levels')
+ fig.savefig(B/'Final_Forecast_Engineering_Context.png',dpi=175);fig.savefig(B/'Final_Forecast_Engineering_Context.pdf');plt.close(fig)
+ report=f'''# SoilSens consolidated design and verified results
+
+Generated UTC: {now}. **{status}.** The full original V4 scope and field validation remain incomplete; see FINAL_V4_SCOPE.json. This report distinguishes experimental cable reconstruction, environmental forecasting, scenario studies and retrospective model-reference ampacity.
+
+## Implemented final design
+
+The production implementation retains conservative water/phase enthalpy accounting, transaction rollback, bounded nested work, temperature-dependent electrical losses, bulk cable/material storage, angular cable spreading and actual conductor-hotspot limits. Kirchhoff integral liquid mobility and the published thermal-liquid/vapour mechanisms are retained within their declared material scope. No artificial electrical heating factor, arbitrary porosity, evaluation-fitted conductivity or static contact resistance is introduced.
+
+The existing moisture-limited evaporation law now uses the accepted moisture **at each actual top cell**, instead of the row mean. This prevents a moist neighbour from imposing evaporation on a locally dry cell. Local liquid/vapour boundary fluxes and their separate enthalpy remain local; scalar water counters integrate physical surface-face areas. The correction is production code, not a runtime patch. Manufactured dry/wet, unequal-area, mixed-material, conservation and regression checks passed. This reduced boundary is not an atmospheric energy-balance model.
+
+Native moisture and the local thermal reference initialize at the declared warm-up start rather than the earliest unused environment buffer. The expanded full72hcheck diagnosed a further0.208961Cthermal offset after the moisture-only correction; the earlier two runs remain diagnostic controls. Temperature-varying and fractional-start regression tests and new complete72hcorrected cases distinguish the final fix from that historical result. Absolute-amperes fixed waveforms and exact events reach the solver; a waveform search returns a dimensionless multiplier. Ambiguous loading is refused. Whole-horizon current searches retain refined thermal brackets, a+1Acheck and numerical-failure refusal. Default operational-hour normalization is verified through the registered forecaster and environment factory.
+
+The exact options are in RECOMMENDED_CONFIGURATIONS.json and DEFAULT_INSTALLATION_GEOMETRY.json. Four named profiles distinguish closed/surface and screening/reference:4mm/8sectors versus2mm/32sectors; surface vertical caps20mm versus10mm. Sand-specific Cass/Saito clay0.01, published gain7, conductive-reference20C, labelled curve gaps and dry continuation are explicit study assumptions. They are not assigned to silt/loam or inferred from station location. The measurement convention and native hydraulic proxy remain uncertain. The explicit gain7cross term is distinct from the disabled legacy head-scaling flag.
+
+Constant-current reference search uses1h/.25h verification; waveform verification uses.125h. Prior250A/96h is a declared comparable initialization scenario, not identified site history or guaranteed thermal equilibrium. Supported installations retain their actual cable construction and depth convention. The main engineering benchmark explicitly uses single_direct; omission of arrangement retains the builder's single_ducted default, documented in DEFAULT_INSTALLATION_GEOMETRY.json. Surface forcing requires explicit evaporation demand/source; future rain is unavailable in deployable forecast modes. Closed and weather-forced results are never combined as one configuration.
+
+## Adoption, evidence and numerical verification
+
+DESIGN_ADOPTION_REGISTER.csv contains{len(adopted)}decisions with separate diagnosed/implemented/verified/integrated/enabled/rejected/unresolved fields. EVIDENCE_IMPACT_REGISTER.csv distinguishes retained, superseded, invalidated, diagnostic and unresolved evidence. CURRENT_VERIFICATION.json binds the **{verification['tests_passed']}passing tests** to exact source bytes; the223and230test checkpoints remain archived. VERIFIED_SOURCE_ARCHIVE.json preserves byte-exact sources for strict replay, including line endings. No convergence or conservation guard was relaxed.
+
+EVIDENCE_REUSE_VERIFICATION.json establishes unchanged closed operators, identical hydraulic AST outside the top-flux branch, exact96h input windows, unchanged selected model/scaler, and full72h output equivalence. Thus the old closed matched campaign is final-compatible **screening** evidence, not newly executed fine-reference/field validation. Old row-mean evaporation results are controls; affected unused-buffer, ignored-waveform and shared-GRU-mode results are not final predictions. Contact/temperature/dry-zone interventions remain conditional or rejected defaults.
+
+The following complete-run differences use identical output times and0–72h windows. Temperature and moisture equality do not by themselves prove general physical accuracy.
+
+{md(equivalence[['comparison','observable','n','max_abs_difference','RMSE','bias']])}
+
+## Final public implementation: executed engineering cases
+
+{md(register[['case','status','profile','peak_C','I_star_A','multiplier','max_mass_relative','max_energy_defect_J_m']])}
+
+Only complete72h trajectories are scored. Positive current or multiplier is usable only when the numerical search verification flags pass. Refusals/errors remain in the register; a failed candidate never becomes a rating. Fixed proposed-load temperatures above90C are diagnostics of excessive loading, not permissible limits.
+
+The final-reference matched rain-case searches and subsequent observed-environment replays are below. Their environmental inputs differ by information mode, while physical settings and observed prehistory are matched. Small current differences must be interpreted against the thermal brackets and numerical sensitivity.
+
+{md(newratings[['case','status','I_star_A','multiplier','peak_C']])}
+
+{md(newreplays[['case','status','peak_C']])}
+
+## Darmstadt: measured experiments and material transfer
+
+The final production weather-forced comparison below uses all24–840h measured observation times, with separate original thermal-only96h experimental initialization. Measured electrical current drives every future step. Hargreaves/Ra25is an explicit demand scenario using the experimental weather; it is not an operational future-weather product or a parameter fitted to temperature MAE. Earlier4mm/8sector results and final2mm/32sector/.25h results are named separately; changes are not attributed solely to evaporation. Primary24–648h drying and648–840h rewetting metrics are in Final_Darmstadt_Matched_Metrics.csv.
+
+{physical_text}
+
+The closed-water1mm64sector5.78C/76.5%drying result remains same-formulation numerical/measured evidence under its original initialization, not the score of the weather-forced profile. Full840h32sector2→1mm and1mm32→64sector sheath differences were at most0.26C and0.23C. Surface10/20mm fronts remain moisture-sensitive. Brief conductor transients are less uniformly converged than global peaks, partly because exact-RMS electrical bins change with timestep. No universal convergence claim follows.
+
+All12MFIV integral-reference transfers remain visible in the original matched table; no per-case selection by lower MAE was made.
+
+{md(pd.read_csv(OLD/'MFIV_Integral_Reference_Results.csv').drop(columns=['source']))}
+
+Constant-load sand/silt and loam remain inaccurate. SF V/VI full thermal conductor MAEs are8.49/6.65C and pipe MAEs3.91/2.32C; those reconstructions specify cross-run moisture. Conditional measured-pipe results are not predictive electrical validation. These configurations are not silently assigned the sand feedback coefficients. The final design is material-scoped rather than a claim of solved cohesive-soil physics.
+
+## Environmental forecasts retained without retraining
+
+No adopted change alters forecast inputs, features, targets, loss or training. The selected GRUr_V4seed20260003checkpoint/scaler and2012–2015training/2016–2017internal-validation protocol are unchanged. Twelve primary GRUV1–V4/three-seed fits, blocked temporal and six-station exclusion evaluations remain preserved. The original-mask/age alternative is not promoted after worse development evidence. Static site features, capped-run convergence and an all-development refit remain gaps; retrospective evaluation is not fresh prospective confirmation.
+
+{md(forecast)}
+
+These pool valid depth/hour targets across17999retrospective issues; they are not the original716-event statistic. Original716events/99clusters retain20cm72h mean eventMAE0.5855C versus operational environmental conduction0.9412C, and50cm0.2966C versus persistence0.3951C. Those reduced environmental baselines are distinct from the local cable solver and physical laws. Learned moisture does not consistently beat persistence; PM/VM products remain explicit.
+
+## Integrated engineering value: preserved matched screening population
+
+The126fixed750Arequests yielded108successes/18wet-property refusals, leaving12complete nine-mode cases. All45rating requests are terminal:36valid and9wet-end measured-property refusals, giving4complete nine-mode cases and32observed-environment replays. No observations or porosity were clipped to force Montrose/Pierre through a sand proxy.
+
+{md(fixed)}
+
+{md(ratings)}
+
+{md(replays)}
+
+These temperature/current errors compare forecast-driven outputs with the same model under subsequently observed boundaries. They are not measured cable/ampacity errors or certified safety margins. GRUcurrent MAE0.806A versus persistence1.506A is a small scenario-dependent model-reference improvement, alongside much larger material/model/prehistory uncertainties. All12paired forecast-residual paths remain complete, with750Apeak79.947–80.829C; that spread excludes physical uncertainty and is not an ampacity confidence interval.48/96/144hprehistory effects are reported separately rather than pooled into an unsupported confidence interval.
+
+The prior two-circuit523.548A/conductor, installation/spacing controls, transport ablations and cyclic sensitivity remain versioned closed-operator evidence. Full-factorial material/climate/installation uncertainty is not complete. Similar8sector4mm and32sector2mm currents at.5Asearch resolution can include error cancellation; separate16sector and full840hcontrols remain necessary.
+
+## Reproduce and integrate
+
+Use REPRODUCE_FINAL.md for exact commands and resume procedures, API_UI_HANDOVER.md for the request/status/units/provenance contract, and FINAL_V4_TRACEABILITY.csv for implemented/executed/unresolved scope. Figures are generated from the cited complete tables and state signatures. UI files are unchanged. Verified commits are pushed only to codex/physics-audit-corrections; main is not merged.
+'''
+ (B/'FINAL_DESIGN_RESULTS.md').write_text(report,encoding='utf8')
+ state=dict(generated_utc=now,targeted_stage_complete=complete,main_engineering_complete=main_complete,physical_reference_complete=physical_complete,reference_replays_complete=replays_complete,initialization_revalidation_complete=initialization_complete,full_V4_or_field_validation_complete=False)
+ (B/'FINAL_DELIVERY_STATUS.json').write_text(json.dumps(state,indent=2))
+ print(json.dumps(state))
+
+
+if __name__=='__main__':main()

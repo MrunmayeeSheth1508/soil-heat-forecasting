@@ -35,6 +35,7 @@ def main():
  for p in sorted((B/'engineering').glob('*/COMPLETED.json')):
   d=json.loads(p.read_text());name=p.parent.name;receipts[name]=p
   row=dict(case=name,status=d['status'],I_star_A=d.get('I_star_A'),multiplier=d.get('multiplier'),peak_C=d.get('peak_C_at_proposed',d.get('peak_C')),profile=d.get('design',{}).get('profile_id'),input_contract=d.get('design',{}).get('input_contract'),source=str(p.relative_to(R)),source_sha256=digest(p),error=d.get('error'))
+  row['evidence_status']='superseded_thermal_buffer_diagnostic' if name in ['initialization48_full_buffer','initialization48_cropped'] else ('final_source' if 'thermal_reference_time_h' in d.get('initialization',{}) else 'verified_equivalent_exact_window')
   if d['status']=='ok':
    _,f=trajectory(p);frames[name]=f
    row.update(start_h=float(f.t_h.iloc[0]),end_h=float(f.t_h.iloc[-1]),dt_h=d.get('dt_h'),max_mass_relative=float(f.mass_residual.abs().max()),max_energy_defect_J_m=float(f.energy_residual_J_per_m.abs().max()),native_moisture_time_h=d['initialization']['native_moisture_time_h'])
@@ -49,7 +50,8 @@ def main():
  for name in ['observed_with_rain','observed_without_future_rain','GRU_unavailable_future_rain']:pairs.append(('surface production '+name,OLD/'rainfall_engineering'/name/'COMPLETED.json','surface_screening_'+name))
  for label,before,after in pairs:
   if after in receipts:matched+=compare(label,before,receipts[after])
- if all(name in receipts for name in ['initialization48_full_buffer','initialization48_cropped']):matched+=compare('48h declared prehistory; unused buffer invariance',receipts['initialization48_full_buffer'],receipts['initialization48_cropped'])
+ if all(name in receipts for name in ['initialization48_full_buffer','initialization48_cropped']):matched+=compare('Diagnosed residual thermal-buffer offset before final correction',receipts['initialization48_full_buffer'],receipts['initialization48_cropped'])
+ if all(name in receipts for name in ['initialization48_thermal_corrected_full_buffer','initialization48_thermal_corrected_cropped']):matched+=compare('48h final thermal and water start; unused buffer invariance',receipts['initialization48_thermal_corrected_full_buffer'],receipts['initialization48_thermal_corrected_cropped'])
  pd.DataFrame(matched).to_csv(B/'Final_Matched_Equivalence.csv',index=False)
  if frames:
   fig,axes=plt.subplots(2,1,figsize=(10,7),layout='constrained')

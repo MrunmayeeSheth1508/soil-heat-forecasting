@@ -122,7 +122,7 @@
     "rejected": false,
     "unresolved": false,
     "final_adoption_decision": "Adopted from runtime patch into production surface/hydraulic modules and every supported surface caller.",
-    "evidence": "Manufactured dry/wet tests; full840h10/20mm and15minute controls; final_design_20261218/full_verification.txt and test_final_design.py (production/operator/API verification; long revalidation separately tracked); final_design_20261218/full_verification.txt and test_final_design.py (production/operator/API verification; long revalidation separately tracked)",
+    "evidence": "Manufactured dry/wet tests; full840h10/20mm and15minute controls; final_design_20261218/full_verification.txt and test_final_design.py (production/operator/API verification; long revalidation separately tracked); final_design_20261218/full_verification.txt and test_final_design.py (production/operator/API verification; long revalidation separately tracked); final_design_20261218/full_verification.txt and test_final_design.py (production/operator/API verification; long revalidation separately tracked)",
     "previous_result_impact": "Row-mean surface predictions superseded as final design; isolated pointwise results require implementation-equivalence/revalidation before reuse."
   },
   {
@@ -136,7 +136,7 @@
     "rejected": false,
     "unresolved": true,
     "final_adoption_decision": "Use actual top-cell hydraulic materials and explicit resolved vertical cap for surface-forced profiles; verify mixed/material routing.",
-    "evidence": "Row-mean failure at510.5h;10/20mm front sensitivity; final_design_20261218/full_verification.txt and test_final_design.py (production/operator/API verification; long revalidation separately tracked); final_design_20261218/full_verification.txt and test_final_design.py (production/operator/API verification; long revalidation separately tracked)",
+    "evidence": "Row-mean failure at510.5h;10/20mm front sensitivity; final_design_20261218/full_verification.txt and test_final_design.py (production/operator/API verification; long revalidation separately tracked); final_design_20261218/full_verification.txt and test_final_design.py (production/operator/API verification; long revalidation separately tracked); final_design_20261218/full_verification.txt and test_final_design.py (production/operator/API verification; long revalidation separately tracked)",
     "previous_result_impact": "Native/bedding surface mismatch, if present, affects corresponding heterogeneous surface runs; no claim of fully converged wetting fronts."
   },
   {
@@ -388,7 +388,7 @@
     "rejected": false,
     "unresolved": false,
     "final_adoption_decision": "Implemented one recommended API with exact versioned profiles, selected forecast, explicit boundary/forcing and fidelity semantics; no UI modification.",
-    "evidence": "New consolidation requirement; current low-level service defaults are legacy; final_design_20261218/full_verification.txt and test_final_design.py (production/operator/API verification; long revalidation separately tracked); final_design_20261218/full_verification.txt and test_final_design.py (production/operator/API verification; long revalidation separately tracked)",
+    "evidence": "New consolidation requirement; current low-level service defaults are legacy; final_design_20261218/full_verification.txt and test_final_design.py (production/operator/API verification; long revalidation separately tracked); final_design_20261218/full_verification.txt and test_final_design.py (production/operator/API verification; long revalidation separately tracked); final_design_20261218/full_verification.txt and test_final_design.py (production/operator/API verification; long revalidation separately tracked)",
     "previous_result_impact": "Paper tables must identify final-compatible reused evidence versus targeted new results."
   },
   {
@@ -404,5 +404,19 @@
     "final_adoption_decision": "Normalize whole-valued operational windows to integers; reject fractional operational windows and retain explicit fractional research overrides.",
     "evidence": "231-test full gate including actual registered forecast\u2192environment\u2192physical factory test; subsequent full operational72h replay.",
     "previous_result_impact": "Only the new no-override API path was affected. Completed override replays and all forecast/physical operators are unchanged; their exact source receipts are retained."
+  },
+  {
+    "id": "D30",
+    "discovery": "Thermal reference inherits unused prehistory buffer",
+    "diagnosed": true,
+    "implemented": true,
+    "verified": true,
+    "integrated": true,
+    "enabled": true,
+    "rejected": false,
+    "unresolved": false,
+    "final_adoption_decision": "Bind backfill/native thermal references and declared loading window to actual warm-up start, consistently with native water initialization. Preserve explicit research scenario temperatures outside this forecast factory.",
+    "evidence": "Full72h48hwarmup buffer controls diagnosed0.208961Cpeak offset;233-test gate includes varying-temperature/fractional-start numerical checks. New complete72hcorrected pair separately queued.",
+    "previous_result_impact": "Affected extra-buffer thermal initializations superseded; all exact96hpopulation inputs have first-profile time=-96h and are unchanged. Darmstadt runner does not call this assessment factory and its ongoing run is unaffected."
   }
 ]
