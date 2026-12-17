@@ -1,0 +1,12 @@
+{
+  "id": "18_AL_Fairhope_3_NE_20201126__COND_GLOBAL__rating",
+  "command": [
+    "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "soilsens/experiments/coupled/framework_engineering.py",
+    "--job",
+    "18_AL_Fairhope_3_NE_20201126__COND_GLOBAL__rating"
+  ],
+  "exit_code": 0,
+  "runtime_s": 2.6706113815307617,
+  "finished_utc": "2026-12-17T18:24:15.039318+00:00"
+}

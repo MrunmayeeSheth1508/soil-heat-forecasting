@@ -1,32 +1,20 @@
 {
-  "updated_utc": "2026-12-17T18:09:28.531646+00:00",
+  "updated_utc": "2026-12-17T18:25:32.638284+00:00",
   "requested": 45,
-  "completed": 39,
-  "successful": 30,
+  "completed": 45,
+  "successful": 36,
   "active_workers": [
     {
-      "pid": 12536,
-      "job": "18_AL_Fairhope_3_NE_20201126__STAT_DIURNAL__rating"
-    },
-    {
-      "pid": 16368,
-      "job": "13_ND_Northgate_5_ESE_20200522__observed_future__rating"
-    },
-    {
-      "pid": 17404,
+      "pid": 26392,
       "job": "13_ND_Northgate_5_ESE_20200522__GRUr_V4__rating"
     },
     {
-      "pid": 18012,
-      "job": "13_ND_Northgate_5_ESE_20200522__GRUr_V4+VM__rating"
+      "pid": 27528,
+      "job": "09_CO_Montrose_11_ENE_20200501__GRUr_V4+VM__rating"
     },
     {
-      "pid": 26916,
-      "job": "18_AL_Fairhope_3_NE_20201126__fixed_reference__rating"
-    },
-    {
-      "pid": 27004,
-      "job": "18_AL_Fairhope_3_NE_20201126__persistence__rating"
+      "pid": 28812,
+      "job": "09_CO_Montrose_11_ENE_20200501__GRUr_V4__rating"
     }
   ],
   "records": [
@@ -369,6 +357,78 @@
         "resolved_thermal_upper_bracket": true,
         "plus_1_exceeds": true,
         "peak_plus_1_C": 90.19542709135382,
+        "refinement_shrinks": 0
+      }
+    },
+    {
+      "id": "13_ND_Northgate_5_ESE_20200522__GRUr_V4__rating",
+      "status": "ok",
+      "I_star_A": 848.4428405761719,
+      "verification": {
+        "satisfies_limit_refined": true,
+        "resolved_thermal_upper_bracket": true,
+        "plus_1_exceeds": true,
+        "peak_plus_1_C": 90.19542966010125,
+        "refinement_shrinks": 0
+      }
+    },
+    {
+      "id": "13_ND_Northgate_5_ESE_20200522__GRUr_V4+VM__rating",
+      "status": "ok",
+      "I_star_A": 848.4428405761719,
+      "verification": {
+        "satisfies_limit_refined": true,
+        "resolved_thermal_upper_bracket": true,
+        "plus_1_exceeds": true,
+        "peak_plus_1_C": 90.19542706960742,
+        "refinement_shrinks": 0
+      }
+    },
+    {
+      "id": "13_ND_Northgate_5_ESE_20200522__observed_future__rating",
+      "status": "ok",
+      "I_star_A": 849.3260192871094,
+      "verification": {
+        "satisfies_limit_refined": true,
+        "resolved_thermal_upper_bracket": true,
+        "plus_1_exceeds": true,
+        "peak_plus_1_C": 90.27876130007554,
+        "refinement_shrinks": 0
+      }
+    },
+    {
+      "id": "18_AL_Fairhope_3_NE_20201126__fixed_reference__rating",
+      "status": "ok",
+      "I_star_A": 754.3621063232422,
+      "verification": {
+        "satisfies_limit_refined": true,
+        "resolved_thermal_upper_bracket": true,
+        "plus_1_exceeds": true,
+        "peak_plus_1_C": 90.2917909075513,
+        "refinement_shrinks": 0
+      }
+    },
+    {
+      "id": "18_AL_Fairhope_3_NE_20201126__persistence__rating",
+      "status": "ok",
+      "I_star_A": 752.0217895507812,
+      "verification": {
+        "satisfies_limit_refined": true,
+        "resolved_thermal_upper_bracket": true,
+        "plus_1_exceeds": true,
+        "peak_plus_1_C": 90.24082424921754,
+        "refinement_shrinks": 0
+      }
+    },
+    {
+      "id": "18_AL_Fairhope_3_NE_20201126__STAT_DIURNAL__rating",
+      "status": "ok",
+      "I_star_A": 752.3143291473389,
+      "verification": {
+        "satisfies_limit_refined": true,
+        "resolved_thermal_upper_bracket": true,
+        "plus_1_exceeds": true,
+        "peak_plus_1_C": 90.23579028065541,
         "refinement_shrinks": 0
       }
     },

@@ -1,6 +1,6 @@
 {
-  "updated_utc": "2026-12-17T18:06:20.866446+00:00",
-  "completed_replay_receipts": 24,
-  "rating_requests_pending": 9,
+  "updated_utc": "2026-12-17T18:26:50.418831+00:00",
+  "completed_replay_receipts": 32,
+  "rating_requests_pending": 0,
   "scope": "One released worker; main45rating workers retain priority. Per-job operating-system lock prevents duplicate computation against the final population evaluator. Valid completed receipts/journals reused."
 }

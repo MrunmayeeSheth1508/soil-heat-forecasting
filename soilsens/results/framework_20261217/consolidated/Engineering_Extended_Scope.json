@@ -1,12 +1,14 @@
 {
   "requested_ratings": 45,
-  "completed": 39,
-  "successful": 30,
+  "completed": 45,
+  "successful": 36,
   "matched_complete_nine_mode_cases": [
     "00_ND_Northgate_5_ESE_20210817",
-    "04_CO_La_Junta_17_WSW_20200812"
+    "04_CO_La_Junta_17_WSW_20200812",
+    "13_ND_Northgate_5_ESE_20200522",
+    "18_AL_Fairhope_3_NE_20201126"
   ],
-  "completed_replays": 25,
+  "completed_replays": 31,
   "sources": [
     {
       "path": "soilsens\\results\\framework_20261217\\engineering_population\\runs\\00_ND_Northgate_5_ESE_20210817__fixed_reference__rating\\COMPLETED.json",
@@ -139,6 +141,30 @@
     {
       "path": "soilsens\\results\\framework_20261217\\engineering_population\\runs\\13_ND_Northgate_5_ESE_20200522__GRUr_V4+PM__rating\\COMPLETED.json",
       "sha256": "97f1a12ec3bc895629b38ab59eb5f2ffccb3b5801cbab666ddbc29e8048fc3cb"
+    },
+    {
+      "path": "soilsens\\results\\framework_20261217\\engineering_population\\runs\\13_ND_Northgate_5_ESE_20200522__GRUr_V4__rating\\COMPLETED.json",
+      "sha256": "dbcfda86fc77be5a2f115e0d24fe9f20b948d813dabe884348a0af653528879a"
+    },
+    {
+      "path": "soilsens\\results\\framework_20261217\\engineering_population\\runs\\13_ND_Northgate_5_ESE_20200522__GRUr_V4+VM__rating\\COMPLETED.json",
+      "sha256": "5777e3e22aaaa896372f52fcc867fcb606e5d7601b70fe5121d12c0322f71f3e"
+    },
+    {
+      "path": "soilsens\\results\\framework_20261217\\engineering_population\\runs\\13_ND_Northgate_5_ESE_20200522__observed_future__rating\\COMPLETED.json",
+      "sha256": "5428101fcce21c608e6582bce504d84d72ddc9aad880abea4d5aca4290929890"
+    },
+    {
+      "path": "soilsens\\results\\framework_20261217\\engineering_population\\runs\\18_AL_Fairhope_3_NE_20201126__fixed_reference__rating\\COMPLETED.json",
+      "sha256": "bf4a122693dad228f742ae67c41cb0da1607129b26506ff4a7877f7dac5453fb"
+    },
+    {
+      "path": "soilsens\\results\\framework_20261217\\engineering_population\\runs\\18_AL_Fairhope_3_NE_20201126__persistence__rating\\COMPLETED.json",
+      "sha256": "fd6e445a7f0a6208950a978dc7f93a252cacae7c343979a1cc73f7e57609d9da"
+    },
+    {
+      "path": "soilsens\\results\\framework_20261217\\engineering_population\\runs\\18_AL_Fairhope_3_NE_20201126__STAT_DIURNAL__rating\\COMPLETED.json",
+      "sha256": "68609b3468501c1ab1b1a8f25f5d19911b5d33cbcfb8cb3ca33ec3ab27c7edd6"
     },
     {
       "path": "soilsens\\results\\framework_20261217\\engineering_population\\runs\\18_AL_Fairhope_3_NE_20201126__COND_GLOBAL__rating\\COMPLETED.json",

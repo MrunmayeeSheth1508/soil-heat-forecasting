@@ -1,0 +1,50 @@
+[
+  {
+    "id": "18_AL_Fairhope_3_NE_20201126__fixed_reference__rating",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "18_AL_Fairhope_3_NE_20201126__fixed_reference__rating"
+    ],
+    "exit_code": 0,
+    "runtime_s": 1041.3969304561615,
+    "finished_utc": "2026-12-17T18:23:37.567005+00:00"
+  },
+  {
+    "id": "13_ND_Northgate_5_ESE_20200522__observed_future__rating",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "13_ND_Northgate_5_ESE_20200522__observed_future__rating"
+    ],
+    "exit_code": 0,
+    "runtime_s": 111.78190588951111,
+    "finished_utc": "2026-12-17T18:25:29.351911+00:00"
+  },
+  {
+    "id": "13_ND_Northgate_5_ESE_20200522__GRUr_V4+VM__rating",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "13_ND_Northgate_5_ESE_20200522__GRUr_V4+VM__rating"
+    ],
+    "exit_code": 0,
+    "runtime_s": 2.5088953971862793,
+    "finished_utc": "2026-12-17T18:25:31.860806+00:00"
+  },
+  {
+    "id": "13_ND_Northgate_5_ESE_20200522__GRUr_V4__rating",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "13_ND_Northgate_5_ESE_20200522__GRUr_V4__rating"
+    ],
+    "exit_code": 0,
+    "runtime_s": 2.9867401123046875,
+    "finished_utc": "2026-12-17T18:25:34.847546+00:00"
+  }
+]

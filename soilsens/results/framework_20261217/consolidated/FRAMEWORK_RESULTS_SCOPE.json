@@ -1,0 +1,10 @@
+{
+  "generated_utc": "2026-12-17T18:18:52.371977+00:00",
+  "ratings_completed": 41,
+  "ratings_successful": 32,
+  "ratings_refused": 9,
+  "complete_nine_mode_cases": 2,
+  "complete_replay_groups": 2,
+  "tests_passed": 223,
+  "report_scope": "Complete-only research summary; uncompleted tasks and unsupported field-validation claims remain explicit."
+}

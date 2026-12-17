@@ -1,0 +1,13 @@
+bed,loading,conductor_n,conductor_MAE,conductor_RMSE,conductor_bias,source
+fbf,CL,5454,1.274568131051982,1.5115183457095138,-1.0622269812844531,soilsens\results\darmstadt\continuation_20261217\mfiv_angular_integral_CL_retry1\mfiv_CL_fbf_corr.json
+loam,CL,5454,33.115173468155305,33.14462246663482,-33.115173468155305,soilsens\results\darmstadt\continuation_20261217\mfiv_angular_integral_CL_retry1\mfiv_CL_loam_corr.json
+sand,CL,5454,11.22213032114149,12.828527725253425,-10.663007789754934,soilsens\results\darmstadt\continuation_20261217\mfiv_angular_integral_CL_retry1\mfiv_CL_sand_corr.json
+silt,CL,5454,8.934601092330706,9.035042194972313,-8.934601092330706,soilsens\results\darmstadt\continuation_20261217\mfiv_angular_integral_CL_retry1\mfiv_CL_silt_corr.json
+sand,EVU,574,1.4924906449428403,1.8322348483316877,-0.4350039713685089,soilsens\results\darmstadt\continuation_20261217\mfiv_angular_integral_EVU\mfiv_EVU_sand_corr.json
+silt,EVU,574,2.931581989453872,3.1328614221248428,-2.931581989453872,soilsens\results\darmstadt\continuation_20261217\mfiv_angular_integral_EVU\mfiv_EVU_silt_corr.json
+fbf,EVU,574,1.2248665163427397,1.6033315344128611,-0.8094037365338276,soilsens\results\darmstadt\continuation_20261217\mfiv_angular_integral_EVU_retry1\mfiv_EVU_fbf_corr.json
+loam,EVU,574,26.972360572013503,27.91725051893569,-26.972360572013503,soilsens\results\darmstadt\continuation_20261217\mfiv_angular_integral_EVU_retry1\mfiv_EVU_loam_corr.json
+sand,PV,574,3.0919377119353904,3.42274225971669,-2.559596916338853,soilsens\results\darmstadt\continuation_20261217\mfiv_angular_integral_PV\mfiv_PV_sand_corr.json
+silt,PV,574,3.696116441366032,3.846074081161576,-3.696116441366032,soilsens\results\darmstadt\continuation_20261217\mfiv_angular_integral_PV\mfiv_PV_silt_corr.json
+fbf,PV,574,2.39885548301727,2.6555860818900934,-1.8751163604226613,soilsens\results\darmstadt\continuation_20261217\mfiv_angular_integral_PV_retry1\mfiv_PV_fbf_corr.json
+loam,PV,574,14.412693588746173,17.01491885272118,-14.412693588746173,soilsens\results\darmstadt\continuation_20261217\mfiv_angular_integral_PV_retry1\mfiv_PV_loam_corr.json
