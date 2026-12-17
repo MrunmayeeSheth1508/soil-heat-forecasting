@@ -1,0 +1,7 @@
+fixed_reference_single_direct_base ok 872.2723388671875 89.91868672163412 None
+fixed_reference_single_direct_corr ok 830.6564331054688 89.84659321701335 None
+persistence_single_direct_base ok 866.65283203125 89.93869436871492 None
+persistence_single_direct_corr ok 826.3796997070312 89.98427412598778 None
+trained_forecast_single_direct_base ok 866.65283203125 89.93869436871492 None
+trained_forecast_single_direct_corr ok 826.3796997070312 89.98427412598778 None
+observed_future_single_direct_base ok 865.15625 89.96544392119233 None

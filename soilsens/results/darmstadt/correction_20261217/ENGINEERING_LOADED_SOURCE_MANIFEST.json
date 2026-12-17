@@ -1,0 +1,113 @@
+{
+  "engineering_preflight": {
+    "actual_imported_sources": {
+      "soilsens/src/physics/coupled.py": {
+        "sha256": "a62e53c4a292cbf167093e89c32c07a440d5c645777451a44aca6730184885cc",
+        "exact_source": "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\before_material_policy\\soilsens\\src\\physics\\coupled.py"
+      },
+      "soilsens/src/physics/hydro.py": {
+        "sha256": "9b6e47febc85fd739da262ac01ea92cd5c00d61ff040500c418ded2ecf5d6998",
+        "exact_source": "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\before_thermal_cross\\soilsens\\src\\physics\\hydro.py"
+      },
+      "soilsens/src/physics/surface.py": {
+        "sha256": "5ef9dc14796f658f9ffc5d155eabc19890e064734c47d095c8d84f38b0e1605f",
+        "exact_source": "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\thermal_cross_v1\\soilsens\\src\\physics\\surface.py"
+      },
+      "soilsens/src/physics/environment.py": {
+        "sha256": "ef7e6c2099b7a28bbd384f07500e97aad0faaa1d6f135ce246ecf0ac3f00b7c4",
+        "exact_source": "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\integral_verified_v1\\soilsens\\src\\physics\\environment.py"
+      },
+      "soilsens/src/physics/installation.py": {
+        "sha256": "769ee18a6a17acf77b8d396cb006abc84786afbeac6d60dbcad2831cd665bbc5",
+        "exact_source": "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\integral_verified_v1\\soilsens\\src\\physics\\installation.py"
+      },
+      "soilsens/src/assessment/coupled_service.py": {
+        "sha256": "a37766568ae49ffdaceccd650323c06e2ef64980dae7938c4a661aae91e0f362",
+        "exact_source": "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\before_material_policy\\soilsens\\src\\assessment\\coupled_service.py"
+      },
+      "proposal/code/07_local_ground_model/cross_section_thermal_solver.py": {
+        "sha256": "2f6c5f4428a90f3462959b064a36c42b07b660bbd128a38cc20654b6336a4cc4",
+        "exact_source": "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\integral_verified_v1\\proposal\\code\\07_local_ground_model\\cross_section_thermal_solver.py"
+      },
+      "proposal/code/07_local_ground_model/radial_thermal_solver.py": {
+        "sha256": "93a2b049580ac7a03ec0acb8c2123e3f8fe20e01598034e52caaa0249f920385",
+        "exact_source": "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\integral_verified_v1\\proposal\\code\\07_local_ground_model\\radial_thermal_solver.py"
+      }
+    },
+    "scope": "Original results preserved. A long-running process may have recorded a later on-disk fingerprint instead of imported bytes; this archived-source manifest corrects execution attribution. New service captures loaded-module identity at import."
+  },
+  "engineering_modes": {
+    "actual_imported_sources": {
+      "soilsens/src/physics/coupled.py": {
+        "sha256": "436587538d3f322fdc0827d4eaf0301936cb6fa7f0c09c0e63e2329eaf1511ec",
+        "exact_source": "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\before_integral\\soilsens\\src\\physics\\coupled.py"
+      },
+      "soilsens/src/physics/hydro.py": {
+        "sha256": "4be810490e2bd4dd18963bd8aa9695b0d377f0180f4a6cefa78d3585f25f6a5d",
+        "exact_source": "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\before_integral\\soilsens\\src\\physics\\hydro.py"
+      },
+      "soilsens/src/physics/surface.py": {
+        "sha256": "42ff6e5bde8f9d01910f2b2a2ead8b1b8c4e046b61e67aceefa6f459699ebe79",
+        "exact_source": "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\atmosphere_and_transfer_v1\\soilsens\\src\\physics\\surface.py"
+      },
+      "soilsens/src/physics/environment.py": {
+        "sha256": "ef7e6c2099b7a28bbd384f07500e97aad0faaa1d6f135ce246ecf0ac3f00b7c4",
+        "exact_source": "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\atmosphere_and_transfer_v1\\soilsens\\src\\physics\\environment.py"
+      },
+      "soilsens/src/physics/installation.py": {
+        "sha256": "769ee18a6a17acf77b8d396cb006abc84786afbeac6d60dbcad2831cd665bbc5",
+        "exact_source": "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\atmosphere_and_transfer_v1\\soilsens\\src\\physics\\installation.py"
+      },
+      "soilsens/src/assessment/coupled_service.py": {
+        "sha256": "44d22d7e277395639c0b89d016fcca56d06e2a6ca287d40c359d4594b3262b11",
+        "exact_source": "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\before_integral\\soilsens\\src\\assessment\\coupled_service.py"
+      },
+      "proposal/code/07_local_ground_model/cross_section_thermal_solver.py": {
+        "sha256": "2f6c5f4428a90f3462959b064a36c42b07b660bbd128a38cc20654b6336a4cc4",
+        "exact_source": "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\integral_verified_v1\\proposal\\code\\07_local_ground_model\\cross_section_thermal_solver.py"
+      },
+      "proposal/code/07_local_ground_model/radial_thermal_solver.py": {
+        "sha256": "93a2b049580ac7a03ec0acb8c2123e3f8fe20e01598034e52caaa0249f920385",
+        "exact_source": "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\integral_verified_v1\\proposal\\code\\07_local_ground_model\\radial_thermal_solver.py"
+      }
+    },
+    "scope": "Original results preserved. A long-running process may have recorded a later on-disk fingerprint instead of imported bytes; this archived-source manifest corrects execution attribution. New service captures loaded-module identity at import."
+  },
+  "engineering_ducted": {
+    "actual_imported_sources": {
+      "soilsens/src/physics/coupled.py": {
+        "sha256": "3de7da3916181b222e17597bb2966e1fc45834b8050f6b3d13311bde5fe855e8",
+        "exact_source": "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\integral_verified_v1\\soilsens\\src\\physics\\coupled.py"
+      },
+      "soilsens/src/physics/hydro.py": {
+        "sha256": "956c902678892d42ede94eebce5170cad1c74f3bee532f193f58a9ac4ecda0b7",
+        "exact_source": "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\integral_verified_v1\\soilsens\\src\\physics\\hydro.py"
+      },
+      "soilsens/src/physics/surface.py": {
+        "sha256": "42ff6e5bde8f9d01910f2b2a2ead8b1b8c4e046b61e67aceefa6f459699ebe79",
+        "exact_source": "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\integral_verified_v1\\soilsens\\src\\physics\\surface.py"
+      },
+      "soilsens/src/physics/environment.py": {
+        "sha256": "ef7e6c2099b7a28bbd384f07500e97aad0faaa1d6f135ce246ecf0ac3f00b7c4",
+        "exact_source": "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\integral_verified_v1\\soilsens\\src\\physics\\environment.py"
+      },
+      "soilsens/src/physics/installation.py": {
+        "sha256": "769ee18a6a17acf77b8d396cb006abc84786afbeac6d60dbcad2831cd665bbc5",
+        "exact_source": "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\integral_verified_v1\\soilsens\\src\\physics\\installation.py"
+      },
+      "soilsens/src/assessment/coupled_service.py": {
+        "sha256": "2ea1ce39af2a9c386e2486e2e532157a6d119046d63d772e8a78d7c74b9a1418",
+        "exact_source": "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\integral_verified_v1\\soilsens\\src\\assessment\\coupled_service.py"
+      },
+      "proposal/code/07_local_ground_model/cross_section_thermal_solver.py": {
+        "sha256": "2f6c5f4428a90f3462959b064a36c42b07b660bbd128a38cc20654b6336a4cc4",
+        "exact_source": "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\integral_verified_v1\\proposal\\code\\07_local_ground_model\\cross_section_thermal_solver.py"
+      },
+      "proposal/code/07_local_ground_model/radial_thermal_solver.py": {
+        "sha256": "93a2b049580ac7a03ec0acb8c2123e3f8fe20e01598034e52caaa0249f920385",
+        "exact_source": "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\integral_verified_v1\\proposal\\code\\07_local_ground_model\\radial_thermal_solver.py"
+      }
+    },
+    "scope": "Original results preserved. A long-running process may have recorded a later on-disk fingerprint instead of imported bytes; this archived-source manifest corrects execution attribution. New service captures loaded-module identity at import."
+  }
+}

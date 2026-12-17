@@ -52,14 +52,15 @@ class RadialWaterGrid(H.HydroGrid):
         self.x_d1=2*rf*np.log(rf/self.radius[:-1]);self.x_d2=2*rf*np.log(self.radius[1:]/rf)
         self.probe=(self.radius>=.087)&(self.radius<=.147)
 
-    def _bc_terms(self,t_h,K_l,f,K_v=None,T=None):
-        diag,rhs,info=super()._bc_terms(t_h,K_l,f,K_v,T)
+    def _bc_terms(self,t_h,K_l,f,K_v=None,T=None,u=None):
+        diag,rhs,info=super()._bc_terms(t_h,K_l,f,K_v,T,u)
         for side,inf in info.items():
             if inf['kind']!='head':raise ValueError('Radial diagnostic only supports head or closed radial boundaries')
             if side=='left':ratio=math.pi*self.dx[0]/math.log(self.radius[0]/self.radial_edges[0])
             elif side=='right':ratio=math.pi*self.dx[-1]/math.log(self.radial_edges[-1]/self.radius[-1])
             else:raise ValueError('Only radial left/right boundaries are meaningful')
             cells=inf['cells'];diag[cells]*=ratio;rhs[cells]*=ratio;inf['Gl']*=ratio;inf['Gv']*=ratio
+            if inf.get('dGl_du') is not None:inf['dGl_du']*=ratio
         return diag,rhs,info
 
     def _substep(self,dt,T,t_h,tol,max_iter,T_previous=None):
@@ -68,7 +69,7 @@ class RadialWaterGrid(H.HydroGrid):
         result=super()._substep(dt,T,t_h,tol,max_iter,T_previous)
         kl,kv,_,mass,f=self._fields(self.theta,self.u,T);u=self.u.ravel();ff=f.ravel()
         fa,fb=self._liquid_factors(T.ravel()[self.xa],T.ravel()[self.xb],ff[self.xa],ff[self.xb])
-        ql=self._face_G(kl,'x')*(fb*u[self.xb]-fa*u[self.xa])
+        ql=self._liquid_face_coefficients(kl,self.u,T,'x')[0]*(fb*u[self.xb]-fa*u[self.xa])
         qv=self._face_G(kv,'x')*(u[self.xb]-u[self.xa])+self._vapour_face_flux(old,T,'x')
         weight=self.probe[self.xa].astype(int)-self.probe[self.xb].astype(int)
         liq=float((ql*weight).sum())*dt;vap=float((qv*weight).sum())*dt

@@ -30,7 +30,8 @@ for bed in ['sand','silt','loam']:
  ts,vs=D.ser_of(T,'MF_III_CL_sheath_'+bed,'temperature_C');mo=M[(M.sensor_id=='MF_III_CL_VWC_'+bed)&(M.volumetric_water_content_pct>0)&(M.volumetric_water_content_pct<100)].sort_values('elapsed_time_h');tm=mo.elapsed_time_h.to_numpy();vm=mo.volumetric_water_content_pct.to_numpy()/100
  for conditioned in [False,True]:
   group=table[(table.window=='full')&(table.initial_conditioned==conditioned)&(table.bed==bed)]
-  if bed=='sand' and not conditioned:group=group[group['case'].str.split('/').str[0].isin(['transaction_verified_default4','transaction_verified_cass4','full_gain7','full_gain7_rain','full_evap_ra8','full_evap_ra25','full_evap_ra42'])]
+  if bed=='silt':group=group[group['case']!='transfer_silt/cass_cond_gain1']
+  if bed=='sand' and not conditioned:group=group[group['case'].str.split('/').str[0].isin(['transaction_verified_default4','transaction_verified_cass4','full_gain7','full_angular8','full_angular8_integral','full_angular8_integral_ra25'])]
   if group.empty:continue
   fig,ax=plt.subplots(2,1,figsize=(11,7),sharex=True);ax[0].plot(ts,vs,'k',lw=1,label='Measured sheath');ax[1].plot(tm,vm,'k',lw=1,label='Measured near-cable water')
   for _,row in group.iterrows():

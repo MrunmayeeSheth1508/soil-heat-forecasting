@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "C:\Users\jtani\.codex\worktrees\soilsens-physics\soil-heat-forecasting\soilsens\experiments\darmstadt\audit_reconstruction.py", line 220, in <module>
+    if __name__=='__main__':main(args())
+                            ^^^^^^^^^^^^
+  File "C:\Users\jtani\.codex\worktrees\soilsens-physics\soil-heat-forecasting\soilsens\experiments\darmstadt\audit_reconstruction.py", line 43, in main
+    source_hashes={str(p.relative_to(a.root)):hashlib.sha256(p.read_bytes()).hexdigest() for p in
+                       ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jtani\AppData\Local\Programs\Python\Python312\Lib\pathlib.py", line 682, in relative_to
+    raise ValueError(f"{str(self)!r} is not in the subpath of {str(other)!r}")
+ValueError: 'C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\experiments\\darmstadt\\audit_reconstruction.py' is not in the subpath of '.'

@@ -1,0 +1,15 @@
+run,subset,n,n_loaded,signed_bias_C,MAE_C,RMSE_C,P90_abs_C,mean_meas_C,mean_model_C
+stage1_internal | SF V | bundle bottom | air k_eff=0.21,all loaded rows (I>50 A),12194,12194,-20.888,20.888,21.243,24.005,75.005,54.117
+stage1_internal | SF V | bundle bottom | air k_eff=0.21,quasi-steady rows,53,12194,-20.533,20.533,20.534,20.683,73.086,52.552
+stage2_external | SF V | undisturbed sand theta=0.122,all loaded rows (I>50 A),12194,12194,-3.183,3.729,4.613,7.775,25.250,22.067
+stage2_external | SF V | undisturbed sand theta=0.122,quasi-steady rows,2985,12194,-3.907,3.912,4.332,6.347,29.535,25.629
+stage3_complete | SF V | bundle bottom | undisturbed sand theta=0.122 | CONDUCTOR,all loaded rows (I>50 A),12194,12194,-17.373,17.373,17.729,21.934,75.005,57.631
+stage3_complete | SF V | bundle bottom | undisturbed sand theta=0.122 | CONDUCTOR,quasi-steady rows,53,12194,-15.392,15.392,15.395,15.724,73.086,57.694
+stage3_complete | SF V | bundle bottom | undisturbed sand theta=0.122 | PIPE,all loaded rows (I>50 A),12194,12194,-4.028,4.214,5.213,8.417,25.250,21.222
+stage3_complete | SF V | bundle bottom | undisturbed sand theta=0.122 | PIPE,quasi-steady rows,2985,12194,-4.853,4.853,5.267,7.469,29.535,24.682
+stage2_external | SF V | near-cable sand theta=0.049,all loaded rows (I>50 A),12194,12194,1.248,3.001,3.381,4.479,25.250,26.498
+stage2_external | SF V | near-cable sand theta=0.049,quasi-steady rows,2985,12194,1.398,1.712,2.015,3.308,29.535,30.933
+stage3_complete | SF V | bundle bottom | near-cable sand theta=0.049 | CONDUCTOR,all loaded rows (I>50 A),12194,12194,-9.996,9.997,10.399,14.352,75.005,65.008
+stage3_complete | SF V | bundle bottom | near-cable sand theta=0.049 | CONDUCTOR,quasi-steady rows,53,12194,-8.042,8.042,8.054,8.493,73.086,65.044
+stage3_complete | SF V | bundle bottom | near-cable sand theta=0.049 | PIPE,all loaded rows (I>50 A),12194,12194,0.757,2.771,3.132,4.345,25.250,26.007
+stage3_complete | SF V | bundle bottom | near-cable sand theta=0.049 | PIPE,quasi-steady rows,2985,12194,0.982,1.583,1.832,3.047,29.535,30.517

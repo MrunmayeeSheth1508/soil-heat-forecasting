@@ -1,0 +1,74 @@
+[
+  {
+    "source": "soilsens\\models\\purged\\gru_V3.pt",
+    "path": "research\\20261217_electrical_corrections_checkpoint\\inputs\\soilsens\\models\\purged\\gru_V3.pt",
+    "bytes": 269748,
+    "sha256": "223fbfdd26857e3c9ef0784f5ba71e1e08de6db302561277300e8532551b4da2"
+  },
+  {
+    "source": "soilsens\\models\\cache\\scaler.pkl",
+    "path": "research\\20261217_electrical_corrections_checkpoint\\inputs\\soilsens\\models\\cache\\scaler.pkl",
+    "bytes": 781,
+    "sha256": "1728398ca30adbaf9b3d4c2dba81db6af2c2fa667a1410f0c1ef7ac5d8da0e9c"
+  },
+  {
+    "source": "data\\phase3_processed_hourly\\ND_Northgate_5_ESE_2012.npy",
+    "path": "research\\20261217_electrical_corrections_checkpoint\\inputs\\data\\phase3_processed_hourly\\ND_Northgate_5_ESE_2012.npy",
+    "bytes": 1546112,
+    "sha256": "25e009048ede9e9cf551a16fa83cc6b64aa240f0b57627152212aec26a55365b"
+  },
+  {
+    "source": "data\\phase3_processed_hourly\\ND_Northgate_5_ESE_2013.npy",
+    "path": "research\\20261217_electrical_corrections_checkpoint\\inputs\\data\\phase3_processed_hourly\\ND_Northgate_5_ESE_2013.npy",
+    "bytes": 1541888,
+    "sha256": "65ec49214cb970737a5087f2b6936808f196c1de436501d4d986924ccd8e268d"
+  },
+  {
+    "source": "data\\phase3_processed_hourly\\ND_Northgate_5_ESE_2014.npy",
+    "path": "research\\20261217_electrical_corrections_checkpoint\\inputs\\data\\phase3_processed_hourly\\ND_Northgate_5_ESE_2014.npy",
+    "bytes": 1541888,
+    "sha256": "5bf5ef8769834ada609a694ad3e706f9150824586eed03408050e1a624e1c0f6"
+  },
+  {
+    "source": "data\\phase3_processed_hourly\\ND_Northgate_5_ESE_2015.npy",
+    "path": "research\\20261217_electrical_corrections_checkpoint\\inputs\\data\\phase3_processed_hourly\\ND_Northgate_5_ESE_2015.npy",
+    "bytes": 1541888,
+    "sha256": "6c777e06b5353a1b939690dd66bb8828ba1d4bcb13381780145fcf3e8e0df098"
+  },
+  {
+    "source": "data\\phase3_processed_hourly\\ND_Northgate_5_ESE_2016.npy",
+    "path": "research\\20261217_electrical_corrections_checkpoint\\inputs\\data\\phase3_processed_hourly\\ND_Northgate_5_ESE_2016.npy",
+    "bytes": 1546112,
+    "sha256": "4464a0e2c5f1dedab4a852359abc8f3b40557e1aba063a3f5f69a784d4bc1894"
+  },
+  {
+    "source": "data\\phase3_processed_hourly\\ND_Northgate_5_ESE_2017.npy",
+    "path": "research\\20261217_electrical_corrections_checkpoint\\inputs\\data\\phase3_processed_hourly\\ND_Northgate_5_ESE_2017.npy",
+    "bytes": 1541888,
+    "sha256": "05bd9673aebcb83b1be42eed67f9f7436fdba64e716c5470bdcd5f725cbbe042"
+  },
+  {
+    "source": "data\\phase3_processed_hourly\\ND_Northgate_5_ESE_2018.npy",
+    "path": "research\\20261217_electrical_corrections_checkpoint\\inputs\\data\\phase3_processed_hourly\\ND_Northgate_5_ESE_2018.npy",
+    "bytes": 1541888,
+    "sha256": "2f56dac9ccbd620d5cd2a69b491ad63c2f8371df3d67c2159fb6367eec871627"
+  },
+  {
+    "source": "data\\phase3_processed_hourly\\ND_Northgate_5_ESE_2019.npy",
+    "path": "research\\20261217_electrical_corrections_checkpoint\\inputs\\data\\phase3_processed_hourly\\ND_Northgate_5_ESE_2019.npy",
+    "bytes": 1541888,
+    "sha256": "94afba66b0d034c2e756a438ae598b995cc37e754bde72303d4ec492847078e7"
+  },
+  {
+    "source": "data\\phase3_processed_hourly\\ND_Northgate_5_ESE_2020.npy",
+    "path": "research\\20261217_electrical_corrections_checkpoint\\inputs\\data\\phase3_processed_hourly\\ND_Northgate_5_ESE_2020.npy",
+    "bytes": 1546112,
+    "sha256": "72765763c297363c7b53f523fecc3f27acfffa68a16fa1556cbfd34004a31689"
+  },
+  {
+    "source": "data\\phase3_processed_hourly\\ND_Northgate_5_ESE_2021.npy",
+    "path": "research\\20261217_electrical_corrections_checkpoint\\inputs\\data\\phase3_processed_hourly\\ND_Northgate_5_ESE_2021.npy",
+    "bytes": 1541888,
+    "sha256": "2867693387356b4424fabc260b99e3c99558d59247cc79debeaef8fa174ebd6d"
+  }
+]

@@ -4,18 +4,25 @@
   ],
   "06309f58557b56e1cae106c17eefa31445ccc168125a8f6f3201d78568cf2a10": [
     "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\atmosphere_and_transfer_v1\\soilsens\\src\\physics\\initialization.py",
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\before_angular\\soilsens\\src\\physics\\initialization.py",
     "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\before_thermal_cross\\soilsens\\src\\physics\\initialization.py",
-    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\thermal_cross_v1\\soilsens\\src\\physics\\initialization.py",
-    "soilsens\\src\\physics\\initialization.py"
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\integral_verified_v1\\soilsens\\src\\physics\\initialization.py",
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\thermal_cross_v1\\soilsens\\src\\physics\\initialization.py"
   ],
   "15fd7f111ff1a63c3e2c5ffe1ccbd54c1920a47c9fcf5c77d479579ed5a9f4ee": [
     "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\before_evaporation\\soilsens\\experiments\\darmstadt\\electrical_correction_screen.py"
   ],
   "172b22c87a20e474fa361bad88c00c96ad88ddee33f441eb614f991ead0d9448": [
+    "research\\20261217_electrical_corrections_checkpoint\\work\\implementation\\study_source\\soilsens\\src\\physics\\adapter.py",
+    "research\\20261217_electrical_corrections_checkpoint\\work\\implementation\\study_source_v2\\soilsens\\src\\physics\\adapter.py",
+    "research\\20261217_electrical_corrections_checkpoint\\work\\implementation\\study_source_v3\\soilsens\\src\\physics\\adapter.py",
     "research\\20261217_physics_checkpoint\\work\\implementation\\study_source\\soilsens\\src\\physics\\adapter.py",
     "research\\20261217_physics_checkpoint\\work\\implementation\\study_source_v2\\soilsens\\src\\physics\\adapter.py",
     "research\\20261217_physics_checkpoint\\work\\implementation\\study_source_v3\\soilsens\\src\\physics\\adapter.py",
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\angular_executed_v1\\soilsens\\src\\physics\\adapter.py",
     "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\atmosphere_and_transfer_v1\\soilsens\\src\\physics\\adapter.py",
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\checkpoint_source\\soilsens\\src\\physics\\adapter.py",
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\integral_verified_v1\\soilsens\\src\\physics\\adapter.py",
     "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\thermal_cross_v1\\soilsens\\src\\physics\\adapter.py",
     "soilsens\\results\\darmstadt\\resumed_20261217\\source_snapshots\\final_source\\soilsens\\src\\physics\\adapter.py",
     "soilsens\\results\\darmstadt\\resumed_20261217\\source_snapshots\\transaction_after\\soilsens\\src\\physics\\adapter.py",
@@ -23,58 +30,117 @@
   ],
   "1d89676bf07d47c9bc699f01f905dfb96909194e0d0778d1ecb477f94a5ab559": [
     "proposal\\code\\07_local_ground_model\\patch2_radial_solver.py",
+    "research\\20261217_electrical_corrections_checkpoint\\work\\implementation\\study_source\\proposal\\code\\07_local_ground_model\\patch2_radial_solver.py",
+    "research\\20261217_electrical_corrections_checkpoint\\work\\implementation\\study_source_v2\\proposal\\code\\07_local_ground_model\\patch2_radial_solver.py",
+    "research\\20261217_electrical_corrections_checkpoint\\work\\implementation\\study_source_v3\\proposal\\code\\07_local_ground_model\\patch2_radial_solver.py",
     "research\\20261217_physics_checkpoint\\work\\implementation\\study_source\\proposal\\code\\07_local_ground_model\\patch2_radial_solver.py",
     "research\\20261217_physics_checkpoint\\work\\implementation\\study_source_v2\\proposal\\code\\07_local_ground_model\\patch2_radial_solver.py",
     "research\\20261217_physics_checkpoint\\work\\implementation\\study_source_v3\\proposal\\code\\07_local_ground_model\\patch2_radial_solver.py",
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\angular_executed_v1\\proposal\\code\\07_local_ground_model\\patch2_radial_solver.py",
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\checkpoint_source\\proposal\\code\\07_local_ground_model\\patch2_radial_solver.py",
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\integral_verified_v1\\proposal\\code\\07_local_ground_model\\patch2_radial_solver.py",
     "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\thermal_cross_v1\\proposal\\code\\07_local_ground_model\\patch2_radial_solver.py"
   ],
   "1e6c14fe0e639688f17e9de8be386023d8c881adbda65a1a62eb3e9b61900493": [
     "proposal\\code\\07_local_ground_model\\evaluate_mf_iii_coupled.py",
+    "research\\20261217_electrical_corrections_checkpoint\\work\\implementation\\study_source\\proposal\\code\\07_local_ground_model\\evaluate_mf_iii_coupled.py",
+    "research\\20261217_electrical_corrections_checkpoint\\work\\implementation\\study_source_v2\\proposal\\code\\07_local_ground_model\\evaluate_mf_iii_coupled.py",
+    "research\\20261217_electrical_corrections_checkpoint\\work\\implementation\\study_source_v3\\proposal\\code\\07_local_ground_model\\evaluate_mf_iii_coupled.py",
     "research\\20261217_physics_checkpoint\\work\\implementation\\study_source\\proposal\\code\\07_local_ground_model\\evaluate_mf_iii_coupled.py",
     "research\\20261217_physics_checkpoint\\work\\implementation\\study_source_v2\\proposal\\code\\07_local_ground_model\\evaluate_mf_iii_coupled.py",
     "research\\20261217_physics_checkpoint\\work\\implementation\\study_source_v3\\proposal\\code\\07_local_ground_model\\evaluate_mf_iii_coupled.py",
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\angular_executed_v1\\proposal\\code\\07_local_ground_model\\evaluate_mf_iii_coupled.py",
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\checkpoint_source\\proposal\\code\\07_local_ground_model\\evaluate_mf_iii_coupled.py",
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\integral_verified_v1\\proposal\\code\\07_local_ground_model\\evaluate_mf_iii_coupled.py",
     "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\thermal_cross_v1\\proposal\\code\\07_local_ground_model\\evaluate_mf_iii_coupled.py"
+  ],
+  "24df63a4838c7daf424550a981cf70db1a55a1daa5a010d0b097539c4fb9d7bd": [
+    "soilsens\\experiments\\darmstadt\\electrical_correction_screen.py",
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\angular_executed_v1\\soilsens\\experiments\\darmstadt\\electrical_correction_screen.py",
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\checkpoint_source\\soilsens\\experiments\\darmstadt\\electrical_correction_screen.py"
   ],
   "27dd5aa28312fa6fd27b77cded20c62262d7eefc724263ab3552a9d11cda02bc": [
     "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\before_thermal_cross\\soilsens\\experiments\\darmstadt\\electrical_correction_screen.py"
   ],
   "2a87c4718872ab049b5f83547ed6301e55e24972eb32d80d83c0cbb8e20522f5": [
     "proposal\\code\\07_local_ground_model\\make_examples.py",
+    "research\\20261217_electrical_corrections_checkpoint\\work\\implementation\\study_source\\proposal\\code\\07_local_ground_model\\make_examples.py",
+    "research\\20261217_electrical_corrections_checkpoint\\work\\implementation\\study_source_v2\\proposal\\code\\07_local_ground_model\\make_examples.py",
+    "research\\20261217_electrical_corrections_checkpoint\\work\\implementation\\study_source_v3\\proposal\\code\\07_local_ground_model\\make_examples.py",
     "research\\20261217_physics_checkpoint\\work\\implementation\\study_source\\proposal\\code\\07_local_ground_model\\make_examples.py",
     "research\\20261217_physics_checkpoint\\work\\implementation\\study_source_v2\\proposal\\code\\07_local_ground_model\\make_examples.py",
     "research\\20261217_physics_checkpoint\\work\\implementation\\study_source_v3\\proposal\\code\\07_local_ground_model\\make_examples.py",
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\angular_executed_v1\\proposal\\code\\07_local_ground_model\\make_examples.py",
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\checkpoint_source\\proposal\\code\\07_local_ground_model\\make_examples.py",
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\integral_verified_v1\\proposal\\code\\07_local_ground_model\\make_examples.py",
     "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\thermal_cross_v1\\proposal\\code\\07_local_ground_model\\make_examples.py"
   ],
   "2cfa0077565b67f162b29afa5bd77821b46707774fd80372abde46206f33c47a": [
     "soilsens\\experiments\\darmstadt\\checkpoint_io.py",
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\angular_executed_v1\\soilsens\\experiments\\darmstadt\\checkpoint_io.py",
     "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\atmosphere_and_transfer_v1\\soilsens\\experiments\\darmstadt\\checkpoint_io.py",
     "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\before_thermal_cross\\soilsens\\experiments\\darmstadt\\checkpoint_io.py",
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\checkpoint_source\\soilsens\\experiments\\darmstadt\\checkpoint_io.py",
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\integral_verified_v1\\soilsens\\experiments\\darmstadt\\checkpoint_io.py",
     "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\thermal_cross_v1\\soilsens\\experiments\\darmstadt\\checkpoint_io.py"
   ],
   "2f6c5f4428a90f3462959b064a36c42b07b660bbd128a38cc20654b6336a4cc4": [
-    "proposal\\code\\07_local_ground_model\\cross_section_thermal_solver.py",
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\before_angular\\proposal\\code\\07_local_ground_model\\cross_section_thermal_solver.py",
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\integral_verified_v1\\proposal\\code\\07_local_ground_model\\cross_section_thermal_solver.py",
     "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\thermal_cross_v1\\proposal\\code\\07_local_ground_model\\cross_section_thermal_solver.py",
     "soilsens\\results\\darmstadt\\mechanism_20261217\\source_snapshots\\final_paused_source\\proposal\\code\\07_local_ground_model\\cross_section_thermal_solver.py",
     "soilsens\\results\\darmstadt\\mechanism_20261217\\source_snapshots\\physical_v3_contact\\proposal\\code\\07_local_ground_model\\cross_section_thermal_solver.py",
     "soilsens\\results\\darmstadt\\mechanism_20261217\\source_snapshots\\physical_v4_before_ownership\\proposal\\code\\07_local_ground_model\\cross_section_thermal_solver.py"
   ],
+  "35f67fdf34c54f442e4a91c57f0a5a710624904799525d597bcce904631e7d9e": [
+    "research\\20261217_electrical_corrections_checkpoint\\work\\sf_angular_benchmark.py",
+    "soilsens\\experiments\\darmstadt\\sf_angular_benchmark.py",
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\angular_executed_v1\\soilsens\\experiments\\darmstadt\\sf_angular_benchmark.py",
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\checkpoint_source\\soilsens\\experiments\\darmstadt\\sf_angular_benchmark.py"
+  ],
+  "3de7da3916181b222e17597bb2966e1fc45834b8050f6b3d13311bde5fe855e8": [
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\before_angular\\soilsens\\src\\physics\\coupled.py",
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\integral_verified_v1\\soilsens\\src\\physics\\coupled.py"
+  ],
   "42ff6e5bde8f9d01910f2b2a2ead8b1b8c4e046b61e67aceefa6f459699ebe79": [
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\angular_executed_v1\\soilsens\\src\\physics\\surface.py",
     "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\atmosphere_and_transfer_v1\\soilsens\\src\\physics\\surface.py",
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\checkpoint_source\\soilsens\\src\\physics\\surface.py",
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\integral_verified_v1\\soilsens\\src\\physics\\surface.py",
     "soilsens\\src\\physics\\surface.py"
   ],
   "436587538d3f322fdc0827d4eaf0301936cb6fa7f0c09c0e63e2329eaf1511ec": [
     "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\atmosphere_and_transfer_v1\\soilsens\\src\\physics\\coupled.py",
-    "soilsens\\src\\physics\\coupled.py"
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\before_integral\\soilsens\\src\\physics\\coupled.py"
+  ],
+  "4ac9782792bcd576520673fbba9388d5d2ed8d7fc524f7ca35e934ad7b55b4d5": [
+    "soilsens\\src\\forecasting\\inference.py"
+  ],
+  "4bd39a9d854880349660d3cedb33092cbb31102f4bc9690be7c8c8a182945021": [
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\atmosphere_and_transfer_v1\\soilsens\\experiments\\coupled\\corrected_engineering.py",
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\engineering_v2\\corrected_engineering.py"
   ],
   "4be810490e2bd4dd18963bd8aa9695b0d377f0180f4a6cefa78d3585f25f6a5d": [
     "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\assessment_integration_v1\\soilsens\\src\\physics\\hydro.py",
     "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\atmosphere_and_transfer_v1\\soilsens\\src\\physics\\hydro.py",
-    "soilsens\\src\\physics\\hydro.py"
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\before_integral\\soilsens\\src\\physics\\hydro.py"
+  ],
+  "4ca56b053857bf292c233e46e81fd537f3a66ab80a2b94e2e0cca60dd66683b5": [
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\integral_verified_v1\\soilsens\\experiments\\coupled\\corrected_engineering.py"
+  ],
+  "5080a55cd3d797d5982ab1769d57b8f271c8b9e05a6f7bb126083fae7446a509": [
+    "soilsens\\experiments\\darmstadt\\radial_hydraulic_diagnostic.py",
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\angular_executed_v1\\soilsens\\experiments\\darmstadt\\radial_hydraulic_diagnostic.py",
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\checkpoint_source\\soilsens\\experiments\\darmstadt\\radial_hydraulic_diagnostic.py",
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\integral_verified_v1\\soilsens\\experiments\\darmstadt\\radial_hydraulic_diagnostic.py"
   ],
   "5e9475134dc884d180b24a9184dc0b2fe32184fe8669db519c88b312b6fa51d0": [
+    "research\\20261217_electrical_corrections_checkpoint\\work\\electrical_correction_screen.py",
     "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\screen_v1\\soilsens\\experiments\\darmstadt\\electrical_correction_screen.py"
   ],
   "5ef9dc14796f658f9ffc5d155eabc19890e064734c47d095c8d84f38b0e1605f": [
+    "research\\20261217_electrical_corrections_checkpoint\\work\\implementation\\study_source_v2\\soilsens\\src\\physics\\surface.py",
+    "research\\20261217_electrical_corrections_checkpoint\\work\\implementation\\study_source_v3\\soilsens\\src\\physics\\surface.py",
     "research\\20261217_physics_checkpoint\\work\\implementation\\study_source_v2\\soilsens\\src\\physics\\surface.py",
     "research\\20261217_physics_checkpoint\\work\\implementation\\study_source_v3\\soilsens\\src\\physics\\surface.py",
     "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\before_evaporation\\soilsens\\src\\physics\\surface.py",
@@ -85,11 +151,20 @@
   "6cdfbe0d37131a2aae4301a99aaf6ba6f1bc70d9aa00cd763b05f4eaed304220": [
     "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\issue_field\\electrical_correction_screen.py"
   ],
+  "6dc4f4bfa2d2bf71a5ca0fe6bacc6f5b360931074581c254ede52c4f2f140c7e": [
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\angular_executed_v1\\soilsens\\src\\physics\\initialization.py"
+  ],
   "769ee18a6a17acf77b8d396cb006abc84786afbeac6d60dbcad2831cd665bbc5": [
+    "research\\20261217_electrical_corrections_checkpoint\\work\\implementation\\study_source\\soilsens\\src\\physics\\installation.py",
+    "research\\20261217_electrical_corrections_checkpoint\\work\\implementation\\study_source_v2\\soilsens\\src\\physics\\installation.py",
+    "research\\20261217_electrical_corrections_checkpoint\\work\\implementation\\study_source_v3\\soilsens\\src\\physics\\installation.py",
     "research\\20261217_physics_checkpoint\\work\\implementation\\study_source\\soilsens\\src\\physics\\installation.py",
     "research\\20261217_physics_checkpoint\\work\\implementation\\study_source_v2\\soilsens\\src\\physics\\installation.py",
     "research\\20261217_physics_checkpoint\\work\\implementation\\study_source_v3\\soilsens\\src\\physics\\installation.py",
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\angular_executed_v1\\soilsens\\src\\physics\\installation.py",
     "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\atmosphere_and_transfer_v1\\soilsens\\src\\physics\\installation.py",
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\checkpoint_source\\soilsens\\src\\physics\\installation.py",
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\integral_verified_v1\\soilsens\\src\\physics\\installation.py",
     "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\thermal_cross_v1\\soilsens\\src\\physics\\installation.py",
     "soilsens\\results\\darmstadt\\resumed_20261217\\source_snapshots\\final_source\\soilsens\\src\\physics\\installation.py",
     "soilsens\\results\\darmstadt\\resumed_20261217\\source_snapshots\\transaction_after\\soilsens\\src\\physics\\installation.py",
@@ -107,22 +182,40 @@
   ],
   "8a3618bfbbc71146b46d2070d96ee078ce84305d4beef77d3a17477cbdef65cf": [
     "soilsens\\experiments\\darmstadt\\correction_transfer.py",
-    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\atmosphere_and_transfer_v1\\soilsens\\experiments\\darmstadt\\correction_transfer.py"
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\angular_executed_v1\\soilsens\\experiments\\darmstadt\\correction_transfer.py",
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\atmosphere_and_transfer_v1\\soilsens\\experiments\\darmstadt\\correction_transfer.py",
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\checkpoint_source\\soilsens\\experiments\\darmstadt\\correction_transfer.py",
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\integral_verified_v1\\soilsens\\experiments\\darmstadt\\correction_transfer.py"
   ],
   "93a2b049580ac7a03ec0acb8c2123e3f8fe20e01598034e52caaa0249f920385": [
     "proposal\\code\\07_local_ground_model\\radial_thermal_solver.py",
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\angular_executed_v1\\proposal\\code\\07_local_ground_model\\radial_thermal_solver.py",
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\checkpoint_source\\proposal\\code\\07_local_ground_model\\radial_thermal_solver.py",
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\integral_verified_v1\\proposal\\code\\07_local_ground_model\\radial_thermal_solver.py",
     "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\thermal_cross_v1\\proposal\\code\\07_local_ground_model\\radial_thermal_solver.py",
     "soilsens\\results\\darmstadt\\mechanism_20261217\\source_snapshots\\final_paused_source\\proposal\\code\\07_local_ground_model\\radial_thermal_solver.py",
     "soilsens\\results\\darmstadt\\mechanism_20261217\\source_snapshots\\physical_v4_before_ownership\\proposal\\code\\07_local_ground_model\\radial_thermal_solver.py"
+  ],
+  "956c902678892d42ede94eebce5170cad1c74f3bee532f193f58a9ac4ecda0b7": [
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\angular_executed_v1\\soilsens\\src\\physics\\hydro.py",
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\checkpoint_source\\soilsens\\src\\physics\\hydro.py",
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\integral_verified_v1\\soilsens\\src\\physics\\hydro.py",
+    "soilsens\\src\\physics\\hydro.py"
   ],
   "9b6e47febc85fd739da262ac01ea92cd5c00d61ff040500c418ded2ecf5d6998": [
     "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\before_thermal_cross\\soilsens\\src\\physics\\hydro.py"
   ],
   "9eed71550f53df11f67895ee5ed97f1c65246ae57b1d2d68383ce42293e6f44d": [
     "proposal\\code\\07_local_ground_model\\reconstruct_darmstadt.py",
+    "research\\20261217_electrical_corrections_checkpoint\\work\\implementation\\study_source\\proposal\\code\\07_local_ground_model\\reconstruct_darmstadt.py",
+    "research\\20261217_electrical_corrections_checkpoint\\work\\implementation\\study_source_v2\\proposal\\code\\07_local_ground_model\\reconstruct_darmstadt.py",
+    "research\\20261217_electrical_corrections_checkpoint\\work\\implementation\\study_source_v3\\proposal\\code\\07_local_ground_model\\reconstruct_darmstadt.py",
     "research\\20261217_physics_checkpoint\\work\\implementation\\study_source\\proposal\\code\\07_local_ground_model\\reconstruct_darmstadt.py",
     "research\\20261217_physics_checkpoint\\work\\implementation\\study_source_v2\\proposal\\code\\07_local_ground_model\\reconstruct_darmstadt.py",
     "research\\20261217_physics_checkpoint\\work\\implementation\\study_source_v3\\proposal\\code\\07_local_ground_model\\reconstruct_darmstadt.py",
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\angular_executed_v1\\proposal\\code\\07_local_ground_model\\reconstruct_darmstadt.py",
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\checkpoint_source\\proposal\\code\\07_local_ground_model\\reconstruct_darmstadt.py",
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\integral_verified_v1\\proposal\\code\\07_local_ground_model\\reconstruct_darmstadt.py",
     "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\thermal_cross_v1\\proposal\\code\\07_local_ground_model\\reconstruct_darmstadt.py"
   ],
   "a01a6f9ef0bf8d805f119e4059c990517ebd22f451f60ea3c8f5131feb8883a1": [
@@ -131,11 +224,20 @@
     "soilsens\\results\\darmstadt\\resumed_20261217\\source_snapshots\\final_source\\soilsens\\src\\physics\\hydro.py",
     "soilsens\\results\\darmstadt\\resumed_20261217\\source_snapshots\\transaction_after\\soilsens\\src\\physics\\hydro.py"
   ],
+  "a03bfe85008682b6e52b67a7836ddc1740a0d2f9d0a24644d1ad92107f1630d9": [
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\angular_executed_v1\\soilsens\\src\\physics\\coupled.py"
+  ],
   "a47b59cc73cfc1fcce85c673a527d7a18b880a523d221d7bf84b5270d44d35b6": [
     "proposal\\code\\07_local_ground_model\\test_local_moisture_transport.py",
+    "research\\20261217_electrical_corrections_checkpoint\\work\\implementation\\study_source\\proposal\\code\\07_local_ground_model\\test_local_moisture_transport.py",
+    "research\\20261217_electrical_corrections_checkpoint\\work\\implementation\\study_source_v2\\proposal\\code\\07_local_ground_model\\test_local_moisture_transport.py",
+    "research\\20261217_electrical_corrections_checkpoint\\work\\implementation\\study_source_v3\\proposal\\code\\07_local_ground_model\\test_local_moisture_transport.py",
     "research\\20261217_physics_checkpoint\\work\\implementation\\study_source\\proposal\\code\\07_local_ground_model\\test_local_moisture_transport.py",
     "research\\20261217_physics_checkpoint\\work\\implementation\\study_source_v2\\proposal\\code\\07_local_ground_model\\test_local_moisture_transport.py",
     "research\\20261217_physics_checkpoint\\work\\implementation\\study_source_v3\\proposal\\code\\07_local_ground_model\\test_local_moisture_transport.py",
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\angular_executed_v1\\proposal\\code\\07_local_ground_model\\test_local_moisture_transport.py",
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\checkpoint_source\\proposal\\code\\07_local_ground_model\\test_local_moisture_transport.py",
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\integral_verified_v1\\proposal\\code\\07_local_ground_model\\test_local_moisture_transport.py",
     "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\thermal_cross_v1\\proposal\\code\\07_local_ground_model\\test_local_moisture_transport.py"
   ],
   "a56b1c29ac2fade50670ff1396f38c3291dff2242b31080e66715c3fc85cbdab": [
@@ -146,68 +248,138 @@
     "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\thermal_cross_v1\\soilsens\\src\\physics\\coupled.py"
   ],
   "ac42154270a380488be7d94fa08727eb4c6f4c1d50c0e782f74de36834b5a6b9": [
-    "soilsens\\experiments\\darmstadt\\electrical_correction_screen.py",
-    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\atmosphere_and_transfer_v1\\soilsens\\experiments\\darmstadt\\electrical_correction_screen.py"
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\atmosphere_and_transfer_v1\\soilsens\\experiments\\darmstadt\\electrical_correction_screen.py",
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\before_integral\\soilsens\\experiments\\darmstadt\\electrical_correction_screen.py"
+  ],
+  "b12e7da86a4300742a1864f0153ed90f72ba5d6596098a3ea0ac3a6e8c7e6fb4": [
+    "research\\20261217_electrical_corrections_checkpoint\\work\\corrected_engineering.py",
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\before_material_policy\\soilsens\\experiments\\coupled\\corrected_engineering.py"
+  ],
+  "bc4fd62caec50f4faacd62bc0d71c60af0bea432b29878eaf9fdabb9cf9babac": [
+    "soilsens\\experiments\\coupled\\corrected_engineering.py",
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\angular_executed_v1\\soilsens\\experiments\\coupled\\corrected_engineering.py",
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\checkpoint_source\\soilsens\\experiments\\coupled\\corrected_engineering.py"
   ],
   "bdc9798f3f2f80ea34b75f881bccb682bdfed5aa62237ddf7e6f73ffec18ec3f": [
     "proposal\\code\\07_local_ground_model\\test_model_step_interface.py",
+    "research\\20261217_electrical_corrections_checkpoint\\work\\implementation\\study_source\\proposal\\code\\07_local_ground_model\\test_model_step_interface.py",
+    "research\\20261217_electrical_corrections_checkpoint\\work\\implementation\\study_source_v2\\proposal\\code\\07_local_ground_model\\test_model_step_interface.py",
+    "research\\20261217_electrical_corrections_checkpoint\\work\\implementation\\study_source_v3\\proposal\\code\\07_local_ground_model\\test_model_step_interface.py",
     "research\\20261217_physics_checkpoint\\work\\implementation\\study_source\\proposal\\code\\07_local_ground_model\\test_model_step_interface.py",
     "research\\20261217_physics_checkpoint\\work\\implementation\\study_source_v2\\proposal\\code\\07_local_ground_model\\test_model_step_interface.py",
     "research\\20261217_physics_checkpoint\\work\\implementation\\study_source_v3\\proposal\\code\\07_local_ground_model\\test_model_step_interface.py",
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\angular_executed_v1\\proposal\\code\\07_local_ground_model\\test_model_step_interface.py",
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\checkpoint_source\\proposal\\code\\07_local_ground_model\\test_model_step_interface.py",
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\integral_verified_v1\\proposal\\code\\07_local_ground_model\\test_model_step_interface.py",
     "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\thermal_cross_v1\\proposal\\code\\07_local_ground_model\\test_model_step_interface.py"
   ],
   "c242db826b32b18561cf1b5b7c90c5df3e559ee296d852d87bf2470fcb5a517b": [
     "proposal\\code\\07_local_ground_model\\test_radial_thermal_solver.py",
+    "research\\20261217_electrical_corrections_checkpoint\\work\\implementation\\study_source\\proposal\\code\\07_local_ground_model\\test_radial_thermal_solver.py",
+    "research\\20261217_electrical_corrections_checkpoint\\work\\implementation\\study_source_v2\\proposal\\code\\07_local_ground_model\\test_radial_thermal_solver.py",
+    "research\\20261217_electrical_corrections_checkpoint\\work\\implementation\\study_source_v3\\proposal\\code\\07_local_ground_model\\test_radial_thermal_solver.py",
     "research\\20261217_physics_checkpoint\\work\\implementation\\study_source\\proposal\\code\\07_local_ground_model\\test_radial_thermal_solver.py",
     "research\\20261217_physics_checkpoint\\work\\implementation\\study_source_v2\\proposal\\code\\07_local_ground_model\\test_radial_thermal_solver.py",
     "research\\20261217_physics_checkpoint\\work\\implementation\\study_source_v3\\proposal\\code\\07_local_ground_model\\test_radial_thermal_solver.py",
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\angular_executed_v1\\proposal\\code\\07_local_ground_model\\test_radial_thermal_solver.py",
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\checkpoint_source\\proposal\\code\\07_local_ground_model\\test_radial_thermal_solver.py",
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\integral_verified_v1\\proposal\\code\\07_local_ground_model\\test_radial_thermal_solver.py",
     "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\thermal_cross_v1\\proposal\\code\\07_local_ground_model\\test_radial_thermal_solver.py"
   ],
   "c308ba7cd07a05c6b288f24cdace426a3ae6e0b1108592af1132d50a9863fd05": [
     "proposal\\code\\07_local_ground_model\\test_cross_section_solver.py",
+    "research\\20261217_electrical_corrections_checkpoint\\work\\implementation\\study_source\\proposal\\code\\07_local_ground_model\\test_cross_section_solver.py",
+    "research\\20261217_electrical_corrections_checkpoint\\work\\implementation\\study_source_v2\\proposal\\code\\07_local_ground_model\\test_cross_section_solver.py",
+    "research\\20261217_electrical_corrections_checkpoint\\work\\implementation\\study_source_v3\\proposal\\code\\07_local_ground_model\\test_cross_section_solver.py",
     "research\\20261217_physics_checkpoint\\work\\implementation\\study_source\\proposal\\code\\07_local_ground_model\\test_cross_section_solver.py",
     "research\\20261217_physics_checkpoint\\work\\implementation\\study_source_v2\\proposal\\code\\07_local_ground_model\\test_cross_section_solver.py",
     "research\\20261217_physics_checkpoint\\work\\implementation\\study_source_v3\\proposal\\code\\07_local_ground_model\\test_cross_section_solver.py",
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\angular_executed_v1\\proposal\\code\\07_local_ground_model\\test_cross_section_solver.py",
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\checkpoint_source\\proposal\\code\\07_local_ground_model\\test_cross_section_solver.py",
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\integral_verified_v1\\proposal\\code\\07_local_ground_model\\test_cross_section_solver.py",
     "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\thermal_cross_v1\\proposal\\code\\07_local_ground_model\\test_cross_section_solver.py"
   ],
   "c5fee0956ee4cc30a70c8740d92407c2b8b6c6237403731c282552137a8fdb1c": [
     "proposal\\code\\07_local_ground_model\\check_enum.py",
+    "research\\20261217_electrical_corrections_checkpoint\\work\\implementation\\study_source\\proposal\\code\\07_local_ground_model\\check_enum.py",
+    "research\\20261217_electrical_corrections_checkpoint\\work\\implementation\\study_source_v2\\proposal\\code\\07_local_ground_model\\check_enum.py",
+    "research\\20261217_electrical_corrections_checkpoint\\work\\implementation\\study_source_v3\\proposal\\code\\07_local_ground_model\\check_enum.py",
     "research\\20261217_physics_checkpoint\\work\\implementation\\study_source\\proposal\\code\\07_local_ground_model\\check_enum.py",
     "research\\20261217_physics_checkpoint\\work\\implementation\\study_source_v2\\proposal\\code\\07_local_ground_model\\check_enum.py",
     "research\\20261217_physics_checkpoint\\work\\implementation\\study_source_v3\\proposal\\code\\07_local_ground_model\\check_enum.py",
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\angular_executed_v1\\proposal\\code\\07_local_ground_model\\check_enum.py",
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\checkpoint_source\\proposal\\code\\07_local_ground_model\\check_enum.py",
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\integral_verified_v1\\proposal\\code\\07_local_ground_model\\check_enum.py",
     "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\thermal_cross_v1\\proposal\\code\\07_local_ground_model\\check_enum.py"
+  ],
+  "c886da942640b89c33912994f1418cbac7e10e75a9a18e9d65599c25b76b427e": [
+    "research\\20261217_electrical_corrections_checkpoint\\work\\angular_cable.py",
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\angular_executed_v1\\soilsens\\src\\physics\\angular_cable.py",
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\checkpoint_source\\soilsens\\src\\physics\\angular_cable.py",
+    "soilsens\\src\\physics\\angular_cable.py"
+  ],
+  "cd2562649cb0bb7e5c57e002c7fa22cf099ee8745e9f2372b207fffbfb84503d": [
+    "proposal\\code\\07_local_ground_model\\cross_section_thermal_solver.py",
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\angular_executed_v1\\proposal\\code\\07_local_ground_model\\cross_section_thermal_solver.py",
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\checkpoint_source\\proposal\\code\\07_local_ground_model\\cross_section_thermal_solver.py"
   ],
   "cf41d77a503d81404fc3de37650868d3c50adde2622d1479bb754359f7873c36": [
     "research\\20261217_darmstadt_mechanisms_checkpoint\\work\\investigation\\radial_hydraulic_diagnostic.py",
+    "research\\20261217_electrical_corrections_checkpoint\\work\\investigation\\radial_hydraulic_diagnostic.py",
     "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\thermal_cross_v1\\soilsens\\experiments\\darmstadt\\radial_hydraulic_diagnostic.py",
     "soilsens\\results\\darmstadt\\mechanism_20261217\\source_snapshots\\final_paused_source\\soilsens\\experiments\\darmstadt\\radial_hydraulic_diagnostic.py",
     "soilsens\\results\\darmstadt\\resumed_20261217\\source_snapshots\\final_source\\soilsens\\experiments\\darmstadt\\radial_hydraulic_diagnostic.py",
     "soilsens\\results\\darmstadt\\resumed_20261217\\source_snapshots\\transaction_after\\soilsens\\experiments\\darmstadt\\radial_hydraulic_diagnostic.py"
   ],
   "d457478a9fb3d77c6a50a95286ce918270b2c8bd7fab79d89a589b13f75e3b46": [
-    "soilsens\\experiments\\darmstadt\\radial_hydraulic_diagnostic.py",
     "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\assessment_integration_v1\\soilsens\\experiments\\darmstadt\\radial_hydraulic_diagnostic.py",
-    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\atmosphere_and_transfer_v1\\soilsens\\experiments\\darmstadt\\radial_hydraulic_diagnostic.py"
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\atmosphere_and_transfer_v1\\soilsens\\experiments\\darmstadt\\radial_hydraulic_diagnostic.py",
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\before_integral\\soilsens\\experiments\\darmstadt\\radial_hydraulic_diagnostic.py"
   ],
   "d69b59c590188ef2bc4dffdd4a70c5757d98bbc8b6050f79f56368a16b065276": [
     "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\assessment_integration_v1\\soilsens\\experiments\\darmstadt\\electrical_correction_screen.py",
     "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\rainfall_v1\\soilsens\\experiments\\darmstadt\\electrical_correction_screen.py"
   ],
+  "d865f5440b6bdb72386673c75fd0df459a9d982e2b1e6e105cb2121fb63e41f4": [
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\before_angular\\soilsens\\src\\assessment\\coupled_service.py"
+  ],
   "dc1ba74d69a8c9cb4622a15d52d4a23c0aae252a9c12577ce7e4e5089ea8ca56": [
     "proposal\\code\\07_local_ground_model\\fix_gap_policy.py",
+    "research\\20261217_electrical_corrections_checkpoint\\work\\implementation\\study_source\\proposal\\code\\07_local_ground_model\\fix_gap_policy.py",
+    "research\\20261217_electrical_corrections_checkpoint\\work\\implementation\\study_source_v2\\proposal\\code\\07_local_ground_model\\fix_gap_policy.py",
+    "research\\20261217_electrical_corrections_checkpoint\\work\\implementation\\study_source_v3\\proposal\\code\\07_local_ground_model\\fix_gap_policy.py",
     "research\\20261217_physics_checkpoint\\work\\implementation\\study_source\\proposal\\code\\07_local_ground_model\\fix_gap_policy.py",
     "research\\20261217_physics_checkpoint\\work\\implementation\\study_source_v2\\proposal\\code\\07_local_ground_model\\fix_gap_policy.py",
     "research\\20261217_physics_checkpoint\\work\\implementation\\study_source_v3\\proposal\\code\\07_local_ground_model\\fix_gap_policy.py",
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\angular_executed_v1\\proposal\\code\\07_local_ground_model\\fix_gap_policy.py",
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\checkpoint_source\\proposal\\code\\07_local_ground_model\\fix_gap_policy.py",
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\integral_verified_v1\\proposal\\code\\07_local_ground_model\\fix_gap_policy.py",
     "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\thermal_cross_v1\\proposal\\code\\07_local_ground_model\\fix_gap_policy.py"
   ],
   "df0e5e1c92685e602a9c1d3fe404b030f4334bb4847ff18b24ca1b98ec1fb7ce": [
     "proposal\\code\\07_local_ground_model\\patch_radial_solver.py",
+    "research\\20261217_electrical_corrections_checkpoint\\work\\implementation\\study_source\\proposal\\code\\07_local_ground_model\\patch_radial_solver.py",
+    "research\\20261217_electrical_corrections_checkpoint\\work\\implementation\\study_source_v2\\proposal\\code\\07_local_ground_model\\patch_radial_solver.py",
+    "research\\20261217_electrical_corrections_checkpoint\\work\\implementation\\study_source_v3\\proposal\\code\\07_local_ground_model\\patch_radial_solver.py",
     "research\\20261217_physics_checkpoint\\work\\implementation\\study_source\\proposal\\code\\07_local_ground_model\\patch_radial_solver.py",
     "research\\20261217_physics_checkpoint\\work\\implementation\\study_source_v2\\proposal\\code\\07_local_ground_model\\patch_radial_solver.py",
     "research\\20261217_physics_checkpoint\\work\\implementation\\study_source_v3\\proposal\\code\\07_local_ground_model\\patch_radial_solver.py",
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\angular_executed_v1\\proposal\\code\\07_local_ground_model\\patch_radial_solver.py",
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\checkpoint_source\\proposal\\code\\07_local_ground_model\\patch_radial_solver.py",
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\integral_verified_v1\\proposal\\code\\07_local_ground_model\\patch_radial_solver.py",
     "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\thermal_cross_v1\\proposal\\code\\07_local_ground_model\\patch_radial_solver.py"
   ],
+  "e107acc091c39ddca4d01701cf3ba08ea210a164505e60a77674a34953f8103e": [
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\angular_executed_v1\\soilsens\\src\\physics\\integral_conductivity.py",
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\integral_verified_v1\\soilsens\\src\\physics\\integral_conductivity.py"
+  ],
   "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855": [
+    "research\\20261217_electrical_corrections_checkpoint\\work\\implementation\\study_source\\soilsens\\src\\assessment\\__init__.py",
+    "research\\20261217_electrical_corrections_checkpoint\\work\\implementation\\study_source\\soilsens\\src\\physics\\__init__.py",
+    "research\\20261217_electrical_corrections_checkpoint\\work\\implementation\\study_source_v2\\soilsens\\src\\assessment\\__init__.py",
+    "research\\20261217_electrical_corrections_checkpoint\\work\\implementation\\study_source_v2\\soilsens\\src\\physics\\__init__.py",
+    "research\\20261217_electrical_corrections_checkpoint\\work\\implementation\\study_source_v3\\soilsens\\src\\assessment\\__init__.py",
+    "research\\20261217_electrical_corrections_checkpoint\\work\\implementation\\study_source_v3\\soilsens\\src\\physics\\__init__.py",
     "research\\20261217_physics_checkpoint\\work\\implementation\\study_source\\soilsens\\src\\assessment\\__init__.py",
     "research\\20261217_physics_checkpoint\\work\\implementation\\study_source\\soilsens\\src\\physics\\__init__.py",
     "research\\20261217_physics_checkpoint\\work\\implementation\\study_source_v2\\soilsens\\src\\assessment\\__init__.py",
@@ -218,8 +390,14 @@
     "soilsens\\experiments\\__init__.py",
     "soilsens\\experiments\\cable\\__init__.py",
     "soilsens\\experiments\\soil\\__init__.py",
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\angular_executed_v1\\soilsens\\src\\assessment\\__init__.py",
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\angular_executed_v1\\soilsens\\src\\physics\\__init__.py",
     "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\atmosphere_and_transfer_v1\\soilsens\\src\\assessment\\__init__.py",
     "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\atmosphere_and_transfer_v1\\soilsens\\src\\physics\\__init__.py",
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\checkpoint_source\\soilsens\\src\\assessment\\__init__.py",
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\checkpoint_source\\soilsens\\src\\physics\\__init__.py",
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\integral_verified_v1\\soilsens\\src\\assessment\\__init__.py",
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\integral_verified_v1\\soilsens\\src\\physics\\__init__.py",
     "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\thermal_cross_v1\\soilsens\\src\\assessment\\__init__.py",
     "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\thermal_cross_v1\\soilsens\\src\\physics\\__init__.py",
     "soilsens\\results\\darmstadt\\resumed_20261217\\source_snapshots\\final_source\\soilsens\\src\\physics\\__init__.py",
@@ -233,11 +411,21 @@
     "soilsens\\src\\services\\__init__.py",
     "soilsens\\src\\soil_analysis\\__init__.py"
   ],
+  "e594bf4263101eae0ec66a7cdaa572d302070570d483606201a36695773b3a83": [
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\integral_verified_v1\\soilsens\\experiments\\darmstadt\\electrical_correction_screen.py",
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\screen_before_angular\\electrical_correction_screen.py"
+  ],
   "ef7e6c2099b7a28bbd384f07500e97aad0faaa1d6f135ce246ecf0ac3f00b7c4": [
+    "research\\20261217_electrical_corrections_checkpoint\\work\\implementation\\study_source\\soilsens\\src\\physics\\environment.py",
+    "research\\20261217_electrical_corrections_checkpoint\\work\\implementation\\study_source_v2\\soilsens\\src\\physics\\environment.py",
+    "research\\20261217_electrical_corrections_checkpoint\\work\\implementation\\study_source_v3\\soilsens\\src\\physics\\environment.py",
     "research\\20261217_physics_checkpoint\\work\\implementation\\study_source\\soilsens\\src\\physics\\environment.py",
     "research\\20261217_physics_checkpoint\\work\\implementation\\study_source_v2\\soilsens\\src\\physics\\environment.py",
     "research\\20261217_physics_checkpoint\\work\\implementation\\study_source_v3\\soilsens\\src\\physics\\environment.py",
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\angular_executed_v1\\soilsens\\src\\physics\\environment.py",
     "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\atmosphere_and_transfer_v1\\soilsens\\src\\physics\\environment.py",
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\checkpoint_source\\soilsens\\src\\physics\\environment.py",
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\integral_verified_v1\\soilsens\\src\\physics\\environment.py",
     "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\thermal_cross_v1\\soilsens\\src\\physics\\environment.py",
     "soilsens\\results\\darmstadt\\resumed_20261217\\source_snapshots\\final_source\\soilsens\\src\\physics\\environment.py",
     "soilsens\\results\\darmstadt\\resumed_20261217\\source_snapshots\\transaction_after\\soilsens\\src\\physics\\environment.py",
@@ -245,12 +433,23 @@
   ],
   "f1fd7793f1aa604d7af0b3f079932b57301f7661888ba69736321dee110520f5": [
     "proposal\\code\\07_local_ground_model\\local_moisture_transport.py",
+    "research\\20261217_electrical_corrections_checkpoint\\work\\implementation\\study_source\\proposal\\code\\07_local_ground_model\\local_moisture_transport.py",
+    "research\\20261217_electrical_corrections_checkpoint\\work\\implementation\\study_source_v2\\proposal\\code\\07_local_ground_model\\local_moisture_transport.py",
+    "research\\20261217_electrical_corrections_checkpoint\\work\\implementation\\study_source_v3\\proposal\\code\\07_local_ground_model\\local_moisture_transport.py",
     "research\\20261217_physics_checkpoint\\work\\implementation\\study_source\\proposal\\code\\07_local_ground_model\\local_moisture_transport.py",
     "research\\20261217_physics_checkpoint\\work\\implementation\\study_source_v2\\proposal\\code\\07_local_ground_model\\local_moisture_transport.py",
     "research\\20261217_physics_checkpoint\\work\\implementation\\study_source_v3\\proposal\\code\\07_local_ground_model\\local_moisture_transport.py",
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\angular_executed_v1\\proposal\\code\\07_local_ground_model\\local_moisture_transport.py",
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\checkpoint_source\\proposal\\code\\07_local_ground_model\\local_moisture_transport.py",
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\integral_verified_v1\\proposal\\code\\07_local_ground_model\\local_moisture_transport.py",
     "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\thermal_cross_v1\\proposal\\code\\07_local_ground_model\\local_moisture_transport.py"
   ],
   "fb3e9ede7ab3faffe996067f583c56f6018aa0848c18237521b5f58db5e37d8e": [
+    "research\\20261217_electrical_corrections_checkpoint\\work\\correction_transfer.py",
     "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\transfer_preflight_v1\\correction_transfer.py"
+  ],
+  "fb63cbde5425239bed6702d119b0fb52d738703ba1cf1a660717eb6003993daa": [
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\angular_executed_v1\\soilsens\\experiments\\darmstadt\\verify_wetting_front.py",
+    "soilsens\\results\\darmstadt\\correction_20261217\\source_snapshots\\integral_verified_v1\\soilsens\\experiments\\darmstadt\\verify_wetting_front.py"
   ]
 }

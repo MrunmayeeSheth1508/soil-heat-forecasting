@@ -318,9 +318,11 @@ class HydroGrid:
     """
 
     def __init__(self, dx, dy, y_edges, mat_names, materials: dict, theta_init, boundaries=None,
-                 vapour=True, vapour_storage=True, thermal_liquid=False, gravity=True, max_dtheta_iter=0.01, thermal_liquid_gain=None):
+                 vapour=True, vapour_storage=True, thermal_liquid=False, gravity=True, max_dtheta_iter=0.01, thermal_liquid_gain=None, liquid_face="harmonic"):
         if thermal_liquid_gain is not None and (not np.isfinite(thermal_liquid_gain) or thermal_liquid_gain < 0.):
             raise ValueError("Thermal liquid gain must be finite and nonnegative")
+        if liquid_face not in ("harmonic","integral"):raise ValueError("Unknown liquid face mobility")
+        self.liquid_face=liquid_face
         self.thermal_liquid_gain=thermal_liquid_gain
         self.max_dtheta_iter = float(max_dtheta_iter)
         self.dx, self.dy = np.asarray(dx, float), np.asarray(dy, float)
@@ -444,6 +446,27 @@ class HydroGrid:
             a, b, d1, d2, A = self.ya, self.yb, self.y_d1, self.y_d2, self.y_A
         return 2.0 * A / (d1 / np.maximum(Kf[a], 1e-30) + d2 / np.maximum(Kf[b], 1e-30))
 
+    def _liquid_face_coefficients(self, K, u, T, kind, dK=None):
+        a,b,d1,d2,A=self._face_geometry(kind)
+        Gf=self._face_G(K,kind);kf=K.ravel()
+        da=db=None
+        if dK is not None:
+            dk=dK.ravel()
+            da=Gf**2*d1/(2*A*np.maximum(kf[a],1e-30)**2)*dk[a]
+            db=Gf**2*d2/(2*A*np.maximum(kf[b],1e-30)**2)*dk[b]
+        if self.liquid_face=="harmonic":return Gf,da,db
+        from .integral_conductivity import integral_mean
+        names=self.mat_names.ravel();ur=u.ravel();tr=T.ravel()
+        for name,M in self.materials.items():
+            mask=(names[a]==name)&(names[b]==name)
+            if not mask.any():continue
+            mean,der_a,der_b=integral_mean(M,ur[a[mask]],ur[b[mask]])
+            scale=2*A[mask]/(d1[mask]+d2[mask])*M.liquid_mobility((tr[a[mask]]+tr[b[mask]])/2.)
+            Gf[mask]=scale*mean
+            if dK is not None:da[mask]=scale*der_a;db[mask]=scale*der_b
+        # Different-material half-cells retain separate harmonic resistances.
+        return Gf,da,db
+
     # --- boundary heads
     def vapour_water(self, theta, T):
         if not (self.vapour and self.vapour_storage):
@@ -489,7 +512,7 @@ class HydroGrid:
             dKv+=Kv*correction
         return Kl,Kv,Cm,mass,f,dKl,dKv
 
-    def _bc_terms(self, t_h, K_l, f, K_v=None, T=None):
+    def _bc_terms(self, t_h, K_l, f, K_v=None, T=None, u=None):
         """Separate liquid/vapour conductances and explicit boundary enthalpy data.
 
         A head callback may expose .temperature(y,t). Otherwise incoming water
@@ -514,11 +537,21 @@ class HydroGrid:
                 fb=(ff[cells] if T is None and temp_fn is None else surface_tension_ratio(Tb)) if self.thermal_liquid else np.ones_like(Tb)
                 fa,fb=self._liquid_factors(Tr[cells],Tb,ff[cells],fb)
                 Gl,Gv=2*kl[cells]*A/d,2*kv[cells]*A/d
+                dGl=None
+                if self.liquid_face=="integral":
+                    from .integral_conductivity import integral_mean
+                    dGl=np.zeros_like(Gl);current=(self.u if u is None else u).ravel()
+                    for name,M in self.materials.items():
+                        mask=self.mat_names.ravel()[cells]==name
+                        if not mask.any():continue
+                        mean,derivative,_=integral_mean(M,current[cells[mask]],ub[mask])
+                        scale=2*A[mask]/d*M.liquid_mobility((Tr[cells[mask]]+Tb[mask])/2.)
+                        Gl[mask]=scale*mean;dGl[mask]=scale*derivative
                 dy=(yb-self.Y.ravel()[cells])*(1. if self.gravity else 0.)
                 diag[cells]+=Gl*fa+Gv
                 rhs[cells]+=Gl*(fb*ub-dy)+Gv*ub
                 info[side]=dict(kind="head",cells=cells,Gl=Gl,Gv=Gv,ub=ub,fa=fa,fb=fb,dy=dy,
-                                Tin=Tb,assumed_temperature=temp_fn is None)
+                                Tin=Tb,assumed_temperature=temp_fn is None,dGl_du=dGl)
             elif spec[0]=="flux" and side=="top":
                 owner=getattr(spec[1],"__self__",None)
                 if owner is not None and hasattr(owner,"exchange"):
@@ -565,17 +598,20 @@ class HydroGrid:
             a,b,d1,d2,A=self._face_geometry(kind)
             dy=self.y_dy if kind=="y" and self.gravity else np.zeros(len(a))
             la,lb=self._liquid_factors(T.ravel()[a],T.ravel()[b],ff[a],ff[b])
-            for K,dK,fa,fb,gravity in [(Kl,dKl,la,lb,dy),(Kv,dKv,np.ones(len(a)),np.ones(len(a)),np.zeros(len(a)))]:
-                Gf=self._face_G(K,kind);kf=K.ravel();dk=dK.ravel()
+            Gl,dal,dbl=self._liquid_face_coefficients(Kl,u,T,kind,dKl if jac else None)
+            for K,dK,fa,fb,gravity,pre in [(Kl,dKl,la,lb,dy,(Gl,dal,dbl)),(Kv,dKv,np.ones(len(a)),np.ones(len(a)),np.zeros(len(a)),None)]:
+                Gf=self._face_G(K,kind) if pre is None else pre[0];kf=K.ravel();dk=dK.ravel()
                 head=fb*ur[b]-fa*ur[a]-gravity;q=Gf*head
                 np.add.at(residual,a,-q);np.add.at(residual,b,q)
                 np.add.at(absflux,a,np.abs(q));np.add.at(absflux,b,np.abs(q))
                 if jac:
-                    da=Gf**2*d1/(2*A*np.maximum(kf[a],1e-30)**2)*dk[a]
-                    db=Gf**2*d2/(2*A*np.maximum(kf[b],1e-30)**2)*dk[b]
+                    if pre is None:
+                        da=Gf**2*d1/(2*A*np.maximum(kf[a],1e-30)**2)*dk[a]
+                        db=Gf**2*d2/(2*A*np.maximum(kf[b],1e-30)**2)*dk[b]
+                    else:da,db=pre[1],pre[2]
                     np.add.at(diag,a,Gf*fa-da*head);np.add.at(diag,b,Gf*fb+db*head)
                     rows.extend([a,b]);cols.extend([b,a]);vals.extend([-db*head-Gf*fb,da*head-Gf*fa])
-        bd,br,info=self._bc_terms(t_h,Kl,f,Kv,T)
+        bd,br,info=self._bc_terms(t_h,Kl,f,Kv,T,u)
         residual+=bd*ur-br
         if jac:
             diag+=bd
@@ -584,7 +620,8 @@ class HydroGrid:
                 cells=inf["cells"]
                 hl=inf["fb"]*inf["ub"]-inf["fa"]*ur[cells]-inf["dy"]
                 hv=inf["ub"]-ur[cells]
-                diag[cells]-=inf["Gl"]*dKl.ravel()[cells]/np.maximum(Kl.ravel()[cells],1e-30)*hl
+                if inf.get("dGl_du") is None:diag[cells]-=inf["Gl"]*dKl.ravel()[cells]/np.maximum(Kl.ravel()[cells],1e-30)*hl
+                else:diag[cells]-=inf["dGl_du"]*hl
                 diag[cells]-=inf["Gv"]*dKv.ravel()[cells]/np.maximum(Kv.ravel()[cells],1e-30)*hv
         residual[~active]=0.
         scale=max(float(np.abs(V*(mass.ravel()-m_n.ravel())/dt)[active].max()),
@@ -642,14 +679,14 @@ class HydroGrid:
             a,b,*_=self._face_geometry(kind)
             dy=self.y_dy if kind=="y" and self.gravity else np.zeros(len(a))
             fa,fb=self._liquid_factors(Tr[a],Tr[b],ff[a],ff[b])
-            ql=self._face_G(Kl,kind)*(fb*ur[b]-fa*ur[a]-dy)
+            ql=self._liquid_face_coefficients(Kl,u,T,kind)[0]*(fb*ur[b]-fa*ur[a]-dy)
             qv=self._face_G(Kv,kind)*(ur[b]-ur[a])+self._vapour_face_flux(theta_n,T,kind)
             enthalpy=RHO_W*(C_W*np.where(ql>0,Tr[b],Tr[a])*ql
                             +vapour_specific_enthalpy(np.where(qv>0,Tr[b],Tr[a]))*qv)
             np.add.at(inflow,a,ql+qv);np.add.at(inflow,b,-ql-qv)
             np.add.at(liq_in,a,ql);np.add.at(liq_in,b,-ql)
             np.add.at(heat,a,enthalpy);np.add.at(heat,b,-enthalpy)
-        _,_,info=self._bc_terms(t_h,Kl,f,Kv,T)
+        _,_,info=self._bc_terms(t_h,Kl,f,Kv,T,u)
         bflow,bheat=0.,0.;surf={};assumed=False
         for inf in info.values():
             cells=inf["cells"]

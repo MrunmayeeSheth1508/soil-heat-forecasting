@@ -1,0 +1,401 @@
+   1: """
+   2: reconstruct_darmstadt.py - Darmstadt reconstruction with the 2D cross-section model, using ONLY Darmstadt's own measurements.
+   3: 
+   4: Staged, as requested:
+   5:   Stage 1  cable/duct INTERNAL rise: the MEASURED protection-pipe temperature is imposed outside the duct wall (fixed-temperature
+   6:            region) and the measured current drives the cables; predicted conductor temperature is compared with the measured one
+   7:   Stage 2  EXTERNAL heat transfer: the measured conductor temperature and current give the heat flow (3 q'), injected in the duct
+   8:            interior; the predicted pipe-wall temperature is compared with the measured pipe temperature
+   9:   Stage 3  COMPLETE transient: cables + duct + native ground, background from Darmstadt weather
+  10: Config IV (single trefoil in direct-buried bedding, stage 3 only, per bedding).
+  11: 
+  12: Everything not measured is a labelled assumption or scenario (see ASSUMPTIONS in the output). USCRN is not used here.
+  13: Not reconstructed: MF_III (config II): the second trefoil's position is only in the paper's figures.
+  14: Run from proposal/:  python code/07_local_ground_model/reconstruct_darmstadt.py [--quick]
+  15: """
+  16: import copy
+  17: import json
+  18: import math
+  19: import sys
+  20: import time
+  21: from pathlib import Path
+  22: 
+  23: import numpy as np
+  24: import pandas as pd
+  25: 
+  26: HERE = Path(__file__).resolve().parent
+  27: sys.path.insert(0, str(HERE))
+  28: import radial_thermal_solver as R           # noqa: E402
+  29: import cross_section_thermal_solver as X    # noqa: E402
+  30: from make_examples import sn, ser, darmstadt_trefoil, pge_example  # noqa: E402
+  31: 
+  32: PROPOSAL = HERE.parents[1]
+  33: PKG = PROPOSAL.parent / "SoilSens_Ampacity_Dataset"
+  34: OUT = PROPOSAL / "results" / "darmstadt_reconstruction_2d"
+  35: OUT.mkdir(parents=True, exist_ok=True)
+  36: DT_S = 900.0
+  37: DAR = "Verschaffel-Drefke et al. 2021 (TUdatalib-665)"
+  38: R_S = 0.017                                   # MV150 outer radius (paper Table 1, ~34 mm OD)
+  39: DUCT_ID, DUCT_WALL = 0.1476, 0.0048
+  40: RI, RO = DUCT_ID / 2, DUCT_ID / 2 + DUCT_WALL
+  41: DUCT_CENTRE_DEPTH = 0.75 - RO                 # lower OUTER edge at 0.75 m (paper Sec 2.1.2)
+  42: 
+  43: ASSUMPTIONS = [
+  44:     "ambient surface temperature = Darmstadt air temperature (no heat-transfer coefficient, no radiation)",
+  45:     "undisturbed depth profile = piecewise linear between air temperature (0 m), measured soil temperature at 0.8 m, and the mean of that measurement at the bottom boundary",
+  46:     "cable positions inside the duct: trefoil resting on the duct bottom (primary) or concentric (sensitivity); not published",
+  47:     "duct interior air: effective conductivity from conduction in parallel with linearised radiation over a concentric annulus (0.16 W/mK); natural convection omitted",
+  48:     "grout conductivity 2.5 W/mK (paper text 'around 2.5'); sensitivity 1.0",
+  49:     "pipe sensor taken as the mean of the outer ring of the duct wall (sensor angular position unknown)",
+  50:     "native-sand moisture is NOT measured in the duct sheet: scenarios from the MF_III sand sensors of another run (undisturbed 0.122, near-cable 0.049)",
+  51:     "MF_IV: no moisture sensors; scenarios from MF_III sensors of the same bedding (a different run); previous load = the first measured current held for 30 days (the paper states the starting state was not steady)",
+  52:     "domain depth 3 m, bottom temperature constant at the mean 0.8 m soil temperature; duct spacing and trench geometry unknown, so a single duct in a wide homogeneous sand",
+  53:     "MV150 insulation outer radius 14.5 mm and conductor radius 6.9 mm are inferred from the paper's thicknesses; polymer resistivities 3.5 K m/W and heat capacities are assumed",
+  54: ]
+  55: 
+  56: 
+  57: # ------------------------------------------------------------------------------------------ data
+  58: def load():
+  59:     T = pd.read_csv(PKG / "02_Electricity_and_Cables" / "Experimental_Temperatures.csv", low_memory=False)
+  60:     L = pd.read_csv(PKG / "02_Electricity_and_Cables" / "Experimental_Loading.csv", low_memory=False)
+  61:     W = pd.read_csv(PKG / "01_Soil_and_Climate" / "Darmstadt_Experiment_Weather.csv", low_memory=False)
+  62:     M = pd.read_csv(PKG / "01_Soil_and_Climate" / "Darmstadt_Soil_Moisture.csv", low_memory=False)
+  63:     return T, L, W, M
+  64: 
+  65: 
+  66: def ser_of(df, sid, col):
+  67:     s = df[df.sensor_id == sid][["elapsed_time_h", col]].dropna().sort_values("elapsed_time_h")
+  68:     assert len(s) > 0, sid
+  69:     return s.elapsed_time_h.values, s[col].values
+  70: 
+  71: 
+  72: def weather(W, exp, var):
+  73:     s = W[(W.experiment_id == exp) & (W.variable == var)][["elapsed_time_h", "value"]].dropna().sort_values("elapsed_time_h")
+  74:     return s.elapsed_time_h.values, s.value.values
+  75: 
+  76: 
+  77: def thin(t, v, step_h):
+  78:     """block-average a series to step_h to keep configurations small (documented)."""
+  79:     b = np.floor((t - t[0]) / step_h).astype(int)
+  80:     df = pd.DataFrame({"b": b, "t": t, "v": v}).groupby("b").mean()
+  81:     return df.t.values, df.v.values
+  82: 
+  83: 
+  84: # ------------------------------------------------------------------------------------------ materials
+  85: def sand_like(name, curve_id, rho_dry, cs20, cs70, kind="native_soil"):
+  86:     return {"kind": kind, "conductivity": {"type": "measured_curve", "dataset_material_id": curve_id, "curve_type": "thermal_conductivity_dryout", "gap_policy": "interpolate_labelled"},
+  87:             "heat_capacity": {"type": "bulk_porous", "dry_bulk_density_kg_per_m3": sn(rho_dry, "kg/m3", "sourced", f"{DAR} Basic Bedding Properties ({name})"),
+  88:                               "solid_specific_heat_20C_J_per_kgK": sn(cs20, "J/kgK", "sourced", f"{DAR} specific heat 20 C"),
+  89:                               "solid_specific_heat_70C_J_per_kgK": sn(cs70, "J/kgK", "sourced", f"{DAR} specific heat 70 C")}}
+  90: 
+  91: 
+  92: def const(kind, k, Cv, note):
+  93:     return {"kind": kind, "conductivity": {"type": "constant", "k_W_per_mK": sn(k, "W/mK", "assumed", note)},
+  94:             "heat_capacity": {"type": "constant_volumetric", "Cv_J_per_m3K": sn(Cv, "J/m3K", "assumed", note)}}
+  95: 
+  96: 
+  97: def k_air_effective():
+  98:     d_b = R_S * 2 * (1 + 2 / math.sqrt(3))
+  99:     sigma, eps, Tm = 5.67e-8, 0.9, 333.0
+ 100:     eps_eff = 1.0 / (1.0 / eps + (d_b / DUCT_ID) * (1.0 / eps - 1.0))
+ 101:     Rc = math.log(DUCT_ID / d_b) / (2 * math.pi * 0.026)
+ 102:     Rr = 1.0 / (4 * sigma * eps_eff * Tm ** 3 * math.pi * d_b)
+ 103:     Ra = 1.0 / (1.0 / Rc + 1.0 / Rr)
+ 104:     return math.log(DUCT_ID / d_b) / (2 * math.pi * Ra)
+ 105: 
+ 106: 
+ 107: MATS = {
+ 108:     "aluminium": const("conductor", 237.0, 2.43e6, "aluminium"),
+ 109:     "XLPE": const("insulation", 1 / 3.5, 2.4e6, "polymer, 3.5 K m/W"), "PE": const("insulation", 1 / 3.5, 2.3e6, "polymer, 3.5 K m/W"),
+ 110:     "PVC_duct": const("duct", 1 / 4.8, 2.0e6, "480 C cm/W as earlier code"),
+ 111:     "duct_air": const("air", k_air_effective(), 1.2e3, "effective conduction+radiation, concentric annulus"),
+ 112:     "duct_grout": const("backfill", 2.5, 2.0e6, "paper text 'around 2.5 W/mK'; heat capacity assumed"),
+ 113:     "body": const("conductor", 1000.0, 1.0e3, "lumped duct-interior heat body (stage 2): isothermal, almost massless"),
+ 114:     "sand": sand_like("sand", "DARM_SAND", 1620.0, 740.0, 860.0),
+ 115:     "silt": sand_like("silt", "DARM_SILT", 1720.0, 770.0, 870.0, "backfill"),
+ 116:     "loam": sand_like("loam", "DARM_LOAM", 1750.0, 800.0, 890.0, "backfill"),
+ 117:     "fbf": sand_like("fluidized backfill", "DARM_FBF", 1640.0, 750.0, 890.0, "backfill"),
+ 118: }
+ 119: 
+ 120: 
+ 121: def base_cfg(case_id, cables, ct, background_profile, loading_prev, loading_fut, xlim, H, sides, top, bottom, h_fine, probes, native_theta, backfill_theta,
+ 122:              backfill_rect, native_mat="sand", ducts=None, fixed=None, bodies=None, burial=0.67):
+ 123:     c = pge_example()
+ 124:     c.update({"case_id": case_id, "status": "runnable", "case_kind": "experimental_reconstruction", "solver_support": ["cross_section_2d"],
+ 125:               "description": "Darmstadt reconstruction with the 2D cross-section model using Darmstadt's own measurements."})
+ 126:     c["cable_types"] = {"MV150": ct} if ct else {}
+ 127:     c["cables"] = cables
+ 128:     c["materials"] = copy.deepcopy(MATS)
+ 129:     c["installation"] = {"burial": {"depth_m": sn(burial, "m", "derived", "cable-axis depth reference"), "reference": "axis below grade"},
+ 130:                          "ducts": ducts or [], "backfill": backfill_rect, "native_soil": {"material_ref": native_mat},
+ 131:                          "surface": {"condition": "isothermal_background", "note": "air temperature imposed as the surface temperature (assumed)"}}
+ 132:     if fixed:
+ 133:         c["installation"]["fixed_temperature_regions"] = fixed
+ 134:     if bodies:
+ 135:         c["installation"]["heat_bodies"] = bodies
+ 136:     c["domain"] = {"far_boundary": "cross_section_boundaries", "rationale": "boundaries at 3 m below grade and several metres sideways, or adiabatic where a symmetry or decoupling plate applies; see the assumption list",
+ 137:                    "cross_section": {"x_min_m": sn(xlim[0], "m", "assumed", "domain"), "x_max_m": sn(xlim[1], "m", "assumed", "domain"), "depth_max_m": sn(H, "m", "assumed", "domain"),
+ 138:                                      "top": top, "bottom": bottom, "left": sides, "right": sides, "h_fine_m": h_fine, "h_max_m": 0.25,
+ 139:                                      "boundary_rationale": "documented in ASSUMPTIONS; boundaries are far from the cables or adiabatic by symmetry/decoupling"}}
+ 140:     c["background"] = {"temperature_profile": background_profile,
+ 141:                        "applied_at": {"location": "far_boundary_and_surface", "depth_m": sn(burial, "m", "derived", "cable depth"),
+ 142:                                       "rationale": "air temperature at the surface, measured soil temperature at 0.8 m depth and a constant bottom value define the undisturbed profile; applied at the domain boundary only, never at a cable or duct"}}
+ 143:     c["local_state"] = {"backfill": {"T_initial_C": sn(float(np.interp(burial, background_profile["depths_m"], [v[0] for v in background_profile["values"]])), "C", "scenario", "start from the background"),
+ 144:                                      "theta": sn(backfill_theta, "m3/m3", "scenario", "scenario, not measured at these cables"), "state_label": "scenario"},
+ 145:                         "native_near": {"T_initial_C": sn(float(np.interp(burial, background_profile["depths_m"], [v[0] for v in background_profile["values"]])), "C", "scenario", "start from the background"),
+ 146:                                         "theta": sn(native_theta, "m3/m3", "scenario", "scenario, not measured at these cables"), "state_label": "scenario"},
+ 147:                         "moisture_transport": "not_implemented"}
+ 148:     c["loading"] = {"previous": loading_prev, "future": loading_fut}
+ 149:     c["probes"] = probes
+ 150:     return c
+ 151: 
+ 152: 
+ 153: def current_series(t, I, unit="A"):
+ 154:     return {"current_A": ser(t.tolist(), I.tolist(), unit, "measured", f"{DAR} measured current"), "basis": "measured", "source": DAR}
+ 155: 
+ 156: 
+ 157: def cable_entries(ids, positions, duct_ref, circuit):
+ 158:     return [{"cable_id": i, "cable_type": "MV150", "circuit": circuit, "phase": "single-phase loop", "duct_ref": duct_ref, "load_scale": 1.0,
+ 159:              "position": {"x_m": sn(x, "m", "assumed", "position inside duct/bedding (not published)"), "depth_m": sn(y, "m", "assumed", "position inside duct/bedding (not published)"),
+ 160:                           "depth_reference": "cable_axis_below_grade"}} for i, (x, y) in zip(ids, positions)]
+ 161: 
+ 162: 
+ 163: def bundle_positions(cx, cy, mode):
+ 164:     r = R_S
+ 165:     if mode == "concentric":
+ 166:         circ = 2 * r / math.sqrt(3)
+ 167:         return [(cx, cy - circ), (cx - r, cy + circ / 2), (cx + r, cy + circ / 2)]
+ 168:     y_low = cy + math.sqrt((RI - r) ** 2 - r ** 2)
+ 169:     return [(cx, y_low - math.sqrt(3) * r), (cx - r, y_low), (cx + r, y_low)]
+ 170: 
+ 171: 
+ 172: def duct_def(interior):
+ 173:     return [{"duct_id": "D", "inner_diameter_m": sn(DUCT_ID, "m", "sourced", f"{DAR} Sec 2.1.2"), "wall_m": sn(DUCT_WALL, "m", "sourced", f"{DAR} Sec 2.1.2"),
+ 174:              "wall_material_ref": "PVC_duct", "interior": "air_effective_conduction_radiation" if interior == "duct_air" else "grout", "interior_material_ref": interior,
+ 175:              "centre_x_m": sn(0.0, "m", "assumed", "duct on the domain axis"), "centre_depth_m": sn(DUCT_CENTRE_DEPTH, "m", "derived", "lower outer edge 0.75 m minus outer radius")}]
+ 176: 
+ 177: 
+ 178: # ------------------------------------------------------------------------------------------ scoring
+ 179: def quasi_steady(t, I, T, window_h=24.0, irel=0.03, dT=0.5, dTrange=1.0, max_gap=1.0, min_span=23.5):
+ 180:     idx = pd.to_timedelta(t, unit="h")
+ 181:     Is, Ts = pd.Series(I, index=idx), pd.Series(T, index=idx)
+ 182:     w = f"{int(window_h)}h"
+ 183:     rel = (Is.rolling(w).std() / Is.rolling(w).mean().abs()).values
+ 184:     trange = (Ts.rolling(w).max() - Ts.rolling(w).min()).values
+ 185:     maxgap = pd.Series(np.r_[np.nan, np.diff(t)], index=idx).rolling(w).max().values
+ 186:     span = t - pd.Series(t, index=idx).rolling(w).min().values
+ 187:     back = Ts.reindex(idx - pd.Timedelta(hours=window_h), method="nearest", tolerance=pd.Timedelta(minutes=15)).values
+ 188:     return (rel < irel) & (trange < dTrange) & (maxgap <= max_gap) & (span >= min_span) & (np.abs(Ts.values - back) < dT) & (I > 50)
+ 189: 
+ 190: 
+ 191: def score(label, model_t, model_y, meas_t, meas_y, meas_I):
+ 192:     ym = np.interp(meas_t, model_t, model_y)
+ 193:     d = ym - meas_y
+ 194:     out = []
+ 195:     qs = quasi_steady(meas_t, meas_I, meas_y)
+ 196:     for sname, m in (("all loaded rows (I>50 A)", meas_I > 50), ("quasi-steady rows", qs)):
+ 197:         if m.sum() < 5:
+ 198:             out.append(dict(run=label, subset=sname, n=int(m.sum()))); continue
+ 199:         e = d[m]
+ 200:         out.append(dict(run=label, subset=sname, n=int(m.sum()), n_loaded=int((meas_I > 50).sum()), signed_bias_C=float(e.mean()), MAE_C=float(np.abs(e).mean()),
+ 201:                         RMSE_C=float(np.sqrt((e ** 2).mean())), P90_abs_C=float(np.quantile(np.abs(e), 0.9)), mean_meas_C=float(meas_y[m].mean()), mean_model_C=float(ym[m].mean())))
+ 202:     return out, ym
+ 203: 
+ 204: 
+ 205: # ------------------------------------------------------------------------------------------ SF duct experiment
+ 206: def sf_runs(quick=False):
+ 207:     T, L, W, M = load()
+ 208:     exp = "SF_V_VI"
+ 209:     ta_t, ta_v = weather(W, exp, "air_temperature_C" if False else "air_temperature_C")
+ 210:     s8_t, s8_v = weather(W, exp, "soil_temperature_0p8m_C")
+ 211:     ct = darmstadt_trefoil()["cable_types"]["MV150"]
+ 212:     th_und = float(M[M.sensor_id == "MF_III_CL_VWC_sand_undisturbed"].volumetric_water_content_pct.mean() / 100)
+ 213:     th_dry = float(M[M.sensor_id == "MF_III_CL_VWC_sand"].volumetric_water_content_pct.mean() / 100)
+ 214:     results, series_out = [], {}
+ 215:     t_end_global = None
+ 216:     for cfg_name, load_id, cond_id, pipe_id, interior, interior_k_sens in [
+ 217:             ("V", "SF_V_VI_LOAD_V", "SF_V_VI_config_V_conductor", "SF_V_VI_config_V_protection_pipe", "duct_air", None),
+ 218:             ("VI", "SF_V_VI_LOAD_VI", "SF_V_VI_config_VI_conductor", "SF_V_VI_config_VI_protection_pipe", "duct_grout", 1.0)]:
+ 219:         tI, I = ser_of(L, load_id, "electrical_load_A")
+ 220:         tC, Cm = ser_of(T, cond_id, "temperature_C")
+ 221:         tP, Pm = ser_of(T, pipe_id, "temperature_C")
+ 222:         tI_s, I_s = thin(tI, I, DT_S / 3600.0)
+ 223:         t0, t1 = float(tI_s[0]), float(tI_s[-1])
+ 224:         # background profile: air (0 m), measured 0.8 m, constant bottom (3 m) = mean of the 0.8 m series
+ 225:         grid_t = np.arange(t0 - 1.0, t1 + 1.5, 0.5)
+ 226:         air = np.interp(grid_t, ta_t, ta_v); s08 = np.interp(grid_t, s8_t, s8_v); bot = np.full_like(grid_t, float(s8_v.mean()))
+ 227:         prof = {"depths_m": [0.0, 0.8, 3.0], "t_h": grid_t.tolist(), "values": [air.tolist(), s08.tolist(), bot.tolist()], "unit": "C", "basis": "measured",
+ 228:                 "source": f"{DAR} weather block (air, soil 0.8 m); bottom constant = mean (assumed)"}
+ 229:         fut = current_series(tI_s, np.maximum(I_s, 0.0))
+ 230:         prev = {"current_A": ser([t0 - 2.0, t0], [0.0, 0.0], "A", "assumed", "experiment starts at zero load (first rows are zero-load noise)"), "basis": "scenario", "source": "assumed"}
+ 231:         # measured series at the model time step for stages 1 and 2
+ 232:         pipe_s_t, pipe_s_v = thin(tP, Pm, DT_S / 3600.0)
+ 233:         probes = [{"name": "pipe_outer_ring", "kind": "duct_wall_outer_ring_mean", "duct_id": "D"}]
+ 234:         variants = [("bottom", None)]
+ 235:         k_variants = [None] if interior_k_sens is None else [None, interior_k_sens]
+ 236:         # ---------------- stage 1: internal only (measured pipe temperature imposed)
+ 237:         for placement in ("bottom", "concentric"):
+ 238:             for kv in k_variants:
+ 239:                 if quick and (placement == "concentric" or kv is not None):
+ 240:                     continue
+ 241:                 MAT = None
+ 242:                 c = None
+ 243:                 pos = bundle_positions(0.0, DUCT_CENTRE_DEPTH, placement)
+ 244:                 cabs = cable_entries(["C1", "C2", "C3"], pos, "D", f"SF_{cfg_name}")
+ 245:                 fixed = [{"name": "pipe_boundary", "kind": "outside_circle", "centre_x_m": sn(0.0, "m", "assumed", "duct axis"), "centre_depth_m": sn(DUCT_CENTRE_DEPTH, "m", "derived", "duct axis"),
+ 246:                           "radius_m": sn(RO, "m", "sourced", "duct outer radius"), "temperature_C": ser(pipe_s_t.tolist(), pipe_s_v.tolist(), "C", "measured", f"{DAR} protection pipe sensor")}]
+ 247:                 prof1 = {"depths_m": [0.0, 3.0], "t_h": [t0 - 3.0, t1 + 2.0], "values": [[float(pipe_s_v[0])] * 2, [float(pipe_s_v[0])] * 2], "unit": "C", "basis": "assumed", "source": "initial uniform at the first pipe reading"}
+ 248:                 bf = {"shape": "rectangle", "width_m": sn(0.3, "m", "assumed", "unused"), "height_m": sn(0.3, "m", "assumed", "unused"), "centre_offset_m": sn(0.0, "m", "assumed", "unused"),
+ 249:                       "top_depth_m": sn(0.0, "m", "assumed", "unused"), "material_ref": "sand"}
+ 250:                 c = base_cfg(f"SF_{cfg_name}_stage1_{placement}", cabs, ct, prof1, prev, fut, (-0.15, 0.15), DUCT_CENTRE_DEPTH + 0.15, "adiabatic", "adiabatic", "adiabatic", 0.0025,
+ 251:                              [], 0.12, 0.12, bf, ducts=duct_def(interior), fixed=fixed, burial=DUCT_CENTRE_DEPTH)
+ 252:                 if kv is not None:
+ 253:                     c["materials"]["duct_grout"]["conductivity"]["k_W_per_mK"]["value"] = kv
+ 254:                 t_run = time.time()
+ 255:                 df = X.simulate(c, dt_s=DT_S)
+ 256:                 lab = f"stage1_internal | SF {cfg_name} | bundle {placement}" + ("" if kv is None else f" | grout k={kv}") + ("" if interior == "duct_grout" else f" | air k_eff={MATS['duct_air']['conductivity']['k_W_per_mK']['value']:.2f}")
+ 257:                 cond_col = df[[col for col in df.columns if col.startswith("T_conductor_")]].mean(axis=1)
+ 258:                 sc, ym = score(lab, df.t_h.values, cond_col.values, tC, Cm, np.interp(tC, tI, np.maximum(I, 0)))
+ 259:                 results += sc
+ 260:                 series_out[lab] = (df.t_h.values, cond_col.values)
+ 261:                 print(f"[{lab}] {time.time()-t_run:.0f}s  loaded-row bias {sc[0].get('signed_bias_C', float('nan')):+.2f} C  MAE {sc[0].get('MAE_C', float('nan')):.2f}", flush=True)
+ 262:         # ---------------- stage 2 & 3: external and complete (native sand scenarios)
+ 263:         for th_lab, th in (("undisturbed sand theta=%.3f" % th_und, th_und), ("near-cable sand theta=%.3f" % th_dry, th_dry)):
+ 264:             bf = {"shape": "rectangle", "width_m": sn(60.0, "m", "assumed", "whole domain"), "height_m": sn(3.0, "m", "assumed", "whole domain"), "centre_offset_m": sn(0.0, "m", "assumed", "whole domain"),
+ 265:                   "top_depth_m": sn(0.0, "m", "assumed", "whole domain"), "material_ref": "sand"}
+ 266:             # stage 2: heat body with the heat flow derived from MEASURED conductor temperature and current
+ 267:             q_t = tI_s
+ 268:             Tc_at = np.interp(q_t, tC, Cm)
+ 269:             P = np.array([3 * R.conductor_loss_per_m(ct, float(max(i, 0.0)), float(tc)) for i, tc in zip(I_s, Tc_at)])
+ 270:             body = [{"name": "duct_interior", "centre_x_m": sn(0.0, "m", "assumed", "duct axis"), "centre_depth_m": sn(DUCT_CENTRE_DEPTH, "m", "derived", "duct axis"), "radius_m": sn(RI, "m", "sourced", "duct inner radius"),
+ 271:                      "material_ref": "body", "power_W_per_m": ser(q_t.tolist(), P.tolist(), "W/m", "derived", "3 x conductor loss from measured current and measured conductor temperature")}]
+ 272:             c2 = base_cfg(f"SF_{cfg_name}_stage2", [], None, prof, prev, fut, (-3.0, 3.0), 3.0, "dirichlet_profile", "dirichlet_profile", "dirichlet_profile", 0.0025, probes, th, th, bf,
+ 273:                           ducts=duct_def(interior), bodies=body, burial=DUCT_CENTRE_DEPTH)
+ 274:             for key in ("body",):
+ 275:                 pass
+ 276:             t_run = time.time()
+ 277:             df2 = X.simulate(c2, dt_s=DT_S)
+ 278:             lab2 = f"stage2_external | SF {cfg_name} | {th_lab}"
+ 279:             sc, ym = score(lab2, df2.t_h.values, df2["probe_pipe_outer_ring_C"].values, tP, Pm, np.interp(tP, tI, np.maximum(I, 0)))
+ 280:             results += sc
+ 281:             series_out[lab2] = (df2.t_h.values, df2["probe_pipe_outer_ring_C"].values)
+ 282:             print(f"[{lab2}] {time.time()-t_run:.0f}s  loaded-row bias {sc[0].get('signed_bias_C', float('nan')):+.2f} C  MAE {sc[0].get('MAE_C', float('nan')):.2f}", flush=True)
+ 283:             # stage 3
+ 284:             for placement in (("bottom",) if quick else ("bottom", "concentric")):
+ 285:                 if placement == "concentric" and th != th_und:
+ 286:                     continue
+ 287:                 pos = bundle_positions(0.0, DUCT_CENTRE_DEPTH, placement)
+ 288:                 cabs = cable_entries(["C1", "C2", "C3"], pos, "D", f"SF_{cfg_name}")
+ 289:                 c3 = base_cfg(f"SF_{cfg_name}_stage3_{placement}", cabs, ct, prof, prev, fut, (-3.0, 3.0), 3.0, "dirichlet_profile", "dirichlet_profile", "dirichlet_profile", 0.0025, probes, th, th, bf,
+ 290:                               ducts=duct_def(interior), burial=DUCT_CENTRE_DEPTH)
+ 291:                 t_run = time.time()
+ 292:                 df3 = X.simulate(c3, dt_s=DT_S)
+ 293:                 cond_col = df3[[col for col in df3.columns if col.startswith("T_conductor_")]].mean(axis=1)
+ 294:                 lab3 = f"stage3_complete | SF {cfg_name} | bundle {placement} | {th_lab}"
+ 295:                 sc_c, _ = score(lab3 + " | CONDUCTOR", df3.t_h.values, cond_col.values, tC, Cm, np.interp(tC, tI, np.maximum(I, 0)))
+ 296:                 sc_p, _ = score(lab3 + " | PIPE", df3.t_h.values, df3["probe_pipe_outer_ring_C"].values, tP, Pm, np.interp(tP, tI, np.maximum(I, 0)))
+ 297:                 results += sc_c + sc_p
+ 298:                 series_out[lab3 + " | CONDUCTOR"] = (df3.t_h.values, cond_col.values)
+ 299:                 series_out[lab3 + " | PIPE"] = (df3.t_h.values, df3["probe_pipe_outer_ring_C"].values)
+ 300:                 print(f"[{lab3}] {time.time()-t_run:.0f}s  cond bias {sc_c[0].get('signed_bias_C', float('nan')):+.2f} MAE {sc_c[0].get('MAE_C', float('nan')):.2f} | pipe bias {sc_p[0].get('signed_bias_C', float('nan')):+.2f} MAE {sc_p[0].get('MAE_C', float('nan')):.2f}  resid {df3.energy_balance_residual_J_per_m.abs().max()/df3.attrs['total_generated_J_per_m']:.1e}", flush=True)
+ 301:         results_df = pd.DataFrame(results)
+ 302:         results_df.to_csv(OUT / "reconstruction_summary_partial.csv", index=False, float_format="%.3f")
+ 303:         # plot for the primary stage 3 run
+ 304:         try:
+ 305:             import matplotlib
+ 306:             matplotlib.use("Agg")
+ 307:             import matplotlib.pyplot as plt
+ 308:             prim = [k for k in series_out if k.startswith(f"stage3_complete | SF {cfg_name} | bundle bottom") and f"theta={th_dry:.3f}" in k]
+ 309:             fig, ax = plt.subplots(3, 1, figsize=(12, 9), sharex=True)
+ 310:             ax[0].plot(tI, I, lw=0.6); ax[0].set_ylabel("measured current (A)"); ax[0].set_title(f"Darmstadt duct config {cfg_name}: stage 3 complete 2D model vs measurements (labelled scenarios, see summary)")
+ 311:             ax[1].plot(tC, Cm, "k", lw=0.8, label="measured conductor")
+ 312:             ax[2].plot(tP, Pm, "k", lw=0.8, label="measured pipe")
+ 313:             for k in series_out:
+ 314:                 if k.startswith(f"stage3_complete | SF {cfg_name} | bundle bottom"):
+ 315:                     tt, yy = series_out[k]
+ 316:                     (ax[1] if "CONDUCTOR" in k else ax[2]).plot(tt, yy, lw=0.9, label=k.split("|")[-2].strip() + " " + k.split("|")[-1].strip() if False else k.split("| ")[-2] + k.split("| ")[-1][:0])
+ 317:             ax[1].legend(fontsize=7); ax[2].legend(fontsize=7); ax[1].set_ylabel("conductor (C)"); ax[2].set_ylabel("pipe (C)"); ax[2].set_xlabel("elapsed time (h)")
+ 318:             fig.tight_layout(); fig.savefig(OUT / f"sf_{cfg_name}_stage3_timeseries.png", dpi=110); plt.close(fig)
+ 319:         except Exception as e:
+ 320:             print("plot failed", e)
+ 321:     return pd.DataFrame(results), series_out
+ 322: 
+ 323: 
+ 324: # ------------------------------------------------------------------------------------------ MF_IV config IV trefoil
+ 325: def mf_iv_runs(quick=False):
+ 326:     T, L, W, M = load()
+ 327:     exp = "MF_IV_CL"
+ 328:     ta_t, ta_v = weather(W, exp, "air_temperature_C")
+ 329:     s8_t, s8_v = weather(W, exp, "soil_temperature_0p8m_C")
+ 330:     ct = darmstadt_trefoil()["cable_types"]["MV150"]
+ 331:     tI, I = ser_of(L, "MF_IV_CL_LOAD_IV", "electrical_load_A")
+ 332:     tI_s, I_s = thin(tI, I, DT_S / 3600.0)
+ 333:     t0, t1 = float(tI_s[0]), float(tI_s[-1])
+ 334:     grid_t = np.arange(t0 - 1.0, t1 + 1.5, 0.5)
+ 335:     prof = {"depths_m": [0.0, 0.8, 3.0], "t_h": grid_t.tolist(), "values": [np.interp(grid_t, ta_t, ta_v).tolist(), np.interp(grid_t, s8_t, s8_v).tolist(), [float(s8_v.mean())] * len(grid_t)],
+ 336:             "unit": "C", "basis": "measured", "source": f"{DAR} weather block; bottom constant = mean (assumed)"}
+ 337:     fut = current_series(tI_s, I_s)
+ 338:     prev = {"current_A": ser([t0 - 720.0, t0], [float(I_s[0])] * 2, "A", "assumed", "first measured current held for 30 days (starting state not steady per the paper)"), "basis": "scenario", "source": "assumed"}
+ 339:     h = math.sqrt(3) / 2 * 2 * R_S
+ 340:     pos = [(0.0, 0.633 - h), (-R_S, 0.633), (R_S, 0.633)]
+ 341:     results, series_out = [], {}
+ 342:     sand_und = float(M[M.sensor_id == "MF_III_CL_VWC_sand_undisturbed"].volumetric_water_content_pct.median() / 100)
+ 343:     scen = {"silt": [("undisturbed", None), ("dense-curve lower edge", 0.128)], "sand": [("undisturbed", None), ("near-cable (inside curve gap, interpolated)", None)],
+ 344:             "loam": [("undisturbed", None), ("dense-curve lower edge", 0.190)], "fbf": [("curve median", 0.26), ("dense-curve lower edge", 0.134)]}
+ 345:     for bed in (("silt", "sand", "loam", "fbf") if not quick else ("silt",)):
+ 346:         tC, Cm = ser_of(T, f"MF_IV_CL_conductor_{'fluidized_backfill' if bed == 'fbf' else bed}", "temperature_C")
+ 347:         if bed != "fbf":
+ 348:             und = float(M[M.sensor_id == f"MF_III_CL_VWC_{bed}_undisturbed"].volumetric_water_content_pct.median() / 100)
+ 349:             nc = float(M[M.sensor_id == f"MF_III_CL_VWC_{bed}"].volumetric_water_content_pct.median() / 100)
+ 350:         for slab, th in scen[bed][:(1 if quick else 2)]:
+ 351:             if th is None:
+ 352:                 th = und if slab == "undisturbed" else nc
+ 353:             cabs = cable_entries(["C1", "C2", "C3"], pos, None, "IV")
+ 354:             rect = {"shape": "rectangle", "width_m": sn(3.5, "m", "sourced", f"{DAR}: four sections of 3.5 m"), "height_m": sn(2.5, "m", "sourced", f"{DAR}: bedding replaced up to 2.5 m"),
+ 355:                     "centre_offset_m": sn(0.0, "m", "assumed", "bedding fills the section"), "top_depth_m": sn(0.0, "m", "assumed", "from grade"), "material_ref": bed}
+ 356:             c = base_cfg(f"MF_IV_{bed}", cabs, ct, prof, prev, fut, (-1.75, 1.75), 3.0, "adiabatic", "dirichlet_profile", "dirichlet_profile", 0.004, [], sand_und, th, rect, native_mat="sand",
+ 357:                          burial=0.623)
+ 358:             t_run = time.time()
+ 359:             df = X.simulate(c, dt_s=DT_S)
+ 360:             cond_col = df[[col for col in df.columns if col.startswith("T_conductor_")]].mean(axis=1)
+ 361:             lab = f"stage3_complete | MF_IV {bed} | {slab}, theta={th:.3f}"
+ 362:             sc, _ = score(lab, df.t_h.values, cond_col.values, tC, Cm, np.interp(tC, tI, I))
+ 363:             results += sc
+ 364:             series_out[lab] = (df.t_h.values, cond_col.values)
+ 365:             print(f"[{lab}] {time.time()-t_run:.0f}s bias {sc[0].get('signed_bias_C', float('nan')):+.2f} MAE {sc[0].get('MAE_C', float('nan')):.2f}  resid {df.energy_balance_residual_J_per_m.abs().max()/df.attrs['total_generated_J_per_m']:.1e}", flush=True)
+ 366:         pd.DataFrame(results).to_csv(OUT / "reconstruction_summary_partial_mf_iv.csv", index=False, float_format="%.3f")
+ 367:     try:
+ 368:         import matplotlib
+ 369:         matplotlib.use("Agg")
+ 370:         import matplotlib.pyplot as plt
+ 371:         fig, ax = plt.subplots(4, 1, figsize=(12, 11), sharex=True)
+ 372:         for a_, bed in zip(ax, ("silt", "sand", "loam", "fbf")):
+ 373:             if bed not in [k.split("|")[1].strip().split(" ")[1] for k in series_out]:
+ 374:                 continue
+ 375:             tC, Cm = ser_of(T, f"MF_IV_CL_conductor_{'fluidized_backfill' if bed == 'fbf' else bed}", "temperature_C")
+ 376:             a_.plot(tC, Cm, "k", lw=0.9, label="measured")
+ 377:             for k, (tt, yy) in series_out.items():
+ 378:                 if f"MF_IV {bed} " in k:
+ 379:                     a_.plot(tt, yy, lw=0.9, label=k.split("| ")[-1])
+ 380:             a_.set_ylabel(f"{bed} conductor (C)"); a_.legend(fontsize=7)
+ 381:         ax[-1].set_xlabel("elapsed time (h)"); fig.suptitle("Darmstadt config IV (single trefoil): stage 3 complete 2D model vs measured conductor temperatures (moisture = labelled scenarios)")
+ 382:         fig.tight_layout(); fig.savefig(OUT / "mf_iv_stage3_timeseries.png", dpi=110); plt.close(fig)
+ 383:     except Exception as e:
+ 384:         print("plot failed", e)
+ 385:     return pd.DataFrame(results), series_out
+ 386: 
+ 387: 
+ 388: if __name__ == "__main__":
+ 389:     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+ 390:     quick = "--quick" in sys.argv
+ 391:     which = [a for a in sys.argv[1:] if not a.startswith("--")]
+ 392:     parts = []
+ 393:     if not which or "sf" in which:
+ 394:         d, _ = sf_runs(quick); parts.append(d)
+ 395:     if not which or "mf" in which:
+ 396:         d, _ = mf_iv_runs(quick); parts.append(d)
+ 397:     allr = pd.concat(parts, ignore_index=True)
+ 398:     allr.to_csv(OUT / "reconstruction_summary.csv", index=False, float_format="%.3f")
+ 399:     (OUT / "ASSUMPTIONS.txt").write_text("\n".join(f"- {a}" for a in ASSUMPTIONS), encoding="utf-8")
+ 400:     pd.set_option("display.width", 260); pd.set_option("display.max_colwidth", 110); pd.set_option("display.max_rows", 300)
+ 401:     print(allr[allr.subset == "all loaded rows (I>50 A)"][["run", "n", "signed_bias_C", "MAE_C", "RMSE_C", "P90_abs_C", "mean_meas_C", "mean_model_C"]].round(2).to_string(index=False))

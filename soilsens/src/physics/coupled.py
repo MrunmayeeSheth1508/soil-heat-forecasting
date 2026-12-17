@@ -27,6 +27,7 @@ if str(PHYS) not in sys.path:
 import cross_section_thermal_solver as X2D      # noqa: E402
 import radial_thermal_solver as R               # noqa: E402
 
+from . import angular_cable as ANG
 from . import hydro as H                        # noqa: E402
 
 FORMULATION_VERSION = "conservative_phase_enthalpy_v5_owned_materials"
@@ -90,7 +91,7 @@ class Snapshot:
 class CoupledModel:
     def __init__(self, cfg: dict, hydraulic_map: dict, hydraulic_materials: dict, *, refine=1.0, transport=True, vapour=True,
                  vapour_storage=True, thermal_liquid=False, gravity=True, far_head=None, top_flux=None, theta0=None,
-                 theta_native0=None, backfill_init="scenario", surface=None, balanced=True, k_scale=1.0, footprint_correction=True, conductivity_convention="as_measured", property_reference_C=20., thermal_liquid_gain=None):
+                 theta_native0=None, backfill_init="scenario", surface=None, balanced=True, k_scale=1.0, footprint_correction=True, conductivity_convention="as_measured", property_reference_C=20., thermal_liquid_gain=None, liquid_face="harmonic", angular_sectors=None):
         """hydraulic_map: config material id -> name in hydraulic_materials (HydraulicMaterial).
         surface: optional physics.surface.SurfaceWater; None keeps the top boundary CLOSED (the V4 reduced baseline)."""
         # Own mutable constitutive state: cached material factories may be shared
@@ -104,13 +105,15 @@ class CoupledModel:
         self.property_reference_C=float(property_reference_C)
         self.physical_options={} if conductivity_convention=="as_measured" else dict(conductivity_convention=conductivity_convention,property_reference_C=self.property_reference_C)
         if thermal_liquid_gain is not None:self.physical_options["thermal_liquid_gain"]=float(thermal_liquid_gain)
+        if liquid_face!="harmonic":self.physical_options["liquid_face"]=liquid_face
+        if angular_sectors is not None:self.physical_options["cable_angular_sectors"]=int(angular_sectors)
         self.surface = surface
         self.balanced = balanced
         if surface is not None:
             top_flux = surface.flux
         self.cfg = cfg
         self.footprint_correction = bool(footprint_correction)
-        self.th = X2D.build_model(cfg, refine, footprint_correction=footprint_correction)
+        self.th = X2D.build_model(cfg, refine, footprint_correction=footprint_correction,angular_sectors=angular_sectors)
         self.k_scale = float(k_scale)          # sensitivity: uniform multiplier on ground thermal conductivity (1.0 = as configured)
         self._k_base = self.th.k.copy()
         self.transport = transport
@@ -154,7 +157,7 @@ class CoupledModel:
             th0[bf] = th_bf
         self.theta0 = th0
         self.hy = H.HydroGrid(g.dx, g.dy, g.ye, names, hydraulic_materials, th0, boundaries=None, vapour=vapour,
-                              vapour_storage=vapour_storage, thermal_liquid=thermal_liquid, gravity=gravity, thermal_liquid_gain=thermal_liquid_gain)
+                              vapour_storage=vapour_storage, thermal_liquid=thermal_liquid, gravity=gravity, thermal_liquid_gain=thermal_liquid_gain, liquid_face=liquid_face)
         self.far_head = far_head
         self.top_flux = top_flux
         self._set_boundaries()
@@ -305,7 +308,7 @@ class CoupledModel:
         for _ in range(32):
             theta=hy.theta_at_mass(mass,T,theta)
             C=self._capacity_field(theta)
-            update=(energy-hy.vapour_enthalpy(theta,T))/C
+            update=np.divide(energy-hy.vapour_enthalpy(theta,T),C,out=T.copy(),where=hy.active)
             new=np.where(hy.active,update,T)
             if np.max(np.abs(new[hy.active]-T[hy.active]))<1e-10:
                 T=new
@@ -392,7 +395,8 @@ class CoupledModel:
     def record(self):
         Tc = self.th.conductor_temperatures()
         loc = np.array(list(Tc.values()))
-        row = dict(t_h=self.t_h, T_conductor_max_C=float(loc.max()), T_conductor_mean_C=float(loc.mean()))
+        hotspot=max(self.th.conductor_hotspot_temperatures().values()) if hasattr(self.th,"angular_sectors") else float(loc.max())
+        row = dict(t_h=self.t_h, T_conductor_max_C=hotspot, T_conductor_mean_C=float(loc.mean()))
         for cid, v in Tc.items():
             row[f"T_{cid}_C"] = v
         hy = self.hy

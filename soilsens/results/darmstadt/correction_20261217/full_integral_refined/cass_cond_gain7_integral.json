@@ -1,0 +1,64 @@
+{
+  "case": "cass_cond_gain7_integral",
+  "status": "ok",
+  "error": null,
+  "completed_end_h": 840.0,
+  "requested_end_h": 840.0,
+  "source_sha256": {
+    "soilsens/src/physics/coupled.py": "3de7da3916181b222e17597bb2966e1fc45834b8050f6b3d13311bde5fe855e8",
+    "soilsens/src/physics/hydro.py": "956c902678892d42ede94eebce5170cad1c74f3bee532f193f58a9ac4ecda0b7",
+    "soilsens/src/physics/initialization.py": "06309f58557b56e1cae106c17eefa31445ccc168125a8f6f3201d78568cf2a10",
+    "soilsens/src/physics/integral_conductivity.py": "e107acc091c39ddca4d01701cf3ba08ea210a164505e60a77674a34953f8103e",
+    "soilsens/experiments/darmstadt/checkpoint_io.py": "2cfa0077565b67f162b29afa5bd77821b46707774fd80372abde46206f33c47a",
+    "soilsens/src/physics/surface.py": "42ff6e5bde8f9d01910f2b2a2ead8b1b8c4e046b61e67aceefa6f459699ebe79",
+    "proposal/code/07_local_ground_model/cross_section_thermal_solver.py": "2f6c5f4428a90f3462959b064a36c42b07b660bbd128a38cc20654b6336a4cc4",
+    "soilsens/experiments/darmstadt/radial_hydraulic_diagnostic.py": "5080a55cd3d797d5982ab1769d57b8f271c8b9e05a6f7bb126083fae7446a509",
+    "soilsens/experiments/darmstadt/electrical_correction_screen.py": "e594bf4263101eae0ec66a7cdaa572d302070570d483606201a36695773b3a83"
+  },
+  "formulation": "conservative_phase_enthalpy_v5_owned_materials",
+  "physical_options": {
+    "conductivity_convention": "conductive_reference",
+    "property_reference_C": 20.0,
+    "thermal_liquid_gain": 7.0,
+    "liquid_face": "integral"
+  },
+  "initial_state_conditioning": false,
+  "initial_field_provenance": null,
+  "initial_state_trials": [
+    {
+      "prehistory_theta_offset": 0.0,
+      "issue_theta": 0.11228528000000004,
+      "issue_sheath_C": 38.39462367039497
+    }
+  ],
+  "prehistory_theta_offset": 0.0,
+  "property_reference_C": 20.0,
+  "thermal_liquid": false,
+  "clay_fraction": 0.01,
+  "elapsed_s": 871.6588313579559,
+  "max_step_energy_defect_J_m": 2.8065231163054705e-05,
+  "max_mass_relative": 1.894855564746458e-15,
+  "surface_counters": null,
+  "evaporation_Ra_MJ_m2_day": null,
+  "evaporation_scope": null,
+  "surface_assumptions": "Closed water boundaries",
+  "scope": "Electrical current drives every t>0 step. Only issue-time sheath/moisture inform conditioned initial states; all conditioning removed at t=0. Reference 20 C decomposition is an explicit measurement-temperature scenario, not a fitted multiplier.",
+  "temperature": {
+    "n": 4865,
+    "MAE": 10.433223402477722,
+    "RMSE": 11.565607202083706,
+    "bias": -10.019771295994957,
+    "peak_error": -16.376708916247644
+  },
+  "moisture": {
+    "n": 1474,
+    "MAE": 0.0487570463659414,
+    "RMSE": 0.05681524402289864,
+    "bias": 0.020266734996814414,
+    "peak_error": -0.011583802248750955
+  },
+  "model_drying_drop": 0.09915412181462605,
+  "observed_drying_drop": 0.0008516800000000074,
+  "initial_sheath_error_C": -8.581376329605028,
+  "initial_theta_error": 4.163336342344337e-17
+}

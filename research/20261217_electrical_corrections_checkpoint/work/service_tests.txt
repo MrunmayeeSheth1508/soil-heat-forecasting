@@ -1,0 +1,21 @@
+
+def test_corrections_reach_assessment_materials_surface_and_metadata():
+    from unittest.mock import patch
+    from soilsens.src.physics.environment import Environment
+    from soilsens.src.physics import coupled as C
+    from soilsens.src.assessment import coupled_service as service
+    times=np.arange(-96.,73.);env=Environment(times,np.full((5,len(times)),20.),np.full((5,len(times)),.10),np.zeros(len(times)),'persistence')
+    opts=dict(vapour_model='cass_saito',clay_fraction=.01,conductivity_convention='conductive_reference',thermal_liquid_gain=7.,dry_endpoint_head_m=-1e5,liquid_viscosity=True,stefan=True,use_surface=True,balanced=False,backfill_material='sand_bed',arrangement='single_direct',h_fine_m=.004)
+    with patch.object(C,'warm_up',return_value=(object(),[])),patch.object(C,'peak_for',return_value=(20.,[])):
+        result=service.assess_coupled('test','2020-01-01','persistence',env_override=env,search=False,save=False,**opts)
+    assert result['status']=='ok',result
+    assert result['active_physical_options']['thermal_liquid_gain']==7.
+    for material in result['hydraulic_assumptions'].values():
+        assert 'thermal_enhancement' in material and 'liquid_viscosity' in material and 'stefan' in material
+    cfg,hmap=service.build_case(env,backfill_material='sand_bed',arrangement='single_direct',h_fine_m=.004)
+    args={k:v for k,v in opts.items() if k not in ['backfill_material','arrangement','h_fine_m']}
+    m,_,surface=service.make_model(env,cfg,hmap,**args);m.initialise(0.)
+    assert m.hy.bnd['top'][1].__self__ is surface
+    m.step(300.,.125)
+    assert m.last_diagnostics['mass_residual']<1e-8
+    assert abs(m.last_diagnostics['energy_residual_J_per_m'])<1e-3

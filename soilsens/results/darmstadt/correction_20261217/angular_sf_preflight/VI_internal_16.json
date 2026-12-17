@@ -1,0 +1,28 @@
+{
+  "conductor": {
+    "full": null,
+    "early_constant": null,
+    "late_dynamic": null
+  },
+  "pipe": null,
+  "max_energy_balance_J_m": 8.924064331949921e-08,
+  "generated_J_m": 0.016795891939615233,
+  "name": "VI_internal_16",
+  "status": "ok",
+  "error": null,
+  "scope": "Conditional measured-pipe diagnostic; future pipe observations supplied as reservoir",
+  "completed_end_h": 1.0,
+  "requested_end_h": 1.0,
+  "sectors": "16",
+  "h_fine_m": 0.0025,
+  "source_sha256": {
+    "proposal\\code\\07_local_ground_model\\cross_section_thermal_solver.py": "cd2562649cb0bb7e5c57e002c7fa22cf099ee8745e9f2372b207fffbfb84503d",
+    "soilsens\\src\\physics\\angular_cable.py": "c886da942640b89c33912994f1418cbac7e10e75a9a18e9d65599c25b76b427e",
+    "proposal\\code\\07_local_ground_model\\reconstruct_darmstadt.py": "9eed71550f53df11f67895ee5ed97f1c65246ae57b1d2d68383ce42293e6f44d",
+    "soilsens\\experiments\\darmstadt\\sf_angular_benchmark.py": "35f67fdf34c54f442e4a91c57f0a5a710624904799525d597bcce904631e7d9e"
+  },
+  "source_config": "soilsens\\results\\darmstadt\\mechanism_20261217\\sf_internal_v2\\VI_baseline_config.json",
+  "source_config_sha256": "27e1b850e9d6a478654bb2ab8ddf860281187ab47604d4c83855d2809d83bdc2",
+  "runtime_s": 0.18904328346252441,
+  "physical_changes": "Resolve Fourier conduction within existing cable layers and material half-cell interfaces. Same radii,k,Cv and electrical source. No fitted contact or source multiplier."
+}

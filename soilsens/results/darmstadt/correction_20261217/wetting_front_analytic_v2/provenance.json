@@ -1,0 +1,8 @@
+{
+  "scope": "Semi-infinite horizontal diffusion analytic erfc solution; far boundary 0.6m has negligible analytic perturbation by900s. D=Ks/[alpha(theta_s-theta_r)], no fitted field parameters.",
+  "source_sha256": {
+    "soilsens\\src\\physics\\hydro.py": "956c902678892d42ede94eebce5170cad1c74f3bee532f193f58a9ac4ecda0b7",
+    "soilsens\\src\\physics\\integral_conductivity.py": "e107acc091c39ddca4d01701cf3ba08ea210a164505e60a77674a34953f8103e",
+    "soilsens\\experiments\\darmstadt\\verify_wetting_front.py": "fb63cbde5425239bed6702d119b0fb52d738703ba1cf1a660717eb6003993daa"
+  }
+}

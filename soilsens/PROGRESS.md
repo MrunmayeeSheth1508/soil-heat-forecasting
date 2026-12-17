@@ -1,4 +1,12 @@
-# Current physical investigation status
+# Current implementation checkpoint - 17 December 2026
+
+The current numerical suite passes **177 tests**. Complete electrical MF III sand results reach sheath MAE **4.5190 C / 78.2351% drying recovery** with angular cable layers and harmonic mobility; the independently verified integral mobility gives **6.7089 C / 68.1400%**, or **8.6024 C / 77.5204%** with measured rain and the declared Ra25 evaporation-demand scenario. Complete SF thermal-only angular reconstructions improve conductor MAE to **7.8509 C (V)** and **5.5434 C (VI)**. These are conditional model assessments, not field validation.
+
+The latest detailed status and limitations are in [CHECKPOINT_CURRENT.md](results/darmstadt/correction_20261217/CHECKPOINT_CURRENT.md). Earlier entries below are preserved historical checkpoints. All experiment processes have completed. The retrospective reference pair is also saved separately and is not a causal forecast. No merge into main has been made.
+
+---
+
+# Historical physical investigation status
 
 ## Completed Darmstadt mechanism investigation — 17 December 2026
 
@@ -173,9 +181,22 @@ The old `cass_electrical_mfiii/..._final_state.npz` is preserved but explicitly 
 
 ## Electrical physical correction implementation checkpoint
 
-Implemented optional apparent-to-conductive decomposition, production Cass/Saito closure, temperature-dependent liquid mobility, Stefan diffusion, and a conservative published sand thermal-liquid gain law. Complete 840 h, 4 mm electrical MF III sand runs improve matched 24�648 h sheath MAE from Cass 19.0373 to 8.9708 C and drying recovery from 15.5871% to 75.0914%. Shared issue-observed initialization separately gives 6.5793 C / 76.6842%. Gain7 is literature-specified; reference20 C is an explicit unmeasured field measurement-temperature scenario. No future cable T/moisture, source multiplier, or fitted contact. Numerical verification: 111 current +52 legacy tests passed, then 35 focused integration/physics tests passed. Independent transfer, rainfall, reference-temperature and convergence work remains active; not experimental validation. See results/darmstadt/correction_20261217/CHECKPOINT.md and matched_evaluation. Old evidence is preserved unchanged.
+Implemented optional apparent-to-conductive decomposition, production Cass/Saito closure, temperature-dependent liquid mobility, Stefan diffusion, and a conservative published sand thermal-liquid gain law. Complete 840 h, 4 mm electrical MF III sand runs improve matched 24–648 h sheath MAE from Cass 19.0373 to 8.9708 C and drying recovery from 15.5871% to 75.0914%. Shared issue-observed initialization separately gives 6.5793 C / 76.6842%. Gain7 is literature-specified; reference20 C is an explicit unmeasured field measurement-temperature scenario. No future cable T/moisture, source multiplier, or fitted contact. Numerical verification: 111 current +52 legacy tests passed, then 35 focused integration/physics tests passed. Independent transfer, rainfall, reference-temperature and convergence work remains active; not experimental validation. See results/darmstadt/correction_20261217/CHECKPOINT.md and matched_evaluation. Old evidence is preserved unchanged.
 
 
 ## Electrical correction transfer and atmosphere checkpoint
 
 Complete numerical suite: **166 passed**. With measured rainfall and explicit Hargreaves demand scenarios Ra8/25/42 (unmeasured radiation/date; no parameter-error fit), complete electrical MF III sand primary sheath MAE is10.1019/10.9741/11.1680 C and drying recovery74.95/76.49/76.23%. High-demand rewetting remains poor; no full field validation. Matched MF IV sand CL conductor MAE improves22.7626 to13.7767 C. Original-initial-field silt/loam thermal errors remain largely unresolved. All full coupled SF attempts hit the unchanged freezing guard near128 h; these are failures, not successful full comparisons. The assessment now explicitly accepts the same labelled conductivity-gap interpolation as the verified Darmstadt configuration and records gap exposure; strict default rejection remains. Current searches are unresolved unless both thermal brackets and refined full-horizon checks succeed. Preserved metadata notes distinguish initial pre-import placeholders, stale Epot wording and the inadmissible silt .15 clay exploratory scenario. Numerical mesh/timestep comparisons and hypothesis register are under correction_20261217. Engineering and remaining transfer runs continue; main is untouched.
+
+
+## Angular thermal model and complete implementation checkpoint
+
+The full numerical suite passes **177 tests**. Implemented optional angular finite-volume cable layers with the existing radii, conductivity, capacity and electrical losses; physical conductor hotspots and sheath observables are distinct. Uniform-boundary radial equivalence, inventory, asymmetric-sink resistance, closed mass/phase enthalpy and checkpoint geometry are verified. The conservative integral liquid-face alternative also passes independent quadrature, Jacobian and analytic transient-front checks.
+
+Complete840 h electrical MF III sand, identical24-648 h observations: historical default sheath MAE20.7369 C/drying9.4625%; Cass19.0373 C/15.5871%; angular8+published liquid gain7+conductive-reference20 C gives4.5190 C/78.2351% with harmonic mobility,6.7089 C/68.1400% with integral mobility. Integral+angular+measured rain+Ra25 reference-demand scenario gives8.6024 C/77.5204%. Numerical face-law, measurement-reference and atmospheric scenarios remain separate. No future cable temperature/moisture is supplied to these load-driven hindcasts. Historical96 h fixed-moisture thermal spin-up remains an explicit initial-state assumption; coupled-spin-up sensitivity is pending.
+
+Complete1224 h SF thermal-only reconstructions: conductor MAE SFV17.6094 to7.8509 C, SFVI10.1590 to5.5434 C at16sectors; corresponding pipe MAE4.3067 to3.8823 C and2.5744 to2.2467 C. These use constant cross-run moisture, not joint hydrothermal validation. Measured-pipe internal diagnostics remain conditional. Earlier fully coupled cold-weather SF failures remain preserved at the unchanged freezing guard. All24 earlier MF IV baseline/correction runs completed; angular MF IV transfer has not yet been executed, and large loam discrepancies remain.
+
+Integrated72 h searches completed for reference, persistence and trained-forecast cases using the pre-angular correction options. For example, direct fixed-reference current decreases872.2723 to830.6564 A at90 C, with a complete0.25 h verification and +1 A exceedance. Persistence/trained direct limits866.6528 to826.3797 A. Ducted trained, climate-stress and pulsed-load results are saved separately. These ampacity results do not yet include angular/integral options, although those options are wired into the service and tested. The final retrospective environmental-reference pair is complete:865.1563 to825.0397 A. No experiment remains active.
+
+Current physical alternatives remain explicit, source-labelled options; no universal calibrated model or experimental validation is claimed. Remaining priorities: angular spatial/sector convergence, coupled prehistory sensitivity, material-specific profile consolidation, full angular/integral ampacity and MF IV transfer, and unresolved cohesive-soil errors. All raw failures, historical results and source versions are preserved. See correction_20261217/CHECKPOINT_CURRENT.md and the workspace archive manifest. Main is untouched.

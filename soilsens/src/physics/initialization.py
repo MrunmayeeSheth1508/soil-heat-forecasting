@@ -19,11 +19,15 @@ def import_issue_field(model,path,expected_sha256):
     meta=json.loads(str(data['metadata_json'].item()));current=signatures(model)
     if meta['signatures']['config']!=current['config']:raise ValueError('Initial field configuration differs; preserve the declared issue-state configuration')
     if meta['signatures']['grid']!=current['grid']:raise ValueError('Initial field grid differs')
+    old_angular=meta['signatures'].get('physical_options',{}).get('cable_angular_sectors')
+    new_angular=current.get('physical_options',{}).get('cable_angular_sectors')
+    if old_angular!=new_angular:raise ValueError('Initial field cable angular geometry differs')
     old=meta['signatures']['materials'];new=current['materials']
     if set(old)!=set(new):raise ValueError('Initial field material map differs')
     for name in old:
         if any(old[name][key]!=new[name][key] for key in ['theta','head']):raise ValueError('Initial field retention differs')
     if not all(np.isfinite(data[key]).all() for key in ['T','theta']):raise ValueError('Nonfinite initial field')
+    if data['T'].shape!=model.th.T.shape or data['theta'].shape!=model.hy.theta.shape:raise ValueError('Initial field thermal/hydraulic state shape differs')
     model.hy._validate_theta(data['theta'],'imported issue field')
     snapshot=model.snapshot();snapshot.T=data['T'];snapshot.theta=data['theta'];snapshot.u=model.hy.psi_of_theta(snapshot.theta);snapshot.t_h=0.;snapshot.water_in=0.;snapshot.diagnostics={}
     before=model.snapshot()

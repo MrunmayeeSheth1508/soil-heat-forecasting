@@ -1,0 +1,178 @@
+
+FILE soilsens/results/forecast/population_attrition.csv
+shape (17, 7) columns ['population', 'split', 'protocol', 'n_issues_or_units', 'n_stations', 'attrition_from_prev', 'rule_or_reason']
+                                                            population                      split                    protocol  n_issues_or_units  n_stations  attrition_from_prev                                                                                                                                         rule_or_reason
+                                   USCRN processed archive (2012-2021)                  all_years           canonical_archive                 39          39                    0                                                                                   39 USCRN stations with 5-depth hourly ST/SM and precipitation arrays
+                                 Detected relative heat-spell episodes        dev+val (2012-2021)    original_spell_inventory               1907          39                    0                                                                           Warm anomaly episodes detected by station DOY 90th-percentile Tmax threshold
+                             Candidate heat-spell issues (development)            dev (2012-2017)    original_spell_inventory               1074          39                    0                                                                                 Candidate spell issues in 2012-2017 before T20/T50 completeness filter
+                                 Original benchmark development issues            dev (2012-2017)  original_T20_T50_benchmark                973          39                  101                                                      Requires init_ok & past_ok & out20_ok & out50_ok (valid issue, history, and >=90% 1-72 h T20/T50)
+                              Candidate heat-spell issues (validation)            val (2018-2021)    original_spell_inventory                833          39                    0                                                                                 Candidate spell issues in 2018-2021 before T20/T50 completeness filter
+                                  Original benchmark validation issues            val (2018-2021)  original_T20_T50_benchmark                716          38                  117                                             Identical 716-event benchmark (99 date clusters, 38 stations; 1 station has 0 qualifying 2018-2021 spells)
+5-depth moisture-admissible val spell issues (from 727 val candidates)            val (2018-2021)     coupled_assessment_pool                536          38                  191                                                   Requires finite positive 5-depth ST and SM across 96 h warm-up (causal ffill <=24 h) and 72 h window
+      Intersection of 716 benchmark & 5-depth moisture-admissible pool            val (2018-2021)     coupled_assessment_pool                534          38                  182                                              Excluded benchmark spells lack valid moisture at >=1 of the 5 depths (5/10/20/50/100 cm) over [-96,+72] h
+                          Stratified matched coupled-experiment sample            val (2018-2021) coupled_matched_experiments                 20          17                  516                               Predefined seed-42 draw: 4 cases x 5 strata (rain>=10mm, hot p75, dry p25, moist p75, ordinary), distinct stations first
+                                       Expanded 5-depth dataset: train                  2012-2016         unpurged_historical              14069          39                    0                                                        Daily 08:00 issues (stride 2 on train, 1 on val/eval); valid T cells=99.2%, valid M cells=86.9%
+                                         Expanded 5-depth dataset: val                       2017         unpurged_historical               6711          39                    0                                                        Daily 08:00 issues (stride 2 on train, 1 on val/eval); valid T cells=97.9%, valid M cells=87.0%
+                                    Expanded 5-depth dataset: eval_all      2018-2021 daily 08:00         unpurged_historical              17999          39                    0                                                        Daily 08:00 issues (stride 2 on train, 1 on val/eval); valid T cells=96.7%, valid M cells=87.0%
+                                  Expanded 5-depth dataset: eval_spell 2018-2021 spell candidates         unpurged_historical                779          39                    0                                                        Daily 08:00 issues (stride 2 on train, 1 on val/eval); valid T cells=97.5%, valid M cells=90.7%
+                                       Expanded 5-depth dataset: train                  2012-2016            purged_corrected              14030          39                   39 Purged 39 boundary-crossing issues whose +1..+72 h targets crossed split cutoff; valid T cells=99.2%, valid M cells=86.9% (with persistence ref=86.6%)
+                                         Expanded 5-depth dataset: val                       2017            purged_corrected               6674          39                   37 Purged 37 boundary-crossing issues whose +1..+72 h targets crossed split cutoff; valid T cells=97.9%, valid M cells=87.1% (with persistence ref=86.8%)
+                                    Expanded 5-depth dataset: eval_all      2018-2021 daily 08:00            purged_corrected              17999          39                    0  Purged 0 boundary-crossing issues whose +1..+72 h targets crossed split cutoff; valid T cells=96.7%, valid M cells=87.0% (with persistence ref=86.7%)
+                                  Expanded 5-depth dataset: eval_spell 2018-2021 spell candidates            purged_corrected                779          39                    0  Purged 0 boundary-crossing issues whose +1..+72 h targets crossed split cutoff; valid T cells=97.5%, valid M cells=90.7% (with persistence ref=90.4%)
+
+FILE soilsens/results/forecast/purged/purged_audit.json
+{
+ "train": {
+  "n": 14030,
+  "last_issue": "2015-12-27 08:00:00",
+  "targets_crossing_into_next_split": 0,
+  "n_original": 14069,
+  "n_purged": 14030,
+  "removed": 39
+ },
+ "val": {
+  "n": 6674,
+  "last_issue": "2017-12-25 08:00:00",
+  "targets_crossing_into_next_split": 0,
+  "n_original": 6711,
+  "n_purged": 6674,
+  "removed": 37
+ },
+ "eval_all": {
+  "n_original": 17999,
+  "n_purged": 17999,
+  "removed": 0
+ },
+ "eval_spell": {
+  "n_original": 779,
+  "n_purged": 779,
+  "removed": 0
+ },
+ "scaler_changed": {
+  "st_mu": 0.0,
+  "sm_mu": 0.0,
+  "dT_sd": 0.0,
+  "sm_sd": 0.0
+ }
+}
+
+FILE soilsens/results/forecast/common_mask/eval_all_overall.csv
+shape (66, 5) columns ['model', 'variable', 'n_valid', 'MAE', 'RMSE']
+             model    variable   n_valid     MAE    RMSE
+GRU_V1[3-seed ens]    moisture 5619314.0 0.07194 0.09951
+GRU_V1[3-seed ens] temperature 6264754.0 0.64009 1.11195
+GRU_V1[orig-1seed]    moisture 5619314.0 0.08234 0.11040
+GRU_V1[orig-1seed] temperature 6264754.0 0.66200 1.10717
+    GRU_V1[purged]    moisture 5619314.0 0.07776 0.10764
+    GRU_V1[purged] temperature 6264754.0 0.64508 1.08277
+        GRU_V1[s1]    moisture 5619314.0 0.07519 0.10512
+        GRU_V1[s1] temperature 6264754.0 0.66008 1.14797
+        GRU_V1[s2]    moisture 5619314.0 0.07391 0.10186
+        GRU_V1[s2] temperature 6264754.0 0.64782 1.11193
+        GRU_V1[s3]    moisture 5619314.0 0.07542 0.10499
+        GRU_V1[s3] temperature 6264754.0 0.66108 1.14296
+GRU_V2[3-seed ens]    moisture 5619314.0 0.07032 0.09686
+GRU_V2[3-seed ens] temperature 6264754.0 0.62947 1.08325
+GRU_V2[orig-1seed]    moisture 5619314.0 0.07805 0.10669
+GRU_V2[orig-1seed] temperature 6264754.0 0.65229 1.11185
+    GRU_V2[purged]    moisture 5619314.0 0.07411 0.10230
+    GRU_V2[purged] temperature 6264754.0 0.63390 1.07530
+        GRU_V2[s1]    moisture 5619314.0 0.07515 0.10483
+        GRU_V2[s1] temperature 6264754.0 0.63441 1.08024
+        GRU_V2[s2]    moisture 5619314.0 0.07203 0.09824
+        GRU_V2[s2] temperature 6264754.0 0.65452 1.13378
+        GRU_V2[s3]    moisture 5619314.0 0.07323 0.10166
+        GRU_V2[s3] temperature 6264754.0 0.65114 1.11404
+GRU_V3[3-seed ens]    moisture 5619314.0 0.01270 0.02611
+GRU_V3[3-seed ens] temperature 6264754.0 0.62925 1.08829
+GRU_V3[orig-1seed]    moisture 5619314.0 0.01317 0.02616
+GRU_V3[orig-1seed] temperature 6264754.0 0.64484 1.09455
+    GRU_V3[purged]    moisture 5619314.0 0.01325 0.02621
+    GRU_V3[purged] temperature 6264754.0 0.63304 1.08154
+        GRU_V3[s1]    moisture 5619314.0 0.01342 0.02648
+        GRU_V3[s1] temperature 6264754.0 0.63785 1.09704
+        GRU_V3[s2]    moisture 5619314.0 0.01368 0.02672
+        GRU_V3[s2] temperature 6264754.0 0.64905 1.12091
+        GRU_V3[s3]    moisture 5619314.0 0.01337 0.02647
+        GRU_V3[s3] temperature 6264754.0 0.63536 1.09489
+GRU_V4[3-seed ens]    moisture 5619314.0 0.01157 0.02434
+GRU_V4[3-seed ens] temperature 6264754.0 0.63182 1.10033
+GRU_V4[orig-1seed]    moisture 5619314.0 0.01275 0.02517
+GRU_V4[orig-1seed] temperature 6264754.0 0.65049 1.10844
+
+FILE soilsens/results/darmstadt/mf_iii_summary_base2.csv
+shape (9, 37) columns ['bed', 'mode', 'tag', 'status', 'error', 'runtime_s', 'dt_h', 'h_fine_m', 't_end_h', 'n_cells', 'AXIS_DEPTH', 'CLEAR_GAP', 'SECTION_W', 'BED_H', 'DOMAIN_H', 'WARM_H', 'theta_init', 'theta_initial_bed', 'theta_initial_native', 'current_first_A', 'n_scored', 'sheath_bias_C', 'sheath_MAE_C', 'sheath_RMSE_C', 'sheath_P90_abs_C', 'measured_sheath_mean_C', 'model_sheath_mean_C', 'measured_sheath_max_C', 'model_sheath_max_C', 'moisture_bias', 'moisture_MAE', 'measured_theta_first_day', 'measured_theta_end', 'model_theta_probe_start', 'model_theta_probe_end', 'measured_drying_drop', 'model_drying_drop']
+ bed          mode status  sheath_MAE_C  sheath_RMSE_C  sheath_bias_C  n_scored  moisture_MAE  measured_drying_drop  model_drying_drop
+sand  thermal_only     ok     20.158843      21.673739     -20.158843      3716      0.089095              0.106342           0.000000
+sand        liquid     ok     20.171252      21.685804     -20.171252      3716      0.089095              0.106342           0.000000
+sand liquid_vapour     ok     21.117540      22.571506     -21.117540      3716      0.085800              0.106342           0.000340
+silt  thermal_only     ok      9.700564       9.859481      -9.700564      3716      0.017222              0.030871           0.000000
+silt        liquid     ok      9.698768       9.857685      -9.698768      3716      0.017222              0.030871           0.000000
+silt liquid_vapour     ok      9.854320      10.011797      -9.854320      3716      0.017805              0.030871           0.000291
+loam  thermal_only     ok     28.680498      28.732852     -28.680498      3716      0.005181              0.008386           0.000000
+loam        liquid     ok     28.680329      28.732676     -28.680329      3716      0.005181              0.008386           0.000000
+loam liquid_vapour     ok     29.055964      29.109047     -29.055964      3716      0.004345              0.008386           0.001401
+
+FILE soilsens/results/darmstadt/mf_iii_summary_fp_base.csv
+shape (3, 46) columns ['bed', 'mode', 'tag', 'status', 'error', 'runtime_s', 'dt_h', 'h_fine_m', 't_end_h', 'n_cells', 'CONTACT_R', 'LOSS_MULT', 'DRY_MULT', 'DRY_R', 'AXIS_DEPTH', 'CLEAR_GAP', 'SECTION_W', 'BED_H', 'DOMAIN_H', 'WARM_H', 'theta_init', 'footprint_corr', 'theta_initial_bed', 'theta_initial_native', 'current_first_A', 'n_scored', 'sheath_bias_C', 'sheath_MAE_C', 'sheath_RMSE_C', 'sheath_P90_abs_C', 'sheath_MAE_cal_C', 'sheath_bias_cal_C', 'sheath_MAE_val_C', 'sheath_bias_val_C', 'measured_sheath_mean_C', 'model_sheath_mean_C', 'measured_sheath_max_C', 'model_sheath_max_C', 'moisture_bias', 'moisture_MAE', 'measured_theta_first_day', 'measured_theta_end', 'model_theta_probe_start', 'model_theta_probe_end', 'measured_drying_drop', 'model_drying_drop']
+ bed         mode  sheath_MAE_C  sheath_bias_C  moisture_MAE
+sand thermal_only     20.185120     -20.185120      0.089095
+silt thermal_only      9.722201      -9.722201      0.017222
+loam thermal_only     28.710468     -28.710468      0.005181
+
+FILE soilsens/results/darmstadt/mf_iii_summary_prescribed.csv
+shape (3, 49) columns ['bed', 'mode', 'tag', 'status', 'error', 'runtime_s', 'dt_h', 'h_fine_m', 't_end_h', 'n_cells', 'CONTACT_R', 'LOSS_MULT', 'DRY_MULT', 'DRY_R', 'AXIS_DEPTH', 'CLEAR_GAP', 'SECTION_W', 'BED_H', 'DOMAIN_H', 'WARM_H', 'theta_init', 'footprint_corr', 'prescribe_moisture', 'prescribed_fraction_clipped', 'prescribed_valid_range', 'theta_initial_bed', 'theta_initial_native', 'current_first_A', 'n_scored', 'sheath_bias_C', 'sheath_MAE_C', 'sheath_RMSE_C', 'sheath_P90_abs_C', 'sheath_MAE_cal_C', 'sheath_bias_cal_C', 'sheath_MAE_val_C', 'sheath_bias_val_C', 'measured_sheath_mean_C', 'model_sheath_mean_C', 'measured_sheath_max_C', 'model_sheath_max_C', 'moisture_bias', 'moisture_MAE', 'measured_theta_first_day', 'measured_theta_end', 'model_theta_probe_start', 'model_theta_probe_end', 'measured_drying_drop', 'model_drying_drop']
+ bed         mode  sheath_MAE_C  sheath_bias_C  moisture_MAE  prescribed_fraction_clipped        prescribed_valid_range
+sand thermal_only      9.689594      -9.689594      0.089095                     0.001008  [0.0005, 0.3492418278852569]
+silt thermal_only      9.819260      -9.819260      0.017222                     0.000000 [0.0005, 0.38443595730486996]
+loam thermal_only     28.687010     -28.687010      0.005181                     0.000000 [0.0005, 0.36923849232821887]
+
+FILE soilsens/results/darmstadt/hypothesis_summary.csv
+shape (9, 12) columns ['bed', 'hypothesis', 'param', 'value', 'MAE_all', 'MAE_cal', 'bias_cal', 'MAE_val', 'bias_val', 'status', 'MAE_cal_base', 'MAE_val_base']
+ bed                    hypothesis     param  value  MAE_all  MAE_cal  bias_cal  MAE_val  bias_val status  MAE_cal_base  MAE_val_base
+loam         H1_contact_R_Km_per_W CONTACT_R   1.60   4.5354   7.6729    7.6643   1.3978    1.3365     ok       27.5763       29.8446
+loam            H2_loss_multiplier LOSS_MULT   1.50   9.6117   7.9960   -7.9960  11.2273  -11.2273     ok       27.5763       29.8446
+loam H3_dry_crust_k_multiplier_5cm  DRY_MULT   0.25   8.3197   6.0406   -6.0406  10.5988  -10.5988     ok       27.5763       29.8446
+sand         H1_contact_R_Km_per_W CONTACT_R   0.80   8.5488   4.2487    3.2145  12.8490  -12.8490     ok       13.0889       27.2813
+sand            H2_loss_multiplier LOSS_MULT   1.50   7.9454   5.2026    4.8837  10.6882  -10.6882     ok       13.0889       27.2813
+sand H3_dry_crust_k_multiplier_5cm  DRY_MULT   0.35  10.0329   3.0036   -1.6070  17.0623  -17.0623     ok       13.0889       27.2813
+silt         H1_contact_R_Km_per_W CONTACT_R   0.40   2.9001   1.3657   -0.5916   4.4345   -4.4345     ok        8.2097       11.2347
+silt            H2_loss_multiplier LOSS_MULT   1.20   4.2908   2.6027   -2.6027   5.9789   -5.9789     ok        8.2097       11.2347
+silt H3_dry_crust_k_multiplier_5cm  DRY_MULT   0.35   2.2476   1.6395    1.1487   2.8557   -2.8557     ok        8.2097       11.2347
+RUN COUNTS pilot 24 unique ids 24 statuses {'ok': 24}
+RUN COUNTS expanded 203 unique ids 203 statuses {'ok': 191, 'solver_failure': 10, 'unsupported_or_failed': 2}
+RUN COUNTS expanded2 181 unique ids 181 statuses {'ok': 173, 'solver_failure': 8}
+RUN COUNTS phase45 332 unique ids 332 statuses {'ok': 314, 'no_upper_bracket': 6, 'dry_range_unsupported': 3, 'infeasible_prior_load_diverged': 9}
+GROUPS {"climate_stress": {"ok": 60}, "domain_independence": {"ok": 12}, "install_arrangement": {"ok": 18}, "install_backfill": {"ok": 15}, "install_cable_size": {"ok": 18}, "install_depth": {"ok": 12}, "install_native_soil": {"dry_range_unsupported": 3, "ok": 6}, "install_trench_width": {"ok": 9}, "loading_and_warmup": {"no_upper_bracket": 6, "ok": 15}, "physics_feedback": {"ok": 40}, "pure_temp_ablation_pm": {"ok": 20}, "ranking_stability": {"ok": 17, "infeasible_prior_load_diverged": 3}, "surface_rain_evap": {"infeasible_prior_load_diverged": 6, "ok": 18}, "uncertainty_residuals": {"ok": 54}}
+ZIP SoilSens_Ampacity_Dataset_v1.0.zip files 46 integrity None flags rows 12
+ZIP SoilSens_Ampacity_Dataset_v1.1.zip files 47 integrity None flags rows 18
+WORKBOOK C:\Users\jtani\.gemini\antigravity\scratch\ampacity\data\Data_CableTestSite_VerschaffelDrefkeetal2021.xlsx 8f438fee62e0895836a65414a6cc5766ed24b6977e4827fa7f75cbc1f9ce657e
+[('Info', 1, 1), ('Basic Bedding Properties', 23, 10), ('TH Bedding Characteristic', 1065, 25), ('Load Profils', 52, 4), ('Experiment - Data - MF_IV_CL', 5602, 14), ('Experiment - Data - MF_IV_EVU', 722, 14), ('Experiment - Data - MF_IV_PV', 722, 14), ('Experiment - Data - SF_V+VI', 12283, 15), ('Experiment - Data - MF_III_CL', 5013, 23), ('Weather - Data - Temp', 64536, 6)]
+WORKBOOK C:\Users\jtani\.gemini\antigravity\scratch\ampacity\data\darmstadt_cable_experiment.xlsx 0c23371d6f1d9bd792260e61b845f43a198eb05e6cbfe4cd24d37641cac2f4d3
+UNREADABLE WORKBOOK BadZipFile File is not a zip file bytes 279 prefix b'<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0//EN">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden'
+WORKBOOK C:\Users\jtani\.gemini\antigravity\scratch\ampacity\user_downloads\Ampacity_Downloads\cable_experiment.xlsx 8f438fee62e0895836a65414a6cc5766ed24b6977e4827fa7f75cbc1f9ce657e
+[('Info', 1, 1), ('Basic Bedding Properties', 23, 10), ('TH Bedding Characteristic', 1065, 25), ('Load Profils', 52, 4), ('Experiment - Data - MF_IV_CL', 5602, 14), ('Experiment - Data - MF_IV_EVU', 722, 14), ('Experiment - Data - MF_IV_PV', 722, 14), ('Experiment - Data - SF_V+VI', 12283, 15), ('Experiment - Data - MF_III_CL', 5013, 23), ('Weather - Data - Temp', 64536, 6)]
+WORKBOOK C:\Users\jtani\.gemini\antigravity\scratch\soil-heat-forecasting\proposal\data\Data_CableTestSite_VerschaffelDrefkeetal2021.xlsx 8f438fee62e0895836a65414a6cc5766ed24b6977e4827fa7f75cbc1f9ce657e
+[('Info', 1, 1), ('Basic Bedding Properties', 23, 10), ('TH Bedding Characteristic', 1065, 25), ('Load Profils', 52, 4), ('Experiment - Data - MF_IV_CL', 5602, 14), ('Experiment - Data - MF_IV_EVU', 722, 14), ('Experiment - Data - MF_IV_PV', 722, 14), ('Experiment - Data - SF_V+VI', 12283, 15), ('Experiment - Data - MF_III_CL', 5013, 23), ('Weather - Data - Temp', 64536, 6)]
+DIFF ampacity audit_workbook.py changed lines 163
+DIFF ampacity inspect_workbook.py changed lines 52
+DIFF ampacity notes\darmstadt_workbook_audit.md changed lines 18
+DIFF soil_review_package tier1_forecast_core\54_forecast_inventory.py changed lines 7
+DIFF soil_review_package tier1_forecast_core\55_forecast_verification.py changed lines 7
+DIFF soil_review_package tier1_forecast_core\56b_forecast_tail.py changed lines 9
+DIFF soil_review_package tier1_forecast_core\56_forecast_scores.py changed lines 7
+DIFF soil_review_package tier1_forecast_core\57_forecast_figure.py changed lines 7
+DIFF soil_review_package tier1_forecast_core\forecastlib.py changed lines 7
+DIFF soil_review_package tier3_pilots_layered_ident\09_amplitude_check.py changed lines 7
+DIFF soil_review_package tier3_pilots_layered_ident\10_windowed_alpha.py changed lines 9
+DIFF soil_review_package tier3_pilots_layered_ident\12_four_model_rerun.py changed lines 7
+DIFF soil_review_package tier3_pilots_layered_ident\14_contrast_audit.py changed lines 7
+DIFF soil_review_package tier3_pilots_layered_ident\17_multistation_pilot.py changed lines 7
+DIFF soil_review_package tier3_pilots_layered_ident\45_frozen_columns.py changed lines 7
+DIFF soil_review_package tier3_pilots_layered_ident\46_layered_diagnostic.py changed lines 7
+DIFF soil_review_package tier3_pilots_layered_ident\48_layered_verification.py changed lines 9
+DIFF soil_review_package tier3_pilots_layered_ident\49_layered_analysis.py changed lines 7
+DIFF soil_review_package tier3_pilots_layered_ident\50_observed_selection_checks.py changed lines 7
+DIFF soil_review_package tier3_pilots_layered_ident\51_layered_extra_stats.py changed lines 7
+DIFF soil_review_package tier3_pilots_layered_ident\52_ident_diagnostic.py changed lines 7
+DIFF soil_review_package tier3_pilots_layered_ident\53_ident_diag_extra.py changed lines 7

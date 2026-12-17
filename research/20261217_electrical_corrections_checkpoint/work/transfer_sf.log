@@ -1,0 +1,72 @@
+C:\Users\jtani\.codex\worktrees\soilsens-physics\soil-heat-forecasting\soilsens\src\physics\hydro.py:753: RuntimeWarning: invalid value encountered in scalar divide
+  return float((self.theta * self.V)[m].sum() / self.V[m].sum())
+sf_V_sand_base 24.0 47.963428295744535
+C:\Users\jtani\.codex\worktrees\soilsens-physics\soil-heat-forecasting\soilsens\src\physics\hydro.py:753: RuntimeWarning: invalid value encountered in scalar divide
+  return float((self.theta * self.V)[m].sum() / self.V[m].sum())
+sf_V_sand_base 48.0 52.245444707465474
+C:\Users\jtani\.codex\worktrees\soilsens-physics\soil-heat-forecasting\soilsens\src\physics\hydro.py:753: RuntimeWarning: invalid value encountered in scalar divide
+  return float((self.theta * self.V)[m].sum() / self.V[m].sum())
+sf_V_sand_base 72.0 53.69724908604105
+C:\Users\jtani\.codex\worktrees\soilsens-physics\soil-heat-forecasting\soilsens\src\physics\hydro.py:753: RuntimeWarning: invalid value encountered in scalar divide
+  return float((self.theta * self.V)[m].sum() / self.V[m].sum())
+sf_V_sand_base 96.0 54.86388147543639
+C:\Users\jtani\.codex\worktrees\soilsens-physics\soil-heat-forecasting\soilsens\src\physics\hydro.py:753: RuntimeWarning: invalid value encountered in scalar divide
+  return float((self.theta * self.V)[m].sum() / self.V[m].sum())
+sf_V_sand_base 120.0 54.881584769560696
+C:\Users\jtani\.codex\worktrees\soilsens-physics\soil-heat-forecasting\soilsens\src\physics\hydro.py:753: RuntimeWarning: invalid value encountered in scalar divide
+  return float((self.theta * self.V)[m].sum() / self.V[m].sum())
+{'name': 'sf_V_sand_base', 'group': 'sf', 'bed': 'sand', 'loading': 'V', 'variant': 'base', 'status': 'failed', 'error': 'CoupledInstability("coupled step failed even with 64 sub-steps: CoupledInstability(\'Unfrozen, sub-boiling soil model supports active ground temperatures from 0 to 95 C\')")', 'completed_end_h': 127.75, 'requested_end_h': 1224.0, 'source_config': 'soilsens\\results\\darmstadt\\resumed_20261217\\full_sf_v2\\SF_V_undisturbed_config.json', 'source_config_sha256': '4526240e480589914b14185b2e2fd23ac961fab2dfdbcb5f8faf67f4386b7102', 'physical_options': {}, 'max_mass_relative': 4.882930530349121e-12, 'max_energy_defect_J_m': np.float64(2.282991772517562e-06), 'runtime_s': 140.51211261749268, 'scope': 'Electrical hindcast; same-run current/weather, no future cable/soil-state constraint. Initial moisture is a cross-run MF III scenario, not a coincident measurement. Sand: published gain7 and Cass .01 scenario. Other materials: nominal gain1 and constant beta4; no clay fit. SF conductor and pipe scored separately.'}
+C:\Users\jtani\.codex\worktrees\soilsens-physics\soil-heat-forecasting\soilsens\src\physics\hydro.py:753: RuntimeWarning: invalid value encountered in scalar divide
+  return float((self.theta * self.V)[m].sum() / self.V[m].sum())
+sf_V_sand_corr 24.0 48.57283278206324
+C:\Users\jtani\.codex\worktrees\soilsens-physics\soil-heat-forecasting\soilsens\src\physics\hydro.py:753: RuntimeWarning: invalid value encountered in scalar divide
+  return float((self.theta * self.V)[m].sum() / self.V[m].sum())
+sf_V_sand_corr 48.0 53.15497271616092
+C:\Users\jtani\.codex\worktrees\soilsens-physics\soil-heat-forecasting\soilsens\src\physics\hydro.py:753: RuntimeWarning: invalid value encountered in scalar divide
+  return float((self.theta * self.V)[m].sum() / self.V[m].sum())
+sf_V_sand_corr 72.0 55.21930775427859
+C:\Users\jtani\.codex\worktrees\soilsens-physics\soil-heat-forecasting\soilsens\src\physics\hydro.py:753: RuntimeWarning: invalid value encountered in scalar divide
+  return float((self.theta * self.V)[m].sum() / self.V[m].sum())
+sf_V_sand_corr 96.0 57.245732157055265
+C:\Users\jtani\.codex\worktrees\soilsens-physics\soil-heat-forecasting\soilsens\src\physics\hydro.py:753: RuntimeWarning: invalid value encountered in scalar divide
+  return float((self.theta * self.V)[m].sum() / self.V[m].sum())
+sf_V_sand_corr 120.0 58.15169925957425
+C:\Users\jtani\.codex\worktrees\soilsens-physics\soil-heat-forecasting\soilsens\src\physics\hydro.py:753: RuntimeWarning: invalid value encountered in scalar divide
+  return float((self.theta * self.V)[m].sum() / self.V[m].sum())
+{'name': 'sf_V_sand_corr', 'group': 'sf', 'bed': 'sand', 'loading': 'V', 'variant': 'corr', 'status': 'failed', 'error': 'CoupledInstability("coupled step failed even with 64 sub-steps: CoupledInstability(\'Unfrozen, sub-boiling soil model supports active ground temperatures from 0 to 95 C\')")', 'completed_end_h': 128.0, 'requested_end_h': 1224.0, 'source_config': 'soilsens\\results\\darmstadt\\resumed_20261217\\full_sf_v2\\SF_V_undisturbed_config.json', 'source_config_sha256': '4526240e480589914b14185b2e2fd23ac961fab2dfdbcb5f8faf67f4386b7102', 'physical_options': {'conductivity_convention': 'conductive_reference', 'property_reference_C': 20.0, 'thermal_liquid_gain': 7.0}, 'max_mass_relative': 4.063251001058507e-12, 'max_energy_defect_J_m': np.float64(2.922708517871797e-06), 'runtime_s': 164.26335334777832, 'scope': 'Electrical hindcast; same-run current/weather, no future cable/soil-state constraint. Initial moisture is a cross-run MF III scenario, not a coincident measurement. Sand: published gain7 and Cass .01 scenario. Other materials: nominal gain1 and constant beta4; no clay fit. SF conductor and pipe scored separately.'}
+C:\Users\jtani\.codex\worktrees\soilsens-physics\soil-heat-forecasting\soilsens\src\physics\hydro.py:753: RuntimeWarning: invalid value encountered in scalar divide
+  return float((self.theta * self.V)[m].sum() / self.V[m].sum())
+sf_VI_sand_base 24.0 27.74122676005055
+C:\Users\jtani\.codex\worktrees\soilsens-physics\soil-heat-forecasting\soilsens\src\physics\hydro.py:753: RuntimeWarning: invalid value encountered in scalar divide
+  return float((self.theta * self.V)[m].sum() / self.V[m].sum())
+sf_VI_sand_base 48.0 31.104821909551205
+C:\Users\jtani\.codex\worktrees\soilsens-physics\soil-heat-forecasting\soilsens\src\physics\hydro.py:753: RuntimeWarning: invalid value encountered in scalar divide
+  return float((self.theta * self.V)[m].sum() / self.V[m].sum())
+sf_VI_sand_base 72.0 32.26936624786506
+C:\Users\jtani\.codex\worktrees\soilsens-physics\soil-heat-forecasting\soilsens\src\physics\hydro.py:753: RuntimeWarning: invalid value encountered in scalar divide
+  return float((self.theta * self.V)[m].sum() / self.V[m].sum())
+sf_VI_sand_base 96.0 33.16294979353585
+C:\Users\jtani\.codex\worktrees\soilsens-physics\soil-heat-forecasting\soilsens\src\physics\hydro.py:753: RuntimeWarning: invalid value encountered in scalar divide
+  return float((self.theta * self.V)[m].sum() / self.V[m].sum())
+sf_VI_sand_base 120.0 33.407802172598984
+C:\Users\jtani\.codex\worktrees\soilsens-physics\soil-heat-forecasting\soilsens\src\physics\hydro.py:753: RuntimeWarning: invalid value encountered in scalar divide
+  return float((self.theta * self.V)[m].sum() / self.V[m].sum())
+{'name': 'sf_VI_sand_base', 'group': 'sf', 'bed': 'sand', 'loading': 'VI', 'variant': 'base', 'status': 'failed', 'error': 'CoupledInstability("coupled step failed even with 64 sub-steps: CoupledInstability(\'Unfrozen, sub-boiling soil model supports active ground temperatures from 0 to 95 C\')")', 'completed_end_h': 127.75, 'requested_end_h': 1224.0, 'source_config': 'soilsens\\results\\darmstadt\\resumed_20261217\\full_sf_v2\\SF_VI_undisturbed_config.json', 'source_config_sha256': '850a02850efa9cdc98d04194fb784177fa6d72cb41a116932d74a135169e2987', 'physical_options': {}, 'max_mass_relative': 4.881217193784157e-12, 'max_energy_defect_J_m': np.float64(2.2771419025957584e-06), 'runtime_s': 113.26530504226685, 'scope': 'Electrical hindcast; same-run current/weather, no future cable/soil-state constraint. Initial moisture is a cross-run MF III scenario, not a coincident measurement. Sand: published gain7 and Cass .01 scenario. Other materials: nominal gain1 and constant beta4; no clay fit. SF conductor and pipe scored separately.'}
+C:\Users\jtani\.codex\worktrees\soilsens-physics\soil-heat-forecasting\soilsens\src\physics\hydro.py:753: RuntimeWarning: invalid value encountered in scalar divide
+  return float((self.theta * self.V)[m].sum() / self.V[m].sum())
+sf_VI_sand_corr 24.0 28.02704216695201
+C:\Users\jtani\.codex\worktrees\soilsens-physics\soil-heat-forecasting\soilsens\src\physics\hydro.py:753: RuntimeWarning: invalid value encountered in scalar divide
+  return float((self.theta * self.V)[m].sum() / self.V[m].sum())
+sf_VI_sand_corr 48.0 31.597730714261342
+C:\Users\jtani\.codex\worktrees\soilsens-physics\soil-heat-forecasting\soilsens\src\physics\hydro.py:753: RuntimeWarning: invalid value encountered in scalar divide
+  return float((self.theta * self.V)[m].sum() / self.V[m].sum())
+sf_VI_sand_corr 72.0 32.86673150063799
+C:\Users\jtani\.codex\worktrees\soilsens-physics\soil-heat-forecasting\soilsens\src\physics\hydro.py:753: RuntimeWarning: invalid value encountered in scalar divide
+  return float((self.theta * self.V)[m].sum() / self.V[m].sum())
+sf_VI_sand_corr 96.0 33.83170812059467
+C:\Users\jtani\.codex\worktrees\soilsens-physics\soil-heat-forecasting\soilsens\src\physics\hydro.py:753: RuntimeWarning: invalid value encountered in scalar divide
+  return float((self.theta * self.V)[m].sum() / self.V[m].sum())
+sf_VI_sand_corr 120.0 34.13625587551802
+C:\Users\jtani\.codex\worktrees\soilsens-physics\soil-heat-forecasting\soilsens\src\physics\hydro.py:753: RuntimeWarning: invalid value encountered in scalar divide
+  return float((self.theta * self.V)[m].sum() / self.V[m].sum())
+{'name': 'sf_VI_sand_corr', 'group': 'sf', 'bed': 'sand', 'loading': 'VI', 'variant': 'corr', 'status': 'failed', 'error': 'CoupledInstability("coupled step failed even with 64 sub-steps: CoupledInstability(\'Unfrozen, sub-boiling soil model supports active ground temperatures from 0 to 95 C\')")', 'completed_end_h': 128.0, 'requested_end_h': 1224.0, 'source_config': 'soilsens\\results\\darmstadt\\resumed_20261217\\full_sf_v2\\SF_VI_undisturbed_config.json', 'source_config_sha256': '850a02850efa9cdc98d04194fb784177fa6d72cb41a116932d74a135169e2987', 'physical_options': {'conductivity_convention': 'conductive_reference', 'property_reference_C': 20.0, 'thermal_liquid_gain': 7.0}, 'max_mass_relative': 4.650029723635663e-12, 'max_energy_defect_J_m': np.float64(2.762248186627403e-06), 'runtime_s': 132.31523871421814, 'scope': 'Electrical hindcast; same-run current/weather, no future cable/soil-state constraint. Initial moisture is a cross-run MF III scenario, not a coincident measurement. Sand: published gain7 and Cass .01 scenario. Other materials: nominal gain1 and constant beta4; no clay fit. SF conductor and pipe scored separately.'}

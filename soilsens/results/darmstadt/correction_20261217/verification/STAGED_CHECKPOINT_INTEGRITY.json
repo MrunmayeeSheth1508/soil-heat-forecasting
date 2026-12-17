@@ -1,0 +1,10 @@
+{
+  "staged_evidence_files_checked": 1913,
+  "staged_byte_mismatches": [],
+  "archived_files_verified": 737,
+  "archive_hash_mismatches": [],
+  "numerical_tests": 177,
+  "branch": "codex/physics-audit-corrections",
+  "main_commit": "b6e31bc7dfba6a46e7b47704497cd4ce39f650f2",
+  "merge_to_main": false
+}

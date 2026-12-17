@@ -1,0 +1,276 @@
+candidate 0.0 dt 1.0
+candidate_completed 26.37938267063553
+candidate 500.0 dt 1.0
+candidate_completed 73.15714186319515
+candidate 800.0 dt 1.0
+candidate_completed 98.4447912864625
+candidate 650.0 dt 1.0
+candidate_completed 100.63748112465741
+candidate 575.0 dt 1.0
+candidate_completed 90.82130631831191
+candidate 537.5 dt 1.0
+candidate_completed 84.58609020752534
+candidate 556.25 dt 1.0
+candidate_completed 90.54466886235795
+candidate 546.875 dt 1.0
+candidate_completed 87.7148288468039
+candidate 551.5625 dt 1.0
+candidate_completed 89.32317383472359
+candidate 553.90625 dt 1.0
+candidate_completed 90.13862239373506
+candidate 552.734375 dt 1.0
+candidate_completed 89.72994983052688
+candidate 553.3203125 dt 1.0
+candidate_completed 89.93404838795836
+candidate 553.61328125 dt 1.0
+candidate_completed 90.03627587836425
+candidate 0.0 dt 0.25
+candidate_completed 26.375383255811702
+candidate 553.61328125 dt 0.25
+candidate_completed 90.04863837262845
+candidate 276.806640625 dt 0.25
+candidate_completed 30.880282637538873
+candidate 415.2099609375 dt 0.25
+candidate_completed 52.66680526143769
+candidate 484.41162109375 dt 0.25
+candidate_completed 68.88108072187121
+candidate 519.012451171875 dt 0.25
+candidate_completed 78.7532854598033
+candidate 536.3128662109375 dt 0.25
+candidate_completed 84.20918717057083
+candidate 544.9630737304688 dt 0.25
+candidate_completed 87.07905814493333
+candidate 549.2881774902344 dt 0.25
+candidate_completed 88.55113360754488
+candidate 551.4507293701172 dt 0.25
+candidate_completed 89.29667515332733
+candidate 552.5320053100586 dt 0.25
+candidate_completed 89.67184998050077
+candidate 553.0726432800293 dt 0.25
+candidate_completed 89.86004196867071
+candidate 553.3429622650146 dt 0.25
+candidate_completed 89.95428955458999
+candidate 554.3203125 dt 0.25
+candidate_completed 90.29589147098118
+candidate 553.3203125 dt 0.25
+candidate_completed 89.94638875706428
+candidate 554.3203125 dt 1.0
+candidate_completed 90.28347544294763
+candidate 553.3203125 dt 0.25
+candidate_completed 89.94638875706428
+trained_forecast_single_ducted_base_stress ok 553.3203125 89.94638875706428 None
+candidate 0.0 dt 1.0
+candidate_completed 26.459517364385214
+candidate 500.0 dt 1.0
+candidate_completed 73.34017048431079
+candidate 800.0 dt 1.0
+candidate_completed 98.6153920361493
+candidate 650.0 dt 1.0
+candidate_completed 100.86353414848014
+candidate 575.0 dt 1.0
+candidate_completed 90.72523527959078
+candidate 537.5 dt 1.0
+candidate_completed 84.7820567654471
+candidate 556.25 dt 1.0
+candidate_completed 90.51607122609606
+candidate 546.875 dt 1.0
+candidate_completed 87.9133490650978
+candidate 551.5625 dt 1.0
+candidate_completed 89.52282826147392
+candidate 553.90625 dt 1.0
+candidate_completed 90.33880440085264
+candidate 552.734375 dt 1.0
+candidate_completed 89.92987145968542
+candidate 553.3203125 dt 1.0
+candidate_completed 90.13410107251127
+candidate 553.02734375 dt 1.0
+candidate_completed 90.03192712843273
+candidate 0.0 dt 0.25
+candidate_completed 26.455691943357117
+candidate 553.02734375 dt 0.25
+candidate_completed 90.04232359899896
+candidate 276.513671875 dt 0.25
+candidate_completed 30.946823547852606
+candidate 414.7705078125 dt 0.25
+candidate_completed 52.72460206650314
+candidate 483.89892578125 dt 0.25
+candidate_completed 68.92010260108964
+candidate 518.463134765625 dt 0.25
+candidate_completed 78.77443553815075
+candidate 535.7452392578125 dt 0.25
+candidate_completed 84.2180617085344
+candidate 544.3862915039062 dt 0.25
+candidate_completed 87.0807398670533
+candidate 548.7068176269531 dt 0.25
+candidate_completed 88.54892269264985
+candidate 550.8670806884766 dt 0.25
+candidate_completed 89.292439400169
+candidate 551.9472122192383 dt 0.25
+candidate_completed 89.66658158078997
+candidate 552.4872779846191 dt 0.25
+candidate_completed 89.85425210848021
+candidate 552.7573108673096 dt 0.25
+candidate_completed 89.94823767100212
+candidate 553.734375 dt 0.25
+candidate_completed 90.28914657555325
+candidate 552.734375 dt 0.25
+candidate_completed 89.9402508911623
+candidate 553.734375 dt 1.0
+candidate_completed 90.27870891832995
+candidate 552.734375 dt 0.25
+candidate_completed 89.9402508911623
+trained_forecast_single_ducted_corr_stress ok 552.734375 89.9402508911623 None
+candidate 0.0 dt 1.0
+candidate_completed 21.24359691077651
+candidate 50000.0 dt 1.0
+candidate_refused CoupledInstability coupled step failed even with 64 sub-steps: RuntimeError('thermal_step: Picard iteration did not converge at t=0.016 h (I=50000.0 A, max_residual=2.93e+72). Reduce dt_s or increase picard.')
+candidate 25000.0 dt 1.0
+candidate_refused CoupledInstability coupled step failed even with 64 sub-steps: RuntimeError('thermal_step: Picard iteration did not converge at t=0.016 h (I=25000.0 A, max_residual=2.42e+48). Reduce dt_s or increase picard.')
+candidate 12500.0 dt 1.0
+candidate_refused CoupledInstability coupled step failed even with 64 sub-steps: RuntimeError('thermal_step: Picard iteration did not converge at t=0.016 h (I=12500.0 A, max_residual=2.00e+24). Reduce dt_s or increase picard.')
+candidate 6250.0 dt 1.0
+candidate_refused CoupledInstability coupled step failed even with 64 sub-steps: RuntimeError('thermal_step: Picard iteration did not converge at t=0.016 h (I=6250.0 A, max_residual=1.66e+00). Reduce dt_s or increase picard.')
+candidate 3125.0 dt 1.0
+candidate_refused CoupledInstability coupled step failed even with 64 sub-steps: CoupledInstability('non-physical temperature field (min 7.6, max 536.3 C)')
+candidate 1562.5 dt 1.0
+candidate_refused CoupledInstability coupled step failed even with 64 sub-steps: CoupledInstability('non-physical temperature field (min 7.6, max 512.9 C)')
+candidate 781.25 dt 1.0
+candidate_completed 124.85180004529987
+candidate 390.625 dt 1.0
+candidate_refused CoupledInstability coupled step failed even with 64 sub-steps: CoupledInstability('non-physical temperature field (min 7.8, max 506.1 C)')
+candidate 195.3125 dt 1.0
+candidate_completed 123.45111442138355
+candidate 97.65625 dt 1.0
+candidate_completed 40.32954901668067
+candidate 146.484375 dt 1.0
+candidate_completed 88.63759402771795
+candidate 170.8984375 dt 1.0
+candidate_completed 104.4456535254038
+candidate 158.69140625 dt 1.0
+candidate_completed 94.79144489932716
+candidate 152.587890625 dt 1.0
+candidate_completed 92.5318872207268
+candidate 149.5361328125 dt 1.0
+candidate_completed 90.6008032734471
+candidate 148.01025390625 dt 1.0
+candidate_completed 90.78690266014749
+candidate 147.247314453125 dt 1.0
+candidate_completed 89.7059776025566
+candidate 147.6287841796875 dt 1.0
+candidate_completed 90.2448615728459
+candidate 147.43804931640625 dt 1.0
+candidate_completed 89.97502631529377
+candidate 147.53341674804688 dt 1.0
+candidate_completed 90.10984545565674
+candidate 0.0 dt 0.25
+candidate_completed 21.24110510960245
+candidate 147.53341674804688 dt 0.25
+candidate_completed 90.61502054255122
+candidate 73.76670837402344 dt 0.25
+candidate_completed 26.939301012521902
+candidate 110.65006256103516 dt 0.25
+candidate_completed 50.186668123928115
+candidate 129.09173965454102 dt 0.25
+candidate_completed 67.64181176008731
+candidate 138.31257820129395 dt 0.25
+candidate_completed 78.33074067537768
+candidate 142.9229974746704 dt 0.25
+candidate_completed 84.2571912883732
+candidate 145.22820711135864 dt 0.25
+candidate_completed 87.37993959379656
+candidate 146.38081192970276 dt 0.25
+candidate_completed 88.98314346987351
+candidate 146.95711433887482 dt 0.25
+candidate_completed 89.79546002419465
+candidate 147.24526554346085 dt 0.25
+candidate_completed 90.20432999743912
+candidate 147.10118994116783 dt 0.25
+candidate_completed 89.99966804082862
+candidate 147.17322774231434 dt 0.25
+candidate_completed 90.10194220169353
+candidate 147.35118994116783 dt 0.25
+candidate_completed 90.35508773793528
+candidate 147.10118994116783 dt 1.0
+candidate_completed 89.50038622848527
+candidate 147.35118994116783 dt 1.0
+candidate_completed 89.85240596742358
+candidate 147.10118994116783 dt 0.25
+candidate_completed 89.99966804082862
+trained_forecast_single_ducted_base_pulsed ok None 89.99966804082862 None
+candidate 0.0 dt 1.0
+candidate_completed 21.30845598785568
+candidate 50000.0 dt 1.0
+candidate_refused CoupledInstability coupled step failed even with 64 sub-steps: RuntimeError('thermal_step: Picard iteration did not converge at t=0.016 h (I=50000.0 A, max_residual=2.93e+72). Reduce dt_s or increase picard.')
+candidate 25000.0 dt 1.0
+candidate_refused CoupledInstability coupled step failed even with 64 sub-steps: RuntimeError('thermal_step: Picard iteration did not converge at t=0.016 h (I=25000.0 A, max_residual=2.42e+48). Reduce dt_s or increase picard.')
+candidate 12500.0 dt 1.0
+candidate_refused CoupledInstability coupled step failed even with 64 sub-steps: RuntimeError('thermal_step: Picard iteration did not converge at t=0.016 h (I=12500.0 A, max_residual=2.00e+24). Reduce dt_s or increase picard.')
+candidate 6250.0 dt 1.0
+candidate_refused CoupledInstability coupled step failed even with 64 sub-steps: RuntimeError('thermal_step: Picard iteration did not converge at t=0.016 h (I=6250.0 A, max_residual=1.66e+00). Reduce dt_s or increase picard.')
+candidate 3125.0 dt 1.0
+candidate_refused CoupledInstability coupled step failed even with 64 sub-steps: CoupledInstability('non-physical temperature field (min 7.6, max 536.5 C)')
+candidate 1562.5 dt 1.0
+candidate_refused CoupledInstability coupled step failed even with 64 sub-steps: CoupledInstability('non-physical temperature field (min 7.6, max 513.1 C)')
+candidate 781.25 dt 1.0
+candidate_completed 125.07348437376527
+candidate 390.625 dt 1.0
+candidate_refused CoupledInstability coupled step failed even with 64 sub-steps: CoupledInstability('non-physical temperature field (min 7.8, max 506.5 C)')
+candidate 195.3125 dt 1.0
+candidate_completed 123.66306792340646
+candidate 97.65625 dt 1.0
+candidate_completed 40.4470006282107
+candidate 146.484375 dt 1.0
+candidate_completed 88.92141124101929
+candidate 170.8984375 dt 1.0
+candidate_completed 104.65486914999866
+candidate 158.69140625 dt 1.0
+candidate_completed 95.00667836158594
+candidate 152.587890625 dt 1.0
+candidate_completed 92.78610236045623
+candidate 149.5361328125 dt 1.0
+candidate_completed 90.88194802038262
+candidate 148.01025390625 dt 1.0
+candidate_completed 91.0789908053572
+candidate 147.247314453125 dt 1.0
+candidate_completed 89.99389744959673
+candidate 147.6287841796875 dt 1.0
+candidate_completed 90.53485731321308
+candidate 147.43804931640625 dt 1.0
+candidate_completed 90.2639820482826
+candidate 147.34268188476562 dt 1.0
+candidate_completed 90.12884108593815
+candidate 0.0 dt 0.25
+candidate_completed 21.306164478155807
+candidate 147.34268188476562 dt 0.25
+candidate_completed 90.62877833413125
+candidate 73.67134094238281 dt 0.25
+candidate_completed 26.97344461317921
+candidate 110.50701141357422 dt 0.25
+candidate_completed 50.21576039750176
+candidate 128.92484664916992 dt 0.25
+candidate_completed 67.66552151511046
+candidate 138.13376426696777 dt 0.25
+candidate_completed 78.35026487746822
+candidate 142.7382230758667 dt 0.25
+candidate_completed 84.27406807736796
+candidate 145.04045248031616 dt 0.25
+candidate_completed 87.39532166868995
+candidate 146.1915671825409 dt 0.25
+candidate_completed 88.99773038344364
+candidate 146.76712453365326 dt 0.25
+candidate_completed 89.80963673790669
+candidate 147.05490320920944 dt 0.25
+candidate_completed 90.21829834418969
+candidate 146.91101387143135 dt 0.25
+candidate_completed 90.01374083746829
+candidate 146.8390692025423 dt 0.25
+candidate_completed 89.91163218873638
+candidate 147.0890692025423 dt 0.25
+candidate_completed 90.26693651260149
+candidate 146.8390692025423 dt 1.0
+candidate_completed 89.41845816395633
+candidate 147.0890692025423 dt 1.0
+candidate_completed 89.77041699040771
+candidate 146.8390692025423 dt 0.25
+candidate_completed 89.91163218873638
+trained_forecast_single_ducted_corr_pulsed ok None 89.91163218873638 None

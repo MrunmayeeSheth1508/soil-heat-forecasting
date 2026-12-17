@@ -1,0 +1,131 @@
+ampacity {'unique_name': 21, 'same_name_different': 3, 'identical_in_repo': 84}
+{'source_root': 'ampacity', 'source_path': 'audit_workbook.py', 'bytes': 2983, 'status': 'same_name_different', 'repo_matches': 'proposal\\code\\00_data_audit\\audit_workbook.py'}
+{'source_root': 'ampacity', 'source_path': 'extract_papers.py', 'bytes': 463, 'status': 'unique_name', 'repo_matches': ''}
+{'source_root': 'ampacity', 'source_path': 'fetch_alt_copies.py', 'bytes': 1410, 'status': 'unique_name', 'repo_matches': ''}
+{'source_root': 'ampacity', 'source_path': 'fetch_oa_pdfs.py', 'bytes': 1388, 'status': 'unique_name', 'repo_matches': ''}
+{'source_root': 'ampacity', 'source_path': 'fetch_pge.py', 'bytes': 1086, 'status': 'unique_name', 'repo_matches': ''}
+{'source_root': 'ampacity', 'source_path': 'fetch_sources.py', 'bytes': 3715, 'status': 'unique_name', 'repo_matches': ''}
+{'source_root': 'ampacity', 'source_path': 'grep_greenbook.py', 'bytes': 1125, 'status': 'unique_name', 'repo_matches': ''}
+{'source_root': 'ampacity', 'source_path': 'inspect_workbook.py', 'bytes': 765, 'status': 'same_name_different', 'repo_matches': 'proposal\\code\\00_data_audit\\inspect_workbook.py'}
+{'source_root': 'ampacity', 'source_path': 'locate_oa.py', 'bytes': 1574, 'status': 'unique_name', 'repo_matches': ''}
+{'source_root': 'ampacity', 'source_path': 'open_user_zip.py', 'bytes': 899, 'status': 'unique_name', 'repo_matches': ''}
+{'source_root': 'ampacity', 'source_path': 'pge_links.py', 'bytes': 444, 'status': 'unique_name', 'repo_matches': ''}
+{'source_root': 'ampacity', 'source_path': 'read_greenbook_pages.py', 'bytes': 360, 'status': 'unique_name', 'repo_matches': ''}
+{'source_root': 'ampacity', 'source_path': 'render_figs.py', 'bytes': 1152, 'status': 'unique_name', 'repo_matches': ''}
+{'source_root': 'ampacity', 'source_path': 'notes\\darmstadt_workbook_audit.md', 'bytes': 15805, 'status': 'same_name_different', 'repo_matches': 'proposal\\notes\\darmstadt_workbook_audit.md'}
+{'source_root': 'ampacity', 'source_path': 'scripts\\bates_page_index.py', 'bytes': 483, 'status': 'unique_name', 'repo_matches': ''}
+{'source_root': 'ampacity', 'source_path': 'scripts\\extract_bates.py', 'bytes': 519, 'status': 'unique_name', 'repo_matches': ''}
+{'source_root': 'ampacity', 'source_path': 'scripts\\extract_pge_eds.py', 'bytes': 1188, 'status': 'unique_name', 'repo_matches': ''}
+{'source_root': 'ampacity', 'source_path': 'scripts\\fetch_bates.py', 'bytes': 671, 'status': 'unique_name', 'repo_matches': ''}
+{'source_root': 'ampacity', 'source_path': 'scripts\\render_bracale_tables.py', 'bytes': 646, 'status': 'unique_name', 'repo_matches': ''}
+{'source_root': 'ampacity', 'source_path': 'scripts\\render_darmstadt_fig11.py', 'bytes': 609, 'status': 'unique_name', 'repo_matches': ''}
+{'source_root': 'ampacity', 'source_path': 'user_downloads\\Ampacity_Downloads\\cable_experiment.xlsx', 'bytes': 2805423, 'status': 'unique_name', 'repo_matches': ''}
+{'source_root': 'ampacity', 'source_path': 'user_downloads\\Ampacity_Downloads\\README.txt', 'bytes': 989, 'status': 'unique_name', 'repo_matches': ''}
+soil_review_package {'identical_in_repo': 93, 'same_name_different': 19, 'unique_name': 1}
+{'source_root': 'soil_review_package', 'source_path': 'tier1_forecast_core\\54_forecast_inventory.py', 'bytes': 5979, 'status': 'same_name_different', 'repo_matches': 'workspace\\54_forecast_inventory.py | scripts\\08_forecast_benchmark\\54_forecast_inventory.py'}
+{'source_root': 'soil_review_package', 'source_path': 'tier1_forecast_core\\55_forecast_verification.py', 'bytes': 8561, 'status': 'same_name_different', 'repo_matches': 'workspace\\55_forecast_verification.py | scripts\\08_forecast_benchmark\\55_forecast_verification.py'}
+{'source_root': 'soil_review_package', 'source_path': 'tier1_forecast_core\\56b_forecast_tail.py', 'bytes': 4789, 'status': 'same_name_different', 'repo_matches': 'workspace\\56b_forecast_tail.py | scripts\\08_forecast_benchmark\\56b_forecast_tail.py'}
+{'source_root': 'soil_review_package', 'source_path': 'tier1_forecast_core\\56_forecast_scores.py', 'bytes': 11975, 'status': 'same_name_different', 'repo_matches': 'workspace\\56_forecast_scores.py | scripts\\08_forecast_benchmark\\56_forecast_scores.py'}
+{'source_root': 'soil_review_package', 'source_path': 'tier1_forecast_core\\57_forecast_figure.py', 'bytes': 8565, 'status': 'same_name_different', 'repo_matches': 'workspace\\57_forecast_figure.py | scripts\\08_forecast_benchmark\\57_forecast_figure.py'}
+{'source_root': 'soil_review_package', 'source_path': 'tier1_forecast_core\\forecastlib.py', 'bytes': 8340, 'status': 'same_name_different', 'repo_matches': 'src\\forecastlib.py | workspace\\forecastlib.py'}
+{'source_root': 'soil_review_package', 'source_path': 'tier3_pilots_layered_ident\\09_amplitude_check.py', 'bytes': 8431, 'status': 'same_name_different', 'repo_matches': 'workspace\\09_amplitude_check.py | scripts\\02_amplitude_alpha_rerun\\09_amplitude_check.py'}
+{'source_root': 'soil_review_package', 'source_path': 'tier3_pilots_layered_ident\\10_windowed_alpha.py', 'bytes': 5241, 'status': 'same_name_different', 'repo_matches': 'workspace\\10_windowed_alpha.py | scripts\\02_amplitude_alpha_rerun\\10_windowed_alpha.py'}
+{'source_root': 'soil_review_package', 'source_path': 'tier3_pilots_layered_ident\\12_four_model_rerun.py', 'bytes': 11724, 'status': 'same_name_different', 'repo_matches': 'workspace\\12_four_model_rerun.py | scripts\\02_amplitude_alpha_rerun\\12_four_model_rerun.py'}
+{'source_root': 'soil_review_package', 'source_path': 'tier3_pilots_layered_ident\\14_contrast_audit.py', 'bytes': 7331, 'status': 'same_name_different', 'repo_matches': 'workspace\\14_contrast_audit.py | scripts\\03_multistation_audit\\14_contrast_audit.py'}
+{'source_root': 'soil_review_package', 'source_path': 'tier3_pilots_layered_ident\\17_multistation_pilot.py', 'bytes': 12458, 'status': 'same_name_different', 'repo_matches': 'workspace\\17_multistation_pilot.py | scripts\\03_multistation_audit\\17_multistation_pilot.py'}
+{'source_root': 'soil_review_package', 'source_path': 'tier3_pilots_layered_ident\\45_frozen_columns.py', 'bytes': 7737, 'status': 'same_name_different', 'repo_matches': 'workspace\\45_frozen_columns.py | scripts\\07_layered_and_identifiability\\45_frozen_columns.py'}
+{'source_root': 'soil_review_package', 'source_path': 'tier3_pilots_layered_ident\\46_layered_diagnostic.py', 'bytes': 7930, 'status': 'same_name_different', 'repo_matches': 'workspace\\46_layered_diagnostic.py | scripts\\07_layered_and_identifiability\\46_layered_diagnostic.py'}
+{'source_root': 'soil_review_package', 'source_path': 'tier3_pilots_layered_ident\\48_layered_verification.py', 'bytes': 9087, 'status': 'same_name_different', 'repo_matches': 'workspace\\48_layered_verification.py | scripts\\07_layered_and_identifiability\\48_layered_verification.py'}
+{'source_root': 'soil_review_package', 'source_path': 'tier3_pilots_layered_ident\\49_layered_analysis.py', 'bytes': 10862, 'status': 'same_name_different', 'repo_matches': 'workspace\\49_layered_analysis.py | scripts\\07_layered_and_identifiability\\49_layered_analysis.py'}
+{'source_root': 'soil_review_package', 'source_path': 'tier3_pilots_layered_ident\\50_observed_selection_checks.py', 'bytes': 3145, 'status': 'same_name_different', 'repo_matches': 'workspace\\50_observed_selection_checks.py | scripts\\07_layered_and_identifiability\\50_observed_selection_checks.py'}
+{'source_root': 'soil_review_package', 'source_path': 'tier3_pilots_layered_ident\\51_layered_extra_stats.py', 'bytes': 2665, 'status': 'same_name_different', 'repo_matches': 'workspace\\51_layered_extra_stats.py | scripts\\07_layered_and_identifiability\\51_layered_extra_stats.py'}
+{'source_root': 'soil_review_package', 'source_path': 'tier3_pilots_layered_ident\\52_ident_diagnostic.py', 'bytes': 21070, 'status': 'same_name_different', 'repo_matches': 'workspace\\52_ident_diagnostic.py | scripts\\07_layered_and_identifiability\\52_ident_diagnostic.py'}
+{'source_root': 'soil_review_package', 'source_path': 'tier3_pilots_layered_ident\\53_ident_diag_extra.py', 'bytes': 2687, 'status': 'same_name_different', 'repo_matches': 'workspace\\53_ident_diag_extra.py | scripts\\07_layered_and_identifiability\\53_ident_diag_extra.py'}
+REPO FILES 3031 BY TOP LEVEL {'.gitignore': 1, 'compare_outputs.py': 1, 'ENVIRONMENT.txt': 1, 'README.md': 1, 'reproduce_check.py': 1, 'requirements.txt': 1, 'run_earlier_stages.py': 1, 'RUN_ORDER.md': 1, 'setup_workspace.py': 1, 'SoilSens_Ampacity_Dataset_v1.0.zip': 1, 'SoilSens_Ampacity_Dataset_v1.1.zip': 1, 'stage_output_comparison.md': 1, 'stage_run_log.json': 1, 'stage_run_log.md': 1, 'workspace_manifest.tsv': 1, '_build_log.json': 1, 'data': 811, 'docs': 8, 'proposal': 297, 'soilsens': 483, 'SoilSens_Ampacity_Dataset': 47, 'specs': 6, 'src': 5, 'workspace': 1068, 'literature': 90, 'reports': 23, 'results': 122, 'scripts': 55}
+CODE STRUCTURE
+proposal/code/00_data_audit/audit_workbook.py 4302 audit@22
+proposal/code/00_data_audit/inspect_workbook.py 1339 inspect@18
+proposal/code/01_cable_thermal_model/cable_params.py 7387 ohm_per_km_to_ohm_per_m@26,ft_per_kft_to_m@27,inches_to_m@28,cm_per_W_to_Km_per_W@29,PGEInstallation@37,Southwire350kcmil@65,DarmstadtMV150Al@115,ThermalRho@140,BlackBooksAssumptions@153,IEEE835Assumptions@160
+proposal/code/01_cable_thermal_model/neher_mcgrath.py 13645 inches_to_m@25,m_to_inches@26,ft_to_m@27,Ccm_W_to_Km_W@28,dc_resistance_at_temp@38,ys_factor@53,yp_factor@70,T_insulation@96,T_jacket@110,T_duct@122,T_soil@134,dielectric_temp_rise@174,ampacity@197,conductor_temperature@216,load_factor_correction@238
+proposal/code/02_soil_thermal_properties/johansen.py 7452 lambda_solid@41,lambda_dry@50,lambda_saturated@61,kersten_number@71,johansen_lambda@85,lambda_to_rho_Ccm_per_W@119,rho_Ccm_per_W_to_lambda@130,volumetric_heat_capacity@135
+proposal/code/02_soil_thermal_properties/wilson_lookup.py 8885 texture_to_class@46,johansen_params_from_texture@71,load_wilson_table@107,get_station_soil_params@130
+proposal/code/03_darmstadt_validation/load_darmstadt.py 6377 _load_sheet@43,load_mf_iv_cl@74,load_mf_iv_evu@84,load_mf_iv_pv@89,load_sf_v_vi@94,load_mf_iii_cl@103,load_weather@112,load_bedding_properties@130,load_th_curves@136,load_load_profiles@147
+proposal/code/03_darmstadt_validation/validate_mf_iii.py 9277 cable_heat_rate_W_per_cm@52,moisture_driven_rho@66,run_validation@82,print_nhk_check@149,plot_moisture_dynamics@174
+proposal/code/03_darmstadt_validation/validate_mf_iv.py 6862 compute_model_conductor_temp@57,run_validation@86,print_summary@142
+proposal/code/03_darmstadt_validation/validate_sf_v_vi.py 5632 compute_temp_duct@44,run_validation@68,print_summary@112
+proposal/code/03_darmstadt_validation_v2/validate_v2.py 23908 trefoil_G@60,q_prime@78,load_tables@83,series@92,weather@98,log_sensor@107,lambda_curve@112,lam_at@128,in_curve_gap@137,align@146,quasi_steady@151,cond_from_sheath@171,sheath_model@178,conductor_model@185,rho_eff_from_sheath@192,rho_eff_from_conductor@199,stats@203,run_tests@210,subsets@248,run_mf_iii@255,mf_iv_scenarios@289,run_mf_iv@304,run_sf@335,main@399
+proposal/code/03_darmstadt_validation_v2/validate_v2_rev0_first_run.py 22380 trefoil_G@65,q_prime@88,load_tables@94,series@103,weather@109,log_sensor@118,lambda_curve@124,lam_at@136,align@145,quasi_steady@151,cond_from_sheath@165,sheath_model@173,conductor_model@183,rho_eff_from_sheath@191,rho_eff_from_conductor@197,stats@202,run_tests@210,run_mf_iii@247,run_mf_iv@278,run_sf@316,main@378
+proposal/code/04_depth_interpolation/depth_interp.py 7440 build_cn_matrix@38,interpolate_to_depth@72,interpolate_moisture_linear@135
+proposal/code/05_dynamic_ampacity/dynamic_ampacity_pipeline.py 16748 compute_dynamic_ampacity_series@99,load_uscrn_station@143,load_npz_station@160,run_station@215,print_summary@318,plot_series@335
+proposal/code/05_dynamic_ampacity/run_all_stations.py 9925 station_stats@143,_theta_to_rho@175,main@187
+proposal/code/05_dynamic_ampacity/run_corrected_depth.py 1628 
+proposal/code/06_sensitivity/sensitivity_analysis.py 8573 ampacity_for_rho_and_Ta@52,rho_sensitivity@64,Ta_sensitivity@108,depth_reference_sensitivity@144,load_factor_sensitivity@171
+proposal/code/07_local_ground_model/check_enum.py 360 
+proposal/code/07_local_ground_model/cross_section_thermal_solver.py 36241 graded_edges@47,Grid@64,Model@79,_series_at@293,build_model@305,_assemble@450,background_T@504,_bnd_rhs@515,_fixed_values@522,_sources@530,_chain_source@543,_lu@557,initial_state@565,region_masks@584,probe_value@592,simulate@610,steady_state@687
+proposal/code/07_local_ground_model/evaluate_mf_iii_coupled.py 12452 build_moisture_params@75,find_nearest_active_cell@82,score_series@90,run_coupled@100
+proposal/code/07_local_ground_model/fix_gap_policy.py 879 fix@9
+proposal/code/07_local_ground_model/local_moisture_transport.py 22907 _load_curves@85,VanGenuchten@118,MoistureParams@206,MoistureGrid@298
+proposal/code/07_local_ground_model/make_examples.py 19305 sn@18,ser@22,pge_example@33,darmstadt_trefoil@124,darmstadt_lv@163
+proposal/code/07_local_ground_model/patch2_radial_solver.py 874 
+proposal/code/07_local_ground_model/patch_radial_solver.py 13277 
+proposal/code/07_local_ground_model/radial_thermal_solver.py 27086 val@61,ConfigError@65,validate_config@69,load_config@95,measured_curve@105,curve_gap_at@125,johansen_k@131,conductivity@147,heat_capacity@167,build_regions@180,build_grid@219,conductor_loss_per_m@250,source_vector@257,_series_hold@281,_series_lin@287,simulate@292,steady_state@425,peak_conductor_temperature@452,max_constant_current@457
+proposal/code/07_local_ground_model/reconstruct_darmstadt.py 30350 load@58,ser_of@66,weather@72,thin@77,sand_like@85,const@92,k_air_effective@97,base_cfg@121,current_series@153,cable_entries@157,bundle_positions@163,duct_def@172,quasi_steady@179,score@191,sf_runs@206,mf_iv_runs@325
+proposal/code/07_local_ground_model/test_cross_section_solver.py 17939 mat_const@22,cfg2d@27,cond_dT@60,test_single_cable_matches_image_source_solution@67,test_mutual_heating_matches_kennelly_superposition@78,test_series_resistance_of_horizontal_layers_and_interface_continuity@92,test_duct_wall_and_interior_resistance_against_series_formula@114,test_heat_body_with_fixed_outer_temperature_matches_logarithmic_solution@131,test_energy_conservation_exact_to_round_off@150,test_zero_load_keeps_uniform_and_linear_backgrounds_unchanged@158,test_time_step_convergence_first_order@183,test_mesh_convergence@196,test_local_moisture_matters_and_background_moisture_does_not@206,pge_to_2d@220,test_two_dimensional_trench_runs_and_differs_from_radial_approximation@237,test_guards@250
+proposal/code/07_local_ground_model/test_local_moisture_transport.py 10980 simple_params@33,simple_grid@37,test_vg_retention_fit_quality@56,test_vg_K_monotone@71,test_vg_psi_monotone@80,test_K_liq_uses_measured_data_in_range@90,test_K_liq_extrapolates_dry@103,test_mass_conservation_stage_B@112,test_uniform_field_no_flux@122,test_gradient_drives_moisture_wet_to_dry@131,test_symmetric_gradient_cancels@143,test_stage_B_reduces_gradient@159,test_stage_C_uniform_T_no_thermal_vapour@170,test_stage_C_T_gradient_drives_vapour@189,test_stage_C_mass_conservation@211,test_cable_cells_unaffected@226
+proposal/code/07_local_ground_model/test_model_step_interface.py 5733 built_model@33,test_properties@50,test_initialise@67,test_thermal_step_requires_initialise@79,test_thermal_step_heats_conductor@95,test_T_field_shape_and_footprint@113,test_update_k_from_theta_invalidates_cache@132
+proposal/code/07_local_ground_model/test_radial_thermal_solver.py 15113 mat_const@24,simple_cfg@29,test_cylindrical_steady_state_resistance_matches_analytic@60,test_interface_heat_flow_continuity_in_steady_state@73,test_uniform_material_limit_logarithmic_profile@81,test_energy_conservation_exact_to_round_off@91,test_transient_matches_infinite_line_source_solution@101,test_time_step_convergence_is_first_order@119,test_mesh_convergence@134,test_zero_load_returns_background_exactly@145,test_local_initial_state_relaxes_toward_background_without_overshoot@154,test_background_moisture_series_does_not_change_local_cells@164,test_background_temperature_enters_only_through_the_far_boundary@178,test_background_cannot_be_applied_at_cable_surface@189,test_bulk_porous_heat_capacity_basis_not_grain_basis@197,test_moisture_curve_gap_and_range_are_not_interpolated_silently@206,test_unsupported_geometries_are_refused@218,test_no_dry_out_outputs_and_scenario_labelling@229,test_homogeneous_steady_state_equals_corrected_image_source_resistance@236,test_old_earth_resistance_formula_is_low_by_ln2@257,test_current_search_is_monotone_and_respects_the_limit@271,test_infeasible_initial_state_is_reported_not_rated@280
+soilsens/experiments/__init__.py 0 
+soilsens/experiments/cable/__init__.py 0 
+soilsens/experiments/cable/c01_darmstadt_audit.py 1310 reconstruction_summary@10,validation_summary@16,scenario_timeseries@22,available_scenarios@34,timeseries_pngs@38
+soilsens/experiments/cable/c02_materials.py 2480 conductivity_curve@34,all_conductivity_curves@52,wilson_table@60,johansen_available@66
+soilsens/experiments/coupled/iec_steady_reference.py 6751 steady_rating_kennelly@33
+soilsens/experiments/coupled/make_expanded2_specs.py 1811 
+soilsens/experiments/coupled/make_expanded_specs.py 4137 
+soilsens/experiments/coupled/make_mesh_specs.py 955 
+soilsens/experiments/coupled/make_meshfp_specs.py 948 
+soilsens/experiments/coupled/make_phase45_specs.py 12157 add@50
+soilsens/experiments/coupled/make_pilot_specs.py 1226 
+soilsens/experiments/coupled/make_sens_specs.py 2047 
+soilsens/experiments/coupled/mesh_footprint_summary.py 1574 load@9
+soilsens/experiments/coupled/run_matched.py 6328 residual_pool@28,work@44,main@78
+soilsens/experiments/coupled/summarize_expanded.py 7619 parse_envname@17,family@26
+soilsens/experiments/coupled/summarize_matched.py 1776 
+soilsens/experiments/coupled/summarize_phase45.py 8136 
+soilsens/experiments/coupled/summarize_sens.py 2096 
+soilsens/experiments/darmstadt/consolidate_darmstadt.py 6051 
+soilsens/experiments/darmstadt/hypothesis_tests.py 2869 work@25
+soilsens/experiments/darmstadt/mf_iii_coupled.py 14316 trefoil_positions@57,build@62,sheath_mean@94,run_one@103
+soilsens/experiments/darmstadt/mf_iii_sensitivity.py 2408 
+soilsens/experiments/registry.py 1190 _load@18,all_experiments@22,get@26,by_category@33
+soilsens/experiments/soil/__init__.py 0 
+soilsens/experiments/soil/s01_coverage.py 2877 coverage_dataframe@19,coverage_pivot@47,station_year_coverage@54
+soilsens/src/__init__.py 0 
+soilsens/src/assessment/__init__.py 0 
+soilsens/src/assessment/coupled_service.py 10810 hyd@38,add_bedding@46,build_case@58,make_model@81,assess_coupled@105,_save@158
+soilsens/src/assessment/service.py 6812 build_cfg@41,_traj@56,assess@61,_finish@102
+soilsens/src/data/__init__.py 0 
+soilsens/src/data/loader.py 4437 available_stations@35,station_years@40,load_station_all_years@45,load_event_inventory@68,load_issue_inventory@79,load_forecast_scores@89,load_station_metadata@96,slice_window@102
+soilsens/src/evaluation/__init__.py 0 
+soilsens/src/evaluation/forecast_eval.py 2749 errors@16,score_table@21,by_lead@34,paired_diff@45
+soilsens/src/forecasting/__init__.py 0 
+soilsens/src/forecasting/baselines.py 2944 summarize@20,persistence@28,fit_lgbm@35,predict_lgbm@55
+soilsens/src/forecasting/data.py 7538 StationArrays@39,load_arrays@48,_ffill@54,_age@59,issue_indices@70,Scaler@84,feature_names@113,build@125
+soilsens/src/forecasting/inference.py 7168 _scaler@23,_gru@29,_gru_seed@42,_lgbm@53,available_models@60,_gru_purged@75,checkpoint_family@86,forecast_issue@96
+soilsens/src/forecasting/train.py 9472 _assemble@40,build_all@59,_persist_sm@86,load_sets@95,make_model@102,_norm_targets@121,_loss@127,train_gru@134,predict@175,run_variant@187
+soilsens/src/physics/__init__.py 0 
+soilsens/src/physics/adapter.py 3531 UnsupportedDepth@28,interp_depth@32,background_series@46
+soilsens/src/physics/coupled.py 22062 CoupledInstability@38,DryRangeUnsupported@42,PropertyTables@46,Snapshot@75,CoupledModel@83,warm_up@292,peak_for@298,find_current_limit@305
+soilsens/src/physics/environment.py 10114 Environment@29,_require@48,fixed_reference_theta@54,fixed_reference_climatology@67,build_environment@82,far_head_function@139,apply_scenario@151,with_residual@162
+soilsens/src/physics/hydro.py 33876 HydroError@53,HydroConvergenceError@57,InvalidMoistureState@61,rho_vs@66,drho_vs_dT@71,surface_tension_ratio@75,HydraulicMaterial@82,StepResult@240,HydroGrid@251
+soilsens/src/physics/installation.py 10230 UnsupportedInstallation@36,catalogue@40,supported_cables@44,_area_m2@50,cable_type_from_catalogue@58,build_cfg2d@78
+soilsens/src/physics/surface.py 2726 SurfaceWater@20
+soilsens/src/services/__init__.py 0 
+soilsens/src/services/jobs.py 3388 _job_path@30,_write@34,_run@38,submit@61,status@79,latest_completed@87,all_jobs@102
+soilsens/src/soil_analysis/__init__.py 0 
+soilsens/src/soil_analysis/analysis.py 9213 compute_anomaly@34,anomaly_df@50,events_for_station@64,peak_metrics@71,depth_response_summary@98,heatspell_window@119
+soilsens/tests/test_coupled.py 9312 small_cfg@22,model@32,test_property_update_actually_changes_the_temperature_solution@37,fake_fc@64,test_future_measured_rain_is_never_input_to_a_forecast_mode@75,test_missing_moisture_is_an_error_not_a_fill@85,test_background_profile_is_held_below_the_deepest_sensor_and_flagged@90,test_dry_range_below_the_measured_curve_is_refused_not_interpolated@97,_force_dry@111,test_local_cell_state_is_not_overwritten_by_the_background@117,test_current_search_matches_an_independent_evaluation_with_the_solvers_own_simulate@126,test_search_reports_explicit_statuses@140,test_load_shape_multiplier_search_scales_linearly_in_the_constant_case@153,test_surface_rain_is_capacity_limited_and_runoff_is_counted@161
+soilsens/tests/test_forecast_data.py 6255 setup@13,_copy@20,test_shapes_and_feature_counts@28,test_no_future_leakage@36,test_moisture_not_in_temperature_variants@49,test_rain_not_in_v1@57,test_v3_has_context_but_not_history@64,test_targets_never_filled@74,test_temperature_target_is_change_from_issue@83,test_issue_hour_and_history_bounds@95,test_v3_and_v4_share_identical_current_moisture_context_and_lgbm_summaries@101,test_purged_audit_zero_boundary_crossing@116,test_empty_targets_excluded_not_zero_error@127,test_plus_pm_hybrid_forecast_uses_learned_temp_and_persistence_moisture@139
+soilsens/tests/test_hydro.py 6190 grid@18,test_retention_follows_the_measured_curve_and_continuation_quality_is_reported@26,test_hydrostatic_column_stays_in_equilibrium_with_gravity@39,test_equal_moisture_across_two_materials_is_not_equilibrium_but_equal_head_is@54,test_closed_domain_conserves_water_to_round_off_even_with_vapour_and_thermal_gradient@74,test_head_boundary_inflow_equals_stored_change@87,test_thermal_vapour_moves_water_from_hot_to_cold_and_cools_the_source_cell@99,test_cable_and_duct_cells_are_impermeable_and_theta_is_not_clipped@118,test_energy_source_signs_evaporation_cools_condensation_heats@128
+soilsens/tests/test_hydro_tables.py 1312 test_capacity_is_bounded_and_positive@11,test_psi_of_is_the_exact_inverse_of_theta_of@19,test_dK_matches_finite_difference@26
+soilsens/tests/test_inference_matches_stored.py 1350 eval_set@14,test_served_forecast_matches_stored_prediction@20
+soilsens/tests/test_numerics_fixes.py 4391 conductor_after@19,test_footprint_correction_reduces_mesh_dependence@28,test_footprint_correction_bookkeeping_is_consistent@35,test_singular_jacobian_becomes_substep_halving_not_a_crash@47,test_search_records_unresolved_candidates_and_remains_bracketed@64,test_k_scale_and_field_multiplier_change_the_solution@81,test_water_mass_is_conserved_in_a_closed_domain_with_heating@91

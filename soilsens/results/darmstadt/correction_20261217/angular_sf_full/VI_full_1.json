@@ -1,0 +1,56 @@
+{
+  "conductor": {
+    "full": {
+      "n": 11882,
+      "MAE": 9.670224388287787,
+      "RMSE": 11.066216129552352,
+      "bias": -9.670224388287787,
+      "peak_error": -13.093795024656046,
+      "transient_delta_error": -17.459493940638474
+    },
+    "early_constant": {
+      "n": 2305,
+      "MAE": 4.6335045912983155,
+      "RMSE": 4.693342571166637,
+      "bias": -4.6335045912983155,
+      "peak_error": -5.329501973967226,
+      "transient_delta_error": -2.378191086834285
+    },
+    "late_dynamic": {
+      "n": 2563,
+      "MAE": 14.086706924232981,
+      "RMSE": 14.249438773745844,
+      "bias": -14.086706924232981,
+      "peak_error": -11.498175028905422,
+      "transient_delta_error": 0.3010550215653325
+    }
+  },
+  "pipe": {
+    "n": 11882,
+    "MAE": 2.535568400735311,
+    "RMSE": 3.3217241654642744,
+    "bias": -2.0025633971815346,
+    "peak_error": -5.234050745790135,
+    "transient_delta_error": -12.199281807195991
+  },
+  "max_energy_balance_J_m": 0.0008311867713928223,
+  "generated_J_m": 397196463.28780115,
+  "name": "VI_full_1",
+  "status": "ok",
+  "error": null,
+  "scope": "Electrical thermal hindcast with constant cross-run moisture; no future cable/pipe target supplied. Cold-surface freezing enthalpy and hydraulic dynamics are outside this reduced thermal-only comparison.",
+  "completed_end_h": 1224.0,
+  "requested_end_h": 1224.0,
+  "sectors": "1",
+  "h_fine_m": 0.0025,
+  "source_sha256": {
+    "proposal\\code\\07_local_ground_model\\cross_section_thermal_solver.py": "cd2562649cb0bb7e5c57e002c7fa22cf099ee8745e9f2372b207fffbfb84503d",
+    "soilsens\\src\\physics\\angular_cable.py": "c886da942640b89c33912994f1418cbac7e10e75a9a18e9d65599c25b76b427e",
+    "proposal\\code\\07_local_ground_model\\reconstruct_darmstadt.py": "9eed71550f53df11f67895ee5ed97f1c65246ae57b1d2d68383ce42293e6f44d",
+    "soilsens\\experiments\\darmstadt\\sf_angular_benchmark.py": "35f67fdf34c54f442e4a91c57f0a5a710624904799525d597bcce904631e7d9e"
+  },
+  "source_config": "soilsens\\results\\darmstadt\\resumed_20261217\\full_sf_v2\\SF_VI_undisturbed_config.json",
+  "source_config_sha256": "850a02850efa9cdc98d04194fb784177fa6d72cb41a116932d74a135169e2987",
+  "runtime_s": 96.6620819568634,
+  "physical_changes": "Resolve Fourier conduction within existing cable layers and material half-cell interfaces. Same radii,k,Cv and electrical source. No fitted contact or source multiplier."
+}

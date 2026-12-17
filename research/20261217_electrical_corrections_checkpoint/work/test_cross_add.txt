@@ -1,0 +1,32 @@
+
+@pytest.mark.parametrize('gain',[0.,1.,7.])
+def test_thermal_liquid_cross_flux_jacobian_boundaries_and_conservation(gain):
+    m=H.HydraulicMaterial('sand','DARM_SAND',.391,dry_endpoint_head_m=-1e5)
+    g=H.HydroGrid([.02,.02],[.02],[0.,.02],np.full((1,2),'sand',object),{'sand':m},np.array([[.02,.03]]),gravity=False,vapour=False,thermal_liquid_gain=gain)
+    class Head:
+        def __call__(self,y,t):return np.full_like(y,-12.)
+        def temperature(self,y,t):return np.full_like(y,65.)
+    g.bnd['left']=('head',Head())
+    T=np.array([[70.,40.]]);g.temperature=T.copy();u=g.u.copy();mass=g.water_content(g.theta,T);v=g._vapour_rhs(g.theta,T)
+    _,J,_=g._newton_system(u,T,mass,v,0.,3600.);finite=np.zeros((2,2))
+    for j in range(2):
+        eps=max(abs(u.ravel()[j])*1e-5,1e-5);a=u.copy();b=u.copy();a.ravel()[j]+=eps;b.ravel()[j]-=eps
+        finite[:,j]=(g._newton_system(a,T,mass,v,0.,3600.,False)[0]-g._newton_system(b,T,mass,v,0.,3600.,False)[0])/(2*eps)
+    assert np.linalg.norm(J.toarray()-finite)/np.linalg.norm(finite)<1e-7
+    g.bnd['left']=('closed',);before=g.total_water_m3_per_m();g.step(30.,T,30/3600)
+    assert abs(g.total_water_m3_per_m()-before)<1e-12
+    fa,fb=g._liquid_factors(np.array([70.]),np.array([40.]),np.ones(1),np.ones(1))
+    h=-10.;assert np.sign((fb-fa)*h)==(-1 if gain else 0) # hot cell loses water
+
+
+def test_issue_field_is_t0_only_and_exactly_identified(tmp_path):
+    from soilsens.tests.test_conductivity_convention import model
+    from soilsens.experiments.darmstadt.checkpoint_io import save_checkpoint,file_sha
+    from soilsens.src.physics.initialization import import_issue_field
+    source=model();source.initialise(0.);path=tmp_path/'issue.npz';save_checkpoint(source,path)
+    target=model('conductive_reference');target.initialise(0.)
+    imported=import_issue_field(target,path,file_sha(path));assert imported['source_time_h']==0.
+    np.testing.assert_array_equal(source.th.T,target.th.T);np.testing.assert_array_equal(source.hy.theta,target.hy.theta)
+    with pytest.raises(ValueError,match='SHA256'):import_issue_field(target,path,'bad')
+    source.step(100.,.125);save_checkpoint(source,path)
+    with pytest.raises(ValueError,match='t=0'):import_issue_field(target,path,file_sha(path))

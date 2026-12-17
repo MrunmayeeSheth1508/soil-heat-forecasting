@@ -291,13 +291,39 @@ class Model:
             )
         return out
 
+    def surface_temperatures(self):
+        """Physical outer-jacket mean temperatures, before contact/footprint corrections."""
+        if hasattr(self,"angular_sectors"):
+            from soilsens.src.physics.angular_cable import sector_surface_temperatures
+            values=sector_surface_temperatures(self,self.T)
+            return {ch["cable"]["cable_id"]:float(np.mean(t)) for ch,t in zip(self.chains,values)}
+        out={}
+        for ch in self.chains:
+            q=ch["G_surf"]*(self.T[ch["idx"][-1]]-self.T[:self.g.N][ch["foot"].ravel()].mean())
+            out[ch["cable"]["cable_id"]]=float(self.T[ch["idx"][-1]]-q/ch["G_surf_raw"])
+        return out
+
+    def conductor_hotspot_temperatures(self):
+        """Maximum physical conductor-node T; optional angular assessment observable."""
+        return {ch["cable"]["cable_id"]:float(self.T[ch["idx"][ch["is_cond"]]].max()) for ch in self.chains}
+
     # ------------------------------------------------------------------ temperature field on grid
     def T_field(self) -> "np.ndarray":
         """Return the ground temperature as a (Ny, Nx) array from self.T."""
         if not hasattr(self, "T"):
             raise RuntimeError("Call initialise() before T_field().")
+        if hasattr(self,"angular_sectors"):
+            from soilsens.src.physics.angular_cable import paint_field
+            return paint_field(self,self.T)
         return self.T[: self.g.N].reshape(self.g.Ny, self.g.Nx)
 
+
+
+def _display_field(m,T):
+    if hasattr(m,"angular_sectors"):
+        from soilsens.src.physics.angular_cable import paint_field
+        return paint_field(m,T)
+    return T[:m.g.N].reshape(m.g.Ny,m.g.Nx)
 
 
 def _series_at(s, t):
@@ -312,7 +338,7 @@ def _series_at(s, t):
 FOOTPRINT_AREA_CORRECTION = False
 
 
-def build_model(cfg, refine=1.0, footprint_correction=None):
+def build_model(cfg, refine=1.0, footprint_correction=None, angular_sectors=None):
     footprint_correction = FOOTPRINT_AREA_CORRECTION if footprint_correction is None else bool(footprint_correction)
     R.validate_config(cfg)
     if "cross_section_2d" not in cfg["solver_support"]:
@@ -468,12 +494,15 @@ def build_model(cfg, refine=1.0, footprint_correction=None):
             else:
                 R_corr = 0.0
         chains.append(dict(cable=cab, ct=ct, idx=np.arange(off, off + n_c), G=Gc, G_surf=G_surf, C=Cs, area=areas, is_cond=isc, foot=foot[ci], n=n_c,
-                           G_surf_raw=G_surf_raw, r_eff_m=r_eff, r_s_m=r_s, R_contact=R_contact, R_footprint_corr=R_corr, footprint_correction=footprint_correction))
+                           radial_nodes_m=nodes_r.copy(), radial_edges_m=np.asarray(edges_all), radial_conductivity_W_mK=ks.copy(), G_surf_raw=G_surf_raw, r_eff_m=r_eff, r_s_m=r_s, R_contact=R_contact, R_footprint_corr=R_corr, footprint_correction=footprint_correction))
         off += n_c
     Ntot = off
     mdl = Model()
     mdl.__dict__.update(dict(cfg=cfg, g=g, mat=mat, region=region, k=k, Cv=Cv, fixed=fixed, fixed_T=fixed_T, bodies=bodies, foot=foot,
                              chains=chains, Ntot=Ntot, theta=th, region_base=region_base, ducts=ducts, wall_cells=wall_cells, cs=cs))
+    if angular_sectors is not None:
+        from soilsens.src.physics.angular_cable import activate
+        activate(mdl,angular_sectors)
     _assemble(mdl)
     return mdl
 
@@ -493,13 +522,18 @@ def _assemble(m):
         ch["G_surf"]=1/(1/ch["G_surf_raw"]+correction+ch.get("R_contact",0.))
 
     g = m.g; k = m.k
+    if hasattr(m,"angular_sectors"):m.Cv[m.cable_footprint_mask]=0.
     ID = g.idx()
     rows, cols, vals = [], [], []
     # horizontal links
     GxL = g.DY[:, :-1] / (g.DX[:, :-1] / (2 * k[:, :-1]) + g.DX[:, 1:] / (2 * k[:, 1:]))
+    if hasattr(m,"angular_sectors"):
+        GxL=np.where(m.cable_footprint_mask[:,:-1]|m.cable_footprint_mask[:,1:],0.,GxL)
     a, b = ID[:, :-1].ravel(), ID[:, 1:].ravel(); gv = GxL.ravel()
     rows += [a, b, a, b]; cols += [a, b, b, a]; vals += [gv, gv, -gv, -gv]
     GyL = g.DX[:-1, :] / (g.DY[:-1, :] / (2 * k[:-1, :]) + g.DY[1:, :] / (2 * k[1:, :]))
+    if hasattr(m,"angular_sectors"):
+        GyL=np.where(m.cable_footprint_mask[:-1,:]|m.cable_footprint_mask[1:,:],0.,GyL)
     a, b = ID[:-1, :].ravel(), ID[1:, :].ravel(); gv = GyL.ravel()
     rows += [a, b, a, b]; cols += [a, b, b, a]; vals += [gv, gv, -gv, -gv]
     # boundary conductances to Dirichlet-profile boundaries
@@ -518,8 +552,12 @@ def _assemble(m):
             np.add.at(bdiag, cells[ok], Gv[ok])
             m.bnd.append((side, cells[ok], Gv[ok], side_xy[side][0][ok], side_xy[side][1][ok]))
     rows.append(np.arange(g.N)); cols.append(np.arange(g.N)); vals.append(bdiag)
-    # cable chains
+    # cable chains: the optional polar network has the same physical layer data.
+    if hasattr(m,"angular_sectors"):
+        from soilsens.src.physics.angular_cable import append_links
+        append_links(m,rows,cols,vals)
     for ch in m.chains:
+        if hasattr(m,"angular_sectors"):continue
         ii = ch["idx"]
         for i in range(ch["n"] - 1):
             G = ch["G"][i]; a_, b_ = ii[i], ii[i + 1]
@@ -753,7 +791,7 @@ def simulate(cfg, dt_s=600.0, refine=1.0, future_current_A=None, include_history
             rec = dict(t_h=t_new, I_A=Ibase, heat_generated_W_per_m=gen, heat_out_boundaries_W_per_m=out_b, heat_out_fixed_cells_W_per_m=out_f)
             for ch, tc in zip(m.chains, Tc):
                 rec[f"T_conductor_{ch['cable']['cable_id']}_C"] = tc
-                rec[f"T_surface_{ch['cable']['cable_id']}_C"] = float(T[:g.N][np.where(ch['foot'].ravel())[0]].mean())
+                rec[f"T_surface_{ch['cable']['cable_id']}_C"] = float(_display_field(m,T)[ch['foot']].mean())
             for p in probes:
                 rec[f"probe_{p['name']}_C"] = probe_value(m, p, T)
             rec["T_background_at_burial_C"] = float(background_T(cfg, float(val(cfg["installation"]["burial"]["depth_m"])), t_new))

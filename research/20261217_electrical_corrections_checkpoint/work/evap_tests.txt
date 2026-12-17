@@ -1,0 +1,10 @@
+
+def test_reference_evaporation_units_and_time_varying_surface_demand():
+    from soilsens.src.physics.surface import hargreaves_reference_mm_day,SurfaceWater
+    assert float(hargreaves_reference_mm_day(20.,10.,30.,30.))==pytest.approx(4.75914649,rel=1e-7)
+    material=H.HydraulicMaterial('sand','DARM_SAND',.391)
+    sf=SurfaceWater([0.,1.],[0.,0.],material,lambda:.3,e_pot_mm_h=[0.,.2])
+    assert sf.exchange(0.)[1]==0.
+    assert sf.exchange(.5)[1]==pytest.approx(.1/1000/3600)
+    with pytest.raises(ValueError):SurfaceWater([0.,1.],[0.,0.],material,lambda:.3,e_pot_mm_h=[.1])
+    with pytest.raises(ValueError):hargreaves_reference_mm_day(20.,30.,10.,30.)

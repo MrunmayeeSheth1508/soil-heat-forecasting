@@ -1,0 +1,69 @@
+{
+  "case": "cass_cond_gain7_integral_rain",
+  "status": "ok",
+  "error": null,
+  "completed_end_h": 840.0,
+  "requested_end_h": 840.0,
+  "source_sha256": {
+    "soilsens/src/physics/coupled.py": "3de7da3916181b222e17597bb2966e1fc45834b8050f6b3d13311bde5fe855e8",
+    "soilsens/src/physics/hydro.py": "956c902678892d42ede94eebce5170cad1c74f3bee532f193f58a9ac4ecda0b7",
+    "soilsens/src/physics/initialization.py": "06309f58557b56e1cae106c17eefa31445ccc168125a8f6f3201d78568cf2a10",
+    "soilsens/src/physics/integral_conductivity.py": "e107acc091c39ddca4d01701cf3ba08ea210a164505e60a77674a34953f8103e",
+    "soilsens/experiments/darmstadt/checkpoint_io.py": "2cfa0077565b67f162b29afa5bd77821b46707774fd80372abde46206f33c47a",
+    "soilsens/src/physics/surface.py": "42ff6e5bde8f9d01910f2b2a2ead8b1b8c4e046b61e67aceefa6f459699ebe79",
+    "proposal/code/07_local_ground_model/cross_section_thermal_solver.py": "2f6c5f4428a90f3462959b064a36c42b07b660bbd128a38cc20654b6336a4cc4",
+    "soilsens/experiments/darmstadt/radial_hydraulic_diagnostic.py": "5080a55cd3d797d5982ab1769d57b8f271c8b9e05a6f7bb126083fae7446a509",
+    "soilsens/experiments/darmstadt/electrical_correction_screen.py": "e594bf4263101eae0ec66a7cdaa572d302070570d483606201a36695773b3a83"
+  },
+  "formulation": "conservative_phase_enthalpy_v5_owned_materials",
+  "physical_options": {
+    "conductivity_convention": "conductive_reference",
+    "property_reference_C": 20.0,
+    "thermal_liquid_gain": 7.0,
+    "liquid_face": "integral"
+  },
+  "initial_state_conditioning": false,
+  "initial_field_provenance": null,
+  "initial_state_trials": [
+    {
+      "prehistory_theta_offset": 0.0,
+      "issue_theta": 0.11228527999999999,
+      "issue_sheath_C": 38.42152114152764
+    }
+  ],
+  "prehistory_theta_offset": 0.0,
+  "property_reference_C": 20.0,
+  "thermal_liquid": false,
+  "clay_fraction": 0.01,
+  "elapsed_s": 494.86129903793335,
+  "max_step_energy_defect_J_m": 1.0011950507760048e-05,
+  "max_mass_relative": 2.778846898229624e-11,
+  "surface_counters": {
+    "runoff_m": 0.0,
+    "infiltrated_m": 0.09519999999760176,
+    "evaporated_m": 0.028380902927259033,
+    "_last_t": null
+  },
+  "evaporation_Ra_MJ_m2_day": 8.0,
+  "evaporation_scope": "FAO56 Hargreaves reference-grass demand used as an explicit bare-soil demand scenario; calendar/radiation unavailable; no calibration against cable/moisture targets",
+  "surface_assumptions": "Measured hour-ending rainfall, no ponding; estimated reference demand scenario; rain temperature=air",
+  "scope": "Electrical current drives every t>0 step. Only issue-time sheath/moisture inform conditioned initial states; all conditioning removed at t=0. Reference 20 C decomposition is an explicit measurement-temperature scenario, not a fitted multiplier.",
+  "temperature": {
+    "n": 4865,
+    "MAE": 12.651592438173498,
+    "RMSE": 13.258642899493184,
+    "bias": -12.651592438173498,
+    "peak_error": -18.261533467542414
+  },
+  "moisture": {
+    "n": 1474,
+    "MAE": 0.04143430681524676,
+    "RMSE": 0.04819755281069805,
+    "bias": 0.04055786178197845,
+    "peak_error": 0.024633585798661553
+  },
+  "model_drying_drop": -0.031419648660521715,
+  "observed_drying_drop": 0.0008516800000000074,
+  "initial_sheath_error_C": -8.554478858472358,
+  "initial_theta_error": -1.3877787807814457e-17
+}

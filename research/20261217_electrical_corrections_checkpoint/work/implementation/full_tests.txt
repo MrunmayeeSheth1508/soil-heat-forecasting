@@ -1,0 +1,28 @@
+................................................F
+================================== FAILURES ===================================
+_________ test_singular_jacobian_becomes_substep_halving_not_a_crash __________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000023CBA886240>
+
+    def test_singular_jacobian_becomes_substep_halving_not_a_crash(monkeypatch):
+        import soilsens.src.physics.hydro as HH
+        real = HH.splu
+        calls = {"n": 0}
+    
+        def flaky(J):
+            calls["n"] += 1
+            if calls["n"] == 1:
+                raise RuntimeError("Factor is exactly singular")
+            return real(J)
+        monkeypatch.setattr(HH, "splu", flaky)
+        m = C.CoupledModel(small_cfg(), HMAP, {"sand": SAND}, transport=True)
+        m.initialise(-2.0)
+        m.step(300.0, 1.0)                                  # must not raise: the failed attempt is retried with smaller sub-steps
+>       assert calls["n"] > 1
+E       assert 0 > 1
+
+..\..\..\..\.codex\worktrees\soilsens-physics\soil-heat-forecasting\soilsens\tests\test_numerics_fixes.py:61: AssertionError
+=========================== short test summary info ===========================
+FAILED ..\..\..\..\.codex\worktrees\soilsens-physics\soil-heat-forecasting\soilsens\tests\test_numerics_fixes.py::test_singular_jacobian_becomes_substep_halving_not_a_crash
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 48 passed in 48.93s

@@ -1,0 +1,11 @@
+{
+  "scope": "Conditional SF V internal, first 48h only",
+  "status": "completed",
+  "seconds": 0.9124183654785156,
+  "steps": 230,
+  "loaded_steps": 173,
+  "max_current_A": 304.51271428571425,
+  "max_temperature_C": 44.38943457942303,
+  "max_cumulative_energy_defect_J_per_m": 6.417464464902878e-05,
+  "generated_J_per_m": 7489308.5344303725
+}

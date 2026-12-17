@@ -1,0 +1,371 @@
+{
+  "D01_temperature_vapour_storage": {
+    "result": {
+      "volume_m3_per_m": 0.0004,
+      "T0_C": 20,
+      "T1_C": 80,
+      "theta_change": 0.0,
+      "true_total_water_before": 2.4002285166508356e-05,
+      "true_total_water_after": 2.4039208756819775e-05,
+      "unaccounted_water_m3_per_m": 3.6923590311419116e-08,
+      "unaccounted_kg_per_m": 3.6923590311419116e-05,
+      "reported_step_mass_residual": 0.0,
+      "returned_phase_energy_J_per_m": 0.0
+    },
+    "warnings": [],
+    "seconds": 0.01
+  },
+  "D02_closed_phase_energy": {
+    "result": {
+      "temperature_C": [
+        [
+          80.0,
+          20.0
+        ]
+      ],
+      "dt_s": 60.0,
+      "total_liquid_mass_change_kg_per_m": 6.662443525747106e-17,
+      "net_returned_heat_W_per_m": -0.6135650712072636,
+      "latent_only_net_W_per_m": 2.7204977730134017e-12,
+      "energy_defect_J_per_m": -36.81390427243581,
+      "sources_W_per_m": [
+        [
+          -6.80885141906681,
+          6.195286347859547
+        ]
+      ],
+      "mass_residual": 1.3880090678639785e-15
+    },
+    "warnings": [],
+    "seconds": 0.007
+  },
+  "D03_vapour_gravity": {
+    "result": {
+      "equal_pressure_head": -11.349672083652406,
+      "equal_temperature_C": 20,
+      "expected_isothermal_vapour_face_flow": [
+        0.0
+      ],
+      "implemented_vapour_gravity_component": [
+        -1.3427777660622623e-16
+      ],
+      "units": "m3/s per metre route",
+      "Kv_m_s": [
+        [
+          6.713888830311313e-15
+        ],
+        [
+          6.713888830311313e-15
+        ]
+      ]
+    },
+    "warnings": [],
+    "seconds": 0.0
+  },
+  "D04_phase_face_averaging": {
+    "result": {
+      "manufactured_K_liquid": [
+        [
+          1e-06,
+          1e-12
+        ]
+      ],
+      "manufactured_K_vapour": [
+        [
+          1e-12,
+          1e-06
+        ]
+      ],
+      "implemented_G": [
+        1.000001e-06
+      ],
+      "phase_separate_G": [
+        3.999996000004e-12
+      ],
+      "ratio": 250000.50000024997,
+      "actual_sand_max_ratio_50C": 622.0974053090307,
+      "actual_theta_pair": [
+        0.0061955974842767296,
+        0.3905
+      ]
+    },
+    "warnings": [],
+    "seconds": 0.003
+  },
+  "D05_thermal_liquid_head_boundary": {
+    "result": {
+      "uniform_T_C": 60,
+      "uniform_reference_psi_m": -0.6351298780875744,
+      "f_temperature": 0.9216494845360824,
+      "expected_flow": 0.0,
+      "implemented_inflow_m3_per_m_s": -1.9982098953167034e-08,
+      "boundary_water_equivalent_mm_per_hour": -3.5967778115700657
+    },
+    "warnings": [],
+    "seconds": 0.0
+  },
+  "D06_jacobian": {
+    "result": [
+      {
+        "vapour": false,
+        "relative_Frobenius_error": 2.948153996801144e-11,
+        "analytic": [
+          [
+            4.0181530519196876e-13,
+            -2.505989792263697e-17
+          ],
+          [
+            8.277597781235588e-17,
+            3.3428592269288326e-12
+          ]
+        ],
+        "finite_difference": [
+          [
+            4.0181530520014873e-13,
+            -2.5059897923080954e-17
+          ],
+          [
+            8.277597783711943e-17,
+            3.342859227027757e-12
+          ]
+        ]
+      },
+      {
+        "vapour": true,
+        "relative_Frobenius_error": 0.0003775259148710413,
+        "analytic": [
+          [
+            4.4232172557742706e-13,
+            -9.233494097351719e-14
+          ],
+          [
+            -4.003107370870654e-14,
+            3.4351421617493092e-12
+          ]
+        ],
+        "finite_difference": [
+          [
+            4.4158590516929686e-13,
+            -9.177474705690242e-14
+          ],
+          [
+            -3.929525329038289e-14,
+            3.4345819679625505e-12
+          ]
+        ]
+      }
+    ],
+    "warnings": [],
+    "seconds": 0.004
+  },
+  "D07_balanced_liquid": {
+    "result": {
+      "balanced_max_dtheta": 0.0,
+      "unbalanced_max_dtheta": 0.03748547649865741,
+      "gross_balancing_source_m3_per_m_day": 0.0009895169411512559,
+      "net_balancing_source": 4.1359030627651384e-25,
+      "balance_field": [
+        -1.676932746833497e-09,
+        5.726371187217916e-09,
+        -1.7448637437319023e-09,
+        -2.304574696652516e-09
+      ]
+    },
+    "warnings": [],
+    "seconds": 0.038
+  },
+  "D08_standalone_convergence": {
+    "result": {
+      "standalone_picard1": "returned_without_convergence_status",
+      "guarded_picard1": "RuntimeError: thermal_step: Picard iteration did not converge at t=1.000 h (I=800.0 A, max_residual=1.04e+02). Reduce dt_s or increase picard.",
+      "T_picard1": 119.17784395887676,
+      "T_picard40": 197.27899664918186,
+      "difference_C": -78.1011526903051,
+      "default4_error_C": -6.143556919577009,
+      "one_iteration_energy_residual_J_per_m": 268695.4951409764
+    },
+    "warnings": [],
+    "seconds": 0.032
+  },
+  "D09_footprint_update": {
+    "result": {
+      "r_eff_m": 0.01658371917462411,
+      "r_s_m": 0.017,
+      "stored_R_correction": -0.002835936917040831,
+      "correction_using_current_ring_k": -0.005464789309673073,
+      "G_surface_before": 12.768425517161633,
+      "G_surface_after": 12.768425517161633,
+      "k_ring_after": 0.7220321993198286
+    },
+    "warnings": [],
+    "seconds": 0.024
+  },
+  "D10_surface_rollback": {
+    "result": {
+      "thermal_calls": 3,
+      "accepted_elapsed_h": 1.0,
+      "expected_surface_depth_m": 1e-06,
+      "reported_infiltrated_depth_m": 2e-06,
+      "reported_factor": 2.0
+    },
+    "warnings": [],
+    "seconds": 0.036
+  },
+  "D11_failed_search_bracket": {
+    "result": {
+      "status": "ok",
+      "I_star_A": 99.90234375,
+      "peak_C": 29.980478286743164,
+      "verification": {
+        "plus_1_exceeds": false,
+        "peak_plus_1_C": null,
+        "refinement_shrinks": 0,
+        "satisfies_limit_refined": true
+      },
+      "unresolved_candidates": [
+        {
+          "x": 150.0,
+          "dt_h": 1.0,
+          "error": "RuntimeError('audit numerical failure above 100 A; physical peak is still below limit')"
+        },
+        {
+          "x": 112.5,
+          "dt_h": 1.0,
+          "error": "RuntimeError('audit numerical failure above 100 A; physical peak is still below limit')"
+        },
+        {
+          "x": 103.125,
+          "dt_h": 1.0,
+          "error": "RuntimeError('audit numerical failure above 100 A; physical peak is still below limit')"
+        },
+        {
+          "x": 100.78125,
+          "dt_h": 1.0,
+          "error": "RuntimeError('audit numerical failure above 100 A; physical peak is still below limit')"
+        },
+        {
+          "x": 100.1953125,
+          "dt_h": 1.0,
+          "error": "RuntimeError('audit numerical failure above 100 A; physical peak is still below limit')"
+        },
+        {
+          "x": 100.90234375,
+          "dt_h": 1.0,
+          "error": "RuntimeError('audit numerical failure above 100 A; physical peak is still below limit')"
+        }
+      ],
+      "known_physical_limit_A": 264.5751311064591
+    },
+    "warnings": [],
+    "seconds": 0.001
+  },
+  "D12_refinement_violation_status": {
+    "result": {
+      "status": "ok",
+      "I_star_A": 43.07932589133767,
+      "peak_C": 21.855828319252076,
+      "peak_refined_C": 101.85582831925207,
+      "verification": {
+        "plus_1_exceeds": false,
+        "peak_plus_1_C": 21.942986971034752,
+        "refinement_shrinks": 6,
+        "satisfies_limit_refined": false
+      }
+    },
+    "warnings": [],
+    "seconds": 0.001
+  },
+  "D13_installation_spacing": {
+    "result": {
+      "requested_clear_m": 0.2,
+      "actual_min_clear_m": 0.1659132,
+      "cable_OD_m": 0.0340868,
+      "positions": [
+        [
+          -0.1170434,
+          0.7994699768441871,
+          "A"
+        ],
+        [
+          -0.1340868,
+          0.8289900115779065,
+          "A"
+        ],
+        [
+          -0.1,
+          0.8289900115779065,
+          "A"
+        ],
+        [
+          0.1170434,
+          0.7994699768441871,
+          "B"
+        ],
+        [
+          0.1,
+          0.8289900115779065,
+          "B"
+        ],
+        [
+          0.1340868,
+          0.8289900115779065,
+          "B"
+        ]
+      ]
+    },
+    "warnings": [],
+    "seconds": 0.005
+  },
+  "D14_radial_enthalpy_report": {
+    "result": {
+      "constant_Cv": true,
+      "first_record_time": 1.7053025658242404e-13,
+      "stored_at_t0_J_per_m": 5400.000005846494,
+      "enthalpy_report": {
+        "conductor": {
+          "dH_J_per_m": 237.92415690257897,
+          "stored_dE_J_per_m": 0.6690266506760914,
+          "frac_diff": 0.9971880675784004
+        },
+        "insulation": {
+          "dH_J_per_m": 10790.993185502219,
+          "stored_dE_J_per_m": 66.12293906689995,
+          "frac_diff": 0.9938723954384722
+        },
+        "backfill": {
+          "dH_J_per_m": 474439.8630613154,
+          "stored_dE_J_per_m": 12985.009744527364,
+          "frac_diff": 0.9726308627172645
+        },
+        "native_soil_near": {
+          "dH_J_per_m": 324531.2204553279,
+          "stored_dE_J_per_m": 24748.198330613337,
+          "frac_diff": 0.9237417025829109
+        }
+      }
+    },
+    "warnings": [],
+    "seconds": 0.041
+  },
+  "D15_electrical_reference": {
+    "result": {
+      "modeled_Rac_90_ohm_per_km": 0.12863673896429997,
+      "catalogue_Rac90_ohm_per_km": 0.14108,
+      "relative_difference": -0.08820003569393275,
+      "modeled_qprime_500A_W_m": 32.159184741074995,
+      "catalogue_qprime_500A_W_m": 35.269999999999996
+    },
+    "warnings": [],
+    "seconds": 0.0
+  },
+  "D16_final_time": {
+    "result": {
+      "coupled_requested_end_h": 1,
+      "coupled_actual_end_h": 0.8999999999999999,
+      "radial_requested_end_h": 1,
+      "radial_actual_end_h": 0.8333333333333335
+    },
+    "warnings": [],
+    "seconds": 0.011
+  }
+}

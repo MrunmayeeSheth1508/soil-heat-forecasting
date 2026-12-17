@@ -1,0 +1,14 @@
+{
+  "timestamp_utc": "2026-12-17T09:16:17.040260+00:00",
+  "pending_case": null,
+  "pending_scope": null,
+  "resume_command": "python soilsens/experiments/coupled/corrected_engineering.py --root . --out NEW_DIRECTORY --set modes --mode observed_future",
+  "solver_defaults": "Legacy-compatible defaults; corrections are explicit options",
+  "numerical_tests": 177,
+  "field_validation_claimed": false,
+  "all_experiment_processes_complete": true,
+  "retrospective_pair_A": [
+    865.15625,
+    825.0396728515625
+  ]
+}

@@ -1,0 +1,180 @@
+"""assessment/coupled_service.py - forecast-informed whole-horizon ampacity assessment with the COUPLED hydrothermal 2D model.
+
+forecast (or declared / observed environment) -> physics.environment (T profile, moisture profile, rain)
+ -> physics.installation (supported 2D case) -> physics.coupled (heat + liquid + vapour + energy transport)
+ -> whole-horizon current search for the coupled solver (guarded, explicit statuses) -> saved run.
+
+Everything returned says what it is: scope string, assumptions, environment provenance, status. No number is returned from a failed
+or unbracketed search. Compare with assessment/service.py (radial, thermal-only, scenario moisture), which is kept unchanged.
+"""
+from __future__ import annotations
+
+import copy
+import hashlib
+import json
+import sqlite3
+import time
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+from ..forecasting.inference import forecast_issue
+from ..physics import coupled as C, environment as E, hydro as H, installation as INS, surface as SF
+
+RUNS = Path(__file__).resolve().parents[2] / "results" / "coupled_runs"
+DB = RUNS / "registry.sqlite"
+HORIZON_H, PRE_H = 72, 96
+
+# hydraulic parameters: Darmstadt measured retention/K; porosities are the published values (V4 16.7)
+_DS = {"fbf": ("DARM_FBF", 0.404), "sand": ("DARM_SAND", 0.391), "silt": ("DARM_SILT", 0.356), "loam": ("DARM_LOAM", 0.364)}
+_HCACHE: dict = {}
+
+# configuration material -> hydraulic material (native-soil hydraulics are a declared PROXY: Darmstadt measured curves stand in)
+BED = {"sand_bed": ("DARM_SAND", 1620.0, 740.0, 860.0, "sand"), "silt_bed": ("DARM_SILT", 1720.0, 770.0, 870.0, "silt"),
+       "loam_bed": ("DARM_LOAM", 1750.0, 800.0, 890.0, "loam")}
+
+
+def hyd(name, **kw):
+    key = (name, tuple(sorted(kw.items())))
+    if key not in _HCACHE:
+        ds, ths = _DS[name]
+        _HCACHE[key] = H.HydraulicMaterial(name, ds, ths, **kw)
+    return _HCACHE[key]
+
+
+def add_bedding(cfg, key):
+    """add a Darmstadt measured bedding (thermal conductivity curve + bulk heat capacity) as a backfill material"""
+    ds, rho, cs20, cs70, hname = BED[key]
+    from make_examples import sn
+    cfg["materials"][key] = {"kind": "backfill",
+        "conductivity": {"type": "measured_curve", "dataset_material_id": ds, "curve_type": "thermal_conductivity_dryout", "gap_policy": "error"},
+        "heat_capacity": {"type": "bulk_porous", "dry_bulk_density_kg_per_m3": sn(rho, "kg/m3", "sourced", "Verschaffel-Drefke 2021 Basic Bedding Properties"),
+                          "solid_specific_heat_20C_J_per_kgK": sn(cs20, "J/kgK", "sourced", "same, 20 C"),
+                          "solid_specific_heat_70C_J_per_kgK": sn(cs70, "J/kgK", "sourced", "same, 70 C")}}
+    return hname
+
+
+def build_case(env: E.Environment, *, arrangement="single_ducted", cable_id=None, burial_m=None, backfill_material="backfill_FBF",
+               backfill_width_m=0.60, prior_A=250.0, future_A=250.0, h_fine_m=0.010, h_max_m=0.40, T_limit_C=None, native_proxy="sand",
+               x_half_m=None, depth_m=None, circuit_spacing_m=0.30):
+    depths, Tp = env.T_profile()
+    cfg = INS.build_cfg2d(env.t_h, Tp, depths, prior_A=prior_A, future_A=future_A, arrangement=arrangement, cable_id=cable_id, burial_m=burial_m,
+                          backfill_material=backfill_material if backfill_material in ("backfill_FBF", "native_sand") else "backfill_FBF",
+                          backfill_width_m=backfill_width_m, h_fine_m=h_fine_m, h_max_m=h_max_m, T_limit_C=T_limit_C,
+                          x_half_m=x_half_m, depth_m=depth_m, circuit_spacing_m=circuit_spacing_m, pre_h=-float(env.t_h[0]), horizon_h=float(env.t_h[-1]))
+    bf_h = "fbf"
+    if backfill_material in BED:
+        bf_h = add_bedding(cfg, backfill_material)
+        cfg["installation"]["backfill"]["material_ref"] = backfill_material
+    elif backfill_material == "native_sand":
+        cfg["installation"]["backfill"]["material_ref"] = "native_sand"; bf_h = native_proxy
+    hmap = {"backfill_FBF": "fbf", "native_sand": native_proxy}
+    for k in BED:
+        if k in cfg["materials"]:
+            hmap[k] = BED[k][4]
+    if backfill_material == "native_sand":
+        hmap["native_sand"] = native_proxy
+    return cfg, hmap
+
+
+def make_model(env, cfg, hmap, *, transport=True, vapour=True, vapour_storage=True, thermal_liquid=False, use_surface=False, backfill_init="equilibrium",
+               native_proxy="sand", gravity=True, balanced=True, refine=1.0, native_init="background", e_pot_mm_h=0.0, k_scale=1.0, K_scale=1.0, footprint_correction=True):
+    names = set(hmap.values())
+    mats = {n: hyd(n, K_scale=K_scale) if K_scale != 1.0 else hyd(n) for n in names}
+    native = mats[native_proxy]
+    flags = {}
+    far = E.far_head_function(env, native, flags) if transport else None
+    def _clip_init(Y):
+        th = env.theta_at(Y.ravel(), env.t_h[0]).reshape(Y.shape)
+        lo, hi = native.theta_r + 3e-4, native.theta_s - 3e-4
+        flags["initial_native_above_porosity_cells"] = int((th >= hi).sum()); flags["initial_native_below_residual_cells"] = int((th <= lo).sum())
+        return np.clip(th, lo, hi)
+    th0 = _clip_init if native_init == "background" else None
+    sf = None
+    m = C.CoupledModel(cfg, hmap, mats, refine=refine, transport=transport, vapour=vapour, vapour_storage=vapour_storage, thermal_liquid=thermal_liquid,
+                       gravity=gravity, far_head=far, theta_native0=th0, backfill_init=backfill_init, balanced=balanced, k_scale=k_scale, footprint_correction=footprint_correction)
+    if use_surface and transport:
+        top_row_mean = lambda: float(m.hy.theta[0][m.hy.active[0]].mean())
+        sf = SF.SurfaceWater(env.t_h, env.rain_mm_h, native, top_row_mean, e_pot_mm_h=e_pot_mm_h)
+        m.surface = sf; m.hy.bnd["top"] = ("flux", sf.flux)
+    # initial native moisture clipped into the valid range, counted
+    return m, flags, sf
+
+
+def assess_coupled(station, issue, mode, model="GRU_V3", *, T_limit_C=90.0, prior_A=250.0, proposed_A=None, search=True, save=True, shape_fn=None,
+                   env_override=None, tag="", I_guess=500.0, dt_h=1.0, pre_h=PRE_H, horizon_h=HORIZON_H, **kw):
+    t0 = time.time()
+    case_kw = {k: kw.pop(k) for k in list(kw) if k in ("arrangement", "cable_id", "burial_m", "backfill_material", "backfill_width_m", "h_fine_m", "h_max_m",
+                                                      "native_proxy", "x_half_m", "depth_m", "circuit_spacing_m")}
+    model_kw = {k: kw.pop(k) for k in list(kw) if k in ("transport", "vapour", "vapour_storage", "thermal_liquid", "use_surface", "backfill_init", "gravity",
+                                                      "balanced", "refine", "native_init", "e_pot_mm_h", "k_scale", "K_scale", "footprint_correction")}
+    scen = kw.pop("scenario", None)
+    if kw:
+        raise ValueError(f"Unsupported assessment options: {sorted(kw)}")
+    out = dict(station=station, issue=str(pd.Timestamp(issue)), mode=mode, model=model if mode == "trained_forecast" else None, T_limit_C=T_limit_C,
+               prior_A=prior_A, pre_h=pre_h, horizon_h=horizon_h, load_shape=getattr(shape_fn,"spec",None), case=case_kw, physics=model_kw, scenario=scen, tag=tag, status="ok", scope=C.COUPLED_SCOPE)
+    try:
+        if env_override is not None:
+            env = env_override
+        else:
+            fc = forecast_issue(station, issue, model if mode == "trained_forecast" else "persistence")
+            env = E.build_environment(fc, mode, pre_h=pre_h, horizon_h=horizon_h)
+        if env.t_h[0] > -pre_h or env.t_h[-1] < horizon_h:
+            raise ValueError("Environment does not cover declared prior-load and assessment windows")
+        if scen:
+            env = E.apply_scenario(env, **scen)
+        out["environment"] = dict(provenance=env.provenance, flags=env.flags)
+        native_proxy = case_kw.get("native_proxy", "sand")
+        cfg, hmap = build_case(env, prior_A=prior_A, future_A=prior_A if proposed_A is None else proposed_A, T_limit_C=T_limit_C, **case_kw)
+        mdl, flags, sf = make_model(env, cfg, hmap, native_proxy=native_proxy, **model_kw)
+        out["environment"]["hydraulic_boundary_flags"] = flags
+        out["hydraulic_assumptions"] = {n: m.assumptions for n, m in {k: hyd(k) for k in set(hmap.values())}.items()}
+        out["grid"] = dict(Nx=mdl.g.Nx, Ny=mdl.g.Ny, cells=mdl.g.N)
+        if search:
+            res = C.find_current_limit(mdl, T_limit_C, prior_A, shape_fn=shape_fn, I_guess=I_guess, dt_h=dt_h, pre_h=pre_h, horizon_h=horizon_h)
+            traj = res.pop("trajectory", None); warm = res.pop("warm_up_rows", None)
+            out["search"] = res
+            for k in ("I_star_A", "multiplier", "peak_C", "t_peak_h", "min_margin_C"):
+                if res.get(k) is not None:
+                    out[k] = res[k]
+            if res["status"] != "ok":
+                out["status"] = res["status"]
+        else:
+            snap, warm = C.warm_up(mdl, prior_A, t0=-pre_h, dt_h=dt_h); traj = None
+            pk, traj = C.peak_for(mdl, snap, lambda t: prior_A if proposed_A is None else proposed_A, horizon_h, dt_h, record=True)
+            out["peak_C_at_proposed"] = pk
+        if sf is not None:
+            out["surface"] = dict(infiltrated_m=sf.infiltrated_m, runoff_m=sf.runoff_m, evaporated_m=sf.evaporated_m)
+        out["balance_total_m3_per_s"] = mdl.hy.balance_total_m3_per_s()
+        out["balance_gross_m3_per_s"] = mdl.hy.balance_gross_m3_per_s()
+    except C.DryRangeUnsupported as e:
+        out.update(status="dry_range_unsupported", error=str(e)); traj = warm = None
+    except (ValueError, INS.UnsupportedInstallation, H.HydroError) as e:
+        out.update(status="unsupported_or_failed", error=f"{type(e).__name__}: {e}"); traj = warm = None
+    out["runtime_s"] = round(time.time() - t0, 1)
+    out["config_hash"] = hashlib.sha1(json.dumps([out["station"], out["issue"], mode, model, case_kw, model_kw, scen, T_limit_C, prior_A, proposed_A, pre_h, horizon_h, out["load_shape"], tag],
+                                                 sort_keys=True, default=str).encode()).hexdigest()[:12]
+    if save:
+        _save(out, locals().get("cfg"), traj, warm)
+    return out
+
+
+def _save(out, cfg, traj, warm):
+    RUNS.mkdir(parents=True, exist_ok=True)
+    rid = f"{pd.Timestamp.now():%Y%m%d_%H%M%S}_{out['config_hash']}"
+    d = RUNS / rid; d.mkdir()
+    json.dump(out, open(d / "result.json", "w"), indent=1, default=str)
+    if cfg is not None:
+        json.dump(cfg, open(d / "config.json", "w"), indent=1, default=str)
+    if traj:
+        pd.DataFrame(traj).to_csv(d / "trajectory_at_limit.csv", index=False)
+    if warm:
+        pd.DataFrame(warm).to_csv(d / "warm_up.csv", index=False)
+    con = sqlite3.connect(DB)
+    con.execute("create table if not exists runs(run_id text primary key, created text, station text, issue text, mode text, model text,"
+                " tag text, I_star_A real, multiplier real, status text, config_hash text)")
+    con.execute("insert into runs values (?,?,?,?,?,?,?,?,?,?,?)", (rid, str(pd.Timestamp.now()), out["station"], out["issue"], out["mode"], out["model"],
+                out.get("tag", ""), out.get("I_star_A"), out.get("multiplier"), out["status"], out["config_hash"]))
+    con.commit(); con.close()
+    out["run_id"] = rid

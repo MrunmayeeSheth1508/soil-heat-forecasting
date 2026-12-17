@@ -164,7 +164,7 @@ def attach_flux_ledger(model,region):
         for kind in ['x','y']:
             a,b,*_=self._face_geometry(kind);dy=self.y_dy if kind=='y' and self.gravity else np.zeros(len(a))
             fa,fb=self._liquid_factors(temp.ravel()[a],temp.ravel()[b],ff[a],ff[b])
-            ql=self._face_G(Kl,kind)*(fb*ur[b]-fa*ur[a]-dy)
+            ql=self._liquid_face_coefficients(Kl,self.u,temp,kind)[0]*(fb*ur[b]-fa*ur[a]-dy)
             qv=self._face_G(Kv,kind)*(ur[b]-ur[a])+self._vapour_face_flux(old,temp,kind)
             weight=region[a].astype(int)-region[b].astype(int)
             liquid+=float(np.sum(ql*weight))*dt;vapour+=float(np.sum(qv*weight))*dt

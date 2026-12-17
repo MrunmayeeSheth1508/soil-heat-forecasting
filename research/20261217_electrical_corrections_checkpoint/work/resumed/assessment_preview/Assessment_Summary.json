@@ -1,0 +1,36 @@
+{
+  "observed_sand_drop_0_648": 0.10898923,
+  "locked_baseline_drop": 0.0792576692817009,
+  "locked_drop_from_initial": 0.07918583455419428,
+  "coupled_sheath_constrained_drop": 0.015473396773869039,
+  "full_thermal_runs": 16,
+  "locked_modes_final_records": 1,
+  "mfiii_window_rows": 24,
+  "numerical": {
+    "cartesian_fine_comparison_end_h": 456.0,
+    "max_probe_theta_difference_2mm_4mm": 0.0022127361421087066,
+    "locked_dt_comparison_end_h": 432.0,
+    "locked_half_vs_one_hour_theta_max": 1.8131069647944753e-05,
+    "probe_temperature_max_coupled_C": 50.89410164221985,
+    "probe_temperature_max_locked_C": 61.940125321943874,
+    "probe_temperature_difference_end_C": 11.493468449925786,
+    "continuation_equivalence": {
+      "fine": {
+        "T": 4.973799150320701e-14,
+        "theta": 5.551115123125783e-17,
+        "u": 8.185452315956354e-12,
+        "balance": 0.0,
+        "water_in": 0.0,
+        "t_h": 0.0
+      },
+      "balanced": {
+        "T": 4.263256414560601e-14,
+        "theta": 1.3877787807814457e-17,
+        "u": 2.1827872842550278e-11,
+        "balance": 0.0,
+        "water_in": 0.0,
+        "t_h": 0.0
+      }
+    }
+  }
+}

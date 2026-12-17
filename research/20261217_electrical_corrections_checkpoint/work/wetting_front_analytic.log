@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "C:\Users\jtani\.codex\worktrees\soilsens-physics\soil-heat-forecasting\soilsens\experiments\darmstadt\verify_wetting_front.py", line 22, in <module>
+    nx=round(.6/dx);g=H.HydroGrid(np.full(nx,dx),[1.],[0.,1.],np.full((1,nx),'gardner',object),{'gardner':m},np.full((1,nx),initial),vapour=False,vapour_storage=False,gravity=False,liquid_face=method)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jtani\.codex\worktrees\soilsens-physics\soil-heat-forecasting\soilsens\src\physics\hydro.py", line 350, in __init__
+    self._validate_theta(self.theta, "initial state")
+  File "C:\Users\jtani\.codex\worktrees\soilsens-physics\soil-heat-forecasting\soilsens\src\physics\hydro.py", line 363, in _validate_theta
+    lower=0.0 if M.dry_endpoint_head_m is not None else M.theta_r
+                 ^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'Gardner' object has no attribute 'dry_endpoint_head_m'

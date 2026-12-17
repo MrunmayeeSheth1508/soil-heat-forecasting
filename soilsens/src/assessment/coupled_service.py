@@ -22,6 +22,13 @@ import pandas as pd
 from ..forecasting.inference import forecast_issue
 from ..physics import coupled as C, environment as E, hydro as H, installation as INS, surface as SF
 
+# Capture identity when importing code, not when a later case happens to run.
+# This matters for long batches while another process edits the checkout.
+from ..physics import integral_conductivity as _integral,angular_cable as _angular
+_LOADED_PHYSICS_SOURCE_SHA256={Path(p).name:hashlib.sha256(Path(p).read_bytes()).hexdigest() for p in
+    (C.__file__,H.__file__,E.__file__,INS.__file__,SF.__file__,C.X2D.__file__,C.R.__file__,_integral.__file__,_angular.__file__)}
+_LOADED_ASSESSMENT_SOURCE_SHA256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
+
 RUNS = Path(__file__).resolve().parents[2] / "results" / "coupled_runs"
 DB = RUNS / "registry.sqlite"
 HORIZON_H, PRE_H = 72, 96
@@ -85,7 +92,7 @@ def build_case(env: E.Environment, *, arrangement="single_ducted", cable_id=None
 def make_model(env, cfg, hmap, *, transport=True, vapour=True, vapour_storage=True, thermal_liquid=False, use_surface=False, backfill_init="equilibrium",
                native_proxy="sand", gravity=True, balanced=True, refine=1.0, native_init="background", e_pot_mm_h=0.0, k_scale=1.0, K_scale=1.0, footprint_correction=True,
                vapour_model="constant", clay_fraction=None, conductivity_convention="as_measured", property_reference_C=20.,
-               liquid_viscosity=False, stefan=False, thermal_liquid_gain=None, dry_endpoint_head_m=None, measured_gap_policy="error"):
+               liquid_viscosity=False, stefan=False, thermal_liquid_gain=None, dry_endpoint_head_m=None, measured_gap_policy="error", liquid_face="harmonic", angular_sectors=None):
     names = set(hmap.values())
     mats = {n: hyd(n, K_scale=K_scale, vapour_model=vapour_model,
                    clay_fraction=clay_fraction.get(n) if isinstance(clay_fraction,dict) else clay_fraction,
@@ -114,7 +121,7 @@ def make_model(env, cfg, hmap, *, transport=True, vapour=True, vapour_storage=Tr
     sf = None
     m = C.CoupledModel(cfg, hmap, mats, refine=refine, transport=transport, vapour=vapour, vapour_storage=vapour_storage, thermal_liquid=thermal_liquid,
                        gravity=gravity, far_head=far, theta_native0=th0, backfill_init=backfill_init, balanced=balanced, k_scale=k_scale, footprint_correction=footprint_correction,
-                       conductivity_convention=conductivity_convention,property_reference_C=property_reference_C,thermal_liquid_gain=thermal_liquid_gain)
+                       conductivity_convention=conductivity_convention,property_reference_C=property_reference_C,thermal_liquid_gain=thermal_liquid_gain,liquid_face=liquid_face,angular_sectors=angular_sectors)
     if use_surface and transport:
         top_row_mean = lambda: float(m.hy.theta[0][m.hy.active[0]].mean())
         sf = SF.SurfaceWater(env.t_h, env.rain_mm_h, native, top_row_mean, e_pot_mm_h=e_pot_mm_h)
@@ -131,7 +138,7 @@ def assess_coupled(station, issue, mode, model="GRU_V3", *, T_limit_C=90.0, prio
     model_kw = {k: kw.pop(k) for k in list(kw) if k in ("transport", "vapour", "vapour_storage", "thermal_liquid", "use_surface", "backfill_init", "gravity",
                                                       "balanced", "refine", "native_init", "e_pot_mm_h", "k_scale", "K_scale", "footprint_correction",
                                                       "vapour_model", "clay_fraction", "conductivity_convention", "property_reference_C",
-                                                      "liquid_viscosity", "stefan", "thermal_liquid_gain", "dry_endpoint_head_m", "measured_gap_policy")}
+                                                      "liquid_viscosity", "stefan", "thermal_liquid_gain", "dry_endpoint_head_m", "measured_gap_policy", "liquid_face", "angular_sectors")}
     scen = kw.pop("scenario", None)
     if kw:
         raise ValueError(f"Unsupported assessment options: {sorted(kw)}")
@@ -149,8 +156,9 @@ def assess_coupled(station, issue, mode, model="GRU_V3", *, T_limit_C=90.0, prio
             env = E.apply_scenario(env, **scen)
         out["environment"] = dict(provenance=env.provenance, flags=env.flags)
         out["environment_sha256"]=hashlib.sha256(b"".join(np.asarray(v,dtype=np.float64).tobytes() for v in (env.t_h,env.T,env.theta,env.rain_mm_h))).hexdigest()
-        out["physics_source_sha256"]={Path(p).name:hashlib.sha256(Path(p).read_bytes()).hexdigest() for p in
-            (C.__file__,H.__file__,E.__file__,INS.__file__,SF.__file__,C.X2D.__file__,C.R.__file__)}
+        out["physics_source_sha256"]=dict(_LOADED_PHYSICS_SOURCE_SHA256)
+        out["assessment_source_sha256"]=_LOADED_ASSESSMENT_SOURCE_SHA256
+        out["source_fingerprint_scope"]="Imported module versions captured at service import; later checkout edits do not change this execution identity"
         native_proxy = case_kw.get("native_proxy", "sand")
         cfg, hmap = build_case(env, prior_A=prior_A, future_A=prior_A if proposed_A is None else proposed_A, T_limit_C=T_limit_C, **case_kw)
         mdl, flags, sf = make_model(env, cfg, hmap, native_proxy=native_proxy, **model_kw)
@@ -158,6 +166,7 @@ def assess_coupled(station, issue, mode, model="GRU_V3", *, T_limit_C=90.0, prio
         out["environment"]["hydraulic_boundary_flags"] = flags
         out["hydraulic_assumptions"] = {n: m.assumptions for n, m in mdl.hmat.items()}
         out["active_physical_options"]=mdl.physical_options
+        out["limit_observable"]="maximum physical conductor-node temperature" if hasattr(mdl.th,"angular_sectors") else "maximum of per-cable conductor-volume-average temperatures (radial baseline)"
         out["measured_property_policy"]={name:material["conductivity"] for name,material in mdl.cfg["materials"].items() if material.get("conductivity",{}).get("type")=="measured_curve"}
         out["grid"] = dict(Nx=mdl.g.Nx, Ny=mdl.g.Ny, cells=mdl.g.N)
         if search:

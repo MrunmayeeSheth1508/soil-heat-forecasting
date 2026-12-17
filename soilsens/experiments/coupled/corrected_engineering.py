@@ -2,7 +2,7 @@
 from pathlib import Path
 import argparse,hashlib,json,sys
 import numpy as np,pandas as pd
-p=argparse.ArgumentParser();p.add_argument('--root',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--set',choices=['preflight','modes','installations','stress'],default='preflight');a=p.parse_args();r=a.root.resolve();a.out.mkdir(parents=True,exist_ok=False);sys.path[:0]=[str(r),str(r/'proposal/code/07_local_ground_model')]
+p=argparse.ArgumentParser();p.add_argument('--arrangement');p.add_argument('--mode');p.add_argument('--root',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--set',choices=['preflight','modes','installations','stress'],default='preflight');a=p.parse_args();r=a.root.resolve();a.out.mkdir(parents=True,exist_ok=False);sys.path[:0]=[str(r),str(r/'proposal/code/07_local_ground_model')]
 import torch;torch.set_num_threads(1)
 from soilsens.src.assessment import coupled_service as S
 from soilsens.src.forecasting.inference import forecast_issue,checkpoint_family
@@ -18,6 +18,19 @@ elif a.set=='installations':specs=[('trained_forecast',arr,None,None) for arr in
 else:
  shape=load_shape(dict(t_h=[0,8,12,16,20,32,36,40,44,56,60,64,68,72],values_A=[100,100,400,400,100,100,400,400,100,100,400,400,100,100],interpolation='hold'))
  specs=[('trained_forecast','single_direct',dict(dT=5.,theta_scale=.5),None),('trained_forecast','single_direct',None,shape)]
+if a.mode:specs=[x for x in specs if x[0]==a.mode]
+if a.arrangement:specs=[(mode,a.arrangement,scenario,shape) for mode,arr,scenario,shape in specs]
+from soilsens.src.physics import coupled as C
+original_peak=C.peak_for
+def logged_peak(*args,**kwargs):
+    print('candidate',float(args[2](0.)), 'dt',args[4] if len(args)>4 else kwargs.get('dt_h'),flush=True)
+    try:
+        result=original_peak(*args,**kwargs)
+        print('candidate_completed',result[0] if isinstance(result,tuple) else result,flush=True)
+        return result
+    except BaseException as exc:
+        print('candidate_refused',type(exc).__name__,str(exc),flush=True);raise
+C.peak_for=logged_peak
 rows=[]
 for mode,arr,scenario,shape in specs:
  env=E.build_environment(fc,mode,pre_h=96,horizon_h=72)

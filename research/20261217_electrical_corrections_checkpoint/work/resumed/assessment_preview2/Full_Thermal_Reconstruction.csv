@@ -1,0 +1,17 @@
+experiment,case,end_h,theta_scenario,conductor_MAE_C,pipe_MAE_C,max_step_energy_defect_J_m,source
+SF_V_near_cable,SF_V_near_cable,1224.0,0.05112056298291722,10.619976652230786,2.65063067502532,0.013582170009613037,soilsens/results/darmstadt/resumed_20261217/full_sf_v2/SF_V_near_cable.json
+SF_V_undisturbed,SF_V_undisturbed,1224.0,0.12167080145846546,17.518368740326437,4.301841203217012,0.011412441730499268,soilsens/results/darmstadt/resumed_20261217/full_sf_v2/SF_V_undisturbed.json
+SF_VI_near_cable,SF_VI_near_cable,1224.0,0.05112056298291722,3.1477782326926462,4.348193994063262,0.011366546154022217,soilsens/results/darmstadt/resumed_20261217/full_sf_v2/SF_VI_near_cable.json
+SF_VI_undisturbed,SF_VI_undisturbed,1224.0,0.12167080145846546,10.146901492334559,2.573527091162077,0.010247290134429932,soilsens/results/darmstadt/resumed_20261217/full_sf_v2/SF_VI_undisturbed.json
+MF_IV_CL,fbf_CL_baseline,935.833333333314,0.26,3.558484744654085,,0.0003464221954345703,soilsens/results/darmstadt/resumed_20261217/full_mfiv/fbf_CL_baseline.json
+MF_IV_EVU,fbf_EVU_baseline,120.0,0.26,2.89859284207503,,5.7542696595191956e-05,soilsens/results/darmstadt/resumed_20261217/full_mfiv/fbf_EVU_baseline.json
+MF_IV_PV,fbf_PV_baseline,120.0,0.26,3.133093593275442,,4.2321160435676575e-05,soilsens/results/darmstadt/resumed_20261217/full_mfiv/fbf_PV_baseline.json
+MF_IV_CL,loam_CL_baseline,935.833333333314,0.29353248,35.88605628611631,,0.0035865604877471924,soilsens/results/darmstadt/resumed_20261217/full_mfiv/loam_CL_baseline.json
+MF_IV_EVU,loam_EVU_baseline,120.0,0.29353248,29.192037213449748,,0.0003327038139104843,soilsens/results/darmstadt/resumed_20261217/full_mfiv/loam_EVU_baseline.json
+MF_IV_PV,loam_PV_baseline,120.0,0.29353248,15.751636502752202,,0.00022153370082378387,soilsens/results/darmstadt/resumed_20261217/full_mfiv/loam_PV_baseline.json
+MF_IV_CL,sand_CL_baseline,935.833333333314,0.11776848,22.37111001537434,,0.0008713901042938232,soilsens/results/darmstadt/resumed_20261217/full_mfiv/sand_CL_baseline.json
+MF_IV_EVU,sand_EVU_baseline,120.0,0.11776848,3.1380364567052674,,7.105246186256409e-05,soilsens/results/darmstadt/resumed_20261217/full_mfiv/sand_EVU_baseline.json
+MF_IV_PV,sand_PV_baseline,120.0,0.11776848,4.096882392222089,,9.213108569383621e-05,soilsens/results/darmstadt/resumed_20261217/full_mfiv/sand_PV_baseline.json
+MF_IV_CL,silt_CL_baseline,935.833333333314,0.2725827,11.329967861410243,,0.00025585293769836426,soilsens/results/darmstadt/resumed_20261217/full_mfiv/silt_CL_baseline.json
+MF_IV_EVU,silt_EVU_baseline,120.0,0.2725827,4.875794034516131,,5.049072206020355e-05,soilsens/results/darmstadt/resumed_20261217/full_mfiv/silt_EVU_baseline.json
+MF_IV_PV,silt_PV_baseline,120.0,0.2725827,4.8765218570458435,,1.848861575126648e-05,soilsens/results/darmstadt/resumed_20261217/full_mfiv/silt_PV_baseline.json

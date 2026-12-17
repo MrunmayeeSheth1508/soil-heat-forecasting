@@ -1,0 +1,16 @@
+
+=================================== ERRORS ====================================
+_ ERROR collecting .codex/worktrees/soilsens-physics/soil-heat-forecasting/soilsens/tests/test_hydro_tables.py _
+ImportError while importing test module 'C:\Users\jtani\.codex\worktrees\soilsens-physics\soil-heat-forecasting\soilsens\tests\test_hydro_tables.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\importlib\__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\.codex\worktrees\soilsens-physics\soil-heat-forecasting\soilsens\tests\test_hydro_tables.py:5: in <module>
+    from soilsens.src.physics import hydro as H
+E   ModuleNotFoundError: No module named 'soilsens'
+=========================== short test summary info ===========================
+ERROR ..\..\..\..\.codex\worktrees\soilsens-physics\soil-heat-forecasting\soilsens\tests\test_hydro_tables.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 3.24s

@@ -1,0 +1,29 @@
+run,subset,n,n_loaded,signed_bias_C,MAE_C,RMSE_C,P90_abs_C,mean_meas_C,mean_model_C
+stage1_internal | SF V | bundle bottom | air k_eff=0.21,all loaded rows (I>50 A),12194,12194,-20.888,20.888,21.243,24.005,75.005,54.117
+stage1_internal | SF V | bundle bottom | air k_eff=0.21,quasi-steady rows,53,12194,-20.533,20.533,20.534,20.683,73.086,52.552
+stage2_external | SF V | undisturbed sand theta=0.122,all loaded rows (I>50 A),12194,12194,-3.183,3.729,4.613,7.775,25.250,22.067
+stage2_external | SF V | undisturbed sand theta=0.122,quasi-steady rows,2985,12194,-3.907,3.912,4.332,6.347,29.535,25.629
+stage3_complete | SF V | bundle bottom | undisturbed sand theta=0.122 | CONDUCTOR,all loaded rows (I>50 A),12194,12194,-17.373,17.373,17.729,21.934,75.005,57.631
+stage3_complete | SF V | bundle bottom | undisturbed sand theta=0.122 | CONDUCTOR,quasi-steady rows,53,12194,-15.392,15.392,15.395,15.724,73.086,57.694
+stage3_complete | SF V | bundle bottom | undisturbed sand theta=0.122 | PIPE,all loaded rows (I>50 A),12194,12194,-4.028,4.214,5.213,8.417,25.250,21.222
+stage3_complete | SF V | bundle bottom | undisturbed sand theta=0.122 | PIPE,quasi-steady rows,2985,12194,-4.853,4.853,5.267,7.469,29.535,24.682
+stage2_external | SF V | near-cable sand theta=0.049,all loaded rows (I>50 A),12194,12194,1.248,3.001,3.381,4.479,25.250,26.498
+stage2_external | SF V | near-cable sand theta=0.049,quasi-steady rows,2985,12194,1.398,1.712,2.015,3.308,29.535,30.933
+stage3_complete | SF V | bundle bottom | near-cable sand theta=0.049 | CONDUCTOR,all loaded rows (I>50 A),12194,12194,-9.996,9.997,10.399,14.352,75.005,65.008
+stage3_complete | SF V | bundle bottom | near-cable sand theta=0.049 | CONDUCTOR,quasi-steady rows,53,12194,-8.042,8.042,8.054,8.493,73.086,65.044
+stage3_complete | SF V | bundle bottom | near-cable sand theta=0.049 | PIPE,all loaded rows (I>50 A),12194,12194,0.757,2.771,3.132,4.345,25.250,26.007
+stage3_complete | SF V | bundle bottom | near-cable sand theta=0.049 | PIPE,quasi-steady rows,2985,12194,0.982,1.583,1.832,3.047,29.535,30.517
+stage1_internal | SF VI | bundle bottom,all loaded rows (I>50 A),12194,12194,-7.153,7.153,7.833,10.864,62.719,55.566
+stage1_internal | SF VI | bundle bottom,quasi-steady rows,869,12194,-3.766,3.766,3.768,3.937,41.900,38.134
+stage2_external | SF VI | undisturbed sand theta=0.122,all loaded rows (I>50 A),12194,12194,-0.874,2.191,3.013,4.184,29.948,29.074
+stage2_external | SF VI | undisturbed sand theta=0.122,quasi-steady rows,2090,12194,-1.386,1.682,2.005,3.302,30.342,28.956
+stage3_complete | SF VI | bundle bottom | undisturbed sand theta=0.122 | CONDUCTOR,all loaded rows (I>50 A),12194,12194,-9.914,9.915,11.402,16.738,62.719,52.805
+stage3_complete | SF VI | bundle bottom | undisturbed sand theta=0.122 | CONDUCTOR,quasi-steady rows,869,12194,-5.315,5.315,5.349,6.030,41.900,36.585
+stage3_complete | SF VI | bundle bottom | undisturbed sand theta=0.122 | PIPE,all loaded rows (I>50 A),12194,12194,-1.948,2.560,3.327,5.468,29.948,28.000
+stage3_complete | SF VI | bundle bottom | undisturbed sand theta=0.122 | PIPE,quasi-steady rows,2090,12194,-2.293,2.509,3.122,5.200,30.342,28.049
+stage2_external | SF VI | near-cable sand theta=0.049,all loaded rows (I>50 A),12194,12194,5.193,5.558,6.046,8.422,29.948,35.141
+stage2_external | SF VI | near-cable sand theta=0.049,quasi-steady rows,2090,12194,4.614,4.614,4.895,6.455,30.342,34.956
+stage3_complete | SF VI | bundle bottom | near-cable sand theta=0.049 | CONDUCTOR,all loaded rows (I>50 A),12194,12194,-2.440,2.541,3.627,6.817,62.719,60.279
+stage3_complete | SF VI | bundle bottom | near-cable sand theta=0.049 | CONDUCTOR,quasi-steady rows,869,12194,-0.763,0.799,0.899,1.396,41.900,41.137
+stage3_complete | SF VI | bundle bottom | near-cable sand theta=0.049 | PIPE,all loaded rows (I>50 A),12194,12194,4.666,4.770,5.248,7.839,29.948,34.614
+stage3_complete | SF VI | bundle bottom | near-cable sand theta=0.049 | PIPE,quasi-steady rows,2090,12194,4.340,4.340,4.561,5.980,30.342,34.682
