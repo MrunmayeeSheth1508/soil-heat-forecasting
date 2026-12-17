@@ -1,0 +1,2 @@
+source,case,tag,status,mode,model,I_star_A,multiplier,peak_C,initial_conductor_C,plus_1_exceeds,coarse_dt_difference_A,error
+soilsens\results\darmstadt\continuation_20261217\engineering_persistence_fixed_retry1\persistence_single_direct_base.json,engineering_persistence_fixed_retry1,persistence_single_direct_base,ok,persistence,,869.375,,89.94545735040597,14.464532075399163,True,0.0440216064453125,

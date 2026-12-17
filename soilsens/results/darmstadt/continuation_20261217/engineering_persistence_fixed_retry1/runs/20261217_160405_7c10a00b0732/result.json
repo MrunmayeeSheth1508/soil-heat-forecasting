@@ -1,0 +1,156 @@
+{
+ "station": "ND_Northgate_5_ESE",
+ "issue": "2018-05-25 08:00:00",
+ "mode": "persistence",
+ "model": null,
+ "T_limit_C": 90.0,
+ "physics_version": "conservative_phase_enthalpy_v5_owned_materials",
+ "prior_A": 250.0,
+ "pre_h": 96,
+ "horizon_h": 72,
+ "load_shape": null,
+ "case": {
+  "arrangement": "single_direct",
+  "backfill_material": "sand_bed",
+  "h_fine_m": 0.004
+ },
+ "physics": {
+  "balanced": false,
+  "transport": true,
+  "dry_endpoint_head_m": -100000.0,
+  "measured_gap_policy": "interpolate_labelled",
+  "angular_sectors": null,
+  "liquid_face": "harmonic"
+ },
+ "scenario": null,
+ "tag": "persistence_single_direct_base",
+ "status": "ok",
+ "scope": "reduced coupled heat-liquid-vapour model on the 2D cross-section; first-order sequential coupling; surface is closed unless a surface model is enabled; no shrinkage or moisture-dependent contact resistance; native-soil hydraulic parameters are a declared proxy; calculated under stated assumptions, not a measured or certified rating",
+ "environment": {
+  "provenance": {
+   "temperature": "persistence forecast issued 2018-05-25 08:00:00",
+   "moisture": "persistence forecast issued 2018-05-25 08:00:00",
+   "rain": "past observed rain only; future rain UNAVAILABLE (no weather-forecast input) and set to 0, which is not a dry forecast",
+   "deeper_than_100cm": "held at the 100 cm value (declared boundary assumption, not a measurement)",
+   "input_model": "persistence",
+   "requested_mode": "persistence"
+  },
+  "flags": {
+   "moisture_hours_invalid_or_missing_in_window": 0,
+   "moisture_hours_causally_filled": 0
+  },
+  "hydraulic_boundary_flags": {
+   "initial_native_above_porosity_cells": 0,
+   "initial_native_below_residual_cells": 0,
+   "above_porosity": 0,
+   "below_residual": 0
+  }
+ },
+ "environment_sha256": "6a8f3eb1b5db3749b1c2ae569ff25721b6bee61ca0b81ebe73d0c5fbc25761f8",
+ "physics_source_sha256": {
+  "coupled.py": "21d9a155d5e66141a8aea6bf39bdbbdf5052a6b31de48c90914a4600798226d6",
+  "hydro.py": "956c902678892d42ede94eebce5170cad1c74f3bee532f193f58a9ac4ecda0b7",
+  "environment.py": "ef7e6c2099b7a28bbd384f07500e97aad0faaa1d6f135ce246ecf0ac3f00b7c4",
+  "installation.py": "769ee18a6a17acf77b8d396cb006abc84786afbeac6d60dbcad2831cd665bbc5",
+  "surface.py": "42ff6e5bde8f9d01910f2b2a2ead8b1b8c4e046b61e67aceefa6f459699ebe79",
+  "cross_section_thermal_solver.py": "cd2562649cb0bb7e5c57e002c7fa22cf099ee8745e9f2372b207fffbfb84503d",
+  "radial_thermal_solver.py": "93a2b049580ac7a03ec0acb8c2123e3f8fe20e01598034e52caaa0249f920385",
+  "integral_conductivity.py": "e91a36ebe2e2e51e81923eab8f4fc0cf7309aa89d2d904001c6fa2bd7f2fb652",
+  "angular_cable.py": "c886da942640b89c33912994f1418cbac7e10e75a9a18e9d65599c25b76b427e"
+ },
+ "assessment_source_sha256": "32d689d40ed0099702fe8aa8cc0d1ecd815a9ba9a546b6f78d5e5cc124013e2e",
+ "source_fingerprint_scope": "Imported module versions captured at service import; later checkout edits do not change this execution identity",
+ "hydraulic_assumptions": {
+  "fbf": {
+   "theta_s": "published Darmstadt porosity (V4 section 16.7)",
+   "theta_r": "assumed 0.001 (explicit default)",
+   "retention": "measured Darmstadt curve used directly (monotone envelope); log-linear to psi_sat in any unsampled wet interval (psi_sat=-0.01 m, assumed)",
+   "K_range": "measured K interpolated in log units inside the measured range; Mualem-van Genuchten continuation anchored to the measured end points outside it (assumption)",
+   "tortuosity": "assumed 0.66 (De Vries)",
+   "beta_thermal": "assumed 4 (thermal vapour enhancement), not fitted",
+   "pore_connectivity": "0.5 (Mualem), assumed",
+   "dry_endpoint": "Unmeasured log-head adsorptive continuation below original endpoint to theta=1e-8 at h=-100000.0 m; original capillary K floor retained; not a film-flow fit"
+  },
+  "sand": {
+   "theta_s": "published Darmstadt porosity (V4 section 16.7)",
+   "theta_r": "assumed 0.001 (explicit default)",
+   "retention": "measured Darmstadt curve used directly (monotone envelope); log-linear to psi_sat in any unsampled wet interval (psi_sat=-0.01 m, assumed)",
+   "K_range": "measured K interpolated in log units inside the measured range; Mualem-van Genuchten continuation anchored to the measured end points outside it (assumption)",
+   "tortuosity": "assumed 0.66 (De Vries)",
+   "beta_thermal": "assumed 4 (thermal vapour enhancement), not fitted",
+   "pore_connectivity": "0.5 (Mualem), assumed",
+   "dry_endpoint": "Unmeasured log-head adsorptive continuation below original endpoint to theta=1e-8 at h=-100000.0 m; original capillary K floor retained; not a film-flow fit"
+  }
+ },
+ "active_physical_options": {},
+ "limit_observable": "maximum of per-cable conductor-volume-average temperatures (radial baseline)",
+ "measured_property_policy": {
+  "backfill_FBF": {
+   "type": "measured_curve",
+   "dataset_material_id": "DARM_FBF",
+   "curve_type": "thermal_conductivity_dryout",
+   "gap_policy": "interpolate_labelled",
+   "dry_extension": "constant_to_zero",
+   "dry_extension_source": "Explicit unmeasured dry limit at lowest measured matrix conductivity; paired with adsorptive dry retention tail"
+  },
+  "sand_bed": {
+   "type": "measured_curve",
+   "dataset_material_id": "DARM_SAND",
+   "curve_type": "thermal_conductivity_dryout",
+   "gap_policy": "interpolate_labelled",
+   "dry_extension": "constant_to_zero",
+   "dry_extension_source": "Explicit unmeasured dry limit at lowest measured matrix conductivity; paired with adsorptive dry retention tail"
+  }
+ },
+ "grid": {
+  "Nx": 55,
+  "Ny": 47,
+  "cells": 2585
+ },
+ "search": {
+  "T_limit_C": 90.0,
+  "mode": "constant_current",
+  "status": "ok",
+  "evaluations": 30,
+  "scope": "reduced coupled heat-liquid-vapour model on the 2D cross-section; first-order sequential coupling; surface is closed unless a surface model is enabled; no shrinkage or moisture-dependent contact resistance; native-soil hydraulic parameters are a declared proxy; calculated under stated assumptions, not a measured or certified rating",
+  "T_conductor_at_issue_C": 14.464532075399163,
+  "I_star_A": 869.375,
+  "multiplier": null,
+  "peak_C": 89.94545735040597,
+  "peak_refined_C": 89.94545735040597,
+  "peak_coarse_C": 89.90490011703358,
+  "min_margin_C": 0.054542649594026216,
+  "t_peak_h": 72.0,
+  "thermal_bracket": [
+   869.375,
+   869.84375
+  ],
+  "refined_thermal_bracket": [
+   869.4190216064453,
+   869.84375
+  ],
+  "coarse_thermal_bracket": [
+   869.375,
+   869.84375
+  ],
+  "current_timestep_difference": 0.0440216064453125,
+  "verified_dt_h": 0.25,
+  "accepted_trajectory_dt_h": 0.25,
+  "verification": {
+   "satisfies_limit_refined": true,
+   "resolved_thermal_upper_bracket": true,
+   "plus_1_exceeds": true,
+   "peak_plus_1_C": 90.18445807232385,
+   "refinement_shrinks": 0
+  },
+  "runtime_s": 936.3
+ },
+ "I_star_A": 869.375,
+ "peak_C": 89.94545735040597,
+ "t_peak_h": 72.0,
+ "min_margin_C": 0.054542649594026216,
+ "balance_total_m3_per_s": 0.0,
+ "balance_gross_m3_per_s": 0.0,
+ "runtime_s": 937.7,
+ "config_hash": "7c10a00b0732"
+}

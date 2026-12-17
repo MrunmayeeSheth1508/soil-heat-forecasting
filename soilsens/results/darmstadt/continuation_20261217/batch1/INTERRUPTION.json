@@ -1,0 +1,4 @@
+{
+  "reason": "All experiment processes ended during tool environment update; accepted partial states and completed per-case results preserved. Restart requests have fresh paths.",
+  "full_batch_complete": false
+}

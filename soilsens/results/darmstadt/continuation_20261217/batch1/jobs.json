@@ -1,0 +1,330 @@
+[
+  {
+    "id": "engineering_persistence_fixed",
+    "args": [
+      "soilsens/experiments/coupled/corrected_engineering.py",
+      "--root",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting",
+      "--out",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\darmstadt\\continuation_20261217\\engineering_persistence_fixed",
+      "--set",
+      "modes",
+      "--mode",
+      "persistence"
+    ]
+  },
+  {
+    "id": "engineering_angular_modes",
+    "args": [
+      "soilsens/experiments/coupled/corrected_engineering.py",
+      "--root",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting",
+      "--out",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\darmstadt\\continuation_20261217\\engineering_angular_modes",
+      "--set",
+      "modes",
+      "--angular",
+      "8",
+      "--liquid-face",
+      "integral",
+      "--variants",
+      "corr"
+    ]
+  },
+  {
+    "id": "mfiv_angular_integral_CL",
+    "args": [
+      "soilsens/experiments/darmstadt/correction_transfer.py",
+      "--root",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting",
+      "--out",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\darmstadt\\continuation_20261217\\mfiv_angular_integral_CL",
+      "--group",
+      "mfiv",
+      "--loads",
+      "CL",
+      "--variants",
+      "corr",
+      "--angular",
+      "8",
+      "--liquid-face",
+      "integral"
+    ]
+  },
+  {
+    "id": "mfiv_angular_integral_EVU",
+    "args": [
+      "soilsens/experiments/darmstadt/correction_transfer.py",
+      "--root",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting",
+      "--out",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\darmstadt\\continuation_20261217\\mfiv_angular_integral_EVU",
+      "--group",
+      "mfiv",
+      "--loads",
+      "EVU",
+      "--variants",
+      "corr",
+      "--angular",
+      "8",
+      "--liquid-face",
+      "integral"
+    ]
+  },
+  {
+    "id": "mfiv_angular_integral_PV",
+    "args": [
+      "soilsens/experiments/darmstadt/correction_transfer.py",
+      "--root",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting",
+      "--out",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\darmstadt\\continuation_20261217\\mfiv_angular_integral_PV",
+      "--group",
+      "mfiv",
+      "--loads",
+      "PV",
+      "--variants",
+      "corr",
+      "--angular",
+      "8",
+      "--liquid-face",
+      "integral"
+    ]
+  },
+  {
+    "id": "sand_angular16_h4",
+    "args": [
+      "soilsens/experiments/darmstadt/electrical_correction_screen.py",
+      "--root",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting",
+      "--out",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\darmstadt\\continuation_20261217\\sand_angular16_h4",
+      "--angular",
+      "16",
+      "--cases",
+      "cass_cond_gain7_integral",
+      "--end",
+      "840"
+    ]
+  },
+  {
+    "id": "sand_angular8_h2",
+    "args": [
+      "soilsens/experiments/darmstadt/electrical_correction_screen.py",
+      "--root",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting",
+      "--out",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\darmstadt\\continuation_20261217\\sand_angular8_h2",
+      "--angular",
+      "8",
+      "--h-fine",
+      "0.002",
+      "--cases",
+      "cass_cond_gain7_integral",
+      "--end",
+      "840"
+    ]
+  },
+  {
+    "id": "sand_angular8_dt025",
+    "args": [
+      "soilsens/experiments/darmstadt/electrical_correction_screen.py",
+      "--root",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting",
+      "--out",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\darmstadt\\continuation_20261217\\sand_angular8_dt025",
+      "--angular",
+      "8",
+      "--dt",
+      "0.25",
+      "--cases",
+      "cass_cond_gain7_integral",
+      "--end",
+      "840"
+    ]
+  },
+  {
+    "id": "sand_angular16_h2",
+    "args": [
+      "soilsens/experiments/darmstadt/electrical_correction_screen.py",
+      "--root",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting",
+      "--out",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\darmstadt\\continuation_20261217\\sand_angular16_h2",
+      "--angular",
+      "16",
+      "--h-fine",
+      "0.002",
+      "--cases",
+      "cass_cond_gain7_integral",
+      "--end",
+      "840"
+    ]
+  },
+  {
+    "id": "sand_angular32_h2",
+    "args": [
+      "soilsens/experiments/darmstadt/electrical_correction_screen.py",
+      "--root",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting",
+      "--out",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\darmstadt\\continuation_20261217\\sand_angular32_h2",
+      "--angular",
+      "32",
+      "--h-fine",
+      "0.002",
+      "--cases",
+      "cass_cond_gain7_integral",
+      "--end",
+      "840"
+    ]
+  },
+  {
+    "id": "sand_angular8_dt0125",
+    "args": [
+      "soilsens/experiments/darmstadt/electrical_correction_screen.py",
+      "--root",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting",
+      "--out",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\darmstadt\\continuation_20261217\\sand_angular8_dt0125",
+      "--angular",
+      "8",
+      "--dt",
+      "0.125",
+      "--cases",
+      "cass_cond_gain7_integral",
+      "--end",
+      "840"
+    ]
+  },
+  {
+    "id": "mfiv_angular_harmonic_CL",
+    "args": [
+      "soilsens/experiments/darmstadt/correction_transfer.py",
+      "--root",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting",
+      "--out",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\darmstadt\\continuation_20261217\\mfiv_angular_harmonic_CL",
+      "--group",
+      "mfiv",
+      "--loads",
+      "CL",
+      "--variants",
+      "corr",
+      "--angular",
+      "8"
+    ]
+  },
+  {
+    "id": "mfiv_angular_harmonic_EVU",
+    "args": [
+      "soilsens/experiments/darmstadt/correction_transfer.py",
+      "--root",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting",
+      "--out",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\darmstadt\\continuation_20261217\\mfiv_angular_harmonic_EVU",
+      "--group",
+      "mfiv",
+      "--loads",
+      "EVU",
+      "--variants",
+      "corr",
+      "--angular",
+      "8"
+    ]
+  },
+  {
+    "id": "mfiv_angular_harmonic_PV",
+    "args": [
+      "soilsens/experiments/darmstadt/correction_transfer.py",
+      "--root",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting",
+      "--out",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\darmstadt\\continuation_20261217\\mfiv_angular_harmonic_PV",
+      "--group",
+      "mfiv",
+      "--loads",
+      "PV",
+      "--variants",
+      "corr",
+      "--angular",
+      "8"
+    ]
+  },
+  {
+    "id": "sand_coupled_prehistory",
+    "args": [
+      "soilsens/experiments/darmstadt/electrical_correction_screen.py",
+      "--root",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting",
+      "--out",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\darmstadt\\continuation_20261217\\sand_coupled_prehistory",
+      "--angular",
+      "8",
+      "--warm-mode",
+      "coupled",
+      "--cases",
+      "cass_cond_gain7_integral",
+      "--end",
+      "840"
+    ]
+  },
+  {
+    "id": "sand_coupled_prehistory_336h",
+    "args": [
+      "soilsens/experiments/darmstadt/electrical_correction_screen.py",
+      "--root",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting",
+      "--out",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\darmstadt\\continuation_20261217\\sand_coupled_prehistory_336h",
+      "--angular",
+      "8",
+      "--warm",
+      "336",
+      "--warm-mode",
+      "coupled",
+      "--cases",
+      "cass_cond_gain7_integral",
+      "--end",
+      "840"
+    ]
+  },
+  {
+    "id": "engineering_angular_ducted",
+    "args": [
+      "soilsens/experiments/coupled/corrected_engineering.py",
+      "--root",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting",
+      "--out",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\darmstadt\\continuation_20261217\\engineering_angular_ducted",
+      "--set",
+      "installations",
+      "--arrangement",
+      "single_ducted",
+      "--angular",
+      "8",
+      "--liquid-face",
+      "integral",
+      "--variants",
+      "corr"
+    ]
+  },
+  {
+    "id": "engineering_angular_stress",
+    "args": [
+      "soilsens/experiments/coupled/corrected_engineering.py",
+      "--root",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting",
+      "--out",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\darmstadt\\continuation_20261217\\engineering_angular_stress",
+      "--set",
+      "stress",
+      "--angular",
+      "8",
+      "--liquid-face",
+      "integral",
+      "--variants",
+      "corr"
+    ]
+  }
+]

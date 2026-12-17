@@ -32,7 +32,15 @@ for path in b.glob('*/*.json'):
    rows.append(row)
 pd.DataFrame(register).to_csv(out/'case_register.csv',index=False)
 pd.DataFrame(engine).drop_duplicates(subset=['source']).to_csv(out/'engineering.csv',index=False)
-table=pd.DataFrame(rows);table.to_csv(out/'mfiii_matched.csv',index=False)
+table=pd.DataFrame(rows)
+legacy_path=r/'soilsens/results/darmstadt/correction_20261217/matched_evaluation/matched_metrics.csv'
+legacy=pd.read_csv(legacy_path)
+chosen=legacy['case'].str.split('/').str[0].isin(['transaction_verified_default4','transaction_verified_cass4','full_angular8','full_angular8_integral','full_angular8_integral_ra25'])
+historical=legacy[chosen].copy();historical['version']='Preserved cc54921 reference'
+historical=historical.rename(columns={'temperature_delta_change_error':'temperature_transient_delta_error','moisture_delta_change_error':'moisture_transient_delta_error'})
+table['version']='Current continuation'
+table=pd.concat([historical,table],ignore_index=True)
+table.to_csv(out/'mfiii_matched.csv',index=False)
 trans=[]
 old=r/'soilsens/results/darmstadt/correction_20261217'
 for directory in [old/'transfer_mfiv',*b.glob('mfiv_*')]:
@@ -53,7 +61,7 @@ if len(table):
   ts,ys=D.ser_of(T,'MF_III_CL_sheath_'+bed,'temperature_C');mo=M[(M.sensor_id=='MF_III_CL_VWC_'+bed)&(M.volumetric_water_content_pct>0)&(M.volumetric_water_content_pct<100)].sort_values('elapsed_time_h')
   fig,axs=plt.subplots(2,1,figsize=(12,7),sharex=True);axs[0].plot(ts,ys,'k',label='Measured sheath');axs[1].plot(mo.elapsed_time_h,mo.volumetric_water_content_pct/100,'k',label='Measured near-cable water')
   for row in table[(table.bed==bed)&(table.window=='primary')].itertuples():
-   df=pd.read_csv(r/row.source);axs[0].plot(df.t_h,df.T_sheath_C,label=row.case);axs[1].plot(df.t_h,df.theta_probe)
+   df=pd.read_csv(r/row.source);tc=next(c for c in ['T_sheath_C','sheath_mean_C','T_sheath_model_C'] if c in df);mc=next(c for c in ['theta_probe','theta_probe_mean','theta_probe_model'] if c in df);axs[0].plot(df.t_h,df[tc],label=row.case);axs[1].plot(df.t_h,df[mc])
   axs[0].legend(fontsize=6,ncol=2);axs[0].set_ylabel('Sheath (C)');axs[1].set_ylabel('Water volume fraction');axs[1].set_xlabel('Elapsed h')
   for ax in axs:ax.axvline(648,color='gray',ls=':');ax.grid(alpha=.2)
   fig.tight_layout();fig.savefig(out/(bed+'_Convergence_Prehistory.png'),dpi=150);plt.close(fig)
