@@ -325,3 +325,14 @@ To github.com:Tanishi1/soil-heat-forecasting.git
 
 ## codex/physics-audit-corrections...origin/codex/physics-audit-corrections
 
+
+
+[codex/physics-audit-corrections 34879f0] Preserve final surface reconstruction accepted through 672h
+ 13 files changed, 735 insertions(+), 14 deletions(-)
+ create mode 100644 soilsens/results/final_design_20261218/control_sources/final_surface_reference.py
+
+To github.com:Tanishi1/soil-heat-forecasting.git
+   f42bb89..34879f0  HEAD -> codex/physics-audit-corrections
+
+## codex/physics-audit-corrections...origin/codex/physics-audit-corrections
+
