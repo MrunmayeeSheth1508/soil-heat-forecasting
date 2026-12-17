@@ -1,5 +1,9 @@
 ﻿# Soil Heat Forecasting (USCRN)
 
+> **Current SoilSens research checkpoint:** use branch `codex/physics-audit-corrections`. The corrected GRU V1–V4 campaign has **three seeds per variant (12 completed fits)**, with weights, restart states and all 36 prediction archives committed. Start with the [current model/artifact index](soilsens/MODEL_ARTIFACTS.md), [three-seed training files](soilsens/results/framework_20261217/training/) and [final research results](soilsens/results/final_design_20261218/FINAL_DESIGN_RESULTS.md). Main remains the earlier project state pending an approved merge.
+>
+> The narrative below documents the original soil study and early ampacity extension. Its historical “AI not trained” status and early-model instructions are superseded by the linked current evidence.
+
 Question: can ML use the preceding week of soil temperature, rainfall and moisture to improve 1-72 h soil-temperature forecasts (primary 20 cm, secondary 50 cm) over persistence and a 1D conduction model, and does moisture history add information?
 
 This repository is an **organised copy** of `C:\Users\jtani\.gemini\antigravity\scratch\soil` plus the reports written during the project. The originals were not modified.

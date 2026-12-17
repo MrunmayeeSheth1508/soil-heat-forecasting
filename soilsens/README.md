@@ -1,4 +1,8 @@
-# SoilSens Phase 2 — Launch Guide
+# SoilSens Phase 2 — Historical Launch Guide
+
+> **Current research models:** [MODEL_ARTIFACTS.md](MODEL_ARTIFACTS.md) identifies the corrected three-seed V1–V4 campaign, all checkpoints/predictions and the selected `GRUr_V4` model. Use `codex/physics-audit-corrections`; main retains the earlier state. [Final design/results](results/final_design_20261218/FINAL_DESIGN_RESULTS.md) and [API handover](results/final_design_20261218/API_UI_HANDOVER.md) govern the consolidated research implementation.
+>
+> This launch guide is historical. Its `models/gru_V*.pt` files and training commands describe the original single-seed family and legacy UI, not the current corrected campaign. Learned moisture has not consistently beaten persistence; see current results. No UI changes are included in this update.
 
 ## Quick start
 
