@@ -1,0 +1,9 @@
+case_id,mode,rating_A,replay_status,reference_peak_C,reference_margin_C,exceeds90C,scope
+00_ND_Northgate_5_ESE_20210817,fixed_reference,777.7652740478516,ok,90.26506616321737,-0.2650661632173694,True,"Single complete case; observed-environment model replay, not measured ampacity. Current search bracket tolerance0.5A."
+00_ND_Northgate_5_ESE_20210817,persistence,777.472734451294,ok,90.14449798541702,-0.14449798541701853,True,"Single complete case; observed-environment model replay, not measured ampacity. Current search bracket tolerance0.5A."
+00_ND_Northgate_5_ESE_20210817,STAT_DIURNAL,775.8041381835938,ok,89.47094746651484,0.5290525334851566,False,"Single complete case; observed-environment model replay, not measured ampacity. Current search bracket tolerance0.5A."
+00_ND_Northgate_5_ESE_20210817,COND_GLOBAL,775.8041381835938,ok,89.47094746651484,0.5290525334851566,False,"Single complete case; observed-environment model replay, not measured ampacity. Current search bracket tolerance0.5A."
+00_ND_Northgate_5_ESE_20210817,LGBMp_V3,776.682186126709,ok,89.8233461268331,0.17665387316689873,False,"Single complete case; observed-environment model replay, not measured ampacity. Current search bracket tolerance0.5A."
+00_ND_Northgate_5_ESE_20210817,GRUr_V4+PM,776.3025760650635,ok,89.67111192622181,0.3288880737781881,False,"Single complete case; observed-environment model replay, not measured ampacity. Current search bracket tolerance0.5A."
+00_ND_Northgate_5_ESE_20210817,GRUr_V4,776.3025760650635,ok,89.67111192622181,0.3288880737781881,False,"Single complete case; observed-environment model replay, not measured ampacity. Current search bracket tolerance0.5A."
+00_ND_Northgate_5_ESE_20210817,GRUr_V4+VM,776.3025760650635,ok,89.67111192622181,0.3288880737781881,False,"Single complete case; observed-environment model replay, not measured ampacity. Current search bracket tolerance0.5A."

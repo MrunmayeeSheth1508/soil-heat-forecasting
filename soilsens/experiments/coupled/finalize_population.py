@@ -11,6 +11,12 @@ B=R/'soilsens/results/framework_20261217';P=B/'engineering_population';O=B/'cons
 
 
 def replay(request):
+ from soilsens.experiments.coupled.replay_lock import replay_lock
+ folder=P/'retrospective_rating_replays'/request['job_id']
+ with replay_lock(folder):return _replay_unlocked(request)
+
+
+def _replay_unlocked(request):
  from soilsens.src.assessment import coupled_service as S
  from soilsens.src.physics.environment import Environment
  name=request['job_id'];folder=P/'retrospective_rating_replays'/name;folder.mkdir(parents=True,exist_ok=True);receipt=folder/'COMPLETED.json'
@@ -20,7 +26,9 @@ def replay(request):
  result=S.assess_coupled(request['station'],request['issue'],'observed_future',env_override=env,physics_profile='sand_study_angular_integral_v1',
   arrangement='single_direct',prior_A=250.,proposed_A=request['rating_A'],search=False,save=True,dt_h=.25,pre_h=96,search_checkpoint_dir=folder/'journal',tag=name+'_retrospective_replay')
  result.update(request=request,scope='Forecast-derived permissible current replayed with subsequently observed environmental boundary. Retrospective model-reference test, not measured cable temperature or certified ampacity.')
- tmp=receipt.with_suffix('.tmp');tmp.write_text(json.dumps(result,indent=2,default=str));os.replace(tmp,receipt)
+ tmp=receipt.with_suffix('.tmp')
+ with tmp.open('w') as stream:stream.write(json.dumps(result,indent=2,default=str));stream.flush();os.fsync(stream.fileno())
+ os.replace(tmp,receipt)
  return result
 
 

@@ -1,0 +1,14 @@
+{
+  "id": "04_CO_La_Junta_17_WSW_20200812__LGBMp_V3",
+  "case_id": "04_CO_La_Junta_17_WSW_20200812",
+  "station": "CO_La_Junta_17_WSW",
+  "issue": "2020-08-12 08:00:00",
+  "stratum": "hot",
+  "mode": "trained_forecast",
+  "model": "LGBMp_V3",
+  "environment": "soilsens\\results\\framework_20261217\\engineering_population\\04_CO_La_Junta_17_WSW_20200812\\LGBMp_V3.npz",
+  "environment_sha256": "92b42a33378d7c3af8766a5f5ad2c8abae9e87dc56c8d1cc3cf1bd2dd8d3bf54",
+  "label": "LGBMp_V3",
+  "kind": "rating",
+  "job_id": "04_CO_La_Junta_17_WSW_20200812__LGBMp_V3__rating"
+}

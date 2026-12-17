@@ -1,0 +1,4 @@
+case,status,peak_C,source
+full_coupled,ok,80.53008363602153,soilsens\results\framework_20261217\engineering_population\runs\00_ND_Northgate_5_ESE_20210817__GRUr_V4__fixed\COMPLETED.json
+thermal_frozen,ok,76.59889729200844,soilsens\results\framework_20261217\engineering_transport_ablations\thermal_frozen\COMPLETED.json
+liquid_only,ok,78.9863998680668,soilsens\results\framework_20261217\engineering_transport_ablations\liquid_only\COMPLETED.json

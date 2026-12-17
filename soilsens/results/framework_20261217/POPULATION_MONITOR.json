@@ -1,10 +1,7 @@
 {
-  "completed": 135,
+  "completed": 138,
   "requested": 171,
   "pending_ids": [
-    "04_CO_La_Junta_17_WSW_20200812__fixed_reference__rating",
-    "04_CO_La_Junta_17_WSW_20200812__persistence__rating",
-    "04_CO_La_Junta_17_WSW_20200812__STAT_DIURNAL__rating",
     "04_CO_La_Junta_17_WSW_20200812__COND_GLOBAL__rating",
     "04_CO_La_Junta_17_WSW_20200812__LGBMp_V3__rating",
     "04_CO_La_Junta_17_WSW_20200812__GRUr_V4+PM__rating",

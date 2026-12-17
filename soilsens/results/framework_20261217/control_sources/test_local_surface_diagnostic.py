@@ -26,3 +26,11 @@ def test_local_stress_does_not_change_uniform_surface_exchange(monkeypatch):
   for cls,name in [(C.CoupledModel,'__init__'),(S.SurfaceWater,'__init__'),(S.SurfaceWater,'exchange'),(H.HydroGrid,'_bc_terms')]:patch.setattr(cls,name,getattr(cls,name))
   L.install();new=S.SurfaceWater([0.,1.],[.1,.1],SAND,lambda:np.full(3,.06),e_pot_mm_h=.2).exchange(.5)
   assert new[0]==original[0];np.testing.assert_allclose(new[1],original[1],rtol=0,atol=0)
+
+
+def test_explicit_resume_refuses_a_different_surface_formulation(tmp_path):
+ import subprocess,sys,hashlib
+ from pathlib import Path
+ root=Path(__file__).resolve().parents[2];folder=root/'soilsens/results/framework_20261217/physical_surface_v2/rain_ra25_y10mm';case='cass_cond_gain7_integral_rain';state=folder/(case+'_issue_state.npz')
+ result=subprocess.run([sys.executable,str(Path(L.__file__)),'--root',str(root),'--out',str(tmp_path/'out'),'--resume-state',str(state),'--state-sha',hashlib.sha256(state.read_bytes()).hexdigest(),'--resume-records',str(folder/(case+'_progress.csv')),'--resume-issue',str(state)],capture_output=True,text=True)
+ assert result.returncode!=0 and 'not from this physical surface variant' in result.stderr

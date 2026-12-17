@@ -38,7 +38,7 @@ def install():
 
 
 def main():
- p=argparse.ArgumentParser();p.add_argument('--root',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--end',type=float,default=516.);p.add_argument('--h-max-y',type=float,default=.01);p.add_argument('--issue',action='store_true')
+ p=argparse.ArgumentParser();p.add_argument('--root',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--end',type=float,default=516.);p.add_argument('--h-max-y',type=float,default=.01);p.add_argument('--issue',action='store_true');p.add_argument('--dt',type=float,default=.5)
  p.add_argument('--resume-state',type=Path);p.add_argument('--state-sha');p.add_argument('--resume-records',type=Path);p.add_argument('--resume-issue',type=Path);a=p.parse_args()
  global ROOT
  ROOT=a.root.resolve();sys.path.insert(0,str(ROOT));b=ROOT/'soilsens/results/framework_20261217';old=b/'fine10mm_continued_151905';case='cass_cond_gain7_integral_rain'
@@ -70,7 +70,7 @@ def main():
   literature=['https://doi.org/10.1002/2016WR019982','https://doi.org/10.1002/2016WR019983','https://www.fao.org/4/X0490E/x0490e0c.htm'],
   limits='Existing simplified moisture-stress law retained; does not implement published atmospheric-resistance or pressure-switch formulation. Prescribed demand remains a scenario, not fitted.')
  (archive_dir/'INTERVENTION.json').write_text(json.dumps(provenance,indent=2));install()
- sys.argv=['electrical_correction_screen.py','--root',str(ROOT),'--out',str(a.out),'--angular','8','--h-fine','.004','--h-max-y',str(a.h_max_y),'--dt','.5','--warm-mode','thermal','--cases',case,'--evap-ra','25','--end',str(a.end),
+ sys.argv=['electrical_correction_screen.py','--root',str(ROOT),'--out',str(a.out),'--angular','8','--h-fine','.004','--h-max-y',str(a.h_max_y),'--dt',str(a.dt),'--warm-mode','thermal','--cases',case,'--evap-ra','25','--end',str(a.end),
   '--resume-state',str(state),'--resume-sha',hashlib.sha256(state.read_bytes()).hexdigest(),'--resume-records',str(records),'--resume-issue',str(a.resume_issue if a.resume_state else source if a.issue else old/(case+'_issue_state.npz'))]
  runpy.run_path(str(ROOT/'soilsens/experiments/darmstadt/electrical_correction_screen.py'),run_name='__main__')
  receipt=a.out/(case+'.json');result=json.loads(receipt.read_text());result['runtime_physical_extension']=provenance;receipt.write_text(json.dumps(result,indent=2))

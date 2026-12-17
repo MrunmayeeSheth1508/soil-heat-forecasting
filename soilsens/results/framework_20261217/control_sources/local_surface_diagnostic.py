@@ -38,19 +38,27 @@ def install():
 
 
 def main():
- p=argparse.ArgumentParser();p.add_argument('--root',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--end',type=float,default=516.);p.add_argument('--h-max-y',type=float,default=.01);p.add_argument('--issue',action='store_true');a=p.parse_args()
+ p=argparse.ArgumentParser();p.add_argument('--root',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--end',type=float,default=516.);p.add_argument('--h-max-y',type=float,default=.01);p.add_argument('--issue',action='store_true')
+ p.add_argument('--resume-state',type=Path);p.add_argument('--state-sha');p.add_argument('--resume-records',type=Path);p.add_argument('--resume-issue',type=Path);a=p.parse_args()
  global ROOT
  ROOT=a.root.resolve();sys.path.insert(0,str(ROOT));b=ROOT/'soilsens/results/framework_20261217';old=b/'fine10mm_continued_151905';case='cass_cond_gain7_integral_rain'
  issue_folder=b/('physical_surface_v2/rain_ra25_y20mm' if a.h_max_y==.02 else 'physical_surface_v2/rain_ra25_y10mm')
  source=(issue_folder/(case+'_issue_state.npz')) if a.issue else old/(case+'_final_state.npz')
+ if a.resume_state:
+  if not a.state_sha or not a.resume_records or not a.resume_issue:raise ValueError('Resumption requires state SHA, original issue file and accepted prefix records')
+  source=a.resume_state
+  if hashlib.sha256(source.read_bytes()).hexdigest()!=a.state_sha:raise ValueError('Resume state SHA mismatch')
  archive_dir=a.out.with_name(a.out.name+'_provenance');archive_dir.mkdir(parents=True,exist_ok=True)
  with np.load(source,allow_pickle=False) as z:data={k:z[k].copy() for k in z.files}
- meta=json.loads(str(data['metadata_json'].item()));meta['signatures']['physical_options']['surface_water_exchange']=VERSION
+ meta=json.loads(str(data['metadata_json'].item()))
+ if a.resume_state and meta['signatures']['physical_options'].get('surface_water_exchange')!=VERSION:raise ValueError('Resume state is not from this physical surface variant')
+ meta['signatures']['physical_options']['surface_water_exchange']=VERSION
  meta['context']['boundary_intervention']=dict(original_state=str(source),sha256=hashlib.sha256(source.read_bytes()).hexdigest(),
   change='Only future surface stress becomes pointwise; arrays and material/config signatures otherwise unchanged',t_h=float(data['t_h']))
  data['metadata_json']=np.asarray(json.dumps(meta,sort_keys=True));state=archive_dir/'intervention_state.npz'
  with state.open('wb') as f:np.savez_compressed(f,**data);f.flush();os.fsync(f.fileno())
- if a.issue:
+ if a.resume_state:records=a.resume_records
+ elif a.issue:
   records=archive_dir/'issue_record.csv';import pandas as pd
   prefix=issue_folder/(case+'.csv')
   if not prefix.exists():prefix=issue_folder/(case+'_progress.csv')
@@ -63,7 +71,7 @@ def main():
   limits='Existing simplified moisture-stress law retained; does not implement published atmospheric-resistance or pressure-switch formulation. Prescribed demand remains a scenario, not fitted.')
  (archive_dir/'INTERVENTION.json').write_text(json.dumps(provenance,indent=2));install()
  sys.argv=['electrical_correction_screen.py','--root',str(ROOT),'--out',str(a.out),'--angular','8','--h-fine','.004','--h-max-y',str(a.h_max_y),'--dt','.5','--warm-mode','thermal','--cases',case,'--evap-ra','25','--end',str(a.end),
-  '--resume-state',str(state),'--resume-sha',hashlib.sha256(state.read_bytes()).hexdigest(),'--resume-records',str(records),'--resume-issue',str(source if a.issue else old/(case+'_issue_state.npz'))]
+  '--resume-state',str(state),'--resume-sha',hashlib.sha256(state.read_bytes()).hexdigest(),'--resume-records',str(records),'--resume-issue',str(a.resume_issue if a.resume_state else source if a.issue else old/(case+'_issue_state.npz'))]
  runpy.run_path(str(ROOT/'soilsens/experiments/darmstadt/electrical_correction_screen.py'),run_name='__main__')
  receipt=a.out/(case+'.json');result=json.loads(receipt.read_text());result['runtime_physical_extension']=provenance;receipt.write_text(json.dumps(result,indent=2))
 

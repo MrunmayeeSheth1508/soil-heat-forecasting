@@ -1,0 +1,14 @@
+{
+  "id": "18_AL_Fairhope_3_NE_20201126__observed_future",
+  "case_id": "18_AL_Fairhope_3_NE_20201126",
+  "station": "AL_Fairhope_3_NE",
+  "issue": "2020-11-26 08:00:00",
+  "stratum": "rain",
+  "mode": "observed_future",
+  "model": "persistence",
+  "environment": "soilsens\\results\\framework_20261217\\engineering_population\\18_AL_Fairhope_3_NE_20201126\\observed_future.npz",
+  "environment_sha256": "7f78e0d8a4fb2cac575a6d1e5b0966604e8a46b4aa7226f764f06df570a3f2e2",
+  "label": "observed_future",
+  "kind": "rating",
+  "job_id": "18_AL_Fairhope_3_NE_20201126__observed_future__rating"
+}

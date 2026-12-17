@@ -1,0 +1,2 @@
+{'case': 'spacing30', 'gap_m': 0.3, 'status': 'ok', 'peak_C': 60.109785305475135, 'runtime_s': 217.6}
+{'case': 'spacing60', 'gap_m': 0.6, 'status': 'ok', 'peak_C': 55.96055081464417, 'runtime_s': 230.6}

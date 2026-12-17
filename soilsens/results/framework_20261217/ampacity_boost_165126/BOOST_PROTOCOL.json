@@ -1,0 +1,16 @@
+{
+  "workers": 2,
+  "existing_active_ids": [
+    "04_CO_La_Junta_17_WSW_20200812__COND_GLOBAL__rating",
+    "04_CO_La_Junta_17_WSW_20200812__GRUr_V4+PM__rating",
+    "04_CO_La_Junta_17_WSW_20200812__LGBMp_V3__rating"
+  ],
+  "requests": 30,
+  "physical_parameters_changed": false,
+  "scope": "Original3workers continue unchanged. Two additional bounded workers draw the same frozen pending requests in reverse order. Per-job OS lock plus receipt check prevents duplicate search/journal writers. Existing active jobs excluded. No completed assessment rerun.",
+  "resources": {
+    "physical_cpus": 8,
+    "available_GB": 2.934650421142578
+  },
+  "runner_sha256": "5d68c09d5e2d1d14fef6207c8a1303f35f35a31fee1561a09b6b1a0cfc4a505f"
+}

@@ -1,0 +1,4 @@
+{
+  "cases": 3,
+  "scope": "Controlled numerical ablations, not alternative calibrated physical profiles. Conductive-reference conductivity convention and all material parameters retained. Entire96h250A prehistory and72h750A future use each ablation, so issue states may differ. No latent-conductivity contribution is added back when vapour is disabled. Same frozen selectedGRUrV4 environment and .25h timestep. Native sand remains a study proxy."
+}

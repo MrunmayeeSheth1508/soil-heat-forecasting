@@ -1,20 +1,28 @@
 {
-  "updated_utc": "2026-12-17T16:19:00.365565+00:00",
+  "updated_utc": "2026-12-17T16:53:20.132537+00:00",
   "requested": 45,
-  "completed": 9,
-  "successful": 9,
+  "completed": 12,
+  "successful": 12,
   "active_workers": [
     {
-      "pid": 16412,
-      "job": "04_CO_La_Junta_17_WSW_20200812__fixed_reference__rating"
+      "pid": 15400,
+      "job": "04_CO_La_Junta_17_WSW_20200812__COND_GLOBAL__rating"
     },
     {
-      "pid": 25884,
-      "job": "04_CO_La_Junta_17_WSW_20200812__persistence__rating"
+      "pid": 20628,
+      "job": "04_CO_La_Junta_17_WSW_20200812__GRUr_V4+PM__rating"
     },
     {
-      "pid": 29500,
-      "job": "04_CO_La_Junta_17_WSW_20200812__STAT_DIURNAL__rating"
+      "pid": 25940,
+      "job": "04_CO_La_Junta_17_WSW_20200812__LGBMp_V3__rating"
+    },
+    {
+      "pid": 28112,
+      "job": "18_AL_Fairhope_3_NE_20201126__GRUr_V4+VM__rating"
+    },
+    {
+      "pid": 29140,
+      "job": "18_AL_Fairhope_3_NE_20201126__observed_future__rating"
     }
   ],
   "records": [
@@ -123,6 +131,42 @@
         "resolved_thermal_upper_bracket": true,
         "plus_1_exceeds": true,
         "peak_plus_1_C": 90.31563179050787,
+        "refinement_shrinks": 0
+      }
+    },
+    {
+      "id": "04_CO_La_Junta_17_WSW_20200812__fixed_reference__rating",
+      "status": "ok",
+      "I_star_A": 768.1943893432617,
+      "verification": {
+        "satisfies_limit_refined": true,
+        "resolved_thermal_upper_bracket": true,
+        "plus_1_exceeds": true,
+        "peak_plus_1_C": 90.31651836963212,
+        "refinement_shrinks": 0
+      }
+    },
+    {
+      "id": "04_CO_La_Junta_17_WSW_20200812__persistence__rating",
+      "status": "ok",
+      "I_star_A": 769.072437286377,
+      "verification": {
+        "satisfies_limit_refined": true,
+        "resolved_thermal_upper_bracket": true,
+        "plus_1_exceeds": true,
+        "peak_plus_1_C": 90.4500560383611,
+        "refinement_shrinks": 0
+      }
+    },
+    {
+      "id": "04_CO_La_Junta_17_WSW_20200812__STAT_DIURNAL__rating",
+      "status": "ok",
+      "I_star_A": 767.3163414001465,
+      "verification": {
+        "satisfies_limit_refined": true,
+        "resolved_thermal_upper_bracket": true,
+        "plus_1_exceeds": true,
+        "peak_plus_1_C": 90.43199444716552,
         "refinement_shrinks": 0
       }
     }

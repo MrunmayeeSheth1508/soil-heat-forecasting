@@ -1,0 +1,51 @@
+{
+  "base_profile": {
+    "name": "sand_study_angular_integral_v1",
+    "definition_sha256": "28dcb46672c0414f5301a983669aafa332e6854e6626ee250c2c6f6d36fc2150",
+    "scope": "Sand bedding and sand hydraulic native proxy only; numerically verified study hypothesis, not a universal or field-validated soil preset",
+    "assumptions": [
+      "Cass/Saito clay mass fraction0.01 is an explicit sand descriptor scenario",
+      "Conductive reference20C is an explicit measurement-temperature scenario",
+      "Published thermal-liquid gain7 is restricted to sand",
+      "Unmeasured dry tail and labelled measured-curve gaps remain exposed",
+      "No maintained background water source; local water evolves conservatively",
+      "Full conductor hotspot, not sheath/pipe temperature, constrains ampacity"
+    ]
+  },
+  "original_options": {
+    "backfill_material": "sand_bed",
+    "native_proxy": "sand",
+    "h_fine_m": 0.004,
+    "transport": true,
+    "balanced": false,
+    "moisture_policy": "strict",
+    "vapour_model": "cass_saito",
+    "clay_fraction": 0.01,
+    "conductivity_convention": "conductive_reference",
+    "property_reference_C": 20.0,
+    "thermal_liquid_gain": 7.0,
+    "dry_endpoint_head_m": -100000.0,
+    "measured_gap_policy": "interpolate_labelled",
+    "liquid_face": "integral",
+    "angular_sectors": 8
+  },
+  "cases": [
+    [
+      "thermal_frozen",
+      {
+        "transport": false,
+        "vapour": false,
+        "vapour_storage": false
+      }
+    ],
+    [
+      "liquid_only",
+      {
+        "vapour": false,
+        "vapour_storage": false
+      }
+    ]
+  ],
+  "environment_sha256": "70d5e7d85e593e465d11be8f08b3397d97ab30cb8db22150e1b574cd99feecbb",
+  "scope": "Controlled numerical ablations, not alternative calibrated physical profiles. Conductive-reference conductivity convention and all material parameters retained. Entire96h250A prehistory and72h750A future use each ablation, so issue states may differ. No latent-conductivity contribution is added back when vapour is disabled. Same frozen selectedGRUrV4 environment and .25h timestep. Native sand remains a study proxy."
+}

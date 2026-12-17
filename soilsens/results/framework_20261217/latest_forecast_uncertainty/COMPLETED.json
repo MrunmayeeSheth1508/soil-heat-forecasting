@@ -1,0 +1,5 @@
+{
+  "n_attempted": 12,
+  "n_success": 12,
+  "scope": "Paired full72h\u00d75depth signed validation residual scenarios;12draws at750A, not ampacity confidence intervals. Incompatible draws explicitly refused without clipping; all retained."
+}

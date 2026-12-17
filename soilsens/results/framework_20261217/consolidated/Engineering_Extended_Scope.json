@@ -1,0 +1,68 @@
+{
+  "requested_ratings": 45,
+  "completed": 12,
+  "successful": 12,
+  "matched_complete_nine_mode_cases": [
+    "00_ND_Northgate_5_ESE_20210817"
+  ],
+  "completed_replays": 11,
+  "sources": [
+    {
+      "path": "soilsens\\results\\framework_20261217\\engineering_population\\runs\\00_ND_Northgate_5_ESE_20210817__fixed_reference__rating\\COMPLETED.json",
+      "sha256": "5df0577b44c9ff6990d4c08033913504363f6df0d883ce87b67cfb0797986634"
+    },
+    {
+      "path": "soilsens\\results\\framework_20261217\\engineering_population\\runs\\00_ND_Northgate_5_ESE_20210817__persistence__rating\\COMPLETED.json",
+      "sha256": "ce1de2e5809e2fe0e274be12a973bb6a4f1ba1ba76ed34da3e18262d33dcff12"
+    },
+    {
+      "path": "soilsens\\results\\framework_20261217\\engineering_population\\runs\\00_ND_Northgate_5_ESE_20210817__STAT_DIURNAL__rating\\COMPLETED.json",
+      "sha256": "03d9c411b703eee6cf6150a0c83a86c9b56abaff558f75a7edbdadc180d339b8"
+    },
+    {
+      "path": "soilsens\\results\\framework_20261217\\engineering_population\\runs\\00_ND_Northgate_5_ESE_20210817__COND_GLOBAL__rating\\COMPLETED.json",
+      "sha256": "8848b5719324161d998157d43f8e59bfe5dce1bb45f24439ad709640bfe43975"
+    },
+    {
+      "path": "soilsens\\results\\framework_20261217\\engineering_population\\runs\\00_ND_Northgate_5_ESE_20210817__LGBMp_V3__rating\\COMPLETED.json",
+      "sha256": "b9bcb451d63a7d7367300e37876dff5388db25e57f1b1bf1adec1c570c51b7ef"
+    },
+    {
+      "path": "soilsens\\results\\framework_20261217\\engineering_population\\runs\\00_ND_Northgate_5_ESE_20210817__GRUr_V4+PM__rating\\COMPLETED.json",
+      "sha256": "9ae1ae2b292296229500f42793b33d9e7e7317ca70cd22ad54eb23012bd0a373"
+    },
+    {
+      "path": "soilsens\\results\\framework_20261217\\engineering_population\\runs\\00_ND_Northgate_5_ESE_20210817__GRUr_V4__rating\\COMPLETED.json",
+      "sha256": "e2b7c3f6e80f894db75fd3fe06f662fa382ff78fd7898cd894a75926cfd9a8bb"
+    },
+    {
+      "path": "soilsens\\results\\framework_20261217\\engineering_population\\runs\\00_ND_Northgate_5_ESE_20210817__GRUr_V4+VM__rating\\COMPLETED.json",
+      "sha256": "39b8413c3aa591d86f2d4be634e114eeded749d6a1a497ee5af3b3a23f186c16"
+    },
+    {
+      "path": "soilsens\\results\\framework_20261217\\engineering_population\\runs\\00_ND_Northgate_5_ESE_20210817__observed_future__rating\\COMPLETED.json",
+      "sha256": "09cd4f5f811d2442d074a809cd1cb8bc952cdbbafb4e6163ed7b1e141778bce8"
+    },
+    {
+      "path": "soilsens\\results\\framework_20261217\\engineering_population\\runs\\04_CO_La_Junta_17_WSW_20200812__fixed_reference__rating\\COMPLETED.json",
+      "sha256": "ad8c2785a912f451952da6cd4ac07ab76437c724a7fb41c35c07476600abda45"
+    },
+    {
+      "path": "soilsens\\results\\framework_20261217\\engineering_population\\runs\\04_CO_La_Junta_17_WSW_20200812__persistence__rating\\COMPLETED.json",
+      "sha256": "0af56ebffc763c9eedcf3f9c00ec5cbffd60876ab38c9e7ff8b1e68174cb06a0"
+    },
+    {
+      "path": "soilsens\\results\\framework_20261217\\engineering_population\\runs\\04_CO_La_Junta_17_WSW_20200812__STAT_DIURNAL__rating\\COMPLETED.json",
+      "sha256": "f4b073e2ab8109d7242b24bc1751d27d7d2b0b4e695c7df326571920758ac1a0"
+    }
+  ],
+  "installation_case_count": 11,
+  "controlled_spacing_delta_C": -4.149234490830963,
+  "residual_draw_count": 12,
+  "residual_peak_range_C": [
+    79.94696359714058,
+    80.82913863576879
+  ],
+  "integrity": "Only completed successful whole-horizon searches with refined thermal brackets enter paired comparisons. All45requested records, including failures/pending, remain in register.",
+  "limits": "Specified sand installation across climate cases; station soil is not identified. Empirical forecast residual paths exclude initialization/material/model discrepancy. Small current differences must be interpreted against search resolution."
+}

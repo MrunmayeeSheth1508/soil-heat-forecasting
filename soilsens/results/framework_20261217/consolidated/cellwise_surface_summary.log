@@ -1,0 +1,7 @@
+                case    window  temperature_MAE  moisture_MAE  drying_recovery_pct
+20mm row-mean stress   primary         7.338678      0.034234            79.572973
+20mm row-mean stress rewetting         7.728631      0.023950            79.572973
+20mm row-mean stress      full         7.430776      0.032010            79.572973
+20mm cellwise stress   primary         7.305919      0.034106            80.022244
+20mm cellwise stress rewetting         7.664883      0.024263            80.022244
+20mm cellwise stress      full         7.390698      0.031978            80.022244

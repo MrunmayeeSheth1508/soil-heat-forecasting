@@ -1,0 +1,2 @@
+{'case': 'thermal_frozen', 'status': 'ok', 'peak_C': 76.59889729200844, 'source': 'soilsens\\results\\framework_20261217\\engineering_transport_ablations\\thermal_frozen\\COMPLETED.json'}
+{'case': 'liquid_only', 'status': 'ok', 'peak_C': 78.9863998680668, 'source': 'soilsens\\results\\framework_20261217\\engineering_transport_ablations\\liquid_only\\COMPLETED.json'}

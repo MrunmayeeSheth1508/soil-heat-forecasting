@@ -91,6 +91,12 @@ def prepare():
 
 
 def work(identifier):
+    from soilsens.experiments.coupled.replay_lock import replay_lock
+    folder=OUT/'runs'/identifier
+    with replay_lock(folder/'execution_lock'):return _work_exclusive(identifier)
+
+
+def _work_exclusive(identifier):
     from soilsens.src.physics.environment import Environment
     from soilsens.src.assessment import coupled_service as S
     requests=json.loads((OUT/'specs.json').read_text());spec=next(s for s in requests if s['job_id']==identifier)

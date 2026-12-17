@@ -1,0 +1,214 @@
+{
+  "time_utc": "20261217T165342Z",
+  "ratings_completed": 12,
+  "ratings_successful": 12,
+  "workers": [
+    {
+      "pid": 6112,
+      "command": [
+        "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\jtani\\Documents\\Codex\\2026-12-17\\c-users-jtani-gemini-antigravity-scratch\\work\\run_continuation_batch.py",
+        "--root",
+        "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting",
+        "--jobs",
+        "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\framework_20261217\\ampacity_boost_165126\\jobs.json",
+        "--workers",
+        "2"
+      ]
+    },
+    {
+      "pid": 29140,
+      "command": [
+        "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "soilsens/experiments/coupled/framework_engineering.py",
+        "--job",
+        "18_AL_Fairhope_3_NE_20201126__observed_future__rating"
+      ]
+    },
+    {
+      "pid": 28112,
+      "command": [
+        "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "soilsens/experiments/coupled/framework_engineering.py",
+        "--job",
+        "18_AL_Fairhope_3_NE_20201126__GRUr_V4+VM__rating"
+      ]
+    },
+    {
+      "pid": 5272,
+      "command": [
+        "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "work/framework/boost_ampacity_queue.py"
+      ]
+    },
+    {
+      "pid": 18472,
+      "command": [
+        "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "soilsens/scripts/monitor_completed_results.py"
+      ]
+    },
+    {
+      "pid": 8384,
+      "command": [
+        "\\??\\C:\\WINDOWS\\system32\\conhost.exe",
+        "0x4"
+      ]
+    },
+    {
+      "pid": 25148,
+      "command": [
+        "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1216-1161-0_26.1216.1161.0_x64__3k8sg7r9htsxt\\dependencies\\native\\powershell\\pwsh.exe",
+        "-Command",
+        "try { [Console]::OutputEncoding=[System.Text.Encoding]::UTF8 } catch {}\npython -u work/framework/boost_ampacity_queue.py"
+      ]
+    },
+    {
+      "pid": 26792,
+      "command": [
+        "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "soilsens/experiments/coupled/incremental_rating_replays.py"
+      ]
+    },
+    {
+      "pid": 27032,
+      "command": [
+        "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "soilsens/experiments/darmstadt/local_surface_diagnostic.py",
+        "--root",
+        ".",
+        "--out",
+        "soilsens/results/framework_20261217/local_surface_10mm_full",
+        "--end",
+        "840",
+        "--issue"
+      ]
+    },
+    {
+      "pid": 28072,
+      "command": [
+        "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "soilsens/experiments/coupled/finalize_population.py"
+      ]
+    },
+    {
+      "pid": 28372,
+      "command": [
+        "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\jtani\\Documents\\Codex\\2026-12-17\\c-users-jtani-gemini-antigravity-scratch\\work\\run_continuation_batch.py",
+        "--root",
+        "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting",
+        "--jobs",
+        "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\framework_20261217\\recovery_151905\\rating\\jobs.json",
+        "--workers",
+        "3"
+      ]
+    },
+    {
+      "pid": 15400,
+      "command": [
+        "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "soilsens/experiments/coupled/framework_engineering.py",
+        "--job",
+        "04_CO_La_Junta_17_WSW_20200812__COND_GLOBAL__rating"
+      ]
+    },
+    {
+      "pid": 25940,
+      "command": [
+        "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "soilsens/experiments/coupled/framework_engineering.py",
+        "--job",
+        "04_CO_La_Junta_17_WSW_20200812__LGBMp_V3__rating"
+      ]
+    },
+    {
+      "pid": 20628,
+      "command": [
+        "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "soilsens/experiments/coupled/framework_engineering.py",
+        "--job",
+        "04_CO_La_Junta_17_WSW_20200812__GRUr_V4+PM__rating"
+      ]
+    },
+    {
+      "pid": 28248,
+      "command": [
+        "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:/Users/jtani/Documents/Codex/2026-12-17/c-users-jtani-gemini-antigravity-scratch/work/framework/sustain_framework.py"
+      ]
+    },
+    {
+      "pid": 26956,
+      "command": [
+        "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-c",
+        "from multiprocessing.spawn import spawn_main; spawn_main(parent_pid=28956, pipe_handle=1560)",
+        "--multiprocessing-fork"
+      ]
+    },
+    {
+      "pid": 17800,
+      "command": [
+        "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-c",
+        "from multiprocessing.spawn import spawn_main; spawn_main(parent_pid=28956, pipe_handle=796)",
+        "--multiprocessing-fork"
+      ]
+    },
+    {
+      "pid": 28956,
+      "command": [
+        "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "soilsens/experiments/coupled/additional_engineering_suite.py",
+        "--wait-for-fixed"
+      ]
+    },
+    {
+      "pid": 28976,
+      "command": [
+        "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:/Users/jtani/.codex/worktrees/soilsens-physics/soil-heat-forecasting/soilsens/experiments/darmstadt/local_surface_diagnostic.py",
+        "--root",
+        "C:/Users/jtani/.codex/worktrees/soilsens-physics/soil-heat-forecasting",
+        "--out",
+        "C:/Users/jtani/.codex/worktrees/soilsens-physics/soil-heat-forecasting/soilsens/results/framework_20261217/local_surface_20mm_quarter",
+        "--h-max-y",
+        ".02",
+        "--dt",
+        ".25",
+        "--end",
+        "840",
+        "--issue"
+      ]
+    }
+  ],
+  "physical": [
+    {
+      "name": "local_surface_10mm_full",
+      "hour": 792.0,
+      "state_sha256": "db30523f167a5fbf7ef1327d73feec0865dcb52736bfbeffa435faaf7e99f3c2"
+    },
+    {
+      "name": "local_surface_20mm_full",
+      "hour": 840.0,
+      "state_sha256": "d140acc13b16367e6ebe445140ef7856864c5466aa5cb6becc8cff8713d27cbf",
+      "result": "ok"
+    },
+    {
+      "name": "local_surface_20mm_quarter",
+      "hour": 72.0,
+      "state_sha256": "e855a35525c77f4e244101a31ca76c05384f8ece2ff007c1e5ded6f505d8dc93"
+    }
+  ]
+}

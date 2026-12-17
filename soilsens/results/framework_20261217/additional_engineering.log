@@ -5,3 +5,7 @@
 {'case': 'burial05', 'status': 'ok', 'peak_C': 37.207944931463686, 'I_star_A': None, 'runtime_s': 88.7}
 {'case': 'burial10', 'status': 'ok', 'peak_C': 35.97935806846228, 'I_star_A': None, 'runtime_s': 101.7}
 {'case': 'trench12', 'status': 'ok', 'peak_C': 36.26017875599747, 'I_star_A': None, 'runtime_s': 100.5}
+{'case': 'domain6x4', 'status': 'ok', 'peak_C': 36.40401210418794, 'I_star_A': None, 'runtime_s': 153.6}
+{'case': 'cable350', 'status': 'ok', 'peak_C': 36.358559270350035, 'I_star_A': None, 'runtime_s': 98.9}
+{'case': 'two_circuits_gap06', 'status': 'ok', 'peak_C': 56.5773072823754, 'I_star_A': None, 'runtime_s': 238.2}
+{'case': 'cable500', 'status': 'ok', 'peak_C': 29.214708173526226, 'I_star_A': None, 'runtime_s': 98.6}

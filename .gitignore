@@ -39,3 +39,6 @@ proposal/notes/source_verification.md
 proposal/notes/AMPACITY_SOURCES_PARAMETERS_AND_GAPS.md
 reports/02_direction_and_proposals/phase3_literature_comparison.md
 proposal/notes/V4_Q14_literature_section.md
+
+# Operating-system coordination locks contain no experiment state.
+**/replay.lock

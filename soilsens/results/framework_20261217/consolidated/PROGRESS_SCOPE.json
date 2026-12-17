@@ -17,7 +17,7 @@
   "fixed_completed": 126,
   "fixed_requested": 126,
   "ampacity_population_still_in_progress": true,
-  "complete_assessments": 135,
+  "complete_assessments": 138,
   "requested": 171,
   "attrition_scope": "Original20cases ->14input-admissible cases ->12complete nine-mode physical comparisons. Port Aransas and Montrose are refused for wet thermal-curve support; observations and porosity are not clipped. Stored legacy exception name dry_range_unsupported is retained but does not describe the direction of this wet-range failure."
 }
