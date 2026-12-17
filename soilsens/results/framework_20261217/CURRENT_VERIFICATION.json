@@ -1,10 +1,10 @@
 {
-  "time_utc": "2026-12-17T17:30:49.869542+00:00",
-  "tests_passed": 220,
-  "log": "soilsens\\results\\framework_20261217\\full_verification_waveform.txt",
-  "log_sha256": "486cff561f6d385c76deebfc4888bd72c31b2fe4b86fab7c8fa4e46da08c082c",
+  "time_utc": "2026-12-17T17:37:13.609041+00:00",
+  "tests_passed": 223,
+  "log": "soilsens\\results\\framework_20261217\\full_verification_initialization.txt",
+  "log_sha256": "827b71adced18bb082537263c0f5956ede4784e46bbe7434b6feb4c7ea26cbd6",
   "verified_sources": {
-    "soilsens\\src\\assessment\\coupled_service.py": "d3a7ee916c24cd2b6787382b83961d2def10a69f12dcdf9ee05c553220eea4e3",
+    "soilsens\\src\\assessment\\coupled_service.py": "3520dde00086ae541896e3aed85317a6005498ab91c918a03a8b1a8c64788e8e",
     "soilsens\\src\\physics\\coupled.py": "302a9515fd632f13ca9fab856e652d9fada0e86909c82cbad8fb293d5746672d",
     "soilsens\\src\\physics\\hydro.py": "8a14b2a8a02de9cd6634e87cdc76b60adc7374c5ba0d26773f76530102fb1ecc",
     "soilsens\\src\\physics\\environment.py": "56f741d521afdb92d14030499fe6a41e0ad756988d74b796305357e8a73f9704",

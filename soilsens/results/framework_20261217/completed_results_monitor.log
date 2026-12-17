@@ -156,3 +156,21 @@ UPDATED 29 of45ratings 5 active
 UPDATED 29 of45ratings 5 active
 UPDATED 29 of45ratings 5 active
 UPDATED 31 of45ratings 5 active
+UPDATED 31 of45ratings 5 active
+UPDATED 31 of45ratings 5 active
+UPDATED 31 of45ratings 5 active
+UPDATED 31 of45ratings 5 active
+UPDATED 31 of45ratings 5 active
+UPDATED 31 of45ratings 5 active
+UPDATED 31 of45ratings 5 active
+UPDATED 31 of45ratings 5 active
+UPDATED 31 of45ratings 5 active
+UPDATED 31 of45ratings 5 active
+Traceback (most recent call last):
+  File "C:\Users\jtani\.codex\worktrees\soilsens-physics\soil-heat-forecasting\soilsens\scripts\monitor_completed_results.py", line 29, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "C:\Users\jtani\.codex\worktrees\soilsens-physics\soil-heat-forecasting\soilsens\scripts\monitor_completed_results.py", line 19, in main
+    tmp=B/'AMPACITY_PROGRESS.json.tmp';tmp.write_text(json.dumps(dict(updated_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),requested=45,completed=len(done),successful=sum(d['status']=='ok' for d in done),active_workers=active,records=done),indent=2));os.replace(tmp,B/'AMPACITY_PROGRESS.json')
+                                                                                                                                                                                                                                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [WinError 5] Access is denied: 'C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\framework_20261217\\AMPACITY_PROGRESS.json.tmp' -> 'C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\framework_20261217\\AMPACITY_PROGRESS.json'

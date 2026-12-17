@@ -15,6 +15,7 @@ def waveform(low,hours_low):
 
 
 def main():
+ if (O/'COMPLETED.json').exists():print('SKIP_COMPLETED_STUDY');return
  from soilsens.src.assessment import coupled_service as S
  from soilsens.src.physics.environment import Environment
  from soilsens.experiments.coupled.run_matched import load_shape

@@ -9,6 +9,7 @@ sys.path.insert(0,str(R));B=R/'soilsens/results/framework_20261217';O=B/'enginee
 
 
 def main():
+ if (O/'COMPLETED.json').exists():print('SKIP_COMPLETED_STUDY');return
  from soilsens.src.physics.environment import Environment
  from soilsens.experiments.coupled.framework_service import service; S=service()
  from soilsens.src.assessment.physics_profiles import resolve_physics_profile,PROFILE_NAME

@@ -1,5 +1,5 @@
 {
-  "time_utc": "20261217T173306Z",
+  "time_utc": "20261217T173951Z",
   "ratings_completed": 31,
   "ratings_successful": 22,
   "workers": [
@@ -44,6 +44,14 @@
       ]
     },
     {
+      "pid": 5496,
+      "command": [
+        "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "soilsens/experiments/coupled/engineering_resolution_rating.py"
+      ]
+    },
+    {
       "pid": 6240,
       "command": [
         "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
@@ -57,21 +65,6 @@
         "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
         "-u",
         "C:/Users/jtani/.codex/worktrees/soilsens-physics/soil-heat-forecasting/soilsens/scripts/watch_followup_results.py"
-      ]
-    },
-    {
-      "pid": 8084,
-      "command": [
-        "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
-        "soilsens/scripts/evaluate_population_progress.py"
-      ]
-    },
-    {
-      "pid": 18472,
-      "command": [
-        "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
-        "-u",
-        "soilsens/scripts/monitor_completed_results.py"
       ]
     },
     {
@@ -181,8 +174,8 @@
     },
     {
       "name": "local_surface_20mm_quarter",
-      "hour": 600.0,
-      "state_sha256": "d3821cd9a2abde1fe202cba88c47a48cc110cb9187a51d279420057d472b5d97"
+      "hour": 672.0,
+      "state_sha256": "40653ce8737b5ada4a7f72613a48f35d65a226327a370fabe19101fdebfeba0f"
     }
   ]
 }

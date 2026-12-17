@@ -93,7 +93,10 @@ def build_case(env: E.Environment, *, arrangement="single_ducted", cable_id=None
 def make_model(env, cfg, hmap, *, transport=True, vapour=True, vapour_storage=True, thermal_liquid=False, use_surface=False, backfill_init="equilibrium",
                native_proxy="sand", gravity=True, balanced=True, refine=1.0, native_init="background", e_pot_mm_h=0.0, k_scale=1.0, K_scale=1.0, footprint_correction=True,
                vapour_model="constant", clay_fraction=None, conductivity_convention="as_measured", property_reference_C=20.,
-               liquid_viscosity=False, stefan=False, thermal_liquid_gain=None, dry_endpoint_head_m=None, measured_gap_policy="error", liquid_face="harmonic", angular_sectors=None, moisture_policy="strict"):
+               liquid_viscosity=False, stefan=False, thermal_liquid_gain=None, dry_endpoint_head_m=None, measured_gap_policy="error", liquid_face="harmonic", angular_sectors=None, moisture_policy="strict", initial_time_h=None):
+    initial_time_h=float(env.t_h[0] if initial_time_h is None else initial_time_h)
+    if not np.isfinite(initial_time_h) or not env.t_h[0]<=initial_time_h<=env.t_h[-1]:
+        raise ValueError("Native moisture initialization time is outside supplied environment")
     names = set(hmap.values())
     mats = {n: hyd(n, K_scale=K_scale, vapour_model=vapour_model,
                    clay_fraction=clay_fraction.get(n) if isinstance(clay_fraction,dict) else clay_fraction,
@@ -116,7 +119,7 @@ def make_model(env, cfg, hmap, *, transport=True, vapour=True, vapour_storage=Tr
     if moisture_policy=="strict":E.validate_material_environment(env,native)
     far = E.far_head_function(env, native, flags, policy=moisture_policy) if transport else None
     def _clip_init(Y):
-        th = env.theta_at(Y.ravel(), env.t_h[0]).reshape(Y.shape)
+        th = env.theta_at(Y.ravel(), initial_time_h).reshape(Y.shape)
         lo,hi=(float(native.th_tab[0]),native.theta_s) if moisture_policy=="strict" else (native.theta_r+3e-4,native.theta_s-3e-4)
         flags["initial_native_above_porosity_cells"] = int((th >= hi).sum()); flags["initial_native_below_residual_cells"] = int((th <= lo).sum())
         return np.clip(th, lo, hi)
@@ -184,7 +187,8 @@ def assess_coupled(station, issue, mode, model="GRU_V3", *, T_limit_C=90.0, prio
         out["source_fingerprint_scope"]="Imported module versions captured at service import; later checkout edits do not change this execution identity"
         native_proxy = case_kw.get("native_proxy", "sand")
         cfg, hmap = build_case(env, prior_A=prior_A, future_A=prior_A if proposed_A is None else proposed_A, T_limit_C=T_limit_C, **case_kw)
-        mdl, flags, sf = make_model(env, cfg, hmap, native_proxy=native_proxy, **model_kw)
+        mdl, flags, sf = make_model(env, cfg, hmap, native_proxy=native_proxy, initial_time_h=-float(pre_h), **model_kw)
+        out["initialization"]=dict(native_moisture_time_h=-float(pre_h) if model_kw.get("native_init","background")=="background" else None,thermal_start_h=-float(pre_h),native_mode=model_kw.get("native_init","background"),scope="Declared warm-up start for background initialization; scenario water retains its configured state")
         cfg=mdl.cfg
         out["environment"]["hydraulic_boundary_flags"] = flags
         active_hydraulic_names=sorted(set(mdl.hy.mat_names[mdl.hy.active].tolist()))

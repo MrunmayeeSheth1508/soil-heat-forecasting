@@ -1,0 +1,8 @@
+{
+  "before_peak_difference_C": 0.6434291617654182,
+  "after_peak_difference_C": 0.0,
+  "tests_passed": 223,
+  "old_service_sha256": "d3a7ee916c24cd2b6787382b83961d2def10a69f12dcdf9ee05c553220eea4e3",
+  "new_service_sha256": "3520dde00086ae541896e3aed85317a6005498ab91c918a03a8b1a8c64788e8e",
+  "scope": "Corrected native initial moisture time only. Thermal start, material parameters, conservation/convergence guards and active frozen-protocol service dependencies unchanged. Public-v2 source-bound studies completed before this change; no journal identities rewritten."
+}

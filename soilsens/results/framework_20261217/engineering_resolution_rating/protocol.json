@@ -1,0 +1,7 @@
+{
+  "angular_sectors": 32,
+  "h_fine_m": 0.002,
+  "environment_sha256": "70d5e7d85e593e465d11be8f08b3397d97ab30cb8db22150e1b574cd99feecbb",
+  "service_sha256": "3520dde00086ae541896e3aed85317a6005498ab91c918a03a8b1a8c64788e8e",
+  "scope": "One complete72h ampacity sensitivity control against the frozen8sector4mm main case. Same materials, forecast, prior250A/96h and90C limit.1h search/.25h refinement. Numerical resolution is not calibrated to observations. Exact-start initialization is unchanged by the audited public-service fix; source versions remain distinct."
+}

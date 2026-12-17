@@ -1,0 +1,29 @@
+[
+  {
+    "study": "fixed_waveform_engineering",
+    "immutable_files_sha256": {
+      "soilsens\\results\\framework_20261217\\fixed_waveform_engineering\\protocol.json": "c31852f10fdd8b2df43217e5e23a7abb7572ccd0ae84d22c1bafa27fbd8000f2",
+      "soilsens\\results\\framework_20261217\\fixed_waveform_engineering\\executed_runner.py": "cc0a33d483747d5488f758d4ec1f3247d438c2424a3fd42b751ffdb86c19212a",
+      "soilsens\\results\\framework_20261217\\fixed_waveform_engineering\\COMPLETED.json": "ea944b53a2d8168f9a92f7f2773236d614b7821bba66bd3ad74ab2c71a06ba0e"
+    },
+    "scope": "Reinvoked actual runner; all completed source/protocol/result receipts remained byte-for-byte identical. No numerical computation repeated."
+  },
+  {
+    "study": "engineering_transport_ablations",
+    "immutable_files_sha256": {
+      "soilsens\\results\\framework_20261217\\engineering_transport_ablations\\protocol.json": "d520edc822ebdf6a0c919097b027141ba043ed8378f54993da67bd35738d6b78",
+      "soilsens\\results\\framework_20261217\\engineering_transport_ablations\\executed_runner.py": "57d50dce0ffe079e7a12eefddc5d105d5c097dc9ea34db6dfa9db47ef9acc34d",
+      "soilsens\\results\\framework_20261217\\engineering_transport_ablations\\COMPLETED.json": "8be5dac8f812b80a2a7638450023ddd33a7d8435dc303985936dc50f2d106fe4"
+    },
+    "scope": "Reinvoked actual runner; all completed source/protocol/result receipts remained byte-for-byte identical. No numerical computation repeated."
+  },
+  {
+    "study": "engineering_resolution",
+    "immutable_files_sha256": {
+      "soilsens\\results\\framework_20261217\\engineering_resolution\\protocol.json": "77c0a28d1c3f6df1c94c10d1a9d541ba920e9b7dea55da9b4ce5c48b14f476e7",
+      "soilsens\\results\\framework_20261217\\engineering_resolution\\executed_runner.py": "abdadc51de04666dfa4a4045e55773ae28716c219450186cc8b3a5e195981334",
+      "soilsens\\results\\framework_20261217\\engineering_resolution\\COMPLETED.json": "c6998bd93c341f115f4124431c5f06e8cfa699b0450480c99588c1450c573897"
+    },
+    "scope": "Reinvoked actual runner; all completed source/protocol/result receipts remained byte-for-byte identical. No numerical computation repeated."
+  }
+]

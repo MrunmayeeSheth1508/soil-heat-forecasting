@@ -16,7 +16,7 @@ def main():
  try:
   verification=json.loads((B/'CURRENT_VERIFICATION.json').read_text())
   assert all(hashlib.sha256((R/path).read_bytes()).hexdigest()==value for path,value in verification['verified_sources'].items()),'Production sources changed after recorded verification'
-  roots=['sustain_framework.py','boost_ampacity_queue.py','finalize_population.py','local_surface_diagnostic.py','additional_engineering_suite.py','incremental_rating_replays.py','early_rating_replays.py','monitor_completed_results.py','watch_followup_results.py','engineering_transport_ablations.py','fixed_waveform_engineering.py','waveform_current_search.py','engineering_resolution.py','continue_engineering_resolution.py']
+  roots=['sustain_framework.py','boost_ampacity_queue.py','finalize_population.py','local_surface_diagnostic.py','additional_engineering_suite.py','incremental_rating_replays.py','early_rating_replays.py','monitor_completed_results.py','watch_followup_results.py','engineering_transport_ablations.py','fixed_waveform_engineering.py','waveform_current_search.py','engineering_resolution.py','continue_engineering_resolution.py','engineering_resolution_rating.py']
   for p in psutil.process_iter(['cmdline']):
    try:
     if any(Path(a).name in roots for a in (p.info['cmdline'] or [])):

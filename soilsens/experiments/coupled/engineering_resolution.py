@@ -7,6 +7,7 @@ R=Path(__file__).resolve().parents[3];sys.path.insert(0,str(R));B=R/'soilsens/re
 
 
 def main():
+ if (O/'COMPLETED.json').exists() and (O/'sectors16_mesh2/COMPLETED.json').exists():print('SKIP_COMPLETED_STUDY');return
  from soilsens.src.assessment import coupled_service as S
  from soilsens.src.physics.environment import Environment
  O.mkdir(exist_ok=True)

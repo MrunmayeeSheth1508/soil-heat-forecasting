@@ -1,12 +1,12 @@
 {
-  "service_sha256": "d3a7ee916c24cd2b6787382b83961d2def10a69f12dcdf9ee05c553220eea4e3",
+  "service_sha256": "3520dde00086ae541896e3aed85317a6005498ab91c918a03a8b1a8c64788e8e",
   "cases": [
     {
       "label": "extra_older_buffer",
-      "peak_C": 38.320021028259085,
+      "peak_C": 37.676591866493666,
       "requested_t0_h": -2.0,
-      "native_theta0_mean": 0.060000000000000005,
-      "native_theta0_min": 0.06
+      "native_theta0_mean": 0.09999999999999999,
+      "native_theta0_min": 0.1
     },
     {
       "label": "exact_used_window",
@@ -16,9 +16,10 @@
       "native_theta0_min": 0.1
     }
   ],
-  "peak_difference_C": 0.6434291617654182,
+  "peak_difference_C": 0.0,
   "requested_initial_theta": 0.1,
-  "diagnosis": "make_model samples native theta0 at env.t_h[0], while warm_up starts at -pre_h. An extended override can therefore initialize water at an unused older time.",
+  "correction_verified": true,
+  "diagnosis": "Declared-start moisture sampling makes unused older history invariant.",
   "primary_scope": "Frozen primary population, waveform and current engineering-resolution studies all use env.t_h[0]==-pre_h and are unaffected by this particular discrepancy.",
-  "correction_pending": "Apply explicit declared initialization time or exact interval crop, with a buffer-invariance regression. Active public-service source-bound studies must first finish or be explicitly pinned; no journal identities are weakened."
+  "correction_pending": null
 }
