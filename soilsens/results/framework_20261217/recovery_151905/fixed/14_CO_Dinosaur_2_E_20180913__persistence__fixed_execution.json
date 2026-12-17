@@ -1,0 +1,12 @@
+{
+  "id": "14_CO_Dinosaur_2_E_20180913__persistence__fixed",
+  "command": [
+    "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "soilsens/experiments/coupled/framework_engineering.py",
+    "--job",
+    "14_CO_Dinosaur_2_E_20180913__persistence__fixed"
+  ],
+  "exit_code": 0,
+  "runtime_s": 93.84799385070801,
+  "finished_utc": "2026-12-17T15:50:29.295767+00:00"
+}

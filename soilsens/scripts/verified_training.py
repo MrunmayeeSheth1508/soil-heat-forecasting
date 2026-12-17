@@ -20,7 +20,9 @@ def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 
 def atomic_torch(value,path):
     path=Path(path);temporary=path.with_name(path.name+'.tmp')
-    torch.save(value,temporary);os.replace(temporary,path)
+    with temporary.open("wb") as stream:
+        torch.save(value,stream);stream.flush();os.fsync(stream.fileno())
+    os.replace(temporary,path)
 
 
 def atomic_json(value,path):
@@ -60,7 +62,7 @@ def validation(model,b,batch=512):
 
 def fit(variant,seed,tr,va,config,directory,stop_after=None):
     """Every completed epoch includes optimizer and RNG, for exact continuation."""
-    nf=len(D.feature_names(variant));device=tr[0].device
+    nf=config.get('n_features',len(D.feature_names(variant)));device=tr[0].device
     torch.manual_seed(seed);np.random.seed(seed);random.seed(seed)
     if device.type=='cuda':torch.cuda.manual_seed_all(seed)
     model=T.make_model(nf,64,.1).to(device)

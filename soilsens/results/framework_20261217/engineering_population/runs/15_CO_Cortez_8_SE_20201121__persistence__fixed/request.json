@@ -1,0 +1,14 @@
+{
+  "id": "15_CO_Cortez_8_SE_20201121__persistence",
+  "case_id": "15_CO_Cortez_8_SE_20201121",
+  "station": "CO_Cortez_8_SE",
+  "issue": "2020-11-21 08:00:00",
+  "stratum": "ordinary",
+  "mode": "persistence",
+  "model": "persistence",
+  "environment": "soilsens\\results\\framework_20261217\\engineering_population\\15_CO_Cortez_8_SE_20201121\\persistence.npz",
+  "environment_sha256": "21e6b93ac92a3cda84ee934402b8a7c7c139d4459fbd695adf9df27e674c9884",
+  "label": "persistence",
+  "kind": "fixed",
+  "job_id": "15_CO_Cortez_8_SE_20201121__persistence__fixed"
+}

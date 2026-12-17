@@ -1,0 +1,16 @@
+{
+  "complete_nine_mode_case_ids": [
+    "00_ND_Northgate_5_ESE_20210817",
+    "01_RI_Kingston_1_W_20180830",
+    "02_CA_Yosemite_Village_12_W_20200306",
+    "03_WY_Sundance_8_NNW_20201008",
+    "04_CO_La_Junta_17_WSW_20200812",
+    "05_TX_Muleshoe_19_S_20200521",
+    "07_AZ_Elgin_5_S_20210508",
+    "13_ND_Northgate_5_ESE_20200522",
+    "14_CO_Dinosaur_2_E_20180913"
+  ],
+  "not_final_population": true,
+  "complete_assessments": 105,
+  "requested": 171
+}

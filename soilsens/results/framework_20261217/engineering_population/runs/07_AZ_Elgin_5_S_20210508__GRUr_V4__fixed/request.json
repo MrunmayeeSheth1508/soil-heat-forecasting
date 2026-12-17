@@ -1,0 +1,14 @@
+{
+  "id": "07_AZ_Elgin_5_S_20210508__GRUr_V4",
+  "case_id": "07_AZ_Elgin_5_S_20210508",
+  "station": "AZ_Elgin_5_S",
+  "issue": "2021-05-08 08:00:00",
+  "stratum": "hot",
+  "mode": "trained_forecast",
+  "model": "GRUr_V4",
+  "environment": "soilsens\\results\\framework_20261217\\engineering_population\\07_AZ_Elgin_5_S_20210508\\GRUr_V4.npz",
+  "environment_sha256": "9b1adc0081f76985cbce57bb14af4a8153aec79f051bb2ebe86923ba35d967cf",
+  "label": "GRUr_V4",
+  "kind": "fixed",
+  "job_id": "07_AZ_Elgin_5_S_20210508__GRUr_V4__fixed"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "15_CO_Cortez_8_SE_20201121__STAT_DIURNAL",
+  "case_id": "15_CO_Cortez_8_SE_20201121",
+  "station": "CO_Cortez_8_SE",
+  "issue": "2020-11-21 08:00:00",
+  "stratum": "ordinary",
+  "mode": "trained_forecast",
+  "model": "STAT_DIURNAL",
+  "environment": "soilsens\\results\\framework_20261217\\engineering_population\\15_CO_Cortez_8_SE_20201121\\STAT_DIURNAL.npz",
+  "environment_sha256": "523e370d403f14b3926aa00330611f1baae033ecbcf947dee08024548a2c9340",
+  "label": "STAT_DIURNAL",
+  "kind": "fixed",
+  "job_id": "15_CO_Cortez_8_SE_20201121__STAT_DIURNAL__fixed"
+}

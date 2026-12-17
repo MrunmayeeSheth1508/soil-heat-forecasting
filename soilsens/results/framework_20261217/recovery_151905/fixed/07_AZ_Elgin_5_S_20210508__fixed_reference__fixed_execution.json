@@ -1,0 +1,12 @@
+{
+  "id": "07_AZ_Elgin_5_S_20210508__fixed_reference__fixed",
+  "command": [
+    "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "soilsens/experiments/coupled/framework_engineering.py",
+    "--job",
+    "07_AZ_Elgin_5_S_20210508__fixed_reference__fixed"
+  ],
+  "exit_code": 0,
+  "runtime_s": 106.55947852134705,
+  "finished_utc": "2026-12-17T15:39:54.954192+00:00"
+}

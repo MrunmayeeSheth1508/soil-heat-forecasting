@@ -1,0 +1,14 @@
+{
+  "id": "04_CO_La_Junta_17_WSW_20200812__fixed_reference",
+  "case_id": "04_CO_La_Junta_17_WSW_20200812",
+  "station": "CO_La_Junta_17_WSW",
+  "issue": "2020-08-12 08:00:00",
+  "stratum": "hot",
+  "mode": "fixed_reference",
+  "model": "persistence",
+  "environment": "soilsens\\results\\framework_20261217\\engineering_population\\04_CO_La_Junta_17_WSW_20200812\\fixed_reference.npz",
+  "environment_sha256": "b4c585886b60c13ff245353436226be7386041e348c63e3b631b91af5063a244",
+  "label": "fixed_reference",
+  "kind": "fixed",
+  "job_id": "04_CO_La_Junta_17_WSW_20200812__fixed_reference__fixed"
+}

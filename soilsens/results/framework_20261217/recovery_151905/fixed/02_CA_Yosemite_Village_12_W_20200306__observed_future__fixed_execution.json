@@ -1,0 +1,12 @@
+{
+  "id": "02_CA_Yosemite_Village_12_W_20200306__observed_future__fixed",
+  "command": [
+    "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "soilsens/experiments/coupled/framework_engineering.py",
+    "--job",
+    "02_CA_Yosemite_Village_12_W_20200306__observed_future__fixed"
+  ],
+  "exit_code": 0,
+  "runtime_s": 116.55837178230286,
+  "finished_utc": "2026-12-17T15:22:19.587580+00:00"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "05_TX_Muleshoe_19_S_20200521__COND_GLOBAL",
+  "case_id": "05_TX_Muleshoe_19_S_20200521",
+  "station": "TX_Muleshoe_19_S",
+  "issue": "2020-05-21 08:00:00",
+  "stratum": "hot",
+  "mode": "trained_forecast",
+  "model": "COND_GLOBAL",
+  "environment": "soilsens\\results\\framework_20261217\\engineering_population\\05_TX_Muleshoe_19_S_20200521\\COND_GLOBAL.npz",
+  "environment_sha256": "1f56c6cd58a594bb629e9d3605c748025bc37d01f0ba3cf969b76cc17eb7d717",
+  "label": "COND_GLOBAL",
+  "kind": "fixed",
+  "job_id": "05_TX_Muleshoe_19_S_20200521__COND_GLOBAL__fixed"
+}

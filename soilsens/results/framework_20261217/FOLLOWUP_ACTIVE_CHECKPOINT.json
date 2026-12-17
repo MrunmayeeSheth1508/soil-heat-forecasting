@@ -1,0 +1,995 @@
+{
+  "time_utc": "2026-12-17T16:00:48.519639+00:00",
+  "workers": [
+    {
+      "pid": 904,
+      "command": [
+        "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "soilsens/experiments/darmstadt/local_surface_diagnostic.py",
+        "--root",
+        ".",
+        "--out",
+        "soilsens/results/framework_20261217/local_surface_20mm_full",
+        "--h-max-y",
+        ".02",
+        "--end",
+        "840",
+        "--issue"
+      ]
+    },
+    {
+      "pid": 16664,
+      "command": [
+        "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "soilsens/experiments/coupled/finalize_population.py"
+      ]
+    },
+    {
+      "pid": 27032,
+      "command": [
+        "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "soilsens/experiments/darmstadt/local_surface_diagnostic.py",
+        "--root",
+        ".",
+        "--out",
+        "soilsens/results/framework_20261217/local_surface_10mm_full",
+        "--end",
+        "840",
+        "--issue"
+      ]
+    },
+    {
+      "pid": 28364,
+      "command": [
+        "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\jtani\\Documents\\Codex\\2026-12-17\\c-users-jtani-gemini-antigravity-scratch\\work\\run_continuation_batch.py",
+        "--root",
+        "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting",
+        "--jobs",
+        "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\framework_20261217\\recovery_151905\\fixed\\jobs.json",
+        "--workers",
+        "3"
+      ]
+    },
+    {
+      "pid": 28372,
+      "command": [
+        "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\jtani\\Documents\\Codex\\2026-12-17\\c-users-jtani-gemini-antigravity-scratch\\work\\run_continuation_batch.py",
+        "--root",
+        "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting",
+        "--jobs",
+        "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\framework_20261217\\recovery_151905\\rating\\jobs.json",
+        "--workers",
+        "3"
+      ]
+    },
+    {
+      "pid": 15188,
+      "command": [
+        "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "soilsens/experiments/coupled/framework_engineering.py",
+        "--job",
+        "00_ND_Northgate_5_ESE_20210817__GRUr_V4__rating"
+      ]
+    },
+    {
+      "pid": 27844,
+      "command": [
+        "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "soilsens/experiments/coupled/framework_engineering.py",
+        "--job",
+        "00_ND_Northgate_5_ESE_20210817__GRUr_V4+VM__rating"
+      ]
+    },
+    {
+      "pid": 23248,
+      "command": [
+        "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "soilsens/experiments/coupled/framework_engineering.py",
+        "--job",
+        "00_ND_Northgate_5_ESE_20210817__observed_future__rating"
+      ]
+    },
+    {
+      "pid": 24880,
+      "command": [
+        "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "soilsens/experiments/coupled/framework_engineering.py",
+        "--job",
+        "18_AL_Fairhope_3_NE_20201126__COND_GLOBAL__fixed"
+      ]
+    },
+    {
+      "pid": 6644,
+      "command": [
+        "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "soilsens/experiments/coupled/framework_engineering.py",
+        "--job",
+        "18_AL_Fairhope_3_NE_20201126__LGBMp_V3__fixed"
+      ]
+    },
+    {
+      "pid": 24804,
+      "command": [
+        "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "soilsens/experiments/coupled/framework_engineering.py",
+        "--job",
+        "18_AL_Fairhope_3_NE_20201126__GRUr_V4+PM__fixed"
+      ]
+    },
+    {
+      "pid": 28248,
+      "command": [
+        "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:/Users/jtani/Documents/Codex/2026-12-17/c-users-jtani-gemini-antigravity-scratch/work/framework/sustain_framework.py"
+      ]
+    },
+    {
+      "pid": 28956,
+      "command": [
+        "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "soilsens/experiments/coupled/additional_engineering_suite.py",
+        "--wait-for-fixed"
+      ]
+    }
+  ],
+  "accepted_states": [
+    {
+      "path": "soilsens\\results\\framework_20261217\\closed20mm_151132\\cass_cond_gain7_integral_accepted_state.npz",
+      "sha256": "8a2319168efb04949184c84d41d29bdc9343eb266b3e582f06e35467453efcc6"
+    },
+    {
+      "path": "soilsens\\results\\framework_20261217\\closed20mm_151905\\cass_cond_gain7_integral_accepted_state.npz",
+      "sha256": "56b803b8fc58c88a166d9267ac827d6b9b086ad548ad6850f261c4f018b0c6c3"
+    },
+    {
+      "path": "soilsens\\results\\framework_20261217\\local_surface_10mm_full\\cass_cond_gain7_integral_rain_accepted_state.npz",
+      "sha256": "36900a2e02add32faf8a8cf78b2ccab55840911f66232f52186f1b9143adfdab"
+    },
+    {
+      "path": "soilsens\\results\\framework_20261217\\local_surface_20mm_full\\cass_cond_gain7_integral_rain_accepted_state.npz",
+      "sha256": "2aa0e47bc2d6ac2cf8bbc5eac91c6218c82004ae9bae4179976c2c07e3b3f233"
+    },
+    {
+      "path": "soilsens\\results\\framework_20261217\\physical_surface\\rain_ra25_y20mm\\cass_cond_gain7_integral_rain_accepted_state.npz",
+      "sha256": "f426865a53c47ae42c841e400fdd58eefe94eed022a97d4fc0edd69dd454e3c0"
+    },
+    {
+      "path": "soilsens\\results\\framework_20261217\\physical_surface_v2\\rain_ra25_y10mm\\cass_cond_gain7_integral_rain_accepted_state.npz",
+      "sha256": "0cd91127e9a6e8e318b0dbcf31373963de380a34c8a71fdf5c77a18de048400b"
+    },
+    {
+      "path": "soilsens\\results\\framework_20261217\\physical_surface_v2\\rain_ra25_y20mm\\cass_cond_gain7_integral_rain_accepted_state.npz",
+      "sha256": "3d88b01c227d82c9c2da5c9933e49c1be8ff202170915c8fb4663f1bafff3f9a"
+    }
+  ],
+  "completed": [
+    {
+      "case": "00_ND_Northgate_5_ESE_20210817",
+      "kind": "fixed",
+      "mode": "COND_GLOBAL",
+      "status": "ok",
+      "I_star_A": null
+    },
+    {
+      "case": "00_ND_Northgate_5_ESE_20210817",
+      "kind": "rating",
+      "mode": "COND_GLOBAL",
+      "status": "ok",
+      "I_star_A": 775.8041381835938
+    },
+    {
+      "case": "00_ND_Northgate_5_ESE_20210817",
+      "kind": "fixed",
+      "mode": "fixed_reference",
+      "status": "ok",
+      "I_star_A": null
+    },
+    {
+      "case": "00_ND_Northgate_5_ESE_20210817",
+      "kind": "rating",
+      "mode": "fixed_reference",
+      "status": "ok",
+      "I_star_A": 777.7652740478516
+    },
+    {
+      "case": "00_ND_Northgate_5_ESE_20210817",
+      "kind": "fixed",
+      "mode": "GRUr_V4+PM",
+      "status": "ok",
+      "I_star_A": null
+    },
+    {
+      "case": "00_ND_Northgate_5_ESE_20210817",
+      "kind": "rating",
+      "mode": "GRUr_V4+PM",
+      "status": "ok",
+      "I_star_A": 776.3025760650635
+    },
+    {
+      "case": "00_ND_Northgate_5_ESE_20210817",
+      "kind": "fixed",
+      "mode": "GRUr_V4+VM",
+      "status": "ok",
+      "I_star_A": null
+    },
+    {
+      "case": "00_ND_Northgate_5_ESE_20210817",
+      "kind": "fixed",
+      "mode": "GRUr_V4",
+      "status": "ok",
+      "I_star_A": null
+    },
+    {
+      "case": "00_ND_Northgate_5_ESE_20210817",
+      "kind": "fixed",
+      "mode": "LGBMp_V3",
+      "status": "ok",
+      "I_star_A": null
+    },
+    {
+      "case": "00_ND_Northgate_5_ESE_20210817",
+      "kind": "rating",
+      "mode": "LGBMp_V3",
+      "status": "ok",
+      "I_star_A": 776.682186126709
+    },
+    {
+      "case": "00_ND_Northgate_5_ESE_20210817",
+      "kind": "fixed",
+      "mode": "observed_future",
+      "status": "ok",
+      "I_star_A": null
+    },
+    {
+      "case": "00_ND_Northgate_5_ESE_20210817",
+      "kind": "fixed",
+      "mode": "persistence",
+      "status": "ok",
+      "I_star_A": null
+    },
+    {
+      "case": "00_ND_Northgate_5_ESE_20210817",
+      "kind": "rating",
+      "mode": "persistence",
+      "status": "ok",
+      "I_star_A": 777.472734451294
+    },
+    {
+      "case": "00_ND_Northgate_5_ESE_20210817",
+      "kind": "fixed",
+      "mode": "STAT_DIURNAL",
+      "status": "ok",
+      "I_star_A": null
+    },
+    {
+      "case": "00_ND_Northgate_5_ESE_20210817",
+      "kind": "rating",
+      "mode": "STAT_DIURNAL",
+      "status": "ok",
+      "I_star_A": 775.8041381835938
+    },
+    {
+      "case": "01_RI_Kingston_1_W_20180830",
+      "kind": "fixed",
+      "mode": "COND_GLOBAL",
+      "status": "ok",
+      "I_star_A": null
+    },
+    {
+      "case": "01_RI_Kingston_1_W_20180830",
+      "kind": "fixed",
+      "mode": "fixed_reference",
+      "status": "ok",
+      "I_star_A": null
+    },
+    {
+      "case": "01_RI_Kingston_1_W_20180830",
+      "kind": "fixed",
+      "mode": "GRUr_V4+PM",
+      "status": "ok",
+      "I_star_A": null
+    },
+    {
+      "case": "01_RI_Kingston_1_W_20180830",
+      "kind": "fixed",
+      "mode": "GRUr_V4+VM",
+      "status": "ok",
+      "I_star_A": null
+    },
+    {
+      "case": "01_RI_Kingston_1_W_20180830",
+      "kind": "fixed",
+      "mode": "GRUr_V4",
+      "status": "ok",
+      "I_star_A": null
+    },
+    {
+      "case": "01_RI_Kingston_1_W_20180830",
+      "kind": "fixed",
+      "mode": "LGBMp_V3",
+      "status": "ok",
+      "I_star_A": null
+    },
+    {
+      "case": "01_RI_Kingston_1_W_20180830",
+      "kind": "fixed",
+      "mode": "observed_future",
+      "status": "ok",
+      "I_star_A": null
+    },
+    {
+      "case": "01_RI_Kingston_1_W_20180830",
+      "kind": "fixed",
+      "mode": "persistence",
+      "status": "ok",
+      "I_star_A": null
+    },
+    {
+      "case": "01_RI_Kingston_1_W_20180830",
+      "kind": "fixed",
+      "mode": "STAT_DIURNAL",
+      "status": "ok",
+      "I_star_A": null
+    },
+    {
+      "case": "02_CA_Yosemite_Village_12_W_20200306",
+      "kind": "fixed",
+      "mode": "COND_GLOBAL",
+      "status": "ok",
+      "I_star_A": null
+    },
+    {
+      "case": "02_CA_Yosemite_Village_12_W_20200306",
+      "kind": "fixed",
+      "mode": "fixed_reference",
+      "status": "ok",
+      "I_star_A": null
+    },
+    {
+      "case": "02_CA_Yosemite_Village_12_W_20200306",
+      "kind": "fixed",
+      "mode": "GRUr_V4+PM",
+      "status": "ok",
+      "I_star_A": null
+    },
+    {
+      "case": "02_CA_Yosemite_Village_12_W_20200306",
+      "kind": "fixed",
+      "mode": "GRUr_V4+VM",
+      "status": "ok",
+      "I_star_A": null
+    },
+    {
+      "case": "02_CA_Yosemite_Village_12_W_20200306",
+      "kind": "fixed",
+      "mode": "GRUr_V4",
+      "status": "ok",
+      "I_star_A": null
+    },
+    {
+      "case": "02_CA_Yosemite_Village_12_W_20200306",
+      "kind": "fixed",
+      "mode": "LGBMp_V3",
+      "status": "ok",
+      "I_star_A": null
+    },
+    {
+      "case": "02_CA_Yosemite_Village_12_W_20200306",
+      "kind": "fixed",
+      "mode": "observed_future",
+      "status": "ok",
+      "I_star_A": null
+    },
+    {
+      "case": "02_CA_Yosemite_Village_12_W_20200306",
+      "kind": "fixed",
+      "mode": "persistence",
+      "status": "ok",
+      "I_star_A": null
+    },
+    {
+      "case": "02_CA_Yosemite_Village_12_W_20200306",
+      "kind": "fixed",
+      "mode": "STAT_DIURNAL",
+      "status": "ok",
+      "I_star_A": null
+    },
+    {
+      "case": "03_WY_Sundance_8_NNW_20201008",
+      "kind": "fixed",
+      "mode": "COND_GLOBAL",
+      "status": "ok",
+      "I_star_A": null
+    },
+    {
+      "case": "03_WY_Sundance_8_NNW_20201008",
+      "kind": "fixed",
+      "mode": "fixed_reference",
+      "status": "ok",
+      "I_star_A": null
+    },
+    {
+      "case": "03_WY_Sundance_8_NNW_20201008",
+      "kind": "fixed",
+      "mode": "GRUr_V4+PM",
+      "status": "ok",
+      "I_star_A": null
+    },
+    {
+      "case": "03_WY_Sundance_8_NNW_20201008",
+      "kind": "fixed",
+      "mode": "GRUr_V4+VM",
+      "status": "ok",
+      "I_star_A": null
+    },
+    {
+      "case": "03_WY_Sundance_8_NNW_20201008",
+      "kind": "fixed",
+      "mode": "GRUr_V4",
+      "status": "ok",
+      "I_star_A": null
+    },
+    {
+      "case": "03_WY_Sundance_8_NNW_20201008",
+      "kind": "fixed",
+      "mode": "LGBMp_V3",
+      "status": "ok",
+      "I_star_A": null
+    },
+    {
+      "case": "03_WY_Sundance_8_NNW_20201008",
+      "kind": "fixed",
+      "mode": "observed_future",
+      "status": "ok",
+      "I_star_A": null
+    },
+    {
+      "case": "03_WY_Sundance_8_NNW_20201008",
+      "kind": "fixed",
+      "mode": "persistence",
+      "status": "ok",
+      "I_star_A": null
+    },
+    {
+      "case": "03_WY_Sundance_8_NNW_20201008",
+      "kind": "fixed",
+      "mode": "STAT_DIURNAL",
+      "status": "ok",
+      "I_star_A": null
+    },
+    {
+      "case": "04_CO_La_Junta_17_WSW_20200812",
+      "kind": "fixed",
+      "mode": "COND_GLOBAL",
+      "status": "ok",
+      "I_star_A": null
+    },
+    {
+      "case": "04_CO_La_Junta_17_WSW_20200812",
+      "kind": "fixed",
+      "mode": "fixed_reference",
+      "status": "ok",
+      "I_star_A": null
+    },
+    {
+      "case": "04_CO_La_Junta_17_WSW_20200812",
+      "kind": "fixed",
+      "mode": "GRUr_V4+PM",
+      "status": "ok",
+      "I_star_A": null
+    },
+    {
+      "case": "04_CO_La_Junta_17_WSW_20200812",
+      "kind": "fixed",
+      "mode": "GRUr_V4+VM",
+      "status": "ok",
+      "I_star_A": null
+    },
+    {
+      "case": "04_CO_La_Junta_17_WSW_20200812",
+      "kind": "fixed",
+      "mode": "GRUr_V4",
+      "status": "ok",
+      "I_star_A": null
+    },
+    {
+      "case": "04_CO_La_Junta_17_WSW_20200812",
+      "kind": "fixed",
+      "mode": "LGBMp_V3",
+      "status": "ok",
+      "I_star_A": null
+    },
+    {
+      "case": "04_CO_La_Junta_17_WSW_20200812",
+      "kind": "fixed",
+      "mode": "observed_future",
+      "status": "ok",
+      "I_star_A": null
+    },
+    {
+      "case": "04_CO_La_Junta_17_WSW_20200812",
+      "kind": "fixed",
+      "mode": "persistence",
+      "status": "ok",
+      "I_star_A": null
+    },
+    {
+      "case": "04_CO_La_Junta_17_WSW_20200812",
+      "kind": "fixed",
+      "mode": "STAT_DIURNAL",
+      "status": "ok",
+      "I_star_A": null
+    },
+    {
+      "case": "05_TX_Muleshoe_19_S_20200521",
+      "kind": "fixed",
+      "mode": "COND_GLOBAL",
+      "status": "ok",
+      "I_star_A": null
+    },
+    {
+      "case": "05_TX_Muleshoe_19_S_20200521",
+      "kind": "fixed",
+      "mode": "fixed_reference",
+      "status": "ok",
+      "I_star_A": null
+    },
+    {
+      "case": "05_TX_Muleshoe_19_S_20200521",
+      "kind": "fixed",
+      "mode": "GRUr_V4+PM",
+      "status": "ok",
+      "I_star_A": null
+    },
+    {
+      "case": "05_TX_Muleshoe_19_S_20200521",
+      "kind": "fixed",
+      "mode": "GRUr_V4+VM",
+      "status": "ok",
+      "I_star_A": null
+    },
+    {
+      "case": "05_TX_Muleshoe_19_S_20200521",
+      "kind": "fixed",
+      "mode": "GRUr_V4",
+      "status": "ok",
+      "I_star_A": null
+    },
+    {
+      "case": "05_TX_Muleshoe_19_S_20200521",
+      "kind": "fixed",
+      "mode": "LGBMp_V3",
+      "status": "ok",
+      "I_star_A": null
+    },
+    {
+      "case": "05_TX_Muleshoe_19_S_20200521",
+      "kind": "fixed",
+      "mode": "observed_future",
+      "status": "ok",
+      "I_star_A": null
+    },
+    {
+      "case": "05_TX_Muleshoe_19_S_20200521",
+      "kind": "fixed",
+      "mode": "persistence",
+      "status": "ok",
+      "I_star_A": null
+    },
+    {
+      "case": "05_TX_Muleshoe_19_S_20200521",
+      "kind": "fixed",
+      "mode": "STAT_DIURNAL",
+      "status": "ok",
+      "I_star_A": null
+    },
+    {
+      "case": "06_TX_Port_Aransas_32_NNE_20190609",
+      "kind": "fixed",
+      "mode": "COND_GLOBAL",
+      "status": "dry_range_unsupported",
+      "I_star_A": null
+    },
+    {
+      "case": "06_TX_Port_Aransas_32_NNE_20190609",
+      "kind": "fixed",
+      "mode": "fixed_reference",
+      "status": "dry_range_unsupported",
+      "I_star_A": null
+    },
+    {
+      "case": "06_TX_Port_Aransas_32_NNE_20190609",
+      "kind": "fixed",
+      "mode": "GRUr_V4+PM",
+      "status": "dry_range_unsupported",
+      "I_star_A": null
+    },
+    {
+      "case": "06_TX_Port_Aransas_32_NNE_20190609",
+      "kind": "fixed",
+      "mode": "GRUr_V4+VM",
+      "status": "dry_range_unsupported",
+      "I_star_A": null
+    },
+    {
+      "case": "06_TX_Port_Aransas_32_NNE_20190609",
+      "kind": "fixed",
+      "mode": "GRUr_V4",
+      "status": "dry_range_unsupported",
+      "I_star_A": null
+    },
+    {
+      "case": "06_TX_Port_Aransas_32_NNE_20190609",
+      "kind": "fixed",
+      "mode": "LGBMp_V3",
+      "status": "dry_range_unsupported",
+      "I_star_A": null
+    },
+    {
+      "case": "06_TX_Port_Aransas_32_NNE_20190609",
+      "kind": "fixed",
+      "mode": "observed_future",
+      "status": "dry_range_unsupported",
+      "I_star_A": null
+    },
+    {
+      "case": "06_TX_Port_Aransas_32_NNE_20190609",
+      "kind": "fixed",
+      "mode": "persistence",
+      "status": "dry_range_unsupported",
+      "I_star_A": null
+    },
+    {
+      "case": "06_TX_Port_Aransas_32_NNE_20190609",
+      "kind": "fixed",
+      "mode": "STAT_DIURNAL",
+      "status": "dry_range_unsupported",
+      "I_star_A": null
+    },
+    {
+      "case": "07_AZ_Elgin_5_S_20210508",
+      "kind": "fixed",
+      "mode": "COND_GLOBAL",
+      "status": "ok",
+      "I_star_A": null
+    },
+    {
+      "case": "07_AZ_Elgin_5_S_20210508",
+      "kind": "fixed",
+      "mode": "fixed_reference",
+      "status": "ok",
+      "I_star_A": null
+    },
+    {
+      "case": "07_AZ_Elgin_5_S_20210508",
+      "kind": "fixed",
+      "mode": "GRUr_V4+PM",
+      "status": "ok",
+      "I_star_A": null
+    },
+    {
+      "case": "07_AZ_Elgin_5_S_20210508",
+      "kind": "fixed",
+      "mode": "GRUr_V4+VM",
+      "status": "ok",
+      "I_star_A": null
+    },
+    {
+      "case": "07_AZ_Elgin_5_S_20210508",
+      "kind": "fixed",
+      "mode": "GRUr_V4",
+      "status": "ok",
+      "I_star_A": null
+    },
+    {
+      "case": "07_AZ_Elgin_5_S_20210508",
+      "kind": "fixed",
+      "mode": "LGBMp_V3",
+      "status": "ok",
+      "I_star_A": null
+    },
+    {
+      "case": "07_AZ_Elgin_5_S_20210508",
+      "kind": "fixed",
+      "mode": "observed_future",
+      "status": "ok",
+      "I_star_A": null
+    },
+    {
+      "case": "07_AZ_Elgin_5_S_20210508",
+      "kind": "fixed",
+      "mode": "persistence",
+      "status": "ok",
+      "I_star_A": null
+    },
+    {
+      "case": "07_AZ_Elgin_5_S_20210508",
+      "kind": "fixed",
+      "mode": "STAT_DIURNAL",
+      "status": "ok",
+      "I_star_A": null
+    },
+    {
+      "case": "09_CO_Montrose_11_ENE_20200501",
+      "kind": "fixed",
+      "mode": "COND_GLOBAL",
+      "status": "dry_range_unsupported",
+      "I_star_A": null
+    },
+    {
+      "case": "09_CO_Montrose_11_ENE_20200501",
+      "kind": "fixed",
+      "mode": "fixed_reference",
+      "status": "dry_range_unsupported",
+      "I_star_A": null
+    },
+    {
+      "case": "09_CO_Montrose_11_ENE_20200501",
+      "kind": "fixed",
+      "mode": "GRUr_V4+PM",
+      "status": "dry_range_unsupported",
+      "I_star_A": null
+    },
+    {
+      "case": "09_CO_Montrose_11_ENE_20200501",
+      "kind": "fixed",
+      "mode": "GRUr_V4+VM",
+      "status": "dry_range_unsupported",
+      "I_star_A": null
+    },
+    {
+      "case": "09_CO_Montrose_11_ENE_20200501",
+      "kind": "fixed",
+      "mode": "GRUr_V4",
+      "status": "dry_range_unsupported",
+      "I_star_A": null
+    },
+    {
+      "case": "09_CO_Montrose_11_ENE_20200501",
+      "kind": "fixed",
+      "mode": "LGBMp_V3",
+      "status": "dry_range_unsupported",
+      "I_star_A": null
+    },
+    {
+      "case": "09_CO_Montrose_11_ENE_20200501",
+      "kind": "fixed",
+      "mode": "observed_future",
+      "status": "dry_range_unsupported",
+      "I_star_A": null
+    },
+    {
+      "case": "09_CO_Montrose_11_ENE_20200501",
+      "kind": "fixed",
+      "mode": "persistence",
+      "status": "dry_range_unsupported",
+      "I_star_A": null
+    },
+    {
+      "case": "09_CO_Montrose_11_ENE_20200501",
+      "kind": "fixed",
+      "mode": "STAT_DIURNAL",
+      "status": "dry_range_unsupported",
+      "I_star_A": null
+    },
+    {
+      "case": "13_ND_Northgate_5_ESE_20200522",
+      "kind": "fixed",
+      "mode": "COND_GLOBAL",
+      "status": "ok",
+      "I_star_A": null
+    },
+    {
+      "case": "13_ND_Northgate_5_ESE_20200522",
+      "kind": "fixed",
+      "mode": "fixed_reference",
+      "status": "ok",
+      "I_star_A": null
+    },
+    {
+      "case": "13_ND_Northgate_5_ESE_20200522",
+      "kind": "fixed",
+      "mode": "GRUr_V4+PM",
+      "status": "ok",
+      "I_star_A": null
+    },
+    {
+      "case": "13_ND_Northgate_5_ESE_20200522",
+      "kind": "fixed",
+      "mode": "GRUr_V4+VM",
+      "status": "ok",
+      "I_star_A": null
+    },
+    {
+      "case": "13_ND_Northgate_5_ESE_20200522",
+      "kind": "fixed",
+      "mode": "GRUr_V4",
+      "status": "ok",
+      "I_star_A": null
+    },
+    {
+      "case": "13_ND_Northgate_5_ESE_20200522",
+      "kind": "fixed",
+      "mode": "LGBMp_V3",
+      "status": "ok",
+      "I_star_A": null
+    },
+    {
+      "case": "13_ND_Northgate_5_ESE_20200522",
+      "kind": "fixed",
+      "mode": "observed_future",
+      "status": "ok",
+      "I_star_A": null
+    },
+    {
+      "case": "13_ND_Northgate_5_ESE_20200522",
+      "kind": "fixed",
+      "mode": "persistence",
+      "status": "ok",
+      "I_star_A": null
+    },
+    {
+      "case": "13_ND_Northgate_5_ESE_20200522",
+      "kind": "fixed",
+      "mode": "STAT_DIURNAL",
+      "status": "ok",
+      "I_star_A": null
+    },
+    {
+      "case": "14_CO_Dinosaur_2_E_20180913",
+      "kind": "fixed",
+      "mode": "COND_GLOBAL",
+      "status": "ok",
+      "I_star_A": null
+    },
+    {
+      "case": "14_CO_Dinosaur_2_E_20180913",
+      "kind": "fixed",
+      "mode": "fixed_reference",
+      "status": "ok",
+      "I_star_A": null
+    },
+    {
+      "case": "14_CO_Dinosaur_2_E_20180913",
+      "kind": "fixed",
+      "mode": "GRUr_V4+PM",
+      "status": "ok",
+      "I_star_A": null
+    },
+    {
+      "case": "14_CO_Dinosaur_2_E_20180913",
+      "kind": "fixed",
+      "mode": "GRUr_V4+VM",
+      "status": "ok",
+      "I_star_A": null
+    },
+    {
+      "case": "14_CO_Dinosaur_2_E_20180913",
+      "kind": "fixed",
+      "mode": "GRUr_V4",
+      "status": "ok",
+      "I_star_A": null
+    },
+    {
+      "case": "14_CO_Dinosaur_2_E_20180913",
+      "kind": "fixed",
+      "mode": "LGBMp_V3",
+      "status": "ok",
+      "I_star_A": null
+    },
+    {
+      "case": "14_CO_Dinosaur_2_E_20180913",
+      "kind": "fixed",
+      "mode": "observed_future",
+      "status": "ok",
+      "I_star_A": null
+    },
+    {
+      "case": "14_CO_Dinosaur_2_E_20180913",
+      "kind": "fixed",
+      "mode": "persistence",
+      "status": "ok",
+      "I_star_A": null
+    },
+    {
+      "case": "14_CO_Dinosaur_2_E_20180913",
+      "kind": "fixed",
+      "mode": "STAT_DIURNAL",
+      "status": "ok",
+      "I_star_A": null
+    },
+    {
+      "case": "15_CO_Cortez_8_SE_20201121",
+      "kind": "fixed",
+      "mode": "COND_GLOBAL",
+      "status": "ok",
+      "I_star_A": null
+    },
+    {
+      "case": "15_CO_Cortez_8_SE_20201121",
+      "kind": "fixed",
+      "mode": "fixed_reference",
+      "status": "ok",
+      "I_star_A": null
+    },
+    {
+      "case": "15_CO_Cortez_8_SE_20201121",
+      "kind": "fixed",
+      "mode": "GRUr_V4+PM",
+      "status": "ok",
+      "I_star_A": null
+    },
+    {
+      "case": "15_CO_Cortez_8_SE_20201121",
+      "kind": "fixed",
+      "mode": "GRUr_V4+VM",
+      "status": "ok",
+      "I_star_A": null
+    },
+    {
+      "case": "15_CO_Cortez_8_SE_20201121",
+      "kind": "fixed",
+      "mode": "GRUr_V4",
+      "status": "ok",
+      "I_star_A": null
+    },
+    {
+      "case": "15_CO_Cortez_8_SE_20201121",
+      "kind": "fixed",
+      "mode": "LGBMp_V3",
+      "status": "ok",
+      "I_star_A": null
+    },
+    {
+      "case": "15_CO_Cortez_8_SE_20201121",
+      "kind": "fixed",
+      "mode": "observed_future",
+      "status": "ok",
+      "I_star_A": null
+    },
+    {
+      "case": "15_CO_Cortez_8_SE_20201121",
+      "kind": "fixed",
+      "mode": "persistence",
+      "status": "ok",
+      "I_star_A": null
+    },
+    {
+      "case": "15_CO_Cortez_8_SE_20201121",
+      "kind": "fixed",
+      "mode": "STAT_DIURNAL",
+      "status": "ok",
+      "I_star_A": null
+    },
+    {
+      "case": "18_AL_Fairhope_3_NE_20201126",
+      "kind": "fixed",
+      "mode": "fixed_reference",
+      "status": "ok",
+      "I_star_A": null
+    },
+    {
+      "case": "18_AL_Fairhope_3_NE_20201126",
+      "kind": "fixed",
+      "mode": "persistence",
+      "status": "ok",
+      "I_star_A": null
+    },
+    {
+      "case": "18_AL_Fairhope_3_NE_20201126",
+      "kind": "fixed",
+      "mode": "STAT_DIURNAL",
+      "status": "ok",
+      "I_star_A": null
+    }
+  ]
+}

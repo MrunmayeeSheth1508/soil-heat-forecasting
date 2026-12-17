@@ -1,0 +1,14 @@
+{
+  "id": "14_CO_Dinosaur_2_E_20180913__fixed_reference",
+  "case_id": "14_CO_Dinosaur_2_E_20180913",
+  "station": "CO_Dinosaur_2_E",
+  "issue": "2018-09-13 08:00:00",
+  "stratum": "ordinary",
+  "mode": "fixed_reference",
+  "model": "persistence",
+  "environment": "soilsens\\results\\framework_20261217\\engineering_population\\14_CO_Dinosaur_2_E_20180913\\fixed_reference.npz",
+  "environment_sha256": "d6c3d4b7665401edaa5f0e080118bf262c81994cd37cbe05b498b851494108bb",
+  "label": "fixed_reference",
+  "kind": "fixed",
+  "job_id": "14_CO_Dinosaur_2_E_20180913__fixed_reference__fixed"
+}

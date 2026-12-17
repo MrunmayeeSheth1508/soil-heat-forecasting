@@ -1,0 +1,14 @@
+{
+  "id": "15_CO_Cortez_8_SE_20201121__GRUr_V4+VM",
+  "case_id": "15_CO_Cortez_8_SE_20201121",
+  "station": "CO_Cortez_8_SE",
+  "issue": "2020-11-21 08:00:00",
+  "stratum": "ordinary",
+  "mode": "trained_forecast",
+  "model": "GRUr_V4+VM",
+  "environment": "soilsens\\results\\framework_20261217\\engineering_population\\15_CO_Cortez_8_SE_20201121\\GRUr_V4+VM.npz",
+  "environment_sha256": "ecd0665c9423ae86a59f44d54c667afff282babd069971de365780a5a97aab57",
+  "label": "GRUr_V4+VM",
+  "kind": "fixed",
+  "job_id": "15_CO_Cortez_8_SE_20201121__GRUr_V4+VM__fixed"
+}

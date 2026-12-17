@@ -1,0 +1,14 @@
+{
+  "id": "15_CO_Cortez_8_SE_20201121__LGBMp_V3",
+  "case_id": "15_CO_Cortez_8_SE_20201121",
+  "station": "CO_Cortez_8_SE",
+  "issue": "2020-11-21 08:00:00",
+  "stratum": "ordinary",
+  "mode": "trained_forecast",
+  "model": "LGBMp_V3",
+  "environment": "soilsens\\results\\framework_20261217\\engineering_population\\15_CO_Cortez_8_SE_20201121\\LGBMp_V3.npz",
+  "environment_sha256": "b1ffd733110f8a5b6806ed6dcf448535c984817e6b028f989d7cddebdd6dfaae",
+  "label": "LGBMp_V3",
+  "kind": "fixed",
+  "job_id": "15_CO_Cortez_8_SE_20201121__LGBMp_V3__fixed"
+}

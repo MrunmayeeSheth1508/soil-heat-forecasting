@@ -1,0 +1,14 @@
+{
+  "id": "03_WY_Sundance_8_NNW_20201008__observed_future",
+  "case_id": "03_WY_Sundance_8_NNW_20201008",
+  "station": "WY_Sundance_8_NNW",
+  "issue": "2020-10-08 08:00:00",
+  "stratum": "dry",
+  "mode": "observed_future",
+  "model": "persistence",
+  "environment": "soilsens\\results\\framework_20261217\\engineering_population\\03_WY_Sundance_8_NNW_20201008\\observed_future.npz",
+  "environment_sha256": "7863ff2059925ece669e892971ff10840888ce72925ff595b9cd88cfb5682b01",
+  "label": "observed_future",
+  "kind": "fixed",
+  "job_id": "03_WY_Sundance_8_NNW_20201008__observed_future__fixed"
+}

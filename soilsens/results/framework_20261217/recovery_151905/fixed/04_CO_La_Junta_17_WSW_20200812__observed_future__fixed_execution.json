@@ -1,0 +1,12 @@
+{
+  "id": "04_CO_La_Junta_17_WSW_20200812__observed_future__fixed",
+  "command": [
+    "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "soilsens/experiments/coupled/framework_engineering.py",
+    "--job",
+    "04_CO_La_Junta_17_WSW_20200812__observed_future__fixed"
+  ],
+  "exit_code": 0,
+  "runtime_s": 104.7971613407135,
+  "finished_utc": "2026-12-17T15:33:12.076052+00:00"
+}

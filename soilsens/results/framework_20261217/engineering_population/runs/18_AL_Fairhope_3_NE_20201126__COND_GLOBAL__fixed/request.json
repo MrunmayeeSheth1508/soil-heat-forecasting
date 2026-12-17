@@ -1,0 +1,14 @@
+{
+  "id": "18_AL_Fairhope_3_NE_20201126__COND_GLOBAL",
+  "case_id": "18_AL_Fairhope_3_NE_20201126",
+  "station": "AL_Fairhope_3_NE",
+  "issue": "2020-11-26 08:00:00",
+  "stratum": "rain",
+  "mode": "trained_forecast",
+  "model": "COND_GLOBAL",
+  "environment": "soilsens\\results\\framework_20261217\\engineering_population\\18_AL_Fairhope_3_NE_20201126\\COND_GLOBAL.npz",
+  "environment_sha256": "9692ca5720dc81c2d60458eff40f2a8c9ba6dd774a67b256c64ad444f038c9ce",
+  "label": "COND_GLOBAL",
+  "kind": "fixed",
+  "job_id": "18_AL_Fairhope_3_NE_20201126__COND_GLOBAL__fixed"
+}

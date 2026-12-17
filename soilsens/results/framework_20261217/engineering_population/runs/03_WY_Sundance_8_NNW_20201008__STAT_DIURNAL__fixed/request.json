@@ -1,0 +1,14 @@
+{
+  "id": "03_WY_Sundance_8_NNW_20201008__STAT_DIURNAL",
+  "case_id": "03_WY_Sundance_8_NNW_20201008",
+  "station": "WY_Sundance_8_NNW",
+  "issue": "2020-10-08 08:00:00",
+  "stratum": "dry",
+  "mode": "trained_forecast",
+  "model": "STAT_DIURNAL",
+  "environment": "soilsens\\results\\framework_20261217\\engineering_population\\03_WY_Sundance_8_NNW_20201008\\STAT_DIURNAL.npz",
+  "environment_sha256": "ff68018e4a17334cffe994ed80f00af37c33bd0597c53b0e4b585aa9a9c3655c",
+  "label": "STAT_DIURNAL",
+  "kind": "fixed",
+  "job_id": "03_WY_Sundance_8_NNW_20201008__STAT_DIURNAL__fixed"
+}

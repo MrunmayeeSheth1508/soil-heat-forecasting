@@ -1,0 +1,14 @@
+{
+  "id": "14_CO_Dinosaur_2_E_20180913__observed_future",
+  "case_id": "14_CO_Dinosaur_2_E_20180913",
+  "station": "CO_Dinosaur_2_E",
+  "issue": "2018-09-13 08:00:00",
+  "stratum": "ordinary",
+  "mode": "observed_future",
+  "model": "persistence",
+  "environment": "soilsens\\results\\framework_20261217\\engineering_population\\14_CO_Dinosaur_2_E_20180913\\observed_future.npz",
+  "environment_sha256": "6df87c6a580ad2fde8cc2d4bae118489bb0d797769d219900d35de2445e6d911",
+  "label": "observed_future",
+  "kind": "fixed",
+  "job_id": "14_CO_Dinosaur_2_E_20180913__observed_future__fixed"
+}

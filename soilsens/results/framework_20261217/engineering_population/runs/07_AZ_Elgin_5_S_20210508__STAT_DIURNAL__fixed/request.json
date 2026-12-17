@@ -1,0 +1,14 @@
+{
+  "id": "07_AZ_Elgin_5_S_20210508__STAT_DIURNAL",
+  "case_id": "07_AZ_Elgin_5_S_20210508",
+  "station": "AZ_Elgin_5_S",
+  "issue": "2021-05-08 08:00:00",
+  "stratum": "hot",
+  "mode": "trained_forecast",
+  "model": "STAT_DIURNAL",
+  "environment": "soilsens\\results\\framework_20261217\\engineering_population\\07_AZ_Elgin_5_S_20210508\\STAT_DIURNAL.npz",
+  "environment_sha256": "d984a177a44f711678e1b18711368c9c7b5100974933e7a6af4a9188fb76c47c",
+  "label": "STAT_DIURNAL",
+  "kind": "fixed",
+  "job_id": "07_AZ_Elgin_5_S_20210508__STAT_DIURNAL__fixed"
+}

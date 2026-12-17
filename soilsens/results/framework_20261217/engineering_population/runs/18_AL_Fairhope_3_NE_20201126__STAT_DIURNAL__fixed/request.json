@@ -1,0 +1,14 @@
+{
+  "id": "18_AL_Fairhope_3_NE_20201126__STAT_DIURNAL",
+  "case_id": "18_AL_Fairhope_3_NE_20201126",
+  "station": "AL_Fairhope_3_NE",
+  "issue": "2020-11-26 08:00:00",
+  "stratum": "rain",
+  "mode": "trained_forecast",
+  "model": "STAT_DIURNAL",
+  "environment": "soilsens\\results\\framework_20261217\\engineering_population\\18_AL_Fairhope_3_NE_20201126\\STAT_DIURNAL.npz",
+  "environment_sha256": "79ade76cdf94d8fcddd27d1a639dd4c43f322cfa1699e11c53b862ffe0ae43ee",
+  "label": "STAT_DIURNAL",
+  "kind": "fixed",
+  "job_id": "18_AL_Fairhope_3_NE_20201126__STAT_DIURNAL__fixed"
+}

@@ -1,3 +1,9 @@
+# Active verified follow-up
+
+211tests pass. See [FOLLOWUP_CURRENT.md](results/framework_20261217/FOLLOWUP_CURRENT.md):45rating queue active, matched fixed-load evidence, completed isolated mask/age study, surface-flux diagnosis and full-period alternatives running. Earlier checkpoint states below are historical.
+
+---
+
 # Verified corruption redo and Priority0–5 status
 
 The remaining corrupted state/trajectory pair has been quarantined and the complete affected case rerun from fresh initialization. Peak difference0.0C. Post-redo integrity checks report no remaining corruption in checked operational files;22model hashes match. See [Priority status](results/framework_20261217/PRIORITY_STATUS.md) and interruption_redo receipts. Expanded engineering remains active; this is not completion of all priorities.

@@ -1,0 +1,14 @@
+{
+  "id": "07_AZ_Elgin_5_S_20210508__observed_future",
+  "case_id": "07_AZ_Elgin_5_S_20210508",
+  "station": "AZ_Elgin_5_S",
+  "issue": "2021-05-08 08:00:00",
+  "stratum": "hot",
+  "mode": "observed_future",
+  "model": "persistence",
+  "environment": "soilsens\\results\\framework_20261217\\engineering_population\\07_AZ_Elgin_5_S_20210508\\observed_future.npz",
+  "environment_sha256": "1c19328acc44d217103852d773200feb1bbafa19a4f413c9485e2e9f66f0a4a3",
+  "label": "observed_future",
+  "kind": "fixed",
+  "job_id": "07_AZ_Elgin_5_S_20210508__observed_future__fixed"
+}

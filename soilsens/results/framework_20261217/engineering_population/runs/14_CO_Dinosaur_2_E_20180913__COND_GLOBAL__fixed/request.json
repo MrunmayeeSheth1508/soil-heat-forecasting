@@ -1,0 +1,14 @@
+{
+  "id": "14_CO_Dinosaur_2_E_20180913__COND_GLOBAL",
+  "case_id": "14_CO_Dinosaur_2_E_20180913",
+  "station": "CO_Dinosaur_2_E",
+  "issue": "2018-09-13 08:00:00",
+  "stratum": "ordinary",
+  "mode": "trained_forecast",
+  "model": "COND_GLOBAL",
+  "environment": "soilsens\\results\\framework_20261217\\engineering_population\\14_CO_Dinosaur_2_E_20180913\\COND_GLOBAL.npz",
+  "environment_sha256": "87f994849e9248bb5795d32e7a7d6d1366fb4acaf395f91d797c618af10a6867",
+  "label": "COND_GLOBAL",
+  "kind": "fixed",
+  "job_id": "14_CO_Dinosaur_2_E_20180913__COND_GLOBAL__fixed"
+}

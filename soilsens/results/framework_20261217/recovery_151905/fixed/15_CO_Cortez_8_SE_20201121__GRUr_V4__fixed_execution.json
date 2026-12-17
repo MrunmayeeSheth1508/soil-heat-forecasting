@@ -1,0 +1,12 @@
+{
+  "id": "15_CO_Cortez_8_SE_20201121__GRUr_V4__fixed",
+  "command": [
+    "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "soilsens/experiments/coupled/framework_engineering.py",
+    "--job",
+    "15_CO_Cortez_8_SE_20201121__GRUr_V4__fixed"
+  ],
+  "exit_code": 0,
+  "runtime_s": 99.43130588531494,
+  "finished_utc": "2026-12-17T15:58:58.228715+00:00"
+}

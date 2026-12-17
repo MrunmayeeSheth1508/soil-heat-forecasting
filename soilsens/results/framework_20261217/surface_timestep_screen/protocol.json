@@ -1,0 +1,19 @@
+{
+  "hypothesis": "Smaller outer steps reduce nonlinear hydraulic/coupling retries on the1cm vertical grid",
+  "start_h": 510.5,
+  "end_h": 516,
+  "changes": [
+    "outer timestep only"
+  ],
+  "unchanged": [
+    "grid",
+    "initial accepted state",
+    "constitutive laws",
+    "loading",
+    "rainfall",
+    "evaporation",
+    "validity/conservation tolerances",
+    "4096 Newton-system budget per outer step"
+  ],
+  "scope": "Short numerical screen; no comparison of prefix accuracy against full840h reconstruction."
+}

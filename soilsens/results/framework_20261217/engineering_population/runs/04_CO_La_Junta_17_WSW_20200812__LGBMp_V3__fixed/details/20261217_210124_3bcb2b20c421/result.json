@@ -1,0 +1,149 @@
+{
+ "station": "CO_La_Junta_17_WSW",
+ "issue": "2020-08-12 08:00:00",
+ "mode": "trained_forecast",
+ "model": "LGBMp_V3",
+ "T_limit_C": 90.0,
+ "physics_version": "conservative_phase_enthalpy_v5_owned_materials",
+ "prior_A": 250.0,
+ "pre_h": 96,
+ "horizon_h": 72,
+ "load_shape": null,
+ "case": {
+  "backfill_material": "sand_bed",
+  "native_proxy": "sand",
+  "h_fine_m": 0.004,
+  "arrangement": "single_direct"
+ },
+ "physics": {
+  "transport": true,
+  "balanced": false,
+  "moisture_policy": "strict",
+  "vapour_model": "cass_saito",
+  "clay_fraction": 0.01,
+  "conductivity_convention": "conductive_reference",
+  "property_reference_C": 20.0,
+  "thermal_liquid_gain": 7.0,
+  "dry_endpoint_head_m": -100000.0,
+  "measured_gap_policy": "interpolate_labelled",
+  "liquid_face": "integral",
+  "angular_sectors": 8
+ },
+ "scenario": null,
+ "tag": "04_CO_La_Junta_17_WSW_20200812__LGBMp_V3__fixed",
+ "status": "ok",
+ "scope": "reduced coupled heat-liquid-vapour model on the 2D cross-section; first-order sequential coupling; surface is closed unless a surface model is enabled; no shrinkage or moisture-dependent contact resistance; native-soil hydraulic parameters are a declared proxy; calculated under stated assumptions, not a measured or certified rating",
+ "physical_profile": {
+  "name": "sand_study_angular_integral_v1",
+  "definition_sha256": "28dcb46672c0414f5301a983669aafa332e6854e6626ee250c2c6f6d36fc2150",
+  "scope": "Sand bedding and sand hydraulic native proxy only; numerically verified study hypothesis, not a universal or field-validated soil preset",
+  "assumptions": [
+   "Cass/Saito clay mass fraction0.01 is an explicit sand descriptor scenario",
+   "Conductive reference20C is an explicit measurement-temperature scenario",
+   "Published thermal-liquid gain7 is restricted to sand",
+   "Unmeasured dry tail and labelled measured-curve gaps remain exposed",
+   "No maintained background water source; local water evolves conservatively",
+   "Full conductor hotspot, not sheath/pipe temperature, constrains ampacity"
+  ]
+ },
+ "environment": {
+  "provenance": {
+   "temperature": "LGBMp_V3 forecast issued 2020-08-12 08:00:00",
+   "moisture": "LGBMp_V3 forecast issued 2020-08-12 08:00:00",
+   "rain": "past observed rain only; future rain UNAVAILABLE (no weather-forecast input) and set to 0, which is not a dry forecast",
+   "deeper_than_100cm": "held at the 100 cm value (declared boundary assumption, not a measurement)"
+  },
+  "flags": {
+   "moisture_hours_invalid_or_missing_in_window": 0,
+   "moisture_hours_causally_filled": 0
+  },
+  "hydraulic_boundary_flags": {
+   "moisture_admissibility_policy": "strict",
+   "initial_native_above_porosity_cells": 0,
+   "initial_native_below_residual_cells": 0,
+   "above_porosity": 0,
+   "below_residual": 0
+  }
+ },
+ "environment_sha256": "ec2e91a610d3ebe72c3a90a9c8e90445c29b56cfd81101aceb9013135c2ec53d",
+ "physics_source_sha256": {
+  "coupled.py": "302a9515fd632f13ca9fab856e652d9fada0e86909c82cbad8fb293d5746672d",
+  "hydro.py": "8a14b2a8a02de9cd6634e87cdc76b60adc7374c5ba0d26773f76530102fb1ecc",
+  "environment.py": "56f741d521afdb92d14030499fe6a41e0ad756988d74b796305357e8a73f9704",
+  "installation.py": "769ee18a6a17acf77b8d396cb006abc84786afbeac6d60dbcad2831cd665bbc5",
+  "surface.py": "ca70e25b972ee734d202153084441a755fba5c83821e15025ade660afa96416e",
+  "cross_section_thermal_solver.py": "c9af8727563c8d7d4e79e47bd348317dc9a9591a8348133d3087139f6b13ae38",
+  "radial_thermal_solver.py": "93a2b049580ac7a03ec0acb8c2123e3f8fe20e01598034e52caaa0249f920385",
+  "integral_conductivity.py": "e91a36ebe2e2e51e81923eab8f4fc0cf7309aa89d2d904001c6fa2bd7f2fb652",
+  "angular_cable.py": "c886da942640b89c33912994f1418cbac7e10e75a9a18e9d65599c25b76b427e"
+ },
+ "assessment_source_sha256": "c12b24688cbb42e67282751b4f8bdda89f834bdbf107fc57eb6eb959eb71c1d6",
+ "source_fingerprint_scope": "Imported module versions captured at service import; later checkout edits do not change this execution identity",
+ "active_hydraulic_materials": [
+  "sand"
+ ],
+ "unused_hydraulic_descriptors": [
+  "fbf"
+ ],
+ "hydraulic_assumptions": {
+  "sand": {
+   "theta_s": "published Darmstadt porosity (V4 section 16.7)",
+   "theta_r": "assumed 0.001 (explicit default)",
+   "retention": "measured Darmstadt curve used directly (monotone envelope); log-linear to psi_sat in any unsampled wet interval (psi_sat=-0.01 m, assumed)",
+   "K_range": "measured K interpolated in log units inside the measured range; Mualem-van Genuchten continuation anchored to the measured end points outside it (assumption)",
+   "tortuosity": "assumed 0.66 (De Vries)",
+   "beta_thermal": "assumed 4 (thermal vapour enhancement), not fitted",
+   "pore_connectivity": "0.5 (Mualem), assumed",
+   "dry_endpoint": "Unmeasured log-head adsorptive continuation below original endpoint to theta=1e-8 at h=-100000.0 m; original capillary K floor retained; not a film-flow fit",
+   "thermal_enhancement": "Cass/Saito Eq.19; clay fraction=0.01; supplied scenario/property, not inferred from temperature error"
+  },
+  "fbf": {
+   "theta_s": "published Darmstadt porosity (V4 section 16.7)",
+   "theta_r": "assumed 0.001 (explicit default)",
+   "retention": "measured Darmstadt curve used directly (monotone envelope); log-linear to psi_sat in any unsampled wet interval (psi_sat=-0.01 m, assumed)",
+   "K_range": "measured K interpolated in log units inside the measured range; Mualem-van Genuchten continuation anchored to the measured end points outside it (assumption)",
+   "tortuosity": "assumed 0.66 (De Vries)",
+   "beta_thermal": "assumed 4 (thermal vapour enhancement), not fitted",
+   "pore_connectivity": "0.5 (Mualem), assumed",
+   "dry_endpoint": "Unmeasured log-head adsorptive continuation below original endpoint to theta=1e-8 at h=-100000.0 m; original capillary K floor retained; not a film-flow fit",
+   "thermal_enhancement": "Cass/Saito Eq.19; clay fraction=0.01; supplied scenario/property, not inferred from temperature error"
+  }
+ },
+ "active_physical_options": {
+  "conductivity_convention": "conductive_reference",
+  "property_reference_C": 20.0,
+  "thermal_liquid_gain": 7.0,
+  "liquid_face": "integral",
+  "cable_angular_sectors": 8
+ },
+ "limit_observable": "maximum physical conductor-node temperature",
+ "measured_property_policy": {
+  "backfill_FBF": {
+   "type": "measured_curve",
+   "dataset_material_id": "DARM_FBF",
+   "curve_type": "thermal_conductivity_dryout",
+   "gap_policy": "interpolate_labelled",
+   "dry_extension": "constant_to_zero",
+   "dry_extension_source": "Explicit unmeasured dry limit at lowest measured matrix conductivity; paired with adsorptive dry retention tail"
+  },
+  "sand_bed": {
+   "type": "measured_curve",
+   "dataset_material_id": "DARM_SAND",
+   "curve_type": "thermal_conductivity_dryout",
+   "gap_policy": "interpolate_labelled",
+   "dry_extension": "constant_to_zero",
+   "dry_extension_source": "Explicit unmeasured dry limit at lowest measured matrix conductivity; paired with adsorptive dry retention tail"
+  }
+ },
+ "grid": {
+  "Nx": 55,
+  "Ny": 47,
+  "cells": 2585
+ },
+ "search_checkpoint_reused": [],
+ "peak_C_at_proposed": 84.59558454718403,
+ "balance_total_m3_per_s": 0.0,
+ "balance_gross_m3_per_s": 0.0,
+ "runtime_s": 95.1,
+ "config_hash": "3bcb2b20c421"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "07_AZ_Elgin_5_S_20210508__LGBMp_V3",
+  "case_id": "07_AZ_Elgin_5_S_20210508",
+  "station": "AZ_Elgin_5_S",
+  "issue": "2021-05-08 08:00:00",
+  "stratum": "hot",
+  "mode": "trained_forecast",
+  "model": "LGBMp_V3",
+  "environment": "soilsens\\results\\framework_20261217\\engineering_population\\07_AZ_Elgin_5_S_20210508\\LGBMp_V3.npz",
+  "environment_sha256": "ea71886a33af630f70124be2a5c22f0d0c68bb439b2289f4dabc1bb24bc41e03",
+  "label": "LGBMp_V3",
+  "kind": "fixed",
+  "job_id": "07_AZ_Elgin_5_S_20210508__LGBMp_V3__fixed"
+}

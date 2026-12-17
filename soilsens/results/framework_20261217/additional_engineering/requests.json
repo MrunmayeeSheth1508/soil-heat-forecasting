@@ -1,0 +1,83 @@
+[
+  {
+    "id": "reference450",
+    "options": {
+      "arrangement": "single_direct"
+    }
+  },
+  {
+    "id": "trefoil450",
+    "options": {
+      "arrangement": "trefoil_direct"
+    }
+  },
+  {
+    "id": "two_circuits450",
+    "options": {
+      "arrangement": "two_circuits"
+    }
+  },
+  {
+    "id": "ducted450",
+    "options": {
+      "arrangement": "single_ducted"
+    }
+  },
+  {
+    "id": "burial05",
+    "options": {
+      "arrangement": "single_direct",
+      "burial_m": 0.5
+    }
+  },
+  {
+    "id": "burial10",
+    "options": {
+      "arrangement": "single_direct",
+      "burial_m": 1.0
+    }
+  },
+  {
+    "id": "trench12",
+    "options": {
+      "arrangement": "single_direct",
+      "backfill_width_m": 1.2
+    }
+  },
+  {
+    "id": "domain6x4",
+    "options": {
+      "arrangement": "single_direct",
+      "x_half_m": 6.0,
+      "depth_m": 4.0
+    }
+  },
+  {
+    "id": "two_circuits_gap06",
+    "options": {
+      "arrangement": "two_circuits",
+      "circuit_spacing_m": 0.6
+    }
+  },
+  {
+    "id": "cable350",
+    "options": {
+      "arrangement": "single_direct",
+      "cable_id": "SW_350KCMIL_CU_15KV_EPR"
+    }
+  },
+  {
+    "id": "cable500",
+    "options": {
+      "arrangement": "single_direct",
+      "cable_id": "SW_500KCMIL_CU_15KV_EPR"
+    }
+  },
+  {
+    "id": "two_circuits_rating",
+    "options": {
+      "arrangement": "two_circuits"
+    },
+    "search": true
+  }
+]

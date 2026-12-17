@@ -1,0 +1,14 @@
+{
+  "id": "14_CO_Dinosaur_2_E_20180913__persistence",
+  "case_id": "14_CO_Dinosaur_2_E_20180913",
+  "station": "CO_Dinosaur_2_E",
+  "issue": "2018-09-13 08:00:00",
+  "stratum": "ordinary",
+  "mode": "persistence",
+  "model": "persistence",
+  "environment": "soilsens\\results\\framework_20261217\\engineering_population\\14_CO_Dinosaur_2_E_20180913\\persistence.npz",
+  "environment_sha256": "dd272cdf300955d45b96dabb04c488d1a4479003bb8e7c1f3b8a49b94dc4646e",
+  "label": "persistence",
+  "kind": "fixed",
+  "job_id": "14_CO_Dinosaur_2_E_20180913__persistence__fixed"
+}

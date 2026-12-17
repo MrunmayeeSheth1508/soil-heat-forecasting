@@ -1,0 +1,14 @@
+{
+  "id": "15_CO_Cortez_8_SE_20201121__observed_future",
+  "case_id": "15_CO_Cortez_8_SE_20201121",
+  "station": "CO_Cortez_8_SE",
+  "issue": "2020-11-21 08:00:00",
+  "stratum": "ordinary",
+  "mode": "observed_future",
+  "model": "persistence",
+  "environment": "soilsens\\results\\framework_20261217\\engineering_population\\15_CO_Cortez_8_SE_20201121\\observed_future.npz",
+  "environment_sha256": "a00a2a137b791bb58786f02ab430da63b735fc9e106458d34f5e0bddf0ee3f44",
+  "label": "observed_future",
+  "kind": "fixed",
+  "job_id": "15_CO_Cortez_8_SE_20201121__observed_future__fixed"
+}

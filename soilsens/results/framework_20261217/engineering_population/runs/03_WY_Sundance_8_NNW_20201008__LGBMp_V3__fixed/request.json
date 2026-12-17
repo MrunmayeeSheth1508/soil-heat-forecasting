@@ -1,0 +1,14 @@
+{
+  "id": "03_WY_Sundance_8_NNW_20201008__LGBMp_V3",
+  "case_id": "03_WY_Sundance_8_NNW_20201008",
+  "station": "WY_Sundance_8_NNW",
+  "issue": "2020-10-08 08:00:00",
+  "stratum": "dry",
+  "mode": "trained_forecast",
+  "model": "LGBMp_V3",
+  "environment": "soilsens\\results\\framework_20261217\\engineering_population\\03_WY_Sundance_8_NNW_20201008\\LGBMp_V3.npz",
+  "environment_sha256": "8784e027a75ac5a1b24cd780decb3ce266676d644e3bdcd9af7b600376c6aa6c",
+  "label": "LGBMp_V3",
+  "kind": "fixed",
+  "job_id": "03_WY_Sundance_8_NNW_20201008__LGBMp_V3__fixed"
+}

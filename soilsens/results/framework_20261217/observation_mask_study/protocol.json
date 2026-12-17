@@ -1,0 +1,10 @@
+{
+  "name": "original_masks_and_ages_v1",
+  "selection": "Purged2016-2017 validation only. Same architecture/loss/training bounds as earlier replicated study. No evaluation-set selection.",
+  "differences": "Original hourly masks replace filled-validity masks; add past-only context/rain/moisture ages and current24h moisture coverage. Static descriptors remain excluded; all historical checkpoints unchanged.",
+  "source_sha256": {
+    "soilsens\\src\\forecasting\\causal_features.py": "6f2527113e85adae08d826e840f3d226663e2684729493b406437424bb4a9395",
+    "soilsens\\scripts\\train_observation_masks.py": "25ee149fc5d9ee2bfea3fab66124196c91d1241e94da7dd96947209ef82674c6",
+    "soilsens\\scripts\\verified_training.py": "472060745af937c86b9fb4aa4af51ff4d972c7201513592d0afff1eab63261a8"
+  }
+}

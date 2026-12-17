@@ -1,0 +1,14 @@
+{
+  "id": "04_CO_La_Junta_17_WSW_20200812__STAT_DIURNAL",
+  "case_id": "04_CO_La_Junta_17_WSW_20200812",
+  "station": "CO_La_Junta_17_WSW",
+  "issue": "2020-08-12 08:00:00",
+  "stratum": "hot",
+  "mode": "trained_forecast",
+  "model": "STAT_DIURNAL",
+  "environment": "soilsens\\results\\framework_20261217\\engineering_population\\04_CO_La_Junta_17_WSW_20200812\\STAT_DIURNAL.npz",
+  "environment_sha256": "2cb8a4978b6fbbe3abd2c978ff41d81783bb446c6c55ca89f92345b11815ff92",
+  "label": "STAT_DIURNAL",
+  "kind": "fixed",
+  "job_id": "04_CO_La_Junta_17_WSW_20200812__STAT_DIURNAL__fixed"
+}

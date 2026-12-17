@@ -1,0 +1,13 @@
+{
+  "version": "cellwise_lagged_surface_stress_v1",
+  "runtime_patch_sha256": "556d6abcc298c00e89617f71c5c893fa945d9bb6809b7f0da1fce92f160a0c11",
+  "source_state_sha256": "bc5b23e2fc9e0cc80aab71141375fa496d8a979545e2f011263d04ef539fdfba",
+  "intervention_time_h": 0.0,
+  "justification": "Local moisture limitation is a local boundary law. Row mean permitted nonzero evaporation in21cells below theta_w; min theta=.000367, mean=.042549, theta_w=.037353 at510.5h. Smaller steps alone failed at510.75h.",
+  "literature": [
+    "https://doi.org/10.1002/2016WR019982",
+    "https://doi.org/10.1002/2016WR019983",
+    "https://www.fao.org/4/X0490E/x0490e0c.htm"
+  ],
+  "limits": "Existing simplified moisture-stress law retained; does not implement published atmospheric-resistance or pressure-switch formulation. Prescribed demand remains a scenario, not fitted."
+}

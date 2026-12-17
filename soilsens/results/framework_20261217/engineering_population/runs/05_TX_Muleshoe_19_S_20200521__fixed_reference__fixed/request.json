@@ -1,0 +1,14 @@
+{
+  "id": "05_TX_Muleshoe_19_S_20200521__fixed_reference",
+  "case_id": "05_TX_Muleshoe_19_S_20200521",
+  "station": "TX_Muleshoe_19_S",
+  "issue": "2020-05-21 08:00:00",
+  "stratum": "hot",
+  "mode": "fixed_reference",
+  "model": "persistence",
+  "environment": "soilsens\\results\\framework_20261217\\engineering_population\\05_TX_Muleshoe_19_S_20200521\\fixed_reference.npz",
+  "environment_sha256": "2f43e1d1e683704f00c544797830f6338c2f15e1f25562c40ff671d64261aaee",
+  "label": "fixed_reference",
+  "kind": "fixed",
+  "job_id": "05_TX_Muleshoe_19_S_20200521__fixed_reference__fixed"
+}

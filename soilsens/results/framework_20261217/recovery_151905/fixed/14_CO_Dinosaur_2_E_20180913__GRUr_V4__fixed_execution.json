@@ -1,0 +1,12 @@
+{
+  "id": "14_CO_Dinosaur_2_E_20180913__GRUr_V4__fixed",
+  "command": [
+    "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "soilsens/experiments/coupled/framework_engineering.py",
+    "--job",
+    "14_CO_Dinosaur_2_E_20180913__GRUr_V4__fixed"
+  ],
+  "exit_code": 0,
+  "runtime_s": 108.80331349372864,
+  "finished_utc": "2026-12-17T15:54:08.281711+00:00"
+}

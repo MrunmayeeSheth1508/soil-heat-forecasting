@@ -1,0 +1,8 @@
+{
+  "selected_validation_loss": 0.8104618555674371,
+  "temperature": 0.7028666372338407,
+  "moisture": 0.1075952183335964,
+  "epochs": 31,
+  "hit_epoch_cap": false,
+  "model_sha256": "aa77f787f071a6beb55a3b43598ca132aad820de39bff6dbf806b9d7188fe85c"
+}

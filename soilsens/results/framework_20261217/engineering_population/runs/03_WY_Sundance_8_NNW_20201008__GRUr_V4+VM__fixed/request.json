@@ -1,0 +1,14 @@
+{
+  "id": "03_WY_Sundance_8_NNW_20201008__GRUr_V4+VM",
+  "case_id": "03_WY_Sundance_8_NNW_20201008",
+  "station": "WY_Sundance_8_NNW",
+  "issue": "2020-10-08 08:00:00",
+  "stratum": "dry",
+  "mode": "trained_forecast",
+  "model": "GRUr_V4+VM",
+  "environment": "soilsens\\results\\framework_20261217\\engineering_population\\03_WY_Sundance_8_NNW_20201008\\GRUr_V4+VM.npz",
+  "environment_sha256": "fcf978f243231a572c6b134cf9a1780d09a2a6d67aeefe5ab736d8676669c1fe",
+  "label": "GRUr_V4+VM",
+  "kind": "fixed",
+  "job_id": "03_WY_Sundance_8_NNW_20201008__GRUr_V4+VM__fixed"
+}

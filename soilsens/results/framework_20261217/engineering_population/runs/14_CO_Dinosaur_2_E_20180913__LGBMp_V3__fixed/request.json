@@ -1,0 +1,14 @@
+{
+  "id": "14_CO_Dinosaur_2_E_20180913__LGBMp_V3",
+  "case_id": "14_CO_Dinosaur_2_E_20180913",
+  "station": "CO_Dinosaur_2_E",
+  "issue": "2018-09-13 08:00:00",
+  "stratum": "ordinary",
+  "mode": "trained_forecast",
+  "model": "LGBMp_V3",
+  "environment": "soilsens\\results\\framework_20261217\\engineering_population\\14_CO_Dinosaur_2_E_20180913\\LGBMp_V3.npz",
+  "environment_sha256": "3e7105bedfe1f90e9516ba1a7c639f2a2a0bc456057e16bd0d13979bb589ffa0",
+  "label": "LGBMp_V3",
+  "kind": "fixed",
+  "job_id": "14_CO_Dinosaur_2_E_20180913__LGBMp_V3__fixed"
+}

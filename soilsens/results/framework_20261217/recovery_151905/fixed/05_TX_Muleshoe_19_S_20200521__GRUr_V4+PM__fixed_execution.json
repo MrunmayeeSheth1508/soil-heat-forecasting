@@ -1,0 +1,12 @@
+{
+  "id": "05_TX_Muleshoe_19_S_20200521__GRUr_V4+PM__fixed",
+  "command": [
+    "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "soilsens/experiments/coupled/framework_engineering.py",
+    "--job",
+    "05_TX_Muleshoe_19_S_20200521__GRUr_V4+PM__fixed"
+  ],
+  "exit_code": 0,
+  "runtime_s": 98.20798182487488,
+  "finished_utc": "2026-12-17T15:36:24.424269+00:00"
+}

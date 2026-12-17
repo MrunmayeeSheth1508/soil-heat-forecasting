@@ -1,0 +1,92 @@
+{
+  "requested": 45,
+  "completed": 6,
+  "active_workers": [
+    {
+      "pid": 15188,
+      "job": "00_ND_Northgate_5_ESE_20210817__GRUr_V4__rating"
+    },
+    {
+      "pid": 23248,
+      "job": "00_ND_Northgate_5_ESE_20210817__observed_future__rating"
+    },
+    {
+      "pid": 27844,
+      "job": "00_ND_Northgate_5_ESE_20210817__GRUr_V4+VM__rating"
+    }
+  ],
+  "records": [
+    {
+      "id": "00_ND_Northgate_5_ESE_20210817__fixed_reference__rating",
+      "status": "ok",
+      "I_star_A": 777.7652740478516,
+      "verified": {
+        "satisfies_limit_refined": true,
+        "resolved_thermal_upper_bracket": true,
+        "plus_1_exceeds": true,
+        "peak_plus_1_C": 90.28877105027645,
+        "refinement_shrinks": 0
+      }
+    },
+    {
+      "id": "00_ND_Northgate_5_ESE_20210817__persistence__rating",
+      "status": "ok",
+      "I_star_A": 777.472734451294,
+      "verified": {
+        "satisfies_limit_refined": true,
+        "resolved_thermal_upper_bracket": true,
+        "plus_1_exceeds": true,
+        "peak_plus_1_C": 90.2699388573051,
+        "refinement_shrinks": 0
+      }
+    },
+    {
+      "id": "00_ND_Northgate_5_ESE_20210817__STAT_DIURNAL__rating",
+      "status": "ok",
+      "I_star_A": 775.8041381835938,
+      "verified": {
+        "satisfies_limit_refined": true,
+        "resolved_thermal_upper_bracket": true,
+        "plus_1_exceeds": true,
+        "peak_plus_1_C": 90.34742642207229,
+        "refinement_shrinks": 0
+      }
+    },
+    {
+      "id": "00_ND_Northgate_5_ESE_20210817__COND_GLOBAL__rating",
+      "status": "ok",
+      "I_star_A": 775.8041381835938,
+      "verified": {
+        "satisfies_limit_refined": true,
+        "resolved_thermal_upper_bracket": true,
+        "plus_1_exceeds": true,
+        "peak_plus_1_C": 90.34751166571927,
+        "refinement_shrinks": 0
+      }
+    },
+    {
+      "id": "00_ND_Northgate_5_ESE_20210817__LGBMp_V3__rating",
+      "status": "ok",
+      "I_star_A": 776.682186126709,
+      "verified": {
+        "satisfies_limit_refined": true,
+        "resolved_thermal_upper_bracket": true,
+        "plus_1_exceeds": true,
+        "peak_plus_1_C": 90.36187008877522,
+        "refinement_shrinks": 0
+      }
+    },
+    {
+      "id": "00_ND_Northgate_5_ESE_20210817__GRUr_V4+PM__rating",
+      "status": "ok",
+      "I_star_A": 776.3025760650635,
+      "verified": {
+        "satisfies_limit_refined": true,
+        "resolved_thermal_upper_bracket": true,
+        "plus_1_exceeds": true,
+        "peak_plus_1_C": 90.29339528300862,
+        "refinement_shrinks": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "06_TX_Port_Aransas_32_NNE_20190609__fixed_reference",
+  "case_id": "06_TX_Port_Aransas_32_NNE_20190609",
+  "station": "TX_Port_Aransas_32_NNE",
+  "issue": "2019-06-09 08:00:00",
+  "stratum": "hot",
+  "mode": "fixed_reference",
+  "model": "persistence",
+  "environment": "soilsens\\results\\framework_20261217\\engineering_population\\06_TX_Port_Aransas_32_NNE_20190609\\fixed_reference.npz",
+  "environment_sha256": "24ad9e2271df254a20cc75b6ef58e0450c29b0d58174b5780318d02f265cd255",
+  "label": "fixed_reference",
+  "kind": "fixed",
+  "job_id": "06_TX_Port_Aransas_32_NNE_20190609__fixed_reference__fixed"
+}

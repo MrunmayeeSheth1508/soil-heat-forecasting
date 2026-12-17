@@ -1,0 +1,14 @@
+{
+  "id": "00_ND_Northgate_5_ESE_20210817__observed_future",
+  "case_id": "00_ND_Northgate_5_ESE_20210817",
+  "station": "ND_Northgate_5_ESE",
+  "issue": "2021-08-17 08:00:00",
+  "stratum": "dry",
+  "mode": "observed_future",
+  "model": "persistence",
+  "environment": "soilsens\\results\\framework_20261217\\engineering_population\\00_ND_Northgate_5_ESE_20210817\\observed_future.npz",
+  "environment_sha256": "34acff203959cf06771e9ec2f8ee6766f3aff275f285fc25cacea8956243c1f7",
+  "label": "observed_future",
+  "kind": "rating",
+  "job_id": "00_ND_Northgate_5_ESE_20210817__observed_future__rating"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "13_ND_Northgate_5_ESE_20200522__STAT_DIURNAL",
+  "case_id": "13_ND_Northgate_5_ESE_20200522",
+  "station": "ND_Northgate_5_ESE",
+  "issue": "2020-05-22 08:00:00",
+  "stratum": "ordinary",
+  "mode": "trained_forecast",
+  "model": "STAT_DIURNAL",
+  "environment": "soilsens\\results\\framework_20261217\\engineering_population\\13_ND_Northgate_5_ESE_20200522\\STAT_DIURNAL.npz",
+  "environment_sha256": "6710a0678ea16eedae990d3d4424ae0fa1a47222619a750f180c53197fd6a395",
+  "label": "STAT_DIURNAL",
+  "kind": "fixed",
+  "job_id": "13_ND_Northgate_5_ESE_20200522__STAT_DIURNAL__fixed"
+}

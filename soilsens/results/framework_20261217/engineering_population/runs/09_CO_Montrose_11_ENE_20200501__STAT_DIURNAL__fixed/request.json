@@ -1,0 +1,14 @@
+{
+  "id": "09_CO_Montrose_11_ENE_20200501__STAT_DIURNAL",
+  "case_id": "09_CO_Montrose_11_ENE_20200501",
+  "station": "CO_Montrose_11_ENE",
+  "issue": "2020-05-01 08:00:00",
+  "stratum": "moist",
+  "mode": "trained_forecast",
+  "model": "STAT_DIURNAL",
+  "environment": "soilsens\\results\\framework_20261217\\engineering_population\\09_CO_Montrose_11_ENE_20200501\\STAT_DIURNAL.npz",
+  "environment_sha256": "763f3ad36b8e0749eb0bc27b530c9d07204e656e9cc99f6c79b634ad1e3842b5",
+  "label": "STAT_DIURNAL",
+  "kind": "fixed",
+  "job_id": "09_CO_Montrose_11_ENE_20200501__STAT_DIURNAL__fixed"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "13_ND_Northgate_5_ESE_20200522__COND_GLOBAL",
+  "case_id": "13_ND_Northgate_5_ESE_20200522",
+  "station": "ND_Northgate_5_ESE",
+  "issue": "2020-05-22 08:00:00",
+  "stratum": "ordinary",
+  "mode": "trained_forecast",
+  "model": "COND_GLOBAL",
+  "environment": "soilsens\\results\\framework_20261217\\engineering_population\\13_ND_Northgate_5_ESE_20200522\\COND_GLOBAL.npz",
+  "environment_sha256": "d9863d732ca3395516260ed8a102a688c4130bf4ee5d35a8f131a185487fad30",
+  "label": "COND_GLOBAL",
+  "kind": "fixed",
+  "job_id": "13_ND_Northgate_5_ESE_20200522__COND_GLOBAL__fixed"
+}

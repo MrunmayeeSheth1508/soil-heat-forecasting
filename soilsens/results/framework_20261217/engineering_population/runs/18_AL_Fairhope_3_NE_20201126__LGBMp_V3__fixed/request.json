@@ -1,0 +1,14 @@
+{
+  "id": "18_AL_Fairhope_3_NE_20201126__LGBMp_V3",
+  "case_id": "18_AL_Fairhope_3_NE_20201126",
+  "station": "AL_Fairhope_3_NE",
+  "issue": "2020-11-26 08:00:00",
+  "stratum": "rain",
+  "mode": "trained_forecast",
+  "model": "LGBMp_V3",
+  "environment": "soilsens\\results\\framework_20261217\\engineering_population\\18_AL_Fairhope_3_NE_20201126\\LGBMp_V3.npz",
+  "environment_sha256": "6f0756192421648d21358424ad5b4df53899b484eb3b1d386ae8205a37459fea",
+  "label": "LGBMp_V3",
+  "kind": "fixed",
+  "job_id": "18_AL_Fairhope_3_NE_20201126__LGBMp_V3__fixed"
+}

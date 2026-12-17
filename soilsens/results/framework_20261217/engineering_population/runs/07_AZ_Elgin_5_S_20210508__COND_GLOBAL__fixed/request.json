@@ -1,0 +1,14 @@
+{
+  "id": "07_AZ_Elgin_5_S_20210508__COND_GLOBAL",
+  "case_id": "07_AZ_Elgin_5_S_20210508",
+  "station": "AZ_Elgin_5_S",
+  "issue": "2021-05-08 08:00:00",
+  "stratum": "hot",
+  "mode": "trained_forecast",
+  "model": "COND_GLOBAL",
+  "environment": "soilsens\\results\\framework_20261217\\engineering_population\\07_AZ_Elgin_5_S_20210508\\COND_GLOBAL.npz",
+  "environment_sha256": "a62c2e8b946075571466d111402d3ece3badc7a3a0b8ec0ed886369f3408e3d9",
+  "label": "COND_GLOBAL",
+  "kind": "fixed",
+  "job_id": "07_AZ_Elgin_5_S_20210508__COND_GLOBAL__fixed"
+}

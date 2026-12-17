@@ -1,0 +1,16 @@
+[
+  {
+    "case": "Closed water",
+    "t_h": 840.0,
+    "state": "soilsens\\results\\framework_20261217\\closed20mm_151905\\cass_cond_gain7_integral_final_state.npz",
+    "sha256": "40d50506ac9c7f539d4f2de5e0fb0f77ccf299ba627fc4f11d74f0e79cf7ac07",
+    "scope": "Strict configuration/material/grid checked restoration; field visualization only, no continuation and no boundary ledger inferred"
+  },
+  {
+    "case": "Measured rain / Ra25 scenario",
+    "t_h": 840.0,
+    "state": "soilsens\\results\\framework_20261217\\physical_surface_v2\\rain_ra25_y20mm\\cass_cond_gain7_integral_rain_final_state.npz",
+    "sha256": "c0fc7d4918dceee6156da7bd070c8715f66a6e818787b9d4249f3685c3ade744",
+    "scope": "Strict configuration/material/grid checked restoration; field visualization only, no continuation and no boundary ledger inferred"
+  }
+]

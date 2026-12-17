@@ -1,0 +1,14 @@
+{
+  "id": "14_CO_Dinosaur_2_E_20180913__GRUr_V4+PM",
+  "case_id": "14_CO_Dinosaur_2_E_20180913",
+  "station": "CO_Dinosaur_2_E",
+  "issue": "2018-09-13 08:00:00",
+  "stratum": "ordinary",
+  "mode": "trained_forecast",
+  "model": "GRUr_V4+PM",
+  "environment": "soilsens\\results\\framework_20261217\\engineering_population\\14_CO_Dinosaur_2_E_20180913\\GRUr_V4+PM.npz",
+  "environment_sha256": "14cc0207b0ddc860593d5619c7c8f1c0cec2c598ac5c97961c6424d9b9493641",
+  "label": "GRUr_V4+PM",
+  "kind": "fixed",
+  "job_id": "14_CO_Dinosaur_2_E_20180913__GRUr_V4+PM__fixed"
+}

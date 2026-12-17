@@ -1,0 +1,14 @@
+{
+  "id": "13_ND_Northgate_5_ESE_20200522__observed_future",
+  "case_id": "13_ND_Northgate_5_ESE_20200522",
+  "station": "ND_Northgate_5_ESE",
+  "issue": "2020-05-22 08:00:00",
+  "stratum": "ordinary",
+  "mode": "observed_future",
+  "model": "persistence",
+  "environment": "soilsens\\results\\framework_20261217\\engineering_population\\13_ND_Northgate_5_ESE_20200522\\observed_future.npz",
+  "environment_sha256": "bde30318d80cc6c1879f3679334527fac6fee7a9906dde45cf2e11c9ecf5481f",
+  "label": "observed_future",
+  "kind": "fixed",
+  "job_id": "13_ND_Northgate_5_ESE_20200522__observed_future__fixed"
+}

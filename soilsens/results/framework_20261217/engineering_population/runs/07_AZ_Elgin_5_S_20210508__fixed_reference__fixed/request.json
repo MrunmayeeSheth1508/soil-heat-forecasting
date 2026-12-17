@@ -1,0 +1,14 @@
+{
+  "id": "07_AZ_Elgin_5_S_20210508__fixed_reference",
+  "case_id": "07_AZ_Elgin_5_S_20210508",
+  "station": "AZ_Elgin_5_S",
+  "issue": "2021-05-08 08:00:00",
+  "stratum": "hot",
+  "mode": "fixed_reference",
+  "model": "persistence",
+  "environment": "soilsens\\results\\framework_20261217\\engineering_population\\07_AZ_Elgin_5_S_20210508\\fixed_reference.npz",
+  "environment_sha256": "15834db9bf4c8c8d76f3563563398ae9950da14d011c9737a9252ad81409082c",
+  "label": "fixed_reference",
+  "kind": "fixed",
+  "job_id": "07_AZ_Elgin_5_S_20210508__fixed_reference__fixed"
+}

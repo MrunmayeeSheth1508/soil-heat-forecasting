@@ -1,0 +1,12 @@
+{
+  "id": "03_WY_Sundance_8_NNW_20201008__GRUr_V4__fixed",
+  "command": [
+    "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "soilsens/experiments/coupled/framework_engineering.py",
+    "--job",
+    "03_WY_Sundance_8_NNW_20201008__GRUr_V4__fixed"
+  ],
+  "exit_code": 0,
+  "runtime_s": 142.6546700000763,
+  "finished_utc": "2026-12-17T15:28:15.241122+00:00"
+}

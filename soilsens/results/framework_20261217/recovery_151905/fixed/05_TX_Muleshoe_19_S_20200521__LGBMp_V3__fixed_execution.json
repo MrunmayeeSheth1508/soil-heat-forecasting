@@ -1,0 +1,12 @@
+{
+  "id": "05_TX_Muleshoe_19_S_20200521__LGBMp_V3__fixed",
+  "command": [
+    "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "soilsens/experiments/coupled/framework_engineering.py",
+    "--job",
+    "05_TX_Muleshoe_19_S_20200521__LGBMp_V3__fixed"
+  ],
+  "exit_code": 0,
+  "runtime_s": 100.89735102653503,
+  "finished_utc": "2026-12-17T15:36:20.900246+00:00"
+}

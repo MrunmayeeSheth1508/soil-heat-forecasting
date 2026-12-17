@@ -1,0 +1,14 @@
+{
+  "id": "06_TX_Port_Aransas_32_NNE_20190609__COND_GLOBAL",
+  "case_id": "06_TX_Port_Aransas_32_NNE_20190609",
+  "station": "TX_Port_Aransas_32_NNE",
+  "issue": "2019-06-09 08:00:00",
+  "stratum": "hot",
+  "mode": "trained_forecast",
+  "model": "COND_GLOBAL",
+  "environment": "soilsens\\results\\framework_20261217\\engineering_population\\06_TX_Port_Aransas_32_NNE_20190609\\COND_GLOBAL.npz",
+  "environment_sha256": "dc5a4d0f08f1066ac0528bf5a5e85d97dd3a5d4b5eee63623817c72b574ff2a3",
+  "label": "COND_GLOBAL",
+  "kind": "fixed",
+  "job_id": "06_TX_Port_Aransas_32_NNE_20190609__COND_GLOBAL__fixed"
+}

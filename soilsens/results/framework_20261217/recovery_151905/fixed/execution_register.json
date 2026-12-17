@@ -34,5 +34,1049 @@
     "exit_code": 0,
     "runtime_s": 76.16987991333008,
     "finished_utc": "2026-12-17T15:20:23.028207+00:00"
+  },
+  {
+    "id": "02_CA_Yosemite_Village_12_W_20200306__GRUr_V4__fixed",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "02_CA_Yosemite_Village_12_W_20200306__GRUr_V4__fixed"
+    ],
+    "exit_code": 0,
+    "runtime_s": 111.5966408252716,
+    "finished_utc": "2026-12-17T15:22:08.825104+00:00"
+  },
+  {
+    "id": "02_CA_Yosemite_Village_12_W_20200306__GRUr_V4+VM__fixed",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "02_CA_Yosemite_Village_12_W_20200306__GRUr_V4+VM__fixed"
+    ],
+    "exit_code": 0,
+    "runtime_s": 110.76080250740051,
+    "finished_utc": "2026-12-17T15:22:13.624957+00:00"
+  },
+  {
+    "id": "02_CA_Yosemite_Village_12_W_20200306__observed_future__fixed",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "02_CA_Yosemite_Village_12_W_20200306__observed_future__fixed"
+    ],
+    "exit_code": 0,
+    "runtime_s": 116.55837178230286,
+    "finished_utc": "2026-12-17T15:22:19.587580+00:00"
+  },
+  {
+    "id": "03_WY_Sundance_8_NNW_20201008__persistence__fixed",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "03_WY_Sundance_8_NNW_20201008__persistence__fixed"
+    ],
+    "exit_code": 0,
+    "runtime_s": 115.78056383132935,
+    "finished_utc": "2026-12-17T15:24:09.407522+00:00"
+  },
+  {
+    "id": "03_WY_Sundance_8_NNW_20201008__STAT_DIURNAL__fixed",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "03_WY_Sundance_8_NNW_20201008__STAT_DIURNAL__fixed"
+    ],
+    "exit_code": 0,
+    "runtime_s": 113.97987532615662,
+    "finished_utc": "2026-12-17T15:24:13.568456+00:00"
+  },
+  {
+    "id": "03_WY_Sundance_8_NNW_20201008__fixed_reference__fixed",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "03_WY_Sundance_8_NNW_20201008__fixed_reference__fixed"
+    ],
+    "exit_code": 0,
+    "runtime_s": 124.81788277626038,
+    "finished_utc": "2026-12-17T15:24:13.643987+00:00"
+  },
+  {
+    "id": "03_WY_Sundance_8_NNW_20201008__COND_GLOBAL__fixed",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "03_WY_Sundance_8_NNW_20201008__COND_GLOBAL__fixed"
+    ],
+    "exit_code": 0,
+    "runtime_s": 103.15960621833801,
+    "finished_utc": "2026-12-17T15:25:52.570127+00:00"
+  },
+  {
+    "id": "03_WY_Sundance_8_NNW_20201008__GRUr_V4+PM__fixed",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "03_WY_Sundance_8_NNW_20201008__GRUr_V4+PM__fixed"
+    ],
+    "exit_code": 0,
+    "runtime_s": 101.05870413780212,
+    "finished_utc": "2026-12-17T15:25:54.703687+00:00"
+  },
+  {
+    "id": "03_WY_Sundance_8_NNW_20201008__LGBMp_V3__fixed",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "03_WY_Sundance_8_NNW_20201008__LGBMp_V3__fixed"
+    ],
+    "exit_code": 0,
+    "runtime_s": 103.61229610443115,
+    "finished_utc": "2026-12-17T15:25:57.181751+00:00"
+  },
+  {
+    "id": "03_WY_Sundance_8_NNW_20201008__GRUr_V4+VM__fixed",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "03_WY_Sundance_8_NNW_20201008__GRUr_V4+VM__fixed"
+    ],
+    "exit_code": 0,
+    "runtime_s": 139.5739860534668,
+    "finished_utc": "2026-12-17T15:28:14.278674+00:00"
+  },
+  {
+    "id": "03_WY_Sundance_8_NNW_20201008__GRUr_V4__fixed",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "03_WY_Sundance_8_NNW_20201008__GRUr_V4__fixed"
+    ],
+    "exit_code": 0,
+    "runtime_s": 142.6546700000763,
+    "finished_utc": "2026-12-17T15:28:15.241122+00:00"
+  },
+  {
+    "id": "03_WY_Sundance_8_NNW_20201008__observed_future__fixed",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "03_WY_Sundance_8_NNW_20201008__observed_future__fixed"
+    ],
+    "exit_code": 0,
+    "runtime_s": 140.43427801132202,
+    "finished_utc": "2026-12-17T15:28:17.619026+00:00"
+  },
+  {
+    "id": "04_CO_La_Junta_17_WSW_20200812__fixed_reference__fixed",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "04_CO_La_Junta_17_WSW_20200812__fixed_reference__fixed"
+    ],
+    "exit_code": 0,
+    "runtime_s": 91.91346955299377,
+    "finished_utc": "2026-12-17T15:29:46.193142+00:00"
+  },
+  {
+    "id": "04_CO_La_Junta_17_WSW_20200812__persistence__fixed",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "04_CO_La_Junta_17_WSW_20200812__persistence__fixed"
+    ],
+    "exit_code": 0,
+    "runtime_s": 91.03824758529663,
+    "finished_utc": "2026-12-17T15:29:46.280362+00:00"
+  },
+  {
+    "id": "04_CO_La_Junta_17_WSW_20200812__STAT_DIURNAL__fixed",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "04_CO_La_Junta_17_WSW_20200812__STAT_DIURNAL__fixed"
+    ],
+    "exit_code": 0,
+    "runtime_s": 91.10370779037476,
+    "finished_utc": "2026-12-17T15:29:48.723735+00:00"
+  },
+  {
+    "id": "04_CO_La_Junta_17_WSW_20200812__COND_GLOBAL__fixed",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "04_CO_La_Junta_17_WSW_20200812__COND_GLOBAL__fixed"
+    ],
+    "exit_code": 0,
+    "runtime_s": 98.58709764480591,
+    "finished_utc": "2026-12-17T15:31:24.781245+00:00"
+  },
+  {
+    "id": "04_CO_La_Junta_17_WSW_20200812__LGBMp_V3__fixed",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "04_CO_La_Junta_17_WSW_20200812__LGBMp_V3__fixed"
+    ],
+    "exit_code": 0,
+    "runtime_s": 98.82746744155884,
+    "finished_utc": "2026-12-17T15:31:25.107829+00:00"
+  },
+  {
+    "id": "04_CO_La_Junta_17_WSW_20200812__GRUr_V4+PM__fixed",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "04_CO_La_Junta_17_WSW_20200812__GRUr_V4+PM__fixed"
+    ],
+    "exit_code": 0,
+    "runtime_s": 98.55315375328064,
+    "finished_utc": "2026-12-17T15:31:27.277889+00:00"
+  },
+  {
+    "id": "04_CO_La_Junta_17_WSW_20200812__GRUr_V4__fixed",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "04_CO_La_Junta_17_WSW_20200812__GRUr_V4__fixed"
+    ],
+    "exit_code": 0,
+    "runtime_s": 104.6851875782013,
+    "finished_utc": "2026-12-17T15:33:09.467433+00:00"
+  },
+  {
+    "id": "04_CO_La_Junta_17_WSW_20200812__observed_future__fixed",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "04_CO_La_Junta_17_WSW_20200812__observed_future__fixed"
+    ],
+    "exit_code": 0,
+    "runtime_s": 104.7971613407135,
+    "finished_utc": "2026-12-17T15:33:12.076052+00:00"
+  },
+  {
+    "id": "04_CO_La_Junta_17_WSW_20200812__GRUr_V4+VM__fixed",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "04_CO_La_Junta_17_WSW_20200812__GRUr_V4+VM__fixed"
+    ],
+    "exit_code": 0,
+    "runtime_s": 112.29021906852722,
+    "finished_utc": "2026-12-17T15:33:17.399049+00:00"
+  },
+  {
+    "id": "05_TX_Muleshoe_19_S_20200521__fixed_reference__fixed",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "05_TX_Muleshoe_19_S_20200521__fixed_reference__fixed"
+    ],
+    "exit_code": 0,
+    "runtime_s": 88.26597857475281,
+    "finished_utc": "2026-12-17T15:34:37.755416+00:00"
+  },
+  {
+    "id": "05_TX_Muleshoe_19_S_20200521__persistence__fixed",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "05_TX_Muleshoe_19_S_20200521__persistence__fixed"
+    ],
+    "exit_code": 0,
+    "runtime_s": 87.92384457588196,
+    "finished_utc": "2026-12-17T15:34:40.001893+00:00"
+  },
+  {
+    "id": "05_TX_Muleshoe_19_S_20200521__STAT_DIURNAL__fixed",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "05_TX_Muleshoe_19_S_20200521__STAT_DIURNAL__fixed"
+    ],
+    "exit_code": 0,
+    "runtime_s": 88.80192160606384,
+    "finished_utc": "2026-12-17T15:34:46.213285+00:00"
+  },
+  {
+    "id": "05_TX_Muleshoe_19_S_20200521__COND_GLOBAL__fixed",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "05_TX_Muleshoe_19_S_20200521__COND_GLOBAL__fixed"
+    ],
+    "exit_code": 0,
+    "runtime_s": 99.4787232875824,
+    "finished_utc": "2026-12-17T15:36:17.235139+00:00"
+  },
+  {
+    "id": "05_TX_Muleshoe_19_S_20200521__LGBMp_V3__fixed",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "05_TX_Muleshoe_19_S_20200521__LGBMp_V3__fixed"
+    ],
+    "exit_code": 0,
+    "runtime_s": 100.89735102653503,
+    "finished_utc": "2026-12-17T15:36:20.900246+00:00"
+  },
+  {
+    "id": "05_TX_Muleshoe_19_S_20200521__GRUr_V4+PM__fixed",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "05_TX_Muleshoe_19_S_20200521__GRUr_V4+PM__fixed"
+    ],
+    "exit_code": 0,
+    "runtime_s": 98.20798182487488,
+    "finished_utc": "2026-12-17T15:36:24.424269+00:00"
+  },
+  {
+    "id": "05_TX_Muleshoe_19_S_20200521__GRUr_V4__fixed",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "05_TX_Muleshoe_19_S_20200521__GRUr_V4__fixed"
+    ],
+    "exit_code": 0,
+    "runtime_s": 92.75186419487,
+    "finished_utc": "2026-12-17T15:37:49.988004+00:00"
+  },
+  {
+    "id": "05_TX_Muleshoe_19_S_20200521__GRUr_V4+VM__fixed",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "05_TX_Muleshoe_19_S_20200521__GRUr_V4+VM__fixed"
+    ],
+    "exit_code": 0,
+    "runtime_s": 93.13817119598389,
+    "finished_utc": "2026-12-17T15:37:54.039421+00:00"
+  },
+  {
+    "id": "06_TX_Port_Aransas_32_NNE_20190609__fixed_reference__fixed",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "06_TX_Port_Aransas_32_NNE_20190609__fixed_reference__fixed"
+    ],
+    "exit_code": 0,
+    "runtime_s": 4.338558197021484,
+    "finished_utc": "2026-12-17T15:37:54.329562+00:00"
+  },
+  {
+    "id": "06_TX_Port_Aransas_32_NNE_20190609__persistence__fixed",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "06_TX_Port_Aransas_32_NNE_20190609__persistence__fixed"
+    ],
+    "exit_code": 0,
+    "runtime_s": 4.345946788787842,
+    "finished_utc": "2026-12-17T15:37:58.386370+00:00"
+  },
+  {
+    "id": "06_TX_Port_Aransas_32_NNE_20190609__STAT_DIURNAL__fixed",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "06_TX_Port_Aransas_32_NNE_20190609__STAT_DIURNAL__fixed"
+    ],
+    "exit_code": 0,
+    "runtime_s": 4.542267322540283,
+    "finished_utc": "2026-12-17T15:37:58.872830+00:00"
+  },
+  {
+    "id": "05_TX_Muleshoe_19_S_20200521__observed_future__fixed",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "05_TX_Muleshoe_19_S_20200521__observed_future__fixed"
+    ],
+    "exit_code": 0,
+    "runtime_s": 96.46188378334045,
+    "finished_utc": "2026-12-17T15:38:00.887152+00:00"
+  },
+  {
+    "id": "06_TX_Port_Aransas_32_NNE_20190609__COND_GLOBAL__fixed",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "06_TX_Port_Aransas_32_NNE_20190609__COND_GLOBAL__fixed"
+    ],
+    "exit_code": 0,
+    "runtime_s": 5.338018178939819,
+    "finished_utc": "2026-12-17T15:38:03.725389+00:00"
+  },
+  {
+    "id": "06_TX_Port_Aransas_32_NNE_20190609__LGBMp_V3__fixed",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "06_TX_Port_Aransas_32_NNE_20190609__LGBMp_V3__fixed"
+    ],
+    "exit_code": 0,
+    "runtime_s": 4.974685907363892,
+    "finished_utc": "2026-12-17T15:38:03.848514+00:00"
+  },
+  {
+    "id": "06_TX_Port_Aransas_32_NNE_20190609__GRUr_V4+PM__fixed",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "06_TX_Port_Aransas_32_NNE_20190609__GRUr_V4+PM__fixed"
+    ],
+    "exit_code": 0,
+    "runtime_s": 5.199752330780029,
+    "finished_utc": "2026-12-17T15:38:06.087906+00:00"
+  },
+  {
+    "id": "06_TX_Port_Aransas_32_NNE_20190609__GRUr_V4__fixed",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "06_TX_Port_Aransas_32_NNE_20190609__GRUr_V4__fixed"
+    ],
+    "exit_code": 0,
+    "runtime_s": 4.667325019836426,
+    "finished_utc": "2026-12-17T15:38:08.393712+00:00"
+  },
+  {
+    "id": "06_TX_Port_Aransas_32_NNE_20190609__GRUr_V4+VM__fixed",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "06_TX_Port_Aransas_32_NNE_20190609__GRUr_V4+VM__fixed"
+    ],
+    "exit_code": 0,
+    "runtime_s": 4.744732618331909,
+    "finished_utc": "2026-12-17T15:38:08.594756+00:00"
+  },
+  {
+    "id": "06_TX_Port_Aransas_32_NNE_20190609__observed_future__fixed",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "06_TX_Port_Aransas_32_NNE_20190609__observed_future__fixed"
+    ],
+    "exit_code": 0,
+    "runtime_s": 4.428666114807129,
+    "finished_utc": "2026-12-17T15:38:10.520569+00:00"
+  },
+  {
+    "id": "07_AZ_Elgin_5_S_20210508__fixed_reference__fixed",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "07_AZ_Elgin_5_S_20210508__fixed_reference__fixed"
+    ],
+    "exit_code": 0,
+    "runtime_s": 106.55947852134705,
+    "finished_utc": "2026-12-17T15:39:54.954192+00:00"
+  },
+  {
+    "id": "07_AZ_Elgin_5_S_20210508__persistence__fixed",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "07_AZ_Elgin_5_S_20210508__persistence__fixed"
+    ],
+    "exit_code": 0,
+    "runtime_s": 108.11960983276367,
+    "finished_utc": "2026-12-17T15:39:56.714366+00:00"
+  },
+  {
+    "id": "07_AZ_Elgin_5_S_20210508__STAT_DIURNAL__fixed",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "07_AZ_Elgin_5_S_20210508__STAT_DIURNAL__fixed"
+    ],
+    "exit_code": 0,
+    "runtime_s": 106.6973397731781,
+    "finished_utc": "2026-12-17T15:39:57.219911+00:00"
+  },
+  {
+    "id": "07_AZ_Elgin_5_S_20210508__COND_GLOBAL__fixed",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "07_AZ_Elgin_5_S_20210508__COND_GLOBAL__fixed"
+    ],
+    "exit_code": 0,
+    "runtime_s": 110.11654782295227,
+    "finished_utc": "2026-12-17T15:41:45.072742+00:00"
+  },
+  {
+    "id": "07_AZ_Elgin_5_S_20210508__LGBMp_V3__fixed",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "07_AZ_Elgin_5_S_20210508__LGBMp_V3__fixed"
+    ],
+    "exit_code": 0,
+    "runtime_s": 109.98739647865295,
+    "finished_utc": "2026-12-17T15:41:46.701762+00:00"
+  },
+  {
+    "id": "07_AZ_Elgin_5_S_20210508__GRUr_V4+PM__fixed",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "07_AZ_Elgin_5_S_20210508__GRUr_V4+PM__fixed"
+    ],
+    "exit_code": 0,
+    "runtime_s": 109.60239434242249,
+    "finished_utc": "2026-12-17T15:41:46.822305+00:00"
+  },
+  {
+    "id": "07_AZ_Elgin_5_S_20210508__GRUr_V4__fixed",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "07_AZ_Elgin_5_S_20210508__GRUr_V4__fixed"
+    ],
+    "exit_code": 0,
+    "runtime_s": 107.63029146194458,
+    "finished_utc": "2026-12-17T15:43:32.704035+00:00"
+  },
+  {
+    "id": "07_AZ_Elgin_5_S_20210508__observed_future__fixed",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "07_AZ_Elgin_5_S_20210508__observed_future__fixed"
+    ],
+    "exit_code": 0,
+    "runtime_s": 107.3940601348877,
+    "finished_utc": "2026-12-17T15:43:34.218361+00:00"
+  },
+  {
+    "id": "07_AZ_Elgin_5_S_20210508__GRUr_V4+VM__fixed",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "07_AZ_Elgin_5_S_20210508__GRUr_V4+VM__fixed"
+    ],
+    "exit_code": 0,
+    "runtime_s": 108.50982069969177,
+    "finished_utc": "2026-12-17T15:43:35.214576+00:00"
+  },
+  {
+    "id": "09_CO_Montrose_11_ENE_20200501__fixed_reference__fixed",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "09_CO_Montrose_11_ENE_20200501__fixed_reference__fixed"
+    ],
+    "exit_code": 0,
+    "runtime_s": 5.142192602157593,
+    "finished_utc": "2026-12-17T15:43:37.848224+00:00"
+  },
+  {
+    "id": "09_CO_Montrose_11_ENE_20200501__persistence__fixed",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "09_CO_Montrose_11_ENE_20200501__persistence__fixed"
+    ],
+    "exit_code": 0,
+    "runtime_s": 4.911171913146973,
+    "finished_utc": "2026-12-17T15:43:39.129533+00:00"
+  },
+  {
+    "id": "09_CO_Montrose_11_ENE_20200501__STAT_DIURNAL__fixed",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "09_CO_Montrose_11_ENE_20200501__STAT_DIURNAL__fixed"
+    ],
+    "exit_code": 0,
+    "runtime_s": 5.022641658782959,
+    "finished_utc": "2026-12-17T15:43:40.239218+00:00"
+  },
+  {
+    "id": "09_CO_Montrose_11_ENE_20200501__COND_GLOBAL__fixed",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "09_CO_Montrose_11_ENE_20200501__COND_GLOBAL__fixed"
+    ],
+    "exit_code": 0,
+    "runtime_s": 4.942468881607056,
+    "finished_utc": "2026-12-17T15:43:42.791691+00:00"
+  },
+  {
+    "id": "09_CO_Montrose_11_ENE_20200501__LGBMp_V3__fixed",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "09_CO_Montrose_11_ENE_20200501__LGBMp_V3__fixed"
+    ],
+    "exit_code": 0,
+    "runtime_s": 5.24503231048584,
+    "finished_utc": "2026-12-17T15:43:44.375572+00:00"
+  },
+  {
+    "id": "09_CO_Montrose_11_ENE_20200501__GRUr_V4+PM__fixed",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "09_CO_Montrose_11_ENE_20200501__GRUr_V4+PM__fixed"
+    ],
+    "exit_code": 0,
+    "runtime_s": 5.076907157897949,
+    "finished_utc": "2026-12-17T15:43:45.319142+00:00"
+  },
+  {
+    "id": "09_CO_Montrose_11_ENE_20200501__GRUr_V4__fixed",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "09_CO_Montrose_11_ENE_20200501__GRUr_V4__fixed"
+    ],
+    "exit_code": 0,
+    "runtime_s": 5.23912501335144,
+    "finished_utc": "2026-12-17T15:43:48.031813+00:00"
+  },
+  {
+    "id": "09_CO_Montrose_11_ENE_20200501__GRUr_V4+VM__fixed",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "09_CO_Montrose_11_ENE_20200501__GRUr_V4+VM__fixed"
+    ],
+    "exit_code": 0,
+    "runtime_s": 5.157163619995117,
+    "finished_utc": "2026-12-17T15:43:49.533737+00:00"
+  },
+  {
+    "id": "09_CO_Montrose_11_ENE_20200501__observed_future__fixed",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "09_CO_Montrose_11_ENE_20200501__observed_future__fixed"
+    ],
+    "exit_code": 0,
+    "runtime_s": 5.124344825744629,
+    "finished_utc": "2026-12-17T15:43:50.444483+00:00"
+  },
+  {
+    "id": "13_ND_Northgate_5_ESE_20200522__fixed_reference__fixed",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "13_ND_Northgate_5_ESE_20200522__fixed_reference__fixed"
+    ],
+    "exit_code": 0,
+    "runtime_s": 102.43536901473999,
+    "finished_utc": "2026-12-17T15:45:30.468181+00:00"
+  },
+  {
+    "id": "13_ND_Northgate_5_ESE_20200522__persistence__fixed",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "13_ND_Northgate_5_ESE_20200522__persistence__fixed"
+    ],
+    "exit_code": 0,
+    "runtime_s": 102.49018716812134,
+    "finished_utc": "2026-12-17T15:45:32.024930+00:00"
+  },
+  {
+    "id": "13_ND_Northgate_5_ESE_20200522__STAT_DIURNAL__fixed",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "13_ND_Northgate_5_ESE_20200522__STAT_DIURNAL__fixed"
+    ],
+    "exit_code": 0,
+    "runtime_s": 102.59211349487305,
+    "finished_utc": "2026-12-17T15:45:33.037607+00:00"
+  },
+  {
+    "id": "13_ND_Northgate_5_ESE_20200522__COND_GLOBAL__fixed",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "13_ND_Northgate_5_ESE_20200522__COND_GLOBAL__fixed"
+    ],
+    "exit_code": 0,
+    "runtime_s": 111.28824782371521,
+    "finished_utc": "2026-12-17T15:47:21.775266+00:00"
+  },
+  {
+    "id": "13_ND_Northgate_5_ESE_20200522__LGBMp_V3__fixed",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "13_ND_Northgate_5_ESE_20200522__LGBMp_V3__fixed"
+    ],
+    "exit_code": 0,
+    "runtime_s": 110.07743239402771,
+    "finished_utc": "2026-12-17T15:47:22.120365+00:00"
+  },
+  {
+    "id": "13_ND_Northgate_5_ESE_20200522__GRUr_V4+PM__fixed",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "13_ND_Northgate_5_ESE_20200522__GRUr_V4+PM__fixed"
+    ],
+    "exit_code": 0,
+    "runtime_s": 110.4662857055664,
+    "finished_utc": "2026-12-17T15:47:23.521890+00:00"
+  },
+  {
+    "id": "13_ND_Northgate_5_ESE_20200522__GRUr_V4+VM__fixed",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "13_ND_Northgate_5_ESE_20200522__GRUr_V4+VM__fixed"
+    ],
+    "exit_code": 0,
+    "runtime_s": 92.90642213821411,
+    "finished_utc": "2026-12-17T15:48:55.027785+00:00"
+  },
+  {
+    "id": "13_ND_Northgate_5_ESE_20200522__GRUr_V4__fixed",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "13_ND_Northgate_5_ESE_20200522__GRUr_V4__fixed"
+    ],
+    "exit_code": 0,
+    "runtime_s": 93.66849493980408,
+    "finished_utc": "2026-12-17T15:48:55.446771+00:00"
+  },
+  {
+    "id": "13_ND_Northgate_5_ESE_20200522__observed_future__fixed",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "13_ND_Northgate_5_ESE_20200522__observed_future__fixed"
+    ],
+    "exit_code": 0,
+    "runtime_s": 92.36297941207886,
+    "finished_utc": "2026-12-17T15:48:55.885869+00:00"
+  },
+  {
+    "id": "14_CO_Dinosaur_2_E_20180913__STAT_DIURNAL__fixed",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "14_CO_Dinosaur_2_E_20180913__STAT_DIURNAL__fixed"
+    ],
+    "exit_code": 0,
+    "runtime_s": 92.48199963569641,
+    "finished_utc": "2026-12-17T15:50:28.368871+00:00"
+  },
+  {
+    "id": "14_CO_Dinosaur_2_E_20180913__persistence__fixed",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "14_CO_Dinosaur_2_E_20180913__persistence__fixed"
+    ],
+    "exit_code": 0,
+    "runtime_s": 93.84799385070801,
+    "finished_utc": "2026-12-17T15:50:29.295767+00:00"
+  },
+  {
+    "id": "14_CO_Dinosaur_2_E_20180913__fixed_reference__fixed",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "14_CO_Dinosaur_2_E_20180913__fixed_reference__fixed"
+    ],
+    "exit_code": 0,
+    "runtime_s": 94.77075910568237,
+    "finished_utc": "2026-12-17T15:50:29.800548+00:00"
+  },
+  {
+    "id": "14_CO_Dinosaur_2_E_20180913__COND_GLOBAL__fixed",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "14_CO_Dinosaur_2_E_20180913__COND_GLOBAL__fixed"
+    ],
+    "exit_code": 0,
+    "runtime_s": 111.1075234413147,
+    "finished_utc": "2026-12-17T15:52:19.477395+00:00"
+  },
+  {
+    "id": "14_CO_Dinosaur_2_E_20180913__LGBMp_V3__fixed",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "14_CO_Dinosaur_2_E_20180913__LGBMp_V3__fixed"
+    ],
+    "exit_code": 0,
+    "runtime_s": 110.9338710308075,
+    "finished_utc": "2026-12-17T15:52:20.231633+00:00"
+  },
+  {
+    "id": "14_CO_Dinosaur_2_E_20180913__GRUr_V4+PM__fixed",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "14_CO_Dinosaur_2_E_20180913__GRUr_V4+PM__fixed"
+    ],
+    "exit_code": 0,
+    "runtime_s": 111.00589990615845,
+    "finished_utc": "2026-12-17T15:52:20.807445+00:00"
+  },
+  {
+    "id": "14_CO_Dinosaur_2_E_20180913__GRUr_V4__fixed",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "14_CO_Dinosaur_2_E_20180913__GRUr_V4__fixed"
+    ],
+    "exit_code": 0,
+    "runtime_s": 108.80331349372864,
+    "finished_utc": "2026-12-17T15:54:08.281711+00:00"
+  },
+  {
+    "id": "14_CO_Dinosaur_2_E_20180913__GRUr_V4+VM__fixed",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "14_CO_Dinosaur_2_E_20180913__GRUr_V4+VM__fixed"
+    ],
+    "exit_code": 0,
+    "runtime_s": 109.04490804672241,
+    "finished_utc": "2026-12-17T15:54:09.277538+00:00"
+  },
+  {
+    "id": "14_CO_Dinosaur_2_E_20180913__observed_future__fixed",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "14_CO_Dinosaur_2_E_20180913__observed_future__fixed"
+    ],
+    "exit_code": 0,
+    "runtime_s": 108.4930989742279,
+    "finished_utc": "2026-12-17T15:54:09.301540+00:00"
+  },
+  {
+    "id": "15_CO_Cortez_8_SE_20201121__fixed_reference__fixed",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "15_CO_Cortez_8_SE_20201121__fixed_reference__fixed"
+    ],
+    "exit_code": 0,
+    "runtime_s": 92.40595889091492,
+    "finished_utc": "2026-12-17T15:55:40.700668+00:00"
+  },
+  {
+    "id": "15_CO_Cortez_8_SE_20201121__persistence__fixed",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "15_CO_Cortez_8_SE_20201121__persistence__fixed"
+    ],
+    "exit_code": 0,
+    "runtime_s": 92.27869319915771,
+    "finished_utc": "2026-12-17T15:55:41.556231+00:00"
+  },
+  {
+    "id": "15_CO_Cortez_8_SE_20201121__STAT_DIURNAL__fixed",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "15_CO_Cortez_8_SE_20201121__STAT_DIURNAL__fixed"
+    ],
+    "exit_code": 0,
+    "runtime_s": 94.04606938362122,
+    "finished_utc": "2026-12-17T15:55:43.360610+00:00"
+  },
+  {
+    "id": "15_CO_Cortez_8_SE_20201121__COND_GLOBAL__fixed",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "15_CO_Cortez_8_SE_20201121__COND_GLOBAL__fixed"
+    ],
+    "exit_code": 0,
+    "runtime_s": 98.09473276138306,
+    "finished_utc": "2026-12-17T15:57:18.796405+00:00"
+  },
+  {
+    "id": "15_CO_Cortez_8_SE_20201121__LGBMp_V3__fixed",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "15_CO_Cortez_8_SE_20201121__LGBMp_V3__fixed"
+    ],
+    "exit_code": 0,
+    "runtime_s": 97.56896018981934,
+    "finished_utc": "2026-12-17T15:57:19.126191+00:00"
+  },
+  {
+    "id": "15_CO_Cortez_8_SE_20201121__GRUr_V4+PM__fixed",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "15_CO_Cortez_8_SE_20201121__GRUr_V4+PM__fixed"
+    ],
+    "exit_code": 0,
+    "runtime_s": 98.44716119766235,
+    "finished_utc": "2026-12-17T15:57:21.810774+00:00"
+  },
+  {
+    "id": "15_CO_Cortez_8_SE_20201121__GRUr_V4__fixed",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "15_CO_Cortez_8_SE_20201121__GRUr_V4__fixed"
+    ],
+    "exit_code": 0,
+    "runtime_s": 99.43130588531494,
+    "finished_utc": "2026-12-17T15:58:58.228715+00:00"
+  },
+  {
+    "id": "15_CO_Cortez_8_SE_20201121__GRUr_V4+VM__fixed",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "15_CO_Cortez_8_SE_20201121__GRUr_V4+VM__fixed"
+    ],
+    "exit_code": 0,
+    "runtime_s": 99.72427940368652,
+    "finished_utc": "2026-12-17T15:58:58.851471+00:00"
+  },
+  {
+    "id": "15_CO_Cortez_8_SE_20201121__observed_future__fixed",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "15_CO_Cortez_8_SE_20201121__observed_future__fixed"
+    ],
+    "exit_code": 0,
+    "runtime_s": 99.03862810134888,
+    "finished_utc": "2026-12-17T15:59:00.851404+00:00"
+  },
+  {
+    "id": "18_AL_Fairhope_3_NE_20201126__fixed_reference__fixed",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "18_AL_Fairhope_3_NE_20201126__fixed_reference__fixed"
+    ],
+    "exit_code": 0,
+    "runtime_s": 101.70664119720459,
+    "finished_utc": "2026-12-17T16:00:39.936352+00:00"
+  },
+  {
+    "id": "18_AL_Fairhope_3_NE_20201126__persistence__fixed",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "18_AL_Fairhope_3_NE_20201126__persistence__fixed"
+    ],
+    "exit_code": 0,
+    "runtime_s": 101.7353663444519,
+    "finished_utc": "2026-12-17T16:00:40.587842+00:00"
+  },
+  {
+    "id": "18_AL_Fairhope_3_NE_20201126__STAT_DIURNAL__fixed",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "18_AL_Fairhope_3_NE_20201126__STAT_DIURNAL__fixed"
+    ],
+    "exit_code": 0,
+    "runtime_s": 101.39353966712952,
+    "finished_utc": "2026-12-17T16:00:42.245943+00:00"
   }
 ]

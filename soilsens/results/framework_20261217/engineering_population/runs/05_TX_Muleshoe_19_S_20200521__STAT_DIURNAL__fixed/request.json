@@ -1,0 +1,14 @@
+{
+  "id": "05_TX_Muleshoe_19_S_20200521__STAT_DIURNAL",
+  "case_id": "05_TX_Muleshoe_19_S_20200521",
+  "station": "TX_Muleshoe_19_S",
+  "issue": "2020-05-21 08:00:00",
+  "stratum": "hot",
+  "mode": "trained_forecast",
+  "model": "STAT_DIURNAL",
+  "environment": "soilsens\\results\\framework_20261217\\engineering_population\\05_TX_Muleshoe_19_S_20200521\\STAT_DIURNAL.npz",
+  "environment_sha256": "e092210ddb3f0bd86cc0401e8df500903e3ca3ff9f3ddcc118b7bc7fa4b3dadb",
+  "label": "STAT_DIURNAL",
+  "kind": "fixed",
+  "job_id": "05_TX_Muleshoe_19_S_20200521__STAT_DIURNAL__fixed"
+}

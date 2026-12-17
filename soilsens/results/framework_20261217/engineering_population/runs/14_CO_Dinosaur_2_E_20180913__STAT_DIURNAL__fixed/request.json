@@ -1,0 +1,14 @@
+{
+  "id": "14_CO_Dinosaur_2_E_20180913__STAT_DIURNAL",
+  "case_id": "14_CO_Dinosaur_2_E_20180913",
+  "station": "CO_Dinosaur_2_E",
+  "issue": "2018-09-13 08:00:00",
+  "stratum": "ordinary",
+  "mode": "trained_forecast",
+  "model": "STAT_DIURNAL",
+  "environment": "soilsens\\results\\framework_20261217\\engineering_population\\14_CO_Dinosaur_2_E_20180913\\STAT_DIURNAL.npz",
+  "environment_sha256": "d11b79b3c62988d01a4437598a253f4f2f99b3a4bfdc756f1bb8eb7ee2266f3b",
+  "label": "STAT_DIURNAL",
+  "kind": "fixed",
+  "job_id": "14_CO_Dinosaur_2_E_20180913__STAT_DIURNAL__fixed"
+}

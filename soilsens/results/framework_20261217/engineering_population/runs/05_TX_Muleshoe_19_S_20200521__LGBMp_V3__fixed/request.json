@@ -1,0 +1,14 @@
+{
+  "id": "05_TX_Muleshoe_19_S_20200521__LGBMp_V3",
+  "case_id": "05_TX_Muleshoe_19_S_20200521",
+  "station": "TX_Muleshoe_19_S",
+  "issue": "2020-05-21 08:00:00",
+  "stratum": "hot",
+  "mode": "trained_forecast",
+  "model": "LGBMp_V3",
+  "environment": "soilsens\\results\\framework_20261217\\engineering_population\\05_TX_Muleshoe_19_S_20200521\\LGBMp_V3.npz",
+  "environment_sha256": "bd6afbae0d62f54013e1230cb60a26b9f1f6fbb2f23b58b0688af0d777536d5b",
+  "label": "LGBMp_V3",
+  "kind": "fixed",
+  "job_id": "05_TX_Muleshoe_19_S_20200521__LGBMp_V3__fixed"
+}
