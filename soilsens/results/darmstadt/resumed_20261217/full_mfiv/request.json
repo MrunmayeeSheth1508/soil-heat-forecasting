@@ -1,0 +1,14 @@
+{
+  "root": "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting",
+  "out": "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\darmstadt\\resumed_20261217\\full_mfiv",
+  "stage": "mfiv",
+  "cases": "CL_baseline,EVU_baseline,PV_baseline",
+  "beds": "sand,silt,loam,fbf",
+  "end": 648.0,
+  "dt": 0.5,
+  "hfine": 0.004,
+  "resume_state": null,
+  "resume_progress": null,
+  "resume_sha": null,
+  "setup_only": false
+}

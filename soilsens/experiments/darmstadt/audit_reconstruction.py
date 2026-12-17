@@ -22,6 +22,7 @@ def args():
     a.add_argument('--depth-shift',type=float,default=0.)
     a.add_argument('--xhalf',type=float)
     a.add_argument('--domain-depth',type=float)
+    a.add_argument('--surface-rain-only',action='store_true',help='Separate scenario: measured hour-ending rain, Epot=0, rain temperature=air; not a full atmospheric balance')
     a.add_argument('--balanced',action='store_true',help='Declared maintained background; default off for physical redistribution')
     a.add_argument('--prescribed-policy',choices=['refuse','clip_labelled'],default='refuse')
     a.add_argument('--warm-h',type=float,default=96.)
@@ -30,15 +31,18 @@ def args():
     return a.parse_args()
 
 def main(a):
+    a.root=a.root.resolve()
     sys.path[:0]=[str(a.root),str(a.root/'proposal/code/07_local_ground_model'),str(a.root/'soilsens/experiments/darmstadt')]
     import mf_iii_coupled as M3
     import reconstruct_darmstadt as D
     import radial_thermal_solver as R
-    from soilsens.src.physics import coupled as C
+    from soilsens.src.physics import coupled as C,surface as SF
+    from soilsens.experiments.darmstadt.checkpoint_io import save_checkpoint
     a.out.mkdir(parents=True,exist_ok=True)
     T,L,W,M=D.load()
+    (a.out/'request.json').write_text(json.dumps({k:str(v) if isinstance(v,Path) else v for k,v in vars(a).items()},indent=2),encoding='utf8')
     source_hashes={str(p.relative_to(a.root)):hashlib.sha256(p.read_bytes()).hexdigest() for p in
-        [a.root/'soilsens/src/physics/coupled.py',a.root/'soilsens/src/physics/hydro.py',a.root/'proposal/code/07_local_ground_model/cross_section_thermal_solver.py']}
+        [a.root/'soilsens/src/physics/coupled.py',a.root/'soilsens/src/physics/hydro.py',a.root/'proposal/code/07_local_ground_model/cross_section_thermal_solver.py',a.root/'soilsens/src/physics/surface.py',a.root/'soilsens/experiments/darmstadt/checkpoint_io.py',Path(__file__).resolve()]}
 
     def moisture(sensor):
         raw=M[M.sensor_id==sensor].sort_values('elapsed_time_h')
@@ -110,7 +114,9 @@ def main(a):
         model.initialise(-warm_h)
         intended_transport=model.transport
         if warmup_water=='fixed':model.transport=False
-        water_started=False
+        water_started=False;surface_attached=False
+        rain_only=bool(getattr(a,'surface_rain_only',False))
+        if rain_only and mode not in ('liquid','liquid_vapour'):raise ValueError('Rain-only scenario requires water transport')
         py=centroid-.10 if case=='reconciled' else float(M3.AXIS_DEPTH)
         def probe(y):
             dist=np.hypot(model.g.X,model.g.Y-y)
@@ -131,6 +137,11 @@ def main(a):
                     model.transport=intended_transport
                     model.hy.temperature=model.th.T_field().copy()
                     water_started=True
+                if rain_only and model.t_h>=-1e-10 and not surface_attached:
+                    tr,rain=D.weather(W,'MF_III_CL','precipitation_mm_per_h');ta,air=D.weather(W,'MF_III_CL','air_temperature_C')
+                    # Attach after thermal-only prehistory: no unobserved pre-issue rain is invented.
+                    sf=SF.SurfaceWater(tr,rain,model.hmat[bed],lambda:float(model.hy.theta[0,model.hy.active[0]].mean()),e_pot_mm_h=0.,water_temperature_fn=lambda t:float(np.interp(t,ta,air)))
+                    model.surface=sf;model.top_flux=sf.flux;model._set_boundaries();surface_attached=True
                 end=min(model.t_h+a.dt,a.end,0. if model.t_h<0 else a.end)
                 start=model.t_h
                 if mode=='prescribed':
@@ -152,6 +163,8 @@ def main(a):
                 has_energy|='energy_residual_J_per_m' in diag
                 max_energy=max(max_energy,abs(diag.get('energy_residual_J_per_m',0.)))
                 max_mass=max(max_mass,diag.get('mass_residual',0.))
+                if model.t_h>=0 and abs(model.t_h/24-round(model.t_h/24))<1e-9:
+                    save_checkpoint(model,a.out/(label+'_accepted_state.npz'),context=dict(case=case,bed=bed,mode=mode,surface_rain_only=rain_only,source_sha256=source_hashes))
                 if model.t_h>=-1e-9:
                     temps=[]
                     for ch in model.th.chains:
@@ -166,6 +179,7 @@ def main(a):
         except Exception as e:status,error='failed',repr(e)
         result=pd.DataFrame(rows)
         info=dict(bed=bed,case=case,mode=mode,status=status,error=error,requested_end_h=a.end,dt_h=a.dt,h_fine_m=a.hfine,
+             surface_rain_only=rain_only,surface_counters=model.surface.snapshot() if model.surface else None,surface_assumptions='Measured hour-ending rain; min(rain,Ksat) infiltration with runoff; Epot=0; rain temperature=air; no ponding or atmospheric energy balance' if rain_only else 'Closed water boundaries',
              completed_end_h=float(model.t_h),n_cells=int(model.g.N),balanced=a.balanced,
              top_boundary=cfg['domain']['cross_section']['top'],
              warm_h=warm_h,warmup_water=warmup_water,initial_moisture_observation_time_h=float(tm[0]),
@@ -194,6 +208,7 @@ def main(a):
                 info.update(moisture_MAE=float(np.abs(mp-mv[sm]).mean()),model_drying_drop=float(result.theta_probe_model.iloc[0]-result.theta_probe_model.iloc[-1]),
                     measured_drying_drop=float(mv[0]-mv[sm][-1]),model_theta_end=float(result.theta_probe_model.iloc[-1]),measured_theta_end=float(mv[sm][-1]))
             result.to_csv(a.out/(label+'.csv'),index=False)
+        save_checkpoint(model,a.out/(label+'_final_state.npz'),context=dict(case=case,bed=bed,mode=mode,status=status,surface_rain_only=rain_only,source_sha256=source_hashes))
         info['runtime_s']=round(time.time()-started,2)
         info['config_sha256']=hashlib.sha256(json.dumps(cfg,sort_keys=True).encode()).hexdigest()
         info['execution_sha256']=hashlib.sha256(json.dumps([cfg,case,mode,a.dt,a.hfine,a.balanced,info['loading_processing'],source_hashes],sort_keys=True).encode()).hexdigest()

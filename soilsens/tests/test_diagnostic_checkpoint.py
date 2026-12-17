@@ -38,3 +38,17 @@ def test_legacy_state_requires_explicit_checked_migration(tmp_path):
     m=model();p=tmp_path/'old.npz'
     np.savez_compressed(p,T=m.th.T,theta=m.hy.theta,u=m.hy.u,t_h=m.t_h,water_in=0.)
     with pytest.raises(ValueError,match='Legacy'):restore_checkpoint(m,p)
+
+
+def test_nonphysical_checkpoint_restore_is_transactional(tmp_path):
+    m=model();m.step(100.,.25);original=m.snapshot();balance=m.hy.balance.copy()
+    p=tmp_path/'bad_temperature.npz';save_checkpoint(m,p)
+    with np.load(p) as archive:data={k:archive[k].copy() for k in archive.files}
+    data['T'][:]=600.;data['balance'][:]=17.
+    np.savez_compressed(p,**data)
+    with pytest.raises(C.CoupledInstability):restore_checkpoint(m,p)
+    np.testing.assert_array_equal(m.th.T,original.T)
+    np.testing.assert_array_equal(m.hy.theta,original.theta)
+    np.testing.assert_array_equal(m.hy.temperature,m.th.T_field())
+    np.testing.assert_array_equal(m.hy.balance,balance)
+    assert m.t_h==original.t_h and m.hy.total_boundary_inflow==original.water_in

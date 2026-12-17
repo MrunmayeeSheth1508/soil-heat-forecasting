@@ -118,7 +118,7 @@ def main():
     a.out.mkdir(exist_ok=False,parents=True)
     sources=[ROOT/'soilsens/src/physics/hydro.py',ROOT/'soilsens/src/physics/coupled.py',ROOT/'proposal/code/07_local_ground_model/cross_section_thermal_solver.py',ROOT/'soilsens/experiments/darmstadt/radial_hydraulic_diagnostic.py',Path(__file__).resolve()]
     dump(a.out/'source_sha256.json',{f.relative_to(ROOT).as_posix():hashlib.sha256(f.read_bytes()).hexdigest() for f in sources})
-    path=a.field if a.field is not None else field(a.out)
+    path=a.field.resolve() if a.field is not None else field(a.out).resolve()
     rows=[]
     for mode in a.modes.split(','):
         rows.append(run(a.out,path,mode,a.dt));pd.json_normalize(rows).to_csv(a.out/'summary.csv',index=False)

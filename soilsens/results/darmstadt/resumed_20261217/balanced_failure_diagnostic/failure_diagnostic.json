@@ -1,0 +1,12 @@
+{
+  "t_h": 598.5,
+  "theta_driest": 5.581686005998075e-07,
+  "head_driest_m": -99930.97686584406,
+  "assumed_dry_head_endpoint_m": -100000.0,
+  "balance_at_driest_m3_m_s": -2.076587444904754e-11,
+  "liquid_volume_driest_m3_m": 8.930697609596935e-12,
+  "dry_cells_under_1e6": 1,
+  "balance_net_dry_cells_m3_m_s": -2.076587444904754e-11,
+  "balance_gross_all_m3_m_s": 2.196125298726208e-07,
+  "scope": "Endpoint proximity and the maintained source are diagnosed at the last accepted field; they do not prove that a different unconstrained dry law or time solver would complete the run."
+}

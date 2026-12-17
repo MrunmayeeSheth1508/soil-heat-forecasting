@@ -57,10 +57,16 @@ def restore_checkpoint(model,path,*,expected_sha=None,allow_legacy=False):
         raise ValueError('Checkpoint pressure/moisture inconsistency')
     if metadata is not None:
         if data['balance'].shape!=model.hy.balance.shape:raise ValueError('Checkpoint balancing-source shape mismatch')
-        model.hy.balance=data['balance'].copy();model.hy.balanced=bool(data['balanced'])
+        if not np.isfinite(data['balance']).all():raise ValueError('Nonfinite checkpoint balancing source')
     snapshot=model.snapshot();snapshot.T=data['T'];snapshot.theta=data['theta'];snapshot.u=data['u']
     snapshot.t_h=float(data['t_h']);snapshot.water_in=float(data['water_in'])
     snapshot.diagnostics={} if metadata is None else metadata.get('diagnostics',{})
     snapshot.surface_state=None if metadata is None else metadata.get('surface_state')
-    model.restore(snapshot);model._check_physical()
+    original=model.snapshot();original_balance=model.hy.balance.copy();original_balanced=model.hy.balanced
+    try:
+        if metadata is not None:model.hy.balance=data['balance'].copy();model.hy.balanced=bool(data['balanced'])
+        model.restore(snapshot);model._check_physical()
+    except Exception:
+        model.hy.balance=original_balance;model.hy.balanced=original_balanced;model.restore(original)
+        raise
     return metadata or dict(format_version=0,legacy=True,diagnostics_scope='Unavailable for inherited segment')

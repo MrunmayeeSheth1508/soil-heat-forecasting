@@ -1,0 +1,14 @@
+{
+  "root": "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting",
+  "out": "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\darmstadt\\resumed_20261217\\balanced_failure_diagnostic",
+  "stage": "hydraulic",
+  "cases": "dry_endpoint_balanced",
+  "beds": "sand",
+  "end": 648.0,
+  "dt": 0.5,
+  "hfine": 0.004,
+  "resume_state": "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\darmstadt\\resumed_20261217\\balanced\\sand_dry_endpoint_balanced_final_state.npz",
+  "resume_progress": "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\darmstadt\\resumed_20261217\\balanced\\sand_dry_endpoint_balanced.csv",
+  "resume_sha": "aa88a1bf29f6044bcaffdcb9cf5365a8b748ac284aadba02b31d4d6dcd4c9985",
+  "setup_only": true
+}
