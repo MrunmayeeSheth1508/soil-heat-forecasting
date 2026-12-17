@@ -1,5 +1,16 @@
 # V4 to implementation traceability matrix
 
+## Paused investigation checkpoint — 17 December 2026
+
+The user requested a full commit/push and pause because limits are exhausted. Current research is saved under [the new checkpoint](../research/20261217_darmstadt_mechanisms_checkpoint/README.md), with [explicit resume instructions](docs/DARMSTADT_RESUME.md), [hypothesis register](results/darmstadt/mechanism_20261217/hypothesis_register.csv), source snapshots, valid/invalid/failed result records and accepted partial states. The first conservative checkpoint (`2e7dea7`, `37568a8`) remains separate. Pushing the Codex branch is now authorised; merging main remains prohibited.
+
+Implemented/numerically investigated since the first checkpoint: optional static contact (default zero), optional dry endpoint and finite dry thermal limit (default off), physical-volume near-equilibrium convergence, model-owned hydraulic material copies, known-head coefficient evaluation, and primary-literature experimental enhancement/temperature-lock diagnostics. The exact paused source passes **142 tests in 91.59 s**; the earlier 140-test result remains archived separately. Numerical verification does not establish field validity.
+
+Thermal and hydraulic discrepancies remain distinct. MF III prescribed-moisture scenarios, SF V/VI pipe-conditioned internal solves, four MF IV CL beddings, frozen CL-silt effective-resistance calibration and separate EVU/PV evaluation are preserved. The fitted resistance does not transfer reliably. The completed 4 mm measured-sheath sand run with an explicit dry endpoint gives drying drop 0.01547 versus 0.10899 observed, while electrical heating gives 0.01015. Severe probe drying remains unresolved.
+
+The 2 mm state is saved at 216 h, the isolated balanced control at 576 h, and a locked-temperature scalar trajectory at 432 h. These are incomplete. Old cached-material-contaminated controls are explicitly invalidated and excluded. The latter helper's remaining head/balance controls need its provisional background replaced by the actual saved profile before execution. No final reintegrated/full reconstruction has been performed, no experimental validation or engineering gain is claimed, and earlier sections retain historical status only.
+
+
 ## Current checkpoint status — 17 December 2026
 
 The conservative physical correction campaign is preserved in [the reproducible checkpoint](../research/20261217_physics_checkpoint/README.md). The current source passes 129 tests. The checkpoint contains all audit reports, diagnostic scripts, source snapshots, 89 MF_III settings (87 completed; two footprint-resistance refusals), final SF V/VI and MF_IV thermal results, and their numerical/provenance records. Historical results remain unchanged and separately indexed; an inherited Git tree does not establish an unrecorded executed solver version.

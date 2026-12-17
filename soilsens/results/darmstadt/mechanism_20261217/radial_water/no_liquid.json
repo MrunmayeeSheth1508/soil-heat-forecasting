@@ -1,0 +1,33 @@
+{
+  "mode": "no_liquid",
+  "status": "failed",
+  "error": "HydroConvergenceError('water step did not converge after 7 halvings (dt=1800.0 s)')",
+  "geometry": "single isolated circular cable; prescribed log-radius temperatures; no gravity",
+  "scope": "mechanism limiting problem, not the multi-cable field reconstruction or an FDR calibration",
+  "dr_m": 0.001,
+  "outer_radius_m": 0.5,
+  "dt_h": 0.5,
+  "completed_h": 24.0,
+  "theta_initial": 0.11228528,
+  "theta_point_end": 0.11333636769098848,
+  "theta_hot_cell_end": 0.0012004237160980614,
+  "model_drying_drop": -0.0010510876909884809,
+  "measured_point_drop": 0.10898923,
+  "conditional_point_moisture_MAE": 0.002675547690988489,
+  "mass_defect_max_m3_m": 1.074140776324839e-14,
+  "local_water_defect_max_m3_m": 1.7371332847117456e-15,
+  "water_boundary_exchange_m3_m": 0.0,
+  "distributed_thermostat_heat_net_J_m": 57696.20970656385,
+  "distributed_thermostat_heat_gross_J_m": 1614124.643763855,
+  "region_flux_ledger": {
+    "region_liquid_in_m3": 9.330708895930102e-19,
+    "region_vapour_in_m3": 4.826739756828512e-05,
+    "region_mass_defect_m3": 1.6517142471458857e-19
+  },
+  "max_newton_iterations_per_step": 8,
+  "runtime_s": 5.737877368927002,
+  "source_sha256": {
+    "soilsens\\src\\physics\\hydro.py": "7f4501f98352dbedb11a09a03592a2866a324864cd9f20ac832e38c08219ecd0",
+    "soilsens\\experiments\\darmstadt\\radial_hydraulic_diagnostic.py": "36dbbcfb509cffc0ec0e94bd265d88f48c789b3eeb84ef9213e20346af06e1eb"
+  }
+}

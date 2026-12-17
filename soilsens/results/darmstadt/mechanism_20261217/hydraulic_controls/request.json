@@ -1,0 +1,10 @@
+{
+  "root": ".",
+  "out": "soilsens\\results\\darmstadt\\mechanism_20261217\\hydraulic_controls",
+  "stage": "hydraulic",
+  "cases": "dry_endpoint_balanced,dry_endpoint_head_boundary,dry_endpoint_no_gravity,dry_endpoint_retention_mualem,dry_endpoint_beta1_no_liquid",
+  "beds": "sand",
+  "end": 648.0,
+  "dt": 0.5,
+  "hfine": 0.004
+}

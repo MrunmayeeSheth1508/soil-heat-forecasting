@@ -1,0 +1,29 @@
+{
+  "diff_whitespace": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "patch_applies_to_baseline": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "SoilSens_Physics_Changed_Files.zip": {
+    "entries": 20,
+    "size_bytes": 119131,
+    "sha256": "c52b94ff1d2735f1715d26bb55ff318a9f6c3cd5660663f65d044e179fabcde5"
+  },
+  "Physics_Corrections_Evidence.zip": {
+    "entries": 405,
+    "size_bytes": 9692787,
+    "sha256": "569bc27682597e923f1ef8cf43ed631c79e21a1af4dbe219b13ffcd34f8a8e7b"
+  },
+  "runs": 89,
+  "statuses": {
+    "ok": 87,
+    "failed": 2
+  },
+  "local_report_links_checked": 16,
+  "original_git_status": "",
+  "worktree_status": " M proposal/code/07_local_ground_model/cross_section_thermal_solver.py\n M proposal/code/07_local_ground_model/radial_thermal_solver.py\n M soilsens/PROGRESS.md\n M soilsens/V4_TRACEABILITY.md\n M soilsens/experiments/coupled/run_matched.py\n M soilsens/src/assessment/coupled_service.py\n M soilsens/src/physics/coupled.py\n M soilsens/src/physics/environment.py\n M soilsens/src/physics/hydro.py\n M soilsens/src/physics/installation.py\n M soilsens/src/physics/surface.py\n M soilsens/tests/test_coupled.py\n M soilsens/tests/test_hydro.py\n M soilsens/tests/test_numerics_fixes.py\n?? soilsens/docs/\n?? soilsens/experiments/darmstadt/audit_reconstruction.py\n?? soilsens/results/darmstadt/post_audit_20261217/\n?? soilsens/tests/test_physics_audit_regressions.py\n",
+  "tests": "129 passed in 83.92s; see Physics_Corrections_Tests.txt"
+}

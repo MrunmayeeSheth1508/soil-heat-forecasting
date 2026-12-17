@@ -1,0 +1,10 @@
+{
+  "root": ".",
+  "out": "soilsens\\results\\darmstadt\\mechanism_20261217\\hydraulic_fine",
+  "stage": "hydraulic",
+  "cases": "dry_endpoint",
+  "beds": "sand",
+  "end": 648.0,
+  "dt": 0.5,
+  "hfine": 0.002
+}

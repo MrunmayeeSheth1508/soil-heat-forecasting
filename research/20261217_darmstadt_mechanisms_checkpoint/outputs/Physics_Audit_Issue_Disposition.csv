@@ -1,0 +1,27 @@
+﻿id,priority,title,disposition,resolution_or_remaining_limit
+F01,P1,Closed vapour redistribution creates a net energy sink,corrected,Conservative phase face enthalpy and vapour storage; local/global energy acceptance.
+F02,P1,Vapour storage loses its temperature history,corrected,Accepted temperature history plus local conserved mass/enthalpy phase equilibrium.
+F03,P1,Positive-pressure water storage becomes negative pore-air volume,corrected,Physical air fraction nonnegative; water-equivalent compression separated from pore volume.
+F04,P2,Vapour inherits liquid gravity and thermal-liquid scaling,corrected,Liquid gravity/head-temperature operator separated from declared pressure-driven vapour closure.
+F05,P2,Combined face conductance and phase allocation need a derivation,bounded,Explicit separately harmonic phase graph closure; sharply heterogeneous-front accuracy remains resolution/model dependent.
+F06,P1,Thermal-liquid head boundaries fail uniform equilibrium,corrected,Boundary temperature metadata and consistent liquid head conversion; uniform-state regression.
+F07,P2,The vapour-enabled Newton Jacobian is approximate,corrected,Complete implicit conductivity derivatives; liquid/vapour and boundary finite-difference checks.
+F08,P1,Balanced background can freeze liquid redistribution by construction,bounded,Balancing remains an explicit maintained-source option; gross exchange reported; unbalanced experiments distinguish its effect.
+F09,P1,Standalone 2D solves can return unconverged temperatures,corrected,All thermal entry points refuse unresolved nonlinear solves and unacceptable local energy residuals.
+F10,P1,Footprint correction stays tied to initial surrounding conductivity,corrected,"Footprint resistance updated with current conductivity; nonpositive resistance refused, requiring admissible mesh."
+F11,P2,Rejected/replayed steps contaminate surface accounting,corrected,Physical state and surface accounting restored; accepted exchanges/substeps aggregated; search ends on accepted trajectory.
+F12,P0,A numerical failure can become the reported thermal upper bracket,corrected,Numerical failure cannot establish thermal upper bracket; unresolved result has lower bound only.
+F13,P0,Failed refined constraint can still return plain `ok`,corrected,Both timestep brackets and final candidate must satisfy acceptance; refined violation cannot be plain ok.
+F14,P1,Clear spacing is misinterpreted and overlapping cables are accepted,corrected,"Exact clear spacing, cable overlap/domain/duct-containment and footprint-overlap guards."
+F15,P1,Reference electrical heating is not reconciled to the supplied cable AC resistance,open,Manufacturer AC-loss/bonding definition remains unresolved; no unexplained heat multiplier substituted.
+F16,P2,Duct air equivalent is frozen across temperatures and cable sizes,bounded,Size-dependent air equivalent regenerated; concentric contact/radiation/convection assumptions remain.
+F17,P2,Radial energy diagnostics mix intervals; temperature-dependent storage is approximate,corrected,Radial cellwise material enthalpy and matched issue-to-end reporting intervals.
+F18,P1,Time coverage and peak sampling do not fulfil a general whole-horizon contract,bounded,"Exact endpoints, events, accepted internal peaks and search units corrected; finite timestep/probe checks are not a universal maximum proof."
+F19,P2,Near-cable moisture diagnostic is centred on the whole group,corrected,Generic near-cable mask uses all cable axes; experimental probe geometry/support retained as declared uncertainty.
+F20,P1,Open water boundaries and surface exchange lack a consistent heat boundary,bounded,"Water sensible/vapour enthalpy boundary fluxes, interval rain and accounting implemented; no full atmospheric/ponding model."
+F21,P2,Constitutive processing and unsupported ranges need stronger provenance,bounded,"Numerical fit failures, underflow and hydraulic support exposure addressed; processed curves/continuation/hysteresis limitations remain."
+F22,P1,Existing mesh/domain tests are narrower than the coupled installations,bounded,Actual MF_III thermal and sand coupled sensitivity tested; prescribed dry case requires finer admissible grid; universal duct/front accuracy not established.
+F23,P1,Numerical physical-state gates exceed the model's validity,bounded,Active-ground 0-95 C applicability gate and numerical-failure semantics; no freeze/boiling/physical-runaway model added.
+F24,P1,Darmstadt model/observable definitions remain inconsistent with governing evidence,open,Source-based scenarios and evaluator implemented; sensor/as-built/initial-state uncertainty and experimental mismatch remain.
+F25,P1,Experiment adapters can solve a different load/history than the declared specification,corrected,"Warm-up, zero-current, explicit waveform and strict completion/version contracts; undefined named waveforms refused."
+F26,P1,Conservation diagnostics are not comprehensive acceptance criteria,corrected,"Accepted local/global physical-unit mass/energy budgets, support exposure and transactional diagnostics."

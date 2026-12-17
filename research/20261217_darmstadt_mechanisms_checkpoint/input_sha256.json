@@ -1,0 +1,66 @@
+[
+  {
+    "path": "SoilSens_Ampacity_Dataset/01_Soil_and_Climate/Darmstadt_Experiment_Weather.csv",
+    "sha256": "7632b4d2be0f03e74c7eb64b9fe21bd4224390bf6eabdc3ce943f97669823eb2"
+  },
+  {
+    "path": "SoilSens_Ampacity_Dataset/01_Soil_and_Climate/Darmstadt_Site_Weather.csv",
+    "sha256": "50e158f56f7548cf025b96599c3f954c035c44ab052e8ef9e5f6ecfc175a421a"
+  },
+  {
+    "path": "SoilSens_Ampacity_Dataset/01_Soil_and_Climate/Darmstadt_Soil_Moisture.csv",
+    "sha256": "c294a9b61255e32bd4bed15946b6bf8ca93fecf7411053dc1493d91d31a8584b"
+  },
+  {
+    "path": "SoilSens_Ampacity_Dataset/01_Soil_and_Climate/Soil_Properties.csv",
+    "sha256": "0031151b28e1aa660d9fec598c0b894cb895e5ed29e96e5eecd97412e166e85d"
+  },
+  {
+    "path": "SoilSens_Ampacity_Dataset/01_Soil_and_Climate/Stations.csv",
+    "sha256": "c56ed2c9f1eb7c2af6c7daa4fd7fdd4d80c4d03be74dc08aa3bc44395433b653"
+  },
+  {
+    "path": "SoilSens_Ampacity_Dataset/02_Electricity_and_Cables/Cable_Catalogue.csv",
+    "sha256": "dc0e394c6781571d5a866467fdf958adccf31c3691cdb306f3862157a082f2d6"
+  },
+  {
+    "path": "SoilSens_Ampacity_Dataset/02_Electricity_and_Cables/Experimental_Loading.csv",
+    "sha256": "76b62ef92fa2648bf9647d223d7ba50b94b5f9d3eafa287734b14d7b810a882d"
+  },
+  {
+    "path": "SoilSens_Ampacity_Dataset/02_Electricity_and_Cables/Experimental_Temperatures.csv",
+    "sha256": "1d8937a127b32d9411634425e9dc9c692684584d74fa79efd119ccbb0dde459c"
+  },
+  {
+    "path": "SoilSens_Ampacity_Dataset/02_Electricity_and_Cables/Load_Profile_Catalogue.csv",
+    "sha256": "0be6a47269a1181153946b1f0c768d1d254e6332321b576320d9b6dfdf73d3dc"
+  },
+  {
+    "path": "SoilSens_Ampacity_Dataset/02_Electricity_and_Cables/Load_Profiles.csv",
+    "sha256": "abeeba1bf96d16adc14e14f73f7d810b28ec7d25d89bbf9a0568363884c37061"
+  },
+  {
+    "path": "SoilSens_Ampacity_Dataset/03_Installation_and_Materials/Backfill_Specifications.csv",
+    "sha256": "8299d0cd5369a89ceaf2ec5d318d26f2d05046ec2ba71e4fc8a405b0f8abc91a"
+  },
+  {
+    "path": "SoilSens_Ampacity_Dataset/03_Installation_and_Materials/Experimental_Installations.csv",
+    "sha256": "866b2f0cd61c5320d77c146a7867357356a27333ca59b4213f13f516fe3d3649"
+  },
+  {
+    "path": "SoilSens_Ampacity_Dataset/03_Installation_and_Materials/Material_Curves.csv",
+    "sha256": "6af4c054fba2ff546c3e766d4f472a256d3b9dfcdec9fa3da8bf66cd66f2b326"
+  },
+  {
+    "path": "SoilSens_Ampacity_Dataset/03_Installation_and_Materials/Material_Properties.csv",
+    "sha256": "e86e50c40c6b22df037cfbb831f2ce4b04c46706ea20552b322d3f94b2bff9d8"
+  },
+  {
+    "path": "SoilSens_Ampacity_Dataset/03_Installation_and_Materials/Reference_Installations.csv",
+    "sha256": "e88b6755b08e6bba7bf89acf3cf8ce3b24b294ef32013629647fe64178d4013f"
+  },
+  {
+    "path": "SoilSens_Ampacity_Dataset/03_Installation_and_Materials/Sensor_Metadata.csv",
+    "sha256": "e4367c5aa43b2c09a8329de550b07056f3148316a0fab4db1556747056f0f5dd"
+  }
+]

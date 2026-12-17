@@ -87,7 +87,7 @@ class HydraulicMaterial:
     """
 
     def __init__(self, name, dataset_id, theta_s, theta_r=0.001, K_s=None, tortuosity=0.66, beta_thermal=4.0, n_tab=600,
-                 psi_sat_m=-0.01, specific_storage=1e-4, psi_max_pos=20.0, K_scale=1.0):
+                 psi_sat_m=-0.01, specific_storage=1e-4, psi_max_pos=20.0, K_scale=1.0, dry_endpoint_head_m=None):
         from scipy.optimize import least_squares
         self.name, self.dataset_id = name, dataset_id
         self.theta_s, self.theta_r = float(theta_s), float(theta_r)
@@ -163,6 +163,23 @@ class HydraulicMaterial:
         self.K_scale = float(K_scale)
         self.dK_tab = np.gradient(self.K_tab, self.th_tab)
         self.measured_retention_range = (float(r_th.min()), float(r_th.max()))
+        # Optional explicitly assumed adsorptive dry tail. Measured/retained
+        # nodes and their existing K values are preserved; only the interval
+        # below the original numerical endpoint is extended. This is not a PDI
+        # fit or an identified dry film conductivity. h0=-1e5 m is the customary
+        # oven-dry scale pF=7 (Peters 2013, doi:10.1002/wrcr.20548).
+        self.dry_endpoint_head_m = None if dry_endpoint_head_m is None else float(dry_endpoint_head_m)
+        if self.dry_endpoint_head_m is not None:
+            h0=self.dry_endpoint_head_m
+            if not np.isfinite(h0) or h0>=self.psi_tab[0]:
+                raise ValueError("Dry endpoint head must be finite and drier than the retained curve")
+            dry_theta=np.geomspace(1e-8,self.th_tab[0],80)[:-1]
+            log_head=np.log10(-h0)+(np.log10(-self.psi_tab[0])-np.log10(-h0))*dry_theta/self.th_tab[0]
+            self.psi_tab=np.r_[-10.**log_head,self.psi_tab]
+            self.K_tab=np.r_[np.full(len(dry_theta),self.K_tab[0]),self.K_tab]
+            self.th_tab=np.r_[dry_theta,self.th_tab]
+            self.C_tab=np.gradient(self.th_tab,self.psi_tab)
+            self.dK_tab=np.gradient(self.K_tab,self.th_tab)
         self.assumptions = {
             "theta_s": "published Darmstadt porosity (V4 section 16.7)", "theta_r": "assumed 0.001 (explicit default)",
             "retention": "measured Darmstadt curve used directly (monotone envelope); log-linear to psi_sat in any unsampled wet interval "
@@ -171,6 +188,9 @@ class HydraulicMaterial:
                        "to the measured end points outside it (assumption)",
             "tortuosity": "assumed 0.66 (De Vries)", "beta_thermal": "assumed 4 (thermal vapour enhancement), not fitted",
             "pore_connectivity": "0.5 (Mualem), assumed"}
+
+        if self.dry_endpoint_head_m is not None:
+            self.assumptions["dry_endpoint"] = f"Unmeasured log-head adsorptive continuation below original endpoint to theta=1e-8 at h={self.dry_endpoint_head_m} m; original capillary K floor retained; not a film-flow fit"
 
     # --- vectorised relations.  Monotone cubic (PCHIP) interpolation of the measured/derived tables: the functions are C1, so
     #     the exact analytic derivatives used in the Newton Jacobian are continuous (piecewise-linear tables made the Newton
@@ -295,8 +315,9 @@ class HydroGrid:
     def _validate_theta(self, th, where):
         for nm, M in self.materials.items():
             v = th[self._mask[nm]]
-            if v.size and (v.min() <= M.theta_r or v.max() >= M.theta_s):
-                raise InvalidMoistureState(f"{where}: theta of {nm} must lie strictly inside (theta_r={M.theta_r}, theta_s={M.theta_s}); "
+            lower=0.0 if M.dry_endpoint_head_m is not None else M.theta_r
+            if v.size and (v.min() <= lower or v.max() >= M.theta_s):
+                raise InvalidMoistureState(f"{where}: theta of {nm} must lie strictly inside (lower={lower}, theta_s={M.theta_s}); "
                                            f"got [{v.min():.4f}, {v.max():.4f}]. Not clipped.")
 
     def _by_mat(self, fn):
@@ -328,11 +349,27 @@ class HydroGrid:
     # --- constitutive fields at the current iterate
     def _fields(self, theta, u, T):
         K_l = self._by_mat(lambda M, m: M.K_of(theta[m]))
-        K_v = self._by_mat(lambda M, m: M.K_vapour_iso(theta[m], T[m])) if self.vapour else np.zeros_like(K_l)
         C_th = self._by_mat(lambda M, m: M.C_of(u[m]))
         TK = T + 273.15
+        # u is already the pressure-head iterate and theta=theta_of(u).
+        # Reuse it in the Kelvin law instead of numerically inverting theta
+        # several times per residual/Jacobian. Equations and custom material
+        # overrides are preserved; only redundant inverse work is removed.
+        if self.vapour:
+            kelvin_density=rho_vs(T)*np.exp(u*G/(R_V*TK))
+            def vapour_conductivity(M,m):
+                if getattr(M.K_vapour_iso,"__func__",None) is HydraulicMaterial.K_vapour_iso:
+                    return M.D_air(T[m],theta[m])*kelvin_density[m]*G/(R_V*TK[m])/RHO_W
+                return M.K_vapour_iso(theta[m],T[m])
+            K_v=self._by_mat(vapour_conductivity)
+        else:
+            K_v=np.zeros_like(K_l)
         if self.vapour and self.vapour_storage:
-            rv = self._by_mat(lambda M, m: M.rho_v(theta[m], T[m]))
+            def vapour_density(M,m):
+                if getattr(M.rho_v,"__func__",None) is HydraulicMaterial.rho_v:
+                    return kelvin_density[m]
+                return M.rho_v(theta[m],T[m])
+            rv=self._by_mat(vapour_density)
             air = np.maximum(self.phi-theta,0.)
             m_tot = theta + air*rv/RHO_W
             Cm = (1 - np.where(theta < self.phi, rv/RHO_W, 0.)) * C_th + air * (rv/RHO_W) * G/(R_V*TK)
@@ -502,10 +539,19 @@ class HydroGrid:
         active=self.active.ravel();V=self.V.ravel();Tr=T.ravel()
         u=u_n.copy();theta=theta_n.copy();self.last_trace=[]
         lo=min(M.psi_tab[0] for M in self.materials.values());hi=max(M.psi_max for M in self.materials.values())
+        # A relative flux residual alone is unattainable when all physical
+        # rates approach roundoff. Use tighter physical-volume tolerances than
+        # final mass acceptance, without weakening any non-negligible flux.
+        old_cell_mass=np.abs(m_n.ravel()*V)
+        local_tolerance=np.maximum(1e-16,1e-12*old_cell_mass[active])
+        global_tolerance=max(1e-15,1e-12*float(old_cell_mass[active].sum()))
+        def physical_residual_small(residual):
+            volume=residual[active]*dt
+            return np.all(np.abs(volume)<=local_tolerance) and abs(float(volume.sum()))<=global_tolerance
         for it in range(1,max_iter+1):
             R,J,scale=self._newton_system(u,T,m_n,vap_rhs,t_h,dt)
             r0=float(np.max(np.abs(R)))/scale
-            if r0<1e-10:
+            if r0<1e-10 or physical_residual_small(R):
                 self.last_resvec=R/scale;break
             try:du=splu(J).solve(-R).reshape(self.Ny,self.Nx)
             except RuntimeError as e:raise HydroConvergenceError(f"singular Newton Jacobian ({e})") from e
@@ -523,7 +569,7 @@ class HydroGrid:
             error=float(np.max(np.abs(theta_try-theta)[self.active]))
             u,theta=trial,theta_try
             self.last_trace.append((it,error,rt,alpha));self.last_resvec=Rt/scale
-            if rt<1e-10 or (error<tol and rt<1e-7):break
+            if rt<1e-10 or physical_residual_small(Rt) or (error<tol and rt<1e-7):break
         else:raise HydroConvergenceError(f"Newton did not converge (scaled residual {rt:.3e})")
         theta=self.theta_of_psi(u)
         Kl,Kv,_,mass,f=self._fields(theta,u,T)

@@ -1,0 +1,12 @@
+{
+  "invalidated_cases": [
+    "sand_balanced",
+    "sand_no_liquid",
+    "sand_retention_mualem",
+    "sand_head_boundary",
+    "sand_no_gravity"
+  ],
+  "reason": "Sequential diagnostic cases mutated cached shared HydraulicMaterial instances: balanced inherited beta=0, and later cases could inherit disabled liquid K. These cases are excluded and rerun with model-owned material copies. Earlier explicitly set baseline/electrical/no-vapour/beta1/beta0 cases retain their documented settings.",
+  "partial_unfinished_cases": "Any case with no final JSON is incomplete, not successful.",
+  "solver_change": "CoupledModel now deep-copies input hydraulic materials so all model-local constitutive mutations are isolated."
+}

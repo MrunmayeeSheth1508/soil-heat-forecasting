@@ -1,0 +1,45 @@
+{
+  "material_assumptions": {
+    "theta_s": "published Darmstadt porosity (V4 section 16.7)",
+    "theta_r": "assumed 0.001 (explicit default)",
+    "retention": "measured Darmstadt curve used directly (monotone envelope); log-linear to psi_sat in any unsampled wet interval (psi_sat=-0.01 m, assumed)",
+    "K_range": "measured K interpolated in log units inside the measured range; Mualem-van Genuchten continuation anchored to the measured end points outside it (assumption)",
+    "tortuosity": "assumed 0.66 (De Vries)",
+    "beta_thermal": "assumed 4 (thermal vapour enhancement), not fitted",
+    "pore_connectivity": "0.5 (Mualem), assumed",
+    "dry_endpoint": "Unmeasured log-head adsorptive continuation below original endpoint to theta=1e-8 at h=-100000.0 m; original capillary K floor retained; not a film-flow fit",
+    "thermal_enhancement": "Cass/Saito moisture-dependent shape; clay fraction 0.01 is an unfitted scenario, not a measured property"
+  },
+  "dry_endpoint_head_m": -100000.0,
+  "mode": "cass_0p01",
+  "status": "ok",
+  "error": null,
+  "geometry": "single isolated circular cable; prescribed log-radius temperatures; no gravity",
+  "scope": "mechanism limiting problem, not the multi-cable field reconstruction or an FDR calibration",
+  "dr_m": 0.001,
+  "outer_radius_m": 0.5,
+  "dt_h": 0.5,
+  "completed_h": 648.0,
+  "theta_initial": 0.11228528,
+  "theta_point_end": 0.0748738409149592,
+  "theta_hot_cell_end": 0.001015777200619751,
+  "model_drying_drop": 0.0374114390850408,
+  "measured_point_drop": 0.10898923,
+  "conditional_point_moisture_MAE": 0.05677536450414491,
+  "mass_defect_max_m3_m": 6.711298183859071e-14,
+  "local_water_defect_max_m3_m": 3.4305313116085375e-14,
+  "water_boundary_exchange_m3_m": 0.0,
+  "distributed_thermostat_heat_net_J_m": 4782846.473375951,
+  "distributed_thermostat_heat_gross_J_m": 147954773.20445415,
+  "region_flux_ledger": {
+    "region_liquid_in_m3": 0.002743259193023488,
+    "region_vapour_in_m3": -0.005074497806176306,
+    "region_mass_defect_m3": 1.9794480590734852e-14
+  },
+  "max_newton_iterations_per_step": 127,
+  "runtime_s": 141.68246293067932,
+  "source_sha256": {
+    "soilsens\\src\\physics\\hydro.py": "b4697e7998bb73be52964210b52571dec161d478a6727821f18829ab0d106c79",
+    "soilsens\\experiments\\darmstadt\\radial_hydraulic_diagnostic.py": "cf41d77a503d81404fc3de37650868d3c50adde2622d1479bb754359f7873c36"
+  }
+}

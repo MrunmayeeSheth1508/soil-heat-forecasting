@@ -1,0 +1,8 @@
+{
+  "scope": "Conditional fixed-initial-moisture conduction solve; observed sheath is input at all cable footprints; soil temperature field is not measured",
+  "h_fine_m": 0.004,
+  "thermal_dt_h": 0.5,
+  "saved_field_interval_h": 1.0,
+  "max_local_step_global_energy_defect_J_m": 8.559872073377051e-07,
+  "sha256": "4dcdb544e079a3d5733dded88542ce1fd0139d9ab13bbf996019f2ef7d9cde01"
+}

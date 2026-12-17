@@ -1,0 +1,10 @@
+{
+  "root": ".",
+  "out": "soilsens\\results\\darmstadt\\mechanism_20261217\\hydraulic_dry_endpoint",
+  "stage": "hydraulic",
+  "cases": "dry_endpoint,dry_endpoint_beta1,dry_endpoint_no_liquid",
+  "beds": "sand",
+  "end": 648.0,
+  "dt": 0.5,
+  "hfine": 0.004
+}

@@ -1,0 +1,10 @@
+{
+  "root": ".",
+  "out": "soilsens\\results\\darmstadt\\mechanism_20261217\\mfiii_thermal",
+  "stage": "mfiii",
+  "cases": "baseline,gap1mm,dry20mm,initial_matched",
+  "beds": "sand,silt,loam",
+  "end": 648.0,
+  "dt": 0.5,
+  "hfine": 0.004
+}

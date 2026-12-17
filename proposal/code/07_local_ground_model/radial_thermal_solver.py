@@ -153,6 +153,11 @@ def conductivity(mat, theta=None):
     if c["type"] == "measured_curve":
         curve = measured_curve(c["dataset_material_id"])
         xs, ys = curve
+        extension=c.get("dry_extension")
+        if extension not in (None,"constant_to_zero"):
+            raise ConfigError("Unknown dry thermal conductivity extension")
+        if extension=="constant_to_zero" and 0.<=theta<xs.min():
+            return float(ys[0])  # declared finite dry-matrix limit; theta is not clipped
         if not (xs.min() <= theta <= xs.max()):
             raise ValueError(f"theta={theta:.4f} outside the measured curve range [{xs.min():.4f}, {xs.max():.4f}]")
         if c["gap_policy"] == "error" and curve_gap_at(curve, theta):

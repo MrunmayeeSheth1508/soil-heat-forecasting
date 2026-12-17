@@ -1,0 +1,34 @@
+{
+  "dry_endpoint_head_m": -100000.0,
+  "mode": "retention_mualem",
+  "status": "ok",
+  "error": null,
+  "geometry": "single isolated circular cable; prescribed log-radius temperatures; no gravity",
+  "scope": "mechanism limiting problem, not the multi-cable field reconstruction or an FDR calibration",
+  "dr_m": 0.001,
+  "outer_radius_m": 0.5,
+  "dt_h": 0.5,
+  "completed_h": 648.0,
+  "theta_initial": 0.11228528,
+  "theta_point_end": 0.10514207571880992,
+  "theta_hot_cell_end": 0.00011137054135880829,
+  "model_drying_drop": 0.007143204281190085,
+  "measured_point_drop": 0.10898923,
+  "conditional_point_moisture_MAE": 0.0673219601021932,
+  "mass_defect_max_m3_m": 3.237687895563113e-14,
+  "local_water_defect_max_m3_m": 9.148890224154295e-14,
+  "water_boundary_exchange_m3_m": 0.0,
+  "distributed_thermostat_heat_net_J_m": 5111906.46672729,
+  "distributed_thermostat_heat_gross_J_m": 89644609.22211094,
+  "region_flux_ledger": {
+    "region_liquid_in_m3": -0.004192124652028171,
+    "region_vapour_in_m3": 0.0038643200022109216,
+    "region_mass_defect_m3": 3.1313749268807416e-20
+  },
+  "max_newton_iterations_per_step": 37,
+  "runtime_s": 74.84932589530945,
+  "source_sha256": {
+    "soilsens\\src\\physics\\hydro.py": "b4697e7998bb73be52964210b52571dec161d478a6727821f18829ab0d106c79",
+    "soilsens\\experiments\\darmstadt\\radial_hydraulic_diagnostic.py": "44e025793b94ddf80e7ee4dd0128f828342042e2ad74b45e7b03fca48f280ad2"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "inverse_checks": [
+    {
+      "material": "sand",
+      "dry_endpoint_head_m": null,
+      "max_inverse_theta_error": 1.27675647831893e-15,
+      "points": 39999
+    },
+    {
+      "material": "sand",
+      "dry_endpoint_head_m": -100000.0,
+      "max_inverse_theta_error": 1.27675647831893e-15,
+      "points": 39999
+    },
+    {
+      "material": "silt",
+      "dry_endpoint_head_m": null,
+      "max_inverse_theta_error": 1.1102230246251565e-16,
+      "points": 39999
+    },
+    {
+      "material": "loam",
+      "dry_endpoint_head_m": null,
+      "max_inverse_theta_error": 5.120041057793401e-10,
+      "points": 39999
+    },
+    {
+      "material": "fbf",
+      "dry_endpoint_head_m": null,
+      "max_inverse_theta_error": 3.2807090377673376e-14,
+      "points": 39999
+    }
+  ],
+  "scope": "Calibrate a single log K amplitude using the wettest two thirds of measured K; evaluate on the withheld driest third of measured K. All retention data are separate inputs. This is a curve-subset test, not independent soil/field validation. The production continuation uses its actual driest measured anchor, unlike this deliberately withheld-data exercise.",
+  "source_sha256": {
+    "soilsens/src/physics/hydro.py": "b4697e7998bb73be52964210b52571dec161d478a6727821f18829ab0d106c79",
+    "SoilSens_Ampacity_Dataset/03_Installation_and_Materials/Material_Curves.csv": "6af4c054fba2ff546c3e766d4f472a256d3b9dfcdec9fa3da8bf66cd66f2b326"
+  }
+}

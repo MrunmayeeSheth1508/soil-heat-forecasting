@@ -1,0 +1,58 @@
+{
+  "reason": "User requested commit/push everything and pause because limits are exhausted.",
+  "active_processes_stopped": true,
+  "paused_cases": [
+    {
+      "study": "hydraulic_fine",
+      "case": "sand_dry_endpoint",
+      "status": "paused_at_user_request",
+      "latest_saved_state_h": 216.0,
+      "state_path": "soilsens/results/darmstadt/mechanism_20261217/hydraulic_fine/sand_dry_endpoint_accepted_state.npz",
+      "state_sha256": "9cc27abed2484f8ba5a68c1a0211135950a90a9e14c2dbd437a3bf64b91836b0",
+      "grid_shape": [
+        84,
+        153
+      ],
+      "state_contents": [
+        "t_h",
+        "T",
+        "theta",
+        "u",
+        "water_in"
+      ],
+      "notes": "Accepted full T/theta/u/water-in state; reconstruct model, original boundary/balance and coefficient settings before restoring. No CLI --resume exists yet. Progress CSV may end half a timestep before this state because of write order."
+    },
+    {
+      "study": "hydraulic_controls",
+      "case": "sand_dry_endpoint_balanced",
+      "status": "paused_at_user_request",
+      "latest_saved_state_h": 576.0,
+      "state_path": "soilsens/results/darmstadt/mechanism_20261217/hydraulic_controls/sand_dry_endpoint_balanced_accepted_state.npz",
+      "state_sha256": "c22a66ed1129ca1850691aa0f82154b59293af3c111c767b792d76c7ed8fce3c",
+      "grid_shape": [
+        58,
+        100
+      ],
+      "state_contents": [
+        "t_h",
+        "T",
+        "theta",
+        "u",
+        "water_in"
+      ],
+      "notes": "Accepted full T/theta/u/water-in state; reconstruct model, original boundary/balance and coefficient settings before restoring. No CLI --resume exists yet. Progress CSV may end half a timestep before this state because of write order."
+    },
+    {
+      "study": "locked_temperature",
+      "case": "baseline",
+      "status": "paused_at_user_request",
+      "latest_saved_trajectory_h": 432.0,
+      "trajectory_path": "soilsens/results/darmstadt/mechanism_20261217/locked_temperature/baseline_accepted_progress.csv",
+      "trajectory_sha256": "4750ed6e5d52f214fa26166994e5d2f4d74587ea1a2934be2c550239777186c3",
+      "notes": "Water spatial state was not saved by this experimental runner. Do not reconstruct it from the scalar probe. Rerun from zero in a NEW output directory using the preserved full temperature_field.npz."
+    }
+  ],
+  "unstarted_cases": "Read request.json per study; cases after the interrupted case were not executed. Locked-temperature planned modes are in its script and execution log.",
+  "reintegration_status": "Not performed: both mechanisms were investigated independently, but fine/background controls and complete final reintegrated reconstruction remain unfinished. Do not present them as completed.",
+  "important_pending_fix": "locked_temperature_hydraulics.py planned balanced/head controls contain a provisional hardcoded 14 C deep background. Derive it from temperature_field_config.json before running those controls. No such control result was completed."
+}

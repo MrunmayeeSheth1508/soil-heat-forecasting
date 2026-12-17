@@ -1,0 +1,2356 @@
+[
+  {
+    "path": "proposal/code/07_local_ground_model/cross_section_thermal_solver.py",
+    "sha256": "2f6c5f4428a90f3462959b064a36c42b07b660bbd128a38cc20654b6336a4cc4",
+    "bytes": 41859,
+    "canonical_lf_sha256": "2677b7d8061f73ce3965efdfd9018baaa198943459bd602908c35680bbc12b71"
+  },
+  {
+    "path": "proposal/code/07_local_ground_model/radial_thermal_solver.py",
+    "sha256": "93a2b049580ac7a03ec0acb8c2123e3f8fe20e01598034e52caaa0249f920385",
+    "bytes": 28006,
+    "canonical_lf_sha256": "0f6334b25d505362d5e562bf62e5620746a268463405bd1c2d60550ec590ad4d"
+  },
+  {
+    "path": "research/20261217_darmstadt_mechanisms_checkpoint/.gitattributes",
+    "sha256": "f28134967740c8f2afc82247977120613a2c4879cf74052768a9f561bf8816e9",
+    "bytes": 27
+  },
+  {
+    "path": "research/20261217_darmstadt_mechanisms_checkpoint/executed_source_catalogue.json",
+    "sha256": "108d55befe7946421409799d187681930639540ef67341fd7838a93b42203a01",
+    "bytes": 25488
+  },
+  {
+    "path": "research/20261217_darmstadt_mechanisms_checkpoint/input_sha256.json",
+    "sha256": "e5d98555ffb16596d329544823807cb886562dabbce3b065605fe0094ff2f163",
+    "bytes": 2965
+  },
+  {
+    "path": "research/20261217_darmstadt_mechanisms_checkpoint/outputs/Darmstadt_Checkpoint_Verification.json",
+    "sha256": "f8385b48cef6a9ad215e14ab6c77147d5b3e889dc1f5fbcf1e86f51c6f5aef43",
+    "bytes": 303
+  },
+  {
+    "path": "research/20261217_darmstadt_mechanisms_checkpoint/outputs/Darmstadt_Hypothesis_Register.csv",
+    "sha256": "0c1b3b6d5c79a64d2a6a15fc36710cbc219672c7bfc6b174bc628db6ea34f03d",
+    "bytes": 4810
+  },
+  {
+    "path": "research/20261217_darmstadt_mechanisms_checkpoint/outputs/Darmstadt_Paused_Checkpoint.md",
+    "sha256": "54d3de819923017321e255f3207a9bb5b8d4823b4c9ef604ba58aa2512b72b56",
+    "bytes": 2824
+  },
+  {
+    "path": "research/20261217_darmstadt_mechanisms_checkpoint/outputs/Darmstadt_Resume.md",
+    "sha256": "2cdd744b4733f4871aa8ff74b933e0438855fb0eed0102d7c83ad78c516acd4a",
+    "bytes": 6950
+  },
+  {
+    "path": "research/20261217_darmstadt_mechanisms_checkpoint/outputs/file_inventory.csv",
+    "sha256": "53e842658ccf34bb1c23d4eeac83e38d7f4f32591c6ac61e65438430dac6ad3b",
+    "bytes": 453016
+  },
+  {
+    "path": "research/20261217_darmstadt_mechanisms_checkpoint/outputs/Hydraulic_Constitutive_Support.csv",
+    "sha256": "01923d3266c7d7eca22b051ff102006441927b2958bf9789279c3c4492dc0a62",
+    "bytes": 536
+  },
+  {
+    "path": "research/20261217_darmstadt_mechanisms_checkpoint/outputs/Physics_Audit_Issue_Disposition.csv",
+    "sha256": "a2459a257cddc167194f1546afdd1a315e7e809ac9dc065adb046d743f110895",
+    "bytes": 5105
+  },
+  {
+    "path": "research/20261217_darmstadt_mechanisms_checkpoint/outputs/Physics_Checkpoint.md",
+    "sha256": "c0dfde3dff5655bad012c88bbcfb848ce0bf5d30dee946a55db5f7041e9457c9",
+    "bytes": 1102
+  },
+  {
+    "path": "research/20261217_darmstadt_mechanisms_checkpoint/outputs/Physics_Checkpoint_Receipt.json",
+    "sha256": "d05ec6e5f7ee08c57c6632f4e08aebf5e4defd35ac828b00243a709d78e23f2b",
+    "bytes": 490
+  },
+  {
+    "path": "research/20261217_darmstadt_mechanisms_checkpoint/outputs/Physics_Corrections_Evidence.zip",
+    "sha256": "569bc27682597e923f1ef8cf43ed631c79e21a1af4dbe219b13ffcd34f8a8e7b",
+    "bytes": 9692787
+  },
+  {
+    "path": "research/20261217_darmstadt_mechanisms_checkpoint/outputs/Physics_Corrections_Final_Checks.json",
+    "sha256": "f62f32ba51fd224599755f8077ffc012fbbc51a8c06adc092bf05c4f4530cb0b",
+    "bytes": 1510
+  },
+  {
+    "path": "research/20261217_darmstadt_mechanisms_checkpoint/outputs/Physics_Corrections_Implementation_Report.md",
+    "sha256": "53c7eb6fcffedbcd4bbdec70045b31ee1ff1ce9338c001f56518933a03d5915c",
+    "bytes": 11475
+  },
+  {
+    "path": "research/20261217_darmstadt_mechanisms_checkpoint/outputs/Physics_Corrections_Tests.txt",
+    "sha256": "c41c2dc498a8b3e2617476a35032ead1695ec4d6a90611a53fd7df831e83eeb6",
+    "bytes": 194
+  },
+  {
+    "path": "research/20261217_darmstadt_mechanisms_checkpoint/outputs/Physics_Corrections_Verification.json",
+    "sha256": "93a9e8205937573c379b7869c78a08bf58f1f6c9655c5b5f272fdd682e82b0f3",
+    "bytes": 10826
+  },
+  {
+    "path": "research/20261217_darmstadt_mechanisms_checkpoint/outputs/SoilSens_Physics_Changed_Files.zip",
+    "sha256": "c52b94ff1d2735f1715d26bb55ff318a9f6c3cd5660663f65d044e179fabcde5",
+    "bytes": 119131
+  },
+  {
+    "path": "research/20261217_darmstadt_mechanisms_checkpoint/outputs/SoilSens_Physics_Corrections.patch",
+    "sha256": "215786b3cb810b904958f7cbd3065b26b47c6880463bf584d30acdb47ec4feaa",
+    "bytes": 257197
+  },
+  {
+    "path": "research/20261217_darmstadt_mechanisms_checkpoint/outputs/source_reconciliation.csv",
+    "sha256": "d019b8d1d7b5e130e5c62dfa8b11acd140fe0a8384f25350bfa93ef5d8c887f5",
+    "bytes": 50318
+  },
+  {
+    "path": "research/20261217_darmstadt_mechanisms_checkpoint/outputs/source_snapshot.json",
+    "sha256": "a934a79af8c88ccafa6aac35a3106846b09414be167309bd9db9bc63f3bf4bae",
+    "bytes": 2267
+  },
+  {
+    "path": "research/20261217_darmstadt_mechanisms_checkpoint/outputs/stage1_verification.json",
+    "sha256": "7a8f522948656cee8b19c7e3061bada92ea5ee513cbbb9bb9a8633d3fbe4a376",
+    "bytes": 5482
+  },
+  {
+    "path": "research/20261217_darmstadt_mechanisms_checkpoint/outputs/Stage_1_Initial_Audit.md",
+    "sha256": "c0dfcf69cb6a0852464193d828b463df4531e595ff4da9f8a93f06f34edbf5eb",
+    "bytes": 8512
+  },
+  {
+    "path": "research/20261217_darmstadt_mechanisms_checkpoint/outputs/Stage_1_Project_Understanding.md",
+    "sha256": "f9cc18eed9eff6aa7e2c9fcc61943e006021f94055b61a13fb5918c07e0207d8",
+    "bytes": 40460
+  },
+  {
+    "path": "research/20261217_darmstadt_mechanisms_checkpoint/outputs/Stage_1_Verification.md",
+    "sha256": "0de09048c03590b1628f8ba21e70240e0ac19eb7b79c8cf9c301aa4f57840daa",
+    "bytes": 4655
+  },
+  {
+    "path": "research/20261217_darmstadt_mechanisms_checkpoint/outputs/Stage_2_Diagnostic_Results.json",
+    "sha256": "a606ccb0f79baee19b8885942877fe53daa0491c4b374f2ff7feb3e9e142ba4b",
+    "bytes": 14216
+  },
+  {
+    "path": "research/20261217_darmstadt_mechanisms_checkpoint/outputs/Stage_2_Diagnostics.zip",
+    "sha256": "634a2790365b9261e43cd7075e15dec7f908805e59ccf87d72d82b339413611f",
+    "bytes": 13268
+  },
+  {
+    "path": "research/20261217_darmstadt_mechanisms_checkpoint/outputs/Stage_2_Existing_Physics_Tests.txt",
+    "sha256": "97c3ad037de4d27b5556f0ade3a8fb9860a685a472fce7f358441cebf7549ec0",
+    "bytes": 1026
+  },
+  {
+    "path": "research/20261217_darmstadt_mechanisms_checkpoint/outputs/Stage_2_Issue_Register.csv",
+    "sha256": "fdc87a076c93baba30db54c5f44c4b80aae75b63c93ef5651e91e9c3f8068562",
+    "bytes": 9040
+  },
+  {
+    "path": "research/20261217_darmstadt_mechanisms_checkpoint/outputs/Stage_2_Physics_Numerics_Audit.md",
+    "sha256": "31888d7bbb159bf5961cda4827df78b026a337e488933fe65ad2c13b93e4db5d",
+    "bytes": 57501
+  },
+  {
+    "path": "research/20261217_darmstadt_mechanisms_checkpoint/outputs/Stage_2_Source_Verification.json",
+    "sha256": "31b422712e8a9dd8614b7533fb94127799a06f322fd8e7e0e55b7e93539abd15",
+    "bytes": 4671
+  },
+  {
+    "path": "research/20261217_darmstadt_mechanisms_checkpoint/outputs/Stage_2_Verification.md",
+    "sha256": "9b200a153e0f38d00cdb70ea538190e97475c7082c73dc1a8d5ff258790d0689",
+    "bytes": 8484
+  },
+  {
+    "path": "research/20261217_darmstadt_mechanisms_checkpoint/outputs/Stage_3_Experiment_Results.json",
+    "sha256": "05105177527fdea9ebb3284823a76f26d5e97820ebe49604294181da028a059e",
+    "bytes": 201301
+  },
+  {
+    "path": "research/20261217_darmstadt_mechanisms_checkpoint/outputs/Stage_3_Experiment_Summary.csv",
+    "sha256": "49255fc5b1992f62d07b5c6b24f974499ccdf2b88d1d54e4e1393c9c0f6e25ef",
+    "bytes": 93205
+  },
+  {
+    "path": "research/20261217_darmstadt_mechanisms_checkpoint/outputs/Stage_3_MFIII_Comparison.png",
+    "sha256": "7d055c766527c03835555e5b657fcb1eceb45267f69f549e2d3948064bf3d640",
+    "bytes": 411263
+  },
+  {
+    "path": "research/20261217_darmstadt_mechanisms_checkpoint/outputs/Stage_3_Parameter_Provenance.csv",
+    "sha256": "95222673b8b4d37b14a1cc238426f7203347948d7b8ab189a3ae5480c3f1cd33",
+    "bytes": 5924
+  },
+  {
+    "path": "research/20261217_darmstadt_mechanisms_checkpoint/outputs/Stage_3_Reconstruction_Findings.md",
+    "sha256": "ee5edb8f0004c32f78b4583081afc4843a96cdd15a1cda04fa00ca5f06936751",
+    "bytes": 21822
+  },
+  {
+    "path": "research/20261217_darmstadt_mechanisms_checkpoint/outputs/Supplementary_Reconstruction_Scores.csv",
+    "sha256": "24520cdabc6d5845abea65048c1ec1594bb6957a75ec0ca1f7e057c2ca1e642d",
+    "bytes": 6442
+  },
+  {
+    "path": "research/20261217_darmstadt_mechanisms_checkpoint/README.md",
+    "sha256": "43736c821fb736d85146a548a5d4bf7b5e9fc1dfa8f67972dd138e10003b3cb6",
+    "bytes": 1819
+  },
+  {
+    "path": "research/20261217_darmstadt_mechanisms_checkpoint/work/investigation/add_contact_interface.py",
+    "sha256": "727b8869bc79d5b7dc797337e321b1d921b44c1ae06ba7909188e15c8c81544d",
+    "bytes": 3173
+  },
+  {
+    "path": "research/20261217_darmstadt_mechanisms_checkpoint/work/investigation/all_tests_v4.txt",
+    "sha256": "6c2ab09cd4492527ec9e6ae200db7f8c56a87d0e60985d756e64d0e9d2d36ffc",
+    "bytes": 194
+  },
+  {
+    "path": "research/20261217_darmstadt_mechanisms_checkpoint/work/investigation/calibrate_effective_resistance.py",
+    "sha256": "303ace00dd115945d4f0b8caca9f49949a956b2c6c67a267c087f95f764d81b8",
+    "bytes": 2069
+  },
+  {
+    "path": "research/20261217_darmstadt_mechanisms_checkpoint/work/investigation/checkpoint_pause.py",
+    "sha256": "ace3c3638c38a692664c0aa45719828118c7da66df8bc43e70d82bb1f375345f",
+    "bytes": 24104
+  },
+  {
+    "path": "research/20261217_darmstadt_mechanisms_checkpoint/work/investigation/checkpoint_tests_final.txt",
+    "sha256": "caa9182f65f916117a0c40a5c84e6c112ecdb7d798e38dfc87c531790dec7f5f",
+    "bytes": 194
+  },
+  {
+    "path": "research/20261217_darmstadt_mechanisms_checkpoint/work/investigation/constitutive_holdout.py",
+    "sha256": "033704a0ebd954f8a7dde1c576ded40951b638912f3d0b896945de53562aeba7",
+    "bytes": 4384
+  },
+  {
+    "path": "research/20261217_darmstadt_mechanisms_checkpoint/work/investigation/diagnostic_campaign.py",
+    "sha256": "200930a033c61eec912c1260c089dc632c7c6cebe007ce83e2f21e2b1dd7ad0e",
+    "bytes": 28588
+  },
+  {
+    "path": "research/20261217_darmstadt_mechanisms_checkpoint/work/investigation/extend_dry_options.py",
+    "sha256": "1a6e7e39555d2c3d97a5a9a839805bc6be4eaf153e0f19068572045eef388d37",
+    "bytes": 5141
+  },
+  {
+    "path": "research/20261217_darmstadt_mechanisms_checkpoint/work/investigation/finalize_pause_checkpoint.py",
+    "sha256": "2317005baa8c86af8fe8fa73efbfd8c0559e3dfaead71c5f3f7277b41b1b88a0",
+    "bytes": 6262
+  },
+  {
+    "path": "research/20261217_darmstadt_mechanisms_checkpoint/work/investigation/hydraulic_controls.log",
+    "sha256": "942fe91e04ca25be480ba8e966d721ff6a97c1923bda28939d9a5350048f5dd3",
+    "bytes": 1674
+  },
+  {
+    "path": "research/20261217_darmstadt_mechanisms_checkpoint/work/investigation/hydraulic_dry_endpoint.log",
+    "sha256": "46a62dcd095e0f1b5d387da1e7c77468d2351d1df8c9b3b1cb3e08aaaf174b8e",
+    "bytes": 13402
+  },
+  {
+    "path": "research/20261217_darmstadt_mechanisms_checkpoint/work/investigation/hydraulic_fine.log",
+    "sha256": "a0abe71f3753e90db2454c3cf6d77705fafd6e2816dc7c04bd2fd8f891471e01",
+    "bytes": 657
+  },
+  {
+    "path": "research/20261217_darmstadt_mechanisms_checkpoint/work/investigation/hydraulic_pilot.log",
+    "sha256": "7249e0a7e95dfeeeb29b9a2ba218b69886cf1eecb4dd563aaa4165a4b0198521",
+    "bytes": 4538
+  },
+  {
+    "path": "research/20261217_darmstadt_mechanisms_checkpoint/work/investigation/hydraulic_sand.log",
+    "sha256": "36736f2836c9df1afc15afcf259d7f8a7c4541e6e9c249b9966eda4fa38e69ff",
+    "bytes": 17810
+  },
+  {
+    "path": "research/20261217_darmstadt_mechanisms_checkpoint/work/investigation/locked_temperature.log",
+    "sha256": "65f88a389568485206ce887ff9ce6d6c17606382501d164d47124a064e412db3",
+    "bytes": 263
+  },
+  {
+    "path": "research/20261217_darmstadt_mechanisms_checkpoint/work/investigation/locked_temperature_hydraulics.py",
+    "sha256": "c060315f56ca68741cc914660e8c4d31742fe026fb6ea974639474364d683224",
+    "bytes": 10637
+  },
+  {
+    "path": "research/20261217_darmstadt_mechanisms_checkpoint/work/investigation/mfiii_spatial_history.log",
+    "sha256": "4b1d623cc5260ac0a00b9c7b805ad2cefca9345d3ca0c77133ed73cdb54d66d2",
+    "bytes": 47292
+  },
+  {
+    "path": "research/20261217_darmstadt_mechanisms_checkpoint/work/investigation/mfiii_thermal.log",
+    "sha256": "8d1509d262bdb068657a531ee9317a37d03160c90c5011fa6445c0c9e92fca41",
+    "bytes": 38997
+  },
+  {
+    "path": "research/20261217_darmstadt_mechanisms_checkpoint/work/investigation/mfiv_baseline.log",
+    "sha256": "0308d7592f8fae502cb77c5e404cda22cc633ad4f9ab244f7b789d7de5de8d38",
+    "bytes": 407
+  },
+  {
+    "path": "research/20261217_darmstadt_mechanisms_checkpoint/work/investigation/mfiv_baseline_v2.log",
+    "sha256": "8272e6a850166b7d3fbd9ae3dda7f4aa8cb55460971abc6d02017cefa6ec302b",
+    "bytes": 3416
+  },
+  {
+    "path": "research/20261217_darmstadt_mechanisms_checkpoint/work/investigation/mfiv_contact_calibration.log",
+    "sha256": "826d160423cbf32a6e068bbd9d617e89ce9b9a8fc3a33b1c14a664a40671e282",
+    "bytes": 2576
+  },
+  {
+    "path": "research/20261217_darmstadt_mechanisms_checkpoint/work/investigation/mfiv_frozen_evaluation.log",
+    "sha256": "4fb3861adad102b7b7d8c5980761b79b37c0df8794c9a51fc703a103185138b9",
+    "bytes": 2624
+  },
+  {
+    "path": "research/20261217_darmstadt_mechanisms_checkpoint/work/investigation/radial_cass.log",
+    "sha256": "600c71d07544c18237c822c786974e1480cb2e6b8dbcaf876b914f83b61532aa",
+    "bytes": 6062
+  },
+  {
+    "path": "research/20261217_darmstadt_mechanisms_checkpoint/work/investigation/radial_dry_endpoint.log",
+    "sha256": "c708d3c7c1fbf937d6662f47342143ec58b2874fbbd131312c5fab5ba51b578a",
+    "bytes": 6670
+  },
+  {
+    "path": "research/20261217_darmstadt_mechanisms_checkpoint/work/investigation/radial_fine.log",
+    "sha256": "c25837a69045838db581780166e29226b604676e69a937e150d33396d042f2b8",
+    "bytes": 2190
+  },
+  {
+    "path": "research/20261217_darmstadt_mechanisms_checkpoint/work/investigation/radial_hydraulic_diagnostic.py",
+    "sha256": "cf41d77a503d81404fc3de37650868d3c50adde2622d1479bb754359f7873c36",
+    "bytes": 11388
+  },
+  {
+    "path": "research/20261217_darmstadt_mechanisms_checkpoint/work/investigation/radial_water.log",
+    "sha256": "7c6a60f35d6b707035c0f9d09319dece8a3410735c5455d41fe2da8f7051f84e",
+    "bytes": 9565
+  },
+  {
+    "path": "research/20261217_darmstadt_mechanisms_checkpoint/work/investigation/research_protocol.md",
+    "sha256": "95fdf59c5651722e4ad481eb484da92942c621f1ac43ace143445b650398386c",
+    "bytes": 8607
+  },
+  {
+    "path": "research/20261217_darmstadt_mechanisms_checkpoint/work/investigation/sf_internal.log",
+    "sha256": "8de1df65bac234e0d30f3aaef772f0ea8c990d00e789bdf01e241d97d62254dd",
+    "bytes": 25237
+  },
+  {
+    "path": "research/20261217_darmstadt_mechanisms_checkpoint/work/investigation/sf_internal_v2.log",
+    "sha256": "2b73de57c1a62f86a4cbfd040f05e8c5756048285c5587baccd643dd0543cbeb",
+    "bytes": 9464
+  },
+  {
+    "path": "research/20261217_darmstadt_mechanisms_checkpoint/work/investigation/speedup_known_head.py",
+    "sha256": "bcb0f794be3392138e90114f55ddc1058ff17e8947ed43e72dc4d6fd5fd0b701",
+    "bytes": 2653
+  },
+  {
+    "path": "research/20261217_darmstadt_mechanisms_checkpoint/work/investigation/test_dry_options.py",
+    "sha256": "bf3090ead1e01770f6f28524f70ba6f9218c341ffe2bae22e9de0b25be58cf8e",
+    "bytes": 2200
+  },
+  {
+    "path": "research/20261217_darmstadt_mechanisms_checkpoint/work/investigation/test_radial_hydraulic_diagnostic.py",
+    "sha256": "264fc1e850cf009544e082c28fdb4a7e36af81dc4b4bf533179bc00902330017",
+    "bytes": 2280
+  },
+  {
+    "path": "soilsens/docs/DARMSTADT_MECHANISM_PROTOCOL.md",
+    "sha256": "95fdf59c5651722e4ad481eb484da92942c621f1ac43ace143445b650398386c",
+    "bytes": 8607,
+    "canonical_lf_sha256": "95fdf59c5651722e4ad481eb484da92942c621f1ac43ace143445b650398386c"
+  },
+  {
+    "path": "soilsens/docs/DARMSTADT_RESUME.md",
+    "sha256": "2cdd744b4733f4871aa8ff74b933e0438855fb0eed0102d7c83ad78c516acd4a",
+    "bytes": 6950,
+    "canonical_lf_sha256": "9e7de7d007e50c655f773ea54edb88881d9c919b23caefba1e4fb519b323ce7b"
+  },
+  {
+    "path": "soilsens/experiments/darmstadt/diagnostic_campaign.py",
+    "sha256": "200930a033c61eec912c1260c089dc632c7c6cebe007ce83e2f21e2b1dd7ad0e",
+    "bytes": 28588,
+    "canonical_lf_sha256": "10750b284249849d753dce3569ee0b16d38a1479f3d530ebf6da58a6dbede6f7"
+  },
+  {
+    "path": "soilsens/experiments/darmstadt/locked_temperature_hydraulics.py",
+    "sha256": "c060315f56ca68741cc914660e8c4d31742fe026fb6ea974639474364d683224",
+    "bytes": 10637,
+    "canonical_lf_sha256": "c060315f56ca68741cc914660e8c4d31742fe026fb6ea974639474364d683224"
+  },
+  {
+    "path": "soilsens/experiments/darmstadt/radial_hydraulic_diagnostic.py",
+    "sha256": "cf41d77a503d81404fc3de37650868d3c50adde2622d1479bb754359f7873c36",
+    "bytes": 11388,
+    "canonical_lf_sha256": "2d2c54ff75f1b87ba746a8e9a56dce2bca16d7f5c0cd6e992bb89f43a4dcf961"
+  },
+  {
+    "path": "soilsens/PROGRESS.md",
+    "sha256": "7e609904a6c18d7a719550b8fda16309f8ccb1ebc23b8ec395ebc23f8b525f70",
+    "bytes": 25707,
+    "canonical_lf_sha256": "a4c9323958b0ab6bc438b79138148762439612a3845f7fbf3fc61e9fb9435d70"
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/.gitattributes",
+    "sha256": "f28134967740c8f2afc82247977120613a2c4879cf74052768a9f561bf8816e9",
+    "bytes": 27
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/calibration/effective_resistance.json",
+    "sha256": "f9a28d025857f033d513b5e233bf78f8ffe306a6d55936262be165bf1994df86",
+    "bytes": 1434
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/checkpoint_case_register.csv",
+    "sha256": "feea5cdc79835231fee2dc3a79a7ed3b889e6ebfb89c4254cec2fcc1cd1c47d2",
+    "bytes": 17911
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/checkpoint_tests_final.txt",
+    "sha256": "caa9182f65f916117a0c40a5c84e6c112ecdb7d798e38dfc87c531790dec7f5f",
+    "bytes": 194
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/constitutive_holdout/apparent_conductivity_coefficient_check.csv",
+    "sha256": "642fe3ebe122addefd06656b7ae11eeb5c34dd25e50ce0e22533d3f958d71585",
+    "bytes": 12627
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/constitutive_holdout/conductivity_curve_holdout_predictions.csv",
+    "sha256": "374193e64ae86dbd5a9262c41969f934bc669afdb1a03d2930a99755a2fe384c",
+    "bytes": 51115
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/constitutive_holdout/conductivity_curve_holdout_scores.csv",
+    "sha256": "097d215926dbf7b6f9c640d7acd33b2f72708c41b0f28fba4bb94113c14b455d",
+    "bytes": 2291
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/constitutive_holdout/provenance.json",
+    "sha256": "da713af6a945eeb51f4205b8c13c4f15eeb829b6f4b5d6f80b3d5ed3c492821e",
+    "bytes": 1482
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/hydraulic_controls/request.json",
+    "sha256": "224606bf791e7b9d2f1001d18cc25f6c67b664fb91ffc69c53519d6a240e156f",
+    "bytes": 342
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/hydraulic_controls/sand_dry_endpoint_balanced_accepted_progress.csv",
+    "sha256": "e95d7b33d5a8aa0859bd0f90d543ac6f529ed21ef8f86376e5b60b4307d5bd8a",
+    "bytes": 289736
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/hydraulic_controls/sand_dry_endpoint_balanced_accepted_state.npz",
+    "sha256": "c22a66ed1129ca1850691aa0f82154b59293af3c111c767b792d76c7ed8fce3c",
+    "bytes": 120227
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/hydraulic_controls/sand_dry_endpoint_balanced_sand_constitutive.csv",
+    "sha256": "29fe83eb3bb66ed6a385f9747710bac0cced444fdbf77681b7bdc2949b790fbb",
+    "bytes": 45225
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/hydraulic_dry_endpoint/request.json",
+    "sha256": "715d82bd008ae5ad870f7d88826d59cb288e931143b960f3a5ed6137f7bc5d76",
+    "bytes": 269
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/hydraulic_dry_endpoint/sand_dry_endpoint.csv",
+    "sha256": "6fa58c7962bd0c138dcca76bad468922e8b2ace64f563db187088e62f65ccf03",
+    "bytes": 300350
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/hydraulic_dry_endpoint/sand_dry_endpoint.json",
+    "sha256": "b879cbe9e5ea30c02a363df87d6f939d74449893bd17ab26649e006f51a3da08",
+    "bytes": 5878
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/hydraulic_dry_endpoint/sand_dry_endpoint_accepted_progress.csv",
+    "sha256": "1956214b861fb949f9c5b585a8e2e6aeef2360ba65d1e593b881b8e7809d4650",
+    "bytes": 300117
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/hydraulic_dry_endpoint/sand_dry_endpoint_accepted_state.npz",
+    "sha256": "ad78e880bce751e4fd5182d10237ac1664ada712090092bb278cc923ebde5102",
+    "bytes": 120475
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/hydraulic_dry_endpoint/sand_dry_endpoint_beta1.csv",
+    "sha256": "c10ebcdada8fefa4a6769b0056b35cf48209cef37ddd8ffa2bd2fc92599a56d5",
+    "bytes": 298427
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/hydraulic_dry_endpoint/sand_dry_endpoint_beta1.json",
+    "sha256": "1280fd871d1732df31b348e6084e2fcd62944e6cf651b23f87ffe9ea396d8bc8",
+    "bytes": 5894
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/hydraulic_dry_endpoint/sand_dry_endpoint_beta1_accepted_progress.csv",
+    "sha256": "e6becfaa5b1637b33ff0a4a2867ee81d8120648102bce679db8a926c20d09480",
+    "bytes": 298198
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/hydraulic_dry_endpoint/sand_dry_endpoint_beta1_accepted_state.npz",
+    "sha256": "80e1de252a5519ac9c309f2cfb435f7be0b929bbe1a8719277305b15dac5be5b",
+    "bytes": 118689
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/hydraulic_dry_endpoint/sand_dry_endpoint_beta1_config.json",
+    "sha256": "b46866c20dd2ac8269b0639f7046b921cc4fcd0c6430778eec93f6f75aba448c",
+    "bytes": 342839
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/hydraulic_dry_endpoint/sand_dry_endpoint_beta1_fields.npz",
+    "sha256": "b24946031c95db5f139c5cc3f8ca400a97837369559df32696bf2b7393737167",
+    "bytes": 1129324
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/hydraulic_dry_endpoint/sand_dry_endpoint_beta1_sand_constitutive.csv",
+    "sha256": "29fe83eb3bb66ed6a385f9747710bac0cced444fdbf77681b7bdc2949b790fbb",
+    "bytes": 45225
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/hydraulic_dry_endpoint/sand_dry_endpoint_config.json",
+    "sha256": "b46866c20dd2ac8269b0639f7046b921cc4fcd0c6430778eec93f6f75aba448c",
+    "bytes": 342839
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/hydraulic_dry_endpoint/sand_dry_endpoint_fields.npz",
+    "sha256": "274f500a3200b439b032952983b27cefa847f8e5db26bb1654d3775f96634be6",
+    "bytes": 1150601
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/hydraulic_dry_endpoint/sand_dry_endpoint_no_liquid.csv",
+    "sha256": "82394b597e041378ae4a7115d15d96211497f1a136eac67689020f93ed0f7d5b",
+    "bytes": 241791
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/hydraulic_dry_endpoint/sand_dry_endpoint_no_liquid.json",
+    "sha256": "27caf84953d62dc6a4b9ff1312d6a66fe5baafcc477e715b79a02f8838839486",
+    "bytes": 6063
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/hydraulic_dry_endpoint/sand_dry_endpoint_no_liquid_accepted_progress.csv",
+    "sha256": "245113d0fb0824d8d4549fdb08647bc5f6180a4e4ec8cc3790219efdda183649",
+    "bytes": 233390
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/hydraulic_dry_endpoint/sand_dry_endpoint_no_liquid_accepted_state.npz",
+    "sha256": "c90a59d1efcc95d4525bfb52ffe2269fbd29d9db6b51be5f09ae38d07ac78b26",
+    "bytes": 119937
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/hydraulic_dry_endpoint/sand_dry_endpoint_no_liquid_config.json",
+    "sha256": "b46866c20dd2ac8269b0639f7046b921cc4fcd0c6430778eec93f6f75aba448c",
+    "bytes": 342839
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/hydraulic_dry_endpoint/sand_dry_endpoint_no_liquid_fields.npz",
+    "sha256": "f69a3937789c09096361a30ef064114d963d71c0c1af67d47a788850b67d3ef1",
+    "bytes": 901676
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/hydraulic_dry_endpoint/sand_dry_endpoint_no_liquid_sand_constitutive.csv",
+    "sha256": "e4641758f85e009b32fd4d7a556b76f4039a44a6c111898f8a2678a2ec031775",
+    "bytes": 33008
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/hydraulic_dry_endpoint/sand_dry_endpoint_sand_constitutive.csv",
+    "sha256": "29fe83eb3bb66ed6a385f9747710bac0cced444fdbf77681b7bdc2949b790fbb",
+    "bytes": 45225
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/hydraulic_dry_endpoint/summary.csv",
+    "sha256": "7cd6ef75b5f822bb508730e68fccf9d778cb200b5fa41cb75f1d1dccbc72a6d3",
+    "bytes": 12055
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/hydraulic_fine/request.json",
+    "sha256": "c1c553996e0425dbf622678ed3d3d9536ddc57d80fc209bc2aad7f161fb86dcc",
+    "bytes": 219
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/hydraulic_fine/sand_dry_endpoint_accepted_progress.csv",
+    "sha256": "75401364613d23c1bfe3284e0fbf178901010a85dee39a9304cca6744333db06",
+    "bytes": 99623
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/hydraulic_fine/sand_dry_endpoint_accepted_state.npz",
+    "sha256": "9cc27abed2484f8ba5a68c1a0211135950a90a9e14c2dbd437a3bf64b91836b0",
+    "bytes": 248829
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/hydraulic_fine/sand_dry_endpoint_sand_constitutive.csv",
+    "sha256": "29fe83eb3bb66ed6a385f9747710bac0cced444fdbf77681b7bdc2949b790fbb",
+    "bytes": 45225
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/hydraulic_pilot/sand_baseline.csv",
+    "sha256": "64414ae1c1bba6a3a6b97fdeb7a078f9c7fdf8862acbba6fb2f7fa2dc5a3f4e6",
+    "bytes": 33463
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/hydraulic_pilot/sand_baseline.json",
+    "sha256": "fe5176f4bcfb126342254c6a02e12dce699e3b4eab2f812e878a42393b2c1c99",
+    "bytes": 4850
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/hydraulic_pilot/sand_baseline_config.json",
+    "sha256": "070607873e91319fadd11b5df17fdb7ac25975524aae4d41f4fbd53d9e0812e3",
+    "bytes": 342645
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/hydraulic_pilot/summary.csv",
+    "sha256": "e19726166c504dd31a1fd23c59f818105ff8986dcf6d680bde389747789a6c32",
+    "bytes": 4645
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/hydraulic_sand/INVALIDATED_SUBSET.json",
+    "sha256": "e97e8ff6aa025f9c0b032e94d8ce3cf95901e667f4714288215e6cb873222ca2",
+    "bytes": 732
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/hydraulic_sand/sand_balanced.csv",
+    "sha256": "6d447aa1a1fe5332822bbbf7734441e3c764cae044bc4f530944941c3d799dcb",
+    "bytes": 323751
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/hydraulic_sand/sand_balanced.json",
+    "sha256": "cf6102388df7f14682aeb8135791d43d1f2c856a3826888e4feaa9abb67c394b",
+    "bytes": 4860
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/hydraulic_sand/sand_balanced_config.json",
+    "sha256": "070607873e91319fadd11b5df17fdb7ac25975524aae4d41f4fbd53d9e0812e3",
+    "bytes": 342645
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/hydraulic_sand/sand_balanced_fields.npz",
+    "sha256": "2f300952d95ca6e209ed4ef0bf1c0ecc77b8d3350e5e9e544f371107f9172da6",
+    "bytes": 1013799
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/hydraulic_sand/sand_balanced_sand_constitutive.csv",
+    "sha256": "427944624ba20f7ce2d305609c5674eb0767960cc6a45dd1776066d512371dc2",
+    "bytes": 41438
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/hydraulic_sand/sand_baseline.json",
+    "sha256": "01bd48ccbd8ac59325dcfc2baf38033303c7120bfb58a89e100fe7879220b2fc",
+    "bytes": 3033
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/hydraulic_sand/sand_baseline_sand_constitutive.csv",
+    "sha256": "427944624ba20f7ce2d305609c5674eb0767960cc6a45dd1776066d512371dc2",
+    "bytes": 41438
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/hydraulic_sand/sand_beta0.csv",
+    "sha256": "eeceb55aac7a0cf0016e1de37df44b46358aaf2868627fd82b4bd1819bdb8b87",
+    "bytes": 298711
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/hydraulic_sand/sand_beta0.json",
+    "sha256": "310fdd7d1ce8660e44b0c7973f38ae1bf2f10a07150bcd6648284bef9340b8d3",
+    "bytes": 4827
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/hydraulic_sand/sand_beta0_config.json",
+    "sha256": "070607873e91319fadd11b5df17fdb7ac25975524aae4d41f4fbd53d9e0812e3",
+    "bytes": 342645
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/hydraulic_sand/sand_beta0_fields.npz",
+    "sha256": "2f964de858bc57173dda4c460135d6a1dabe0352bc89f0874f44c26a3c162ebe",
+    "bytes": 1116800
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/hydraulic_sand/sand_beta0_sand_constitutive.csv",
+    "sha256": "427944624ba20f7ce2d305609c5674eb0767960cc6a45dd1776066d512371dc2",
+    "bytes": 41438
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/hydraulic_sand/sand_beta1.csv",
+    "sha256": "c10ebcdada8fefa4a6769b0056b35cf48209cef37ddd8ffa2bd2fc92599a56d5",
+    "bytes": 298427
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/hydraulic_sand/sand_beta1.json",
+    "sha256": "8b71927367337fd29c699cb86187a71fa52f51ed34d6af1b9ef274a992a5482c",
+    "bytes": 4830
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/hydraulic_sand/sand_beta1_config.json",
+    "sha256": "070607873e91319fadd11b5df17fdb7ac25975524aae4d41f4fbd53d9e0812e3",
+    "bytes": 342645
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/hydraulic_sand/sand_beta1_fields.npz",
+    "sha256": "b24946031c95db5f139c5cc3f8ca400a97837369559df32696bf2b7393737167",
+    "bytes": 1129324
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/hydraulic_sand/sand_beta1_sand_constitutive.csv",
+    "sha256": "427944624ba20f7ce2d305609c5674eb0767960cc6a45dd1776066d512371dc2",
+    "bytes": 41438
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/hydraulic_sand/sand_electrical_temperature.csv",
+    "sha256": "dbf38ed63b7d73c530bf80cd2ea30729378bab8609b6d9fc41728a44c321a159",
+    "bytes": 279242
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/hydraulic_sand/sand_electrical_temperature.json",
+    "sha256": "1a4a760c6bc08756e0b995b01c330f98207331a4ad6b2f6d2b1dd0cebde7f9c0",
+    "bytes": 4804
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/hydraulic_sand/sand_electrical_temperature_config.json",
+    "sha256": "070607873e91319fadd11b5df17fdb7ac25975524aae4d41f4fbd53d9e0812e3",
+    "bytes": 342645
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/hydraulic_sand/sand_electrical_temperature_fields.npz",
+    "sha256": "a442276bc60a242fc35cd29c56d88a41691254216a35fa07db113696bb8c3f2d",
+    "bytes": 1128866
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/hydraulic_sand/sand_electrical_temperature_sand_constitutive.csv",
+    "sha256": "427944624ba20f7ce2d305609c5674eb0767960cc6a45dd1776066d512371dc2",
+    "bytes": 41438
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/hydraulic_sand/sand_no_liquid_sand_constitutive.csv",
+    "sha256": "7201d342d8d47b295a08c64e8dd35adf6d9eb46941a2efaec27637db5f1e1163",
+    "bytes": 29379
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/hydraulic_sand/sand_no_vapour.csv",
+    "sha256": "73435bb5cbe238dca9cee3c602eb8bb1e5286cc56a5a49c8f2e19b3a52fd5b9d",
+    "bytes": 298662
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/hydraulic_sand/sand_no_vapour.json",
+    "sha256": "0cf9b972418fa9c55a33286d749b0437edf24368b070514880b17d7583f643ea",
+    "bytes": 4838
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/hydraulic_sand/sand_no_vapour_config.json",
+    "sha256": "070607873e91319fadd11b5df17fdb7ac25975524aae4d41f4fbd53d9e0812e3",
+    "bytes": 342645
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/hydraulic_sand/sand_no_vapour_fields.npz",
+    "sha256": "5373e51dfd4f9059ab3912f46a676b44bbd6ac7d07e586bdf3a4480183a1b4b8",
+    "bytes": 1115724
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/hydraulic_sand/sand_no_vapour_sand_constitutive.csv",
+    "sha256": "427944624ba20f7ce2d305609c5674eb0767960cc6a45dd1776066d512371dc2",
+    "bytes": 41438
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/hydraulic_sand/summary.csv",
+    "sha256": "37c0219caf2195567cbc43a02b3e7493e860080d2867eb5f0dded0ad6aba154e",
+    "bytes": 15740
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/hypothesis_register.csv",
+    "sha256": "0c1b3b6d5c79a64d2a6a15fc36710cbc219672c7bfc6b174bc628db6ea34f03d",
+    "bytes": 4810
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/locked_temperature/baseline_accepted_progress.csv",
+    "sha256": "4750ed6e5d52f214fa26166994e5d2f4d74587ea1a2934be2c550239777186c3",
+    "bytes": 76487
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/locked_temperature/source_sha256.json",
+    "sha256": "e4ab89db88427fc2ebf329b1bb0e97618a7cc3c2eee41a94d8a9214bee97a641",
+    "bytes": 629
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/locked_temperature/temperature_field.npz",
+    "sha256": "4dcdb544e079a3d5733dded88542ce1fd0139d9ab13bbf996019f2ef7d9cde01",
+    "bytes": 26296972
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/locked_temperature/temperature_field_config.json",
+    "sha256": "34d42512cf91cea8cbf7c41ffdbae10fb90a444671e66589353efd56c6684260",
+    "bytes": 340635
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/locked_temperature/temperature_field_provenance.json",
+    "sha256": "bce1490c030a0d827f2a6ebd9bff944eed154aaeca2ebf4eeacc091a301d3665",
+    "bytes": 390
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_spatial_history/loam_initial_matched_720h.csv",
+    "sha256": "0c0b9aae3418666ed8916ac1003d91724025b78e73f46e07c3ead820de23f290",
+    "bytes": 198414
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_spatial_history/loam_initial_matched_720h.json",
+    "sha256": "0fb64fb9f75ebf5004488d43addd7afc5dd9abff25f5a75093d1ab7bac3a2800",
+    "bytes": 6328
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_spatial_history/loam_initial_matched_720h_accepted_progress.csv",
+    "sha256": "5d18d8155e5d2bd688c1eba5e606d723518295a78cd396d800322900e3f9f6ef",
+    "bytes": 198258
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_spatial_history/loam_initial_matched_720h_accepted_state.npz",
+    "sha256": "c504ffd8a020ae4ed48e16e489f428b075ef6333c4c685778d76e1e73c9500a2",
+    "bytes": 44633
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_spatial_history/loam_initial_matched_720h_config.json",
+    "sha256": "cca518a8e2a0215a66994f68a432467347e87e3b7509969ee00e8f8a9795e85d",
+    "bytes": 342646
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_spatial_history/loam_initial_matched_720h_fields.npz",
+    "sha256": "10b6a075863333dbe9a040ff6d5ae436aeda72a1660963b51c164eb6fa676772",
+    "bytes": 587024
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_spatial_history/loam_narrow_moisture_zone.csv",
+    "sha256": "64eb71270ce946884ad413b805b13ee6a1e83f938318d549c1c287057268daef",
+    "bytes": 194285
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_spatial_history/loam_narrow_moisture_zone.json",
+    "sha256": "5c40985df039a5831e90930725343c096db8f6445a84642ffbd52aa83db6fea5",
+    "bytes": 6273
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_spatial_history/loam_narrow_moisture_zone_accepted_progress.csv",
+    "sha256": "c97d70e032f9a3f8a99b86877467c8cc86b8a00f2e810df7f4fc1c192696aa1f",
+    "bytes": 194137
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_spatial_history/loam_narrow_moisture_zone_accepted_state.npz",
+    "sha256": "3c3bc39529f9ea2cbf0618f7b871aa21edb8edebc316d1910f817da70b6f916a",
+    "bytes": 44531
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_spatial_history/loam_narrow_moisture_zone_config.json",
+    "sha256": "a475e817f037e54c239f846a785e0782ddaa22f9ce496a2119531d846dc5ee95",
+    "bytes": 342645
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_spatial_history/loam_narrow_moisture_zone_fields.npz",
+    "sha256": "242b38f35e41c9edd898f0e2308e4e78e5774bff182b8cbe47c50113a6b13856",
+    "bytes": 588296
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_spatial_history/loam_wide_moisture_zone.csv",
+    "sha256": "e01f8c48efecfa860e41fa3df50185011c2b9aaa277553db294a274fd9a71388",
+    "bytes": 200411
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_spatial_history/loam_wide_moisture_zone.json",
+    "sha256": "4d42302ee26de26b57c2769c0d77c55e9ca3f475fc44ff890c77a1f124b65d35",
+    "bytes": 6291
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_spatial_history/loam_wide_moisture_zone_accepted_progress.csv",
+    "sha256": "eb9ea5d9d90f9667b1062fef417ae4f7faa6636a5baf32a32c57d394aac76f2e",
+    "bytes": 200255
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_spatial_history/loam_wide_moisture_zone_accepted_state.npz",
+    "sha256": "226d43e8749e0d46795a3ef857924f8901a95c2472911f52094e30e3cb8e3966",
+    "bytes": 44557
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_spatial_history/loam_wide_moisture_zone_config.json",
+    "sha256": "a475e817f037e54c239f846a785e0782ddaa22f9ce496a2119531d846dc5ee95",
+    "bytes": 342645
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_spatial_history/loam_wide_moisture_zone_fields.npz",
+    "sha256": "9375ed8d79033375159689988cf144772d9419e334d1da8268810728a5b2aad1",
+    "bytes": 586356
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_spatial_history/request.json",
+    "sha256": "7dc01c52c8007720414f8a391b4ea6336fce43ab3f00ce45ecc796f6bfc1e621",
+    "bytes": 280
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_spatial_history/sand_initial_matched_720h.csv",
+    "sha256": "8d6b580200c2a64ed29461fda80d27965f222995391e25f00d91ef59ec44c301",
+    "bytes": 205408
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_spatial_history/sand_initial_matched_720h.json",
+    "sha256": "6b7c47cba196407bf0c4391b7dca6127c2530ca0bc0ec6f0157c6918f31ffc10",
+    "bytes": 5650
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_spatial_history/sand_initial_matched_720h_accepted_progress.csv",
+    "sha256": "88b69bf53cbc70ab04cf96f80b6da9d59ad2ece52a28fc7cdf21ca7d21caf806",
+    "bytes": 205244
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_spatial_history/sand_initial_matched_720h_accepted_state.npz",
+    "sha256": "ea31076c5245738924c448d0201ddc5f687ca5807f6b2ad588807b620da268f4",
+    "bytes": 44796
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_spatial_history/sand_initial_matched_720h_config.json",
+    "sha256": "769b537ca3dc4dc99a3b41d845e12a97208c7de055227d50dc64e757d8e9d0b2",
+    "bytes": 342646
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_spatial_history/sand_initial_matched_720h_fields.npz",
+    "sha256": "dba855d629fbd752ee0634f2b70e8a9de93521dae08c5859d90e7365b5b87142",
+    "bytes": 590683
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_spatial_history/sand_narrow_moisture_zone.csv",
+    "sha256": "4827881d473411ae7b87a5fc65f9a92f1e070bafa7274c025cb2a805c5a80c04",
+    "bytes": 195779
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_spatial_history/sand_narrow_moisture_zone.json",
+    "sha256": "75a4294f759c9830bed9b88638f6375447f157fcabc124cea7f769e04c846ca0",
+    "bytes": 5593
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_spatial_history/sand_narrow_moisture_zone_accepted_progress.csv",
+    "sha256": "11a95e478f019aba61540d4ac12595a8ca461e4623dfde3b4951096a2f07da10",
+    "bytes": 195628
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_spatial_history/sand_narrow_moisture_zone_accepted_state.npz",
+    "sha256": "76c26dd44f9f7c884d175d5d852284024dc649951c51d25efe0454a86feae1d2",
+    "bytes": 44737
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_spatial_history/sand_narrow_moisture_zone_config.json",
+    "sha256": "070607873e91319fadd11b5df17fdb7ac25975524aae4d41f4fbd53d9e0812e3",
+    "bytes": 342645
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_spatial_history/sand_narrow_moisture_zone_fields.npz",
+    "sha256": "be7ad8db8727f6478549ed3a34cdf468c0e9e1507559965c5cba9750ac594514",
+    "bytes": 590915
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_spatial_history/sand_wide_moisture_zone.csv",
+    "sha256": "8eed1ae31b0307c2833593f73f176871bad4627650cf55ef63e8fbfd322d9c68",
+    "bytes": 203848
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_spatial_history/sand_wide_moisture_zone.json",
+    "sha256": "75394afaa8c4061121aa1a3963468f9ede624ab4522ef75920c757638fa90b53",
+    "bytes": 5620
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_spatial_history/sand_wide_moisture_zone_accepted_progress.csv",
+    "sha256": "e294439d1a4b1b239c99d1701633ff5e866f8f5076dcc14fa5586f345a205054",
+    "bytes": 203684
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_spatial_history/sand_wide_moisture_zone_accepted_state.npz",
+    "sha256": "423850ecea0d2793fc041b35d7ecbbbfe2f22d91ef3e22a442d426b33cfd0e7d",
+    "bytes": 44935
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_spatial_history/sand_wide_moisture_zone_config.json",
+    "sha256": "070607873e91319fadd11b5df17fdb7ac25975524aae4d41f4fbd53d9e0812e3",
+    "bytes": 342645
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_spatial_history/sand_wide_moisture_zone_fields.npz",
+    "sha256": "d7d270d5ee8662c9ac2f8529b47bdb9bee87e4b3908b3b974bf614dbf1e894ac",
+    "bytes": 590763
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_spatial_history/silt_initial_matched_720h.csv",
+    "sha256": "d688042d9b9af5405abc459a24005296b79b6e825175ca449e803924eb8e2856",
+    "bytes": 200880
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_spatial_history/silt_initial_matched_720h.json",
+    "sha256": "9bb3b1e07bb901f42c484f706a2c40b9b0ec9a8021ea0da1d3ceb3c8e0f2458e",
+    "bytes": 6314
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_spatial_history/silt_initial_matched_720h_accepted_progress.csv",
+    "sha256": "992e5ea6789dcd46b23532cb2c788d75e53f2fe643be50a415b2ccc35064f271",
+    "bytes": 200719
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_spatial_history/silt_initial_matched_720h_accepted_state.npz",
+    "sha256": "c6ba63404e91eed84324509b653d9d52bf2a405da14f2d0658ca1eb851dab57c",
+    "bytes": 44369
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_spatial_history/silt_initial_matched_720h_config.json",
+    "sha256": "49a72aece605fbefbcb3e5eb966c0a37ae1c54c2a5ad3cd0fcade31854fdbc89",
+    "bytes": 342646
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_spatial_history/silt_initial_matched_720h_fields.npz",
+    "sha256": "0cacf455bc9eb6a1c4d788231f262d02b4b97f71a4403303a5abf7ff1207bf05",
+    "bytes": 585181
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_spatial_history/silt_narrow_moisture_zone.csv",
+    "sha256": "d349883f0d6b6fd0f5f38105e6fc2accf4284fda2292e4f2a0d39ec64f8ed3b4",
+    "bytes": 194722
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_spatial_history/silt_narrow_moisture_zone.json",
+    "sha256": "02dcd6fce110fcdf9e1e1e1f0eb5d744392a27ccd03a94cfd2722751c3b615bb",
+    "bytes": 6263
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_spatial_history/silt_narrow_moisture_zone_accepted_progress.csv",
+    "sha256": "371491be4e93686091e313469c73fd4620a46b4c3ade97d8ebf7b28b1ccc9121",
+    "bytes": 194572
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_spatial_history/silt_narrow_moisture_zone_accepted_state.npz",
+    "sha256": "50bc678f9500e43dd2fed303690659ff871e3e2ed4f4580eb2689f9c11e3f04c",
+    "bytes": 44318
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_spatial_history/silt_narrow_moisture_zone_config.json",
+    "sha256": "7162fe13cff4890cba7dfcbe8f71b45aa2669d902c488f35a739962de89b7fec",
+    "bytes": 342645
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_spatial_history/silt_narrow_moisture_zone_fields.npz",
+    "sha256": "82e10aa9d9fb09fd55f09fe289eb79e4fe54e8b0d115f0682a05a0f6a7879c50",
+    "bytes": 587589
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_spatial_history/silt_wide_moisture_zone.csv",
+    "sha256": "111ce5ff66b179b673823837ad055d198b1f5c5b0d060ba294c8daa5d0ee0dae",
+    "bytes": 200755
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_spatial_history/silt_wide_moisture_zone.json",
+    "sha256": "ee93d4527fcc4dba3664019637953f3d182f14acb75f343a5b8be28d8ded64db",
+    "bytes": 6283
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_spatial_history/silt_wide_moisture_zone_accepted_progress.csv",
+    "sha256": "fd56c741a84dfa25628288acf92b0e0b371771c963b952577eb80028ac31ea06",
+    "bytes": 200598
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_spatial_history/silt_wide_moisture_zone_accepted_state.npz",
+    "sha256": "64b5276721f676909c92d660ddb810b49028184185b44ee654d1c6570cf9b200",
+    "bytes": 44406
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_spatial_history/silt_wide_moisture_zone_config.json",
+    "sha256": "7162fe13cff4890cba7dfcbe8f71b45aa2669d902c488f35a739962de89b7fec",
+    "bytes": 342645
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_spatial_history/silt_wide_moisture_zone_fields.npz",
+    "sha256": "dd29321cc8f7924da664cbaa9edf61e0eda4e484f59847be75ae7824cbf562e5",
+    "bytes": 585486
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_spatial_history/summary.csv",
+    "sha256": "5954cb749380d6b7ef6f6110c64ed2ba579fa16fb56ce94ec6664dd5d49b2f65",
+    "bytes": 31144
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_thermal/loam_baseline.csv",
+    "sha256": "22f180ab586ef20a3b29d43f4b6b3b335f7b303e84a798a5d1b0b8779998e689",
+    "bytes": 198531
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_thermal/loam_baseline.json",
+    "sha256": "061c1905b9a8dbb6555e00954ed214c44182d5214b82c4e1fdae7eab50d4582b",
+    "bytes": 4777
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_thermal/loam_baseline_config.json",
+    "sha256": "a475e817f037e54c239f846a785e0782ddaa22f9ce496a2119531d846dc5ee95",
+    "bytes": 342645
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_thermal/loam_baseline_fields.npz",
+    "sha256": "7643237bf2c1c9e415be6f175a9fecf178331185688ca9d42c05342810e05b79",
+    "bytes": 587845
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_thermal/loam_dry20mm.csv",
+    "sha256": "4f9cb701e3e8b159aae298b7d933835304929d3eb8f23ddcc4c286eec5768cca",
+    "bytes": 202459
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_thermal/loam_dry20mm.json",
+    "sha256": "fc01fa0a617a695be877210c35ee8c46c12aaca35b62b5889d4ea0b93485b8be",
+    "bytes": 4776
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_thermal/loam_dry20mm_config.json",
+    "sha256": "a475e817f037e54c239f846a785e0782ddaa22f9ce496a2119531d846dc5ee95",
+    "bytes": 342645
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_thermal/loam_dry20mm_fields.npz",
+    "sha256": "200615a643945877614b02ceec2463da9f59abac34f7d63c937d1a4abc528854",
+    "bytes": 595393
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_thermal/loam_gap1mm.csv",
+    "sha256": "a70a0ae42d7664c73251f41393aabdb306dff3f378a8d7d1c0d66dfaef297398",
+    "bytes": 198453
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_thermal/loam_gap1mm.json",
+    "sha256": "ddfb9b76d0a5474d54466d427918c17201930af4918f4faa4b49d710027a110a",
+    "bytes": 4787
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_thermal/loam_gap1mm_config.json",
+    "sha256": "0e6aa6f0fa6508cb209be9a8a982ec0dad9a610a025f635fe1a7843617584661",
+    "bytes": 342735
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_thermal/loam_gap1mm_fields.npz",
+    "sha256": "4ca4282da1d32d43189b998b403c2db4999c4c0633f978b47b9446bc0b3bf0a0",
+    "bytes": 588153
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_thermal/loam_initial_matched.csv",
+    "sha256": "4f5cce23f3f4bd2945282b1491b5ba8792a4bf28efb1ddadce74cd37f07c667e",
+    "bytes": 198447
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_thermal/loam_initial_matched.json",
+    "sha256": "2421fc7c540dad823e7f2196e0b21578902c382ee418bef11b6d8b0ae7d5f8ce",
+    "bytes": 4819
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_thermal/loam_initial_matched_config.json",
+    "sha256": "a475e817f037e54c239f846a785e0782ddaa22f9ce496a2119531d846dc5ee95",
+    "bytes": 342645
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_thermal/loam_initial_matched_fields.npz",
+    "sha256": "819f0716c7ec20d4bf7921e48d82df093cad92f15c37bfc3d45bbdfadc246308",
+    "bytes": 587607
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_thermal/request.json",
+    "sha256": "0906ef593e7bf1442d7e912808f5a8a335f9c9fbf630bc5b9c78a294c8167b5f",
+    "bytes": 251
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_thermal/sand_baseline.csv",
+    "sha256": "83bc692a3357c2bae59ced6fa568d91d79243b3a05a43f50b08afd9573d468ae",
+    "bytes": 205471
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_thermal/sand_baseline.json",
+    "sha256": "3e2b15974f2c1733dac4bcc77c7be509dda4567e522d23bfe0af46fe223a8f32",
+    "bytes": 4763
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_thermal/sand_baseline_config.json",
+    "sha256": "070607873e91319fadd11b5df17fdb7ac25975524aae4d41f4fbd53d9e0812e3",
+    "bytes": 342645
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_thermal/sand_baseline_fields.npz",
+    "sha256": "ed8797f4e416994c008f184346411e04f04f722162f13272c3b8d371a96a61b3",
+    "bytes": 591292
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_thermal/sand_dry20mm.csv",
+    "sha256": "57077c0ab4fedb1f703df0e446ae77f78a901e88d3ad8f88af7c718bbaa4f342",
+    "bytes": 207932
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_thermal/sand_dry20mm.json",
+    "sha256": "cc1614465e14d3f6b2b5cfadfcff1249bd9a80694da020fe6f69f9ba52ce8888",
+    "bytes": 4760
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_thermal/sand_dry20mm_config.json",
+    "sha256": "070607873e91319fadd11b5df17fdb7ac25975524aae4d41f4fbd53d9e0812e3",
+    "bytes": 342645
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_thermal/sand_dry20mm_fields.npz",
+    "sha256": "497a55faef2dca0ad3bdc81f2351b7fd04e017937fa2d13c5d4fa66cd78519d5",
+    "bytes": 596303
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_thermal/sand_gap1mm.csv",
+    "sha256": "fdc27834594f78c2831dcacaea6af14ad1e3afb924fd0fb6a06de14c589f118d",
+    "bytes": 204845
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_thermal/sand_gap1mm.json",
+    "sha256": "7800fc0f24cde7eea540aaa4170c7e0280d7eb7e8839893d6cf938149b84334a",
+    "bytes": 4772
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_thermal/sand_gap1mm_config.json",
+    "sha256": "d607338662f224ad13e412949c9c17969ae44923d0bbfc9044e4d6bd84a99c29",
+    "bytes": 342735
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_thermal/sand_gap1mm_fields.npz",
+    "sha256": "568ea4f90e50a2fb5d0102d12bcb2704cbeb7da6c6206aa2ff9fc02eaa9217da",
+    "bytes": 591351
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_thermal/sand_initial_matched.csv",
+    "sha256": "fa823d59410556aabdffdfdf77d78215bcd11c88a21459c27dc87e6eb303549f",
+    "bytes": 205468
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_thermal/sand_initial_matched.json",
+    "sha256": "3c56b0187c092c40542620d3f9e412b176697e59bf7ddf0a158951126130638a",
+    "bytes": 4803
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_thermal/sand_initial_matched_config.json",
+    "sha256": "070607873e91319fadd11b5df17fdb7ac25975524aae4d41f4fbd53d9e0812e3",
+    "bytes": 342645
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_thermal/sand_initial_matched_fields.npz",
+    "sha256": "8f81a2e850d04e52c164cd82bf595a1d928ee74147e5ddd46fea1dab5d97fa84",
+    "bytes": 591133
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_thermal/silt_baseline.csv",
+    "sha256": "4f0f4d2d75b738fabc178125c8d63f088378d32483407c361f693f118c70ea8d",
+    "bytes": 201208
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_thermal/silt_baseline.json",
+    "sha256": "f741fd4201d053c76f0b4d9c8ca01c46dae90c4c1dceacd74908f3ff3041155e",
+    "bytes": 4764
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_thermal/silt_baseline_config.json",
+    "sha256": "7162fe13cff4890cba7dfcbe8f71b45aa2669d902c488f35a739962de89b7fec",
+    "bytes": 342645
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_thermal/silt_baseline_fields.npz",
+    "sha256": "94db305f0251f6b17df9dba87bc7326d4d2d1b34674c642bdc7878a70f507cbb",
+    "bytes": 587047
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_thermal/silt_dry20mm.csv",
+    "sha256": "8bafb446b04481524c0c70596315a9e5f556dc6b02af0ecbad9f617a95b06462",
+    "bytes": 204906
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_thermal/silt_dry20mm.json",
+    "sha256": "a26d827c061fc55400845a533a39c89dedb870c3f51802b4c2cf1f700bd124bf",
+    "bytes": 4761
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_thermal/silt_dry20mm_config.json",
+    "sha256": "7162fe13cff4890cba7dfcbe8f71b45aa2669d902c488f35a739962de89b7fec",
+    "bytes": 342645
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_thermal/silt_dry20mm_fields.npz",
+    "sha256": "2059f9edc0d1f6b7b139c304115cfdd65c61c8e19777af48576e78a3c5588ec6",
+    "bytes": 593275
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_thermal/silt_gap1mm.csv",
+    "sha256": "f5ed2d87e971e241f5f677af1f3d8c5b40c0ce3bc148f7a057e77fbbf1c68a19",
+    "bytes": 200976
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_thermal/silt_gap1mm.json",
+    "sha256": "b2e254964e6484b9b591c59453e43681b33d26a0befded393e4a0ef24c347771",
+    "bytes": 4770
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_thermal/silt_gap1mm_config.json",
+    "sha256": "665f00b6515a85997dc2f36b262c8de34eec8c97505cc06d8c91a35b5387b78c",
+    "bytes": 342735
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_thermal/silt_gap1mm_fields.npz",
+    "sha256": "44996c106e5c0ec9297943d44dbbbb9aae46e46b4d1324ad3ac8df8c10521532",
+    "bytes": 586828
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_thermal/silt_initial_matched.csv",
+    "sha256": "4558bb4e670a2d883f303981793b6b12af1639685afa5d5a333629f31cc1e61d",
+    "bytes": 201068
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_thermal/silt_initial_matched.json",
+    "sha256": "b74472143b1fd0fdea9634315887c198ff01169d3f460792ceee6fe4870a50eb",
+    "bytes": 4805
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_thermal/silt_initial_matched_config.json",
+    "sha256": "7162fe13cff4890cba7dfcbe8f71b45aa2669d902c488f35a739962de89b7fec",
+    "bytes": 342645
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_thermal/silt_initial_matched_fields.npz",
+    "sha256": "64fb0609a9750700614ab05104dd8569e128ef370a32ee1f78dda011a5b3390c",
+    "bytes": 586430
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiii_thermal/summary.csv",
+    "sha256": "1795a705c07c71e004c870c218804744bd1f64649ee98b1e441d5ce2ada5b1bb",
+    "bytes": 29260
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiv_baseline/fbf_CL_baseline.json",
+    "sha256": "bf5e4407c4a7ac175a77e5ca8109bd922f08cb87a76f96220cd8d0182f854d9d",
+    "bytes": 2923
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiv_baseline/loam_CL_baseline.json",
+    "sha256": "160e90160640058cf34a642ed9d9a4166c2af524fdebd4a597042bd81483b792",
+    "bytes": 2924
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiv_baseline/sand_CL_baseline.json",
+    "sha256": "2747533aca44fa92cb185450a88891604f2a616538234cdddbd8347e01f29d3b",
+    "bytes": 2924
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiv_baseline/silt_CL_baseline.json",
+    "sha256": "db31374c05befabe905f669013def1b2067eaecb24aa2a0f8c473f9c3e6afc05",
+    "bytes": 2924
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiv_baseline/summary.csv",
+    "sha256": "0afd75277d3bd3bc0c23d62f843530850a66e8f056cc3cce45b4ee57ec66c339",
+    "bytes": 7419
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiv_baseline_v2/fbf_CL_baseline.csv",
+    "sha256": "9aa3abf6fdc34be979b82b6e279826bfc1d96b8e98bfa5a71285dc81f46ff43d",
+    "bytes": 538864
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiv_baseline_v2/fbf_CL_baseline.json",
+    "sha256": "4ba1d1f38f3617620a8ec1df8e0e25200b47d8930ab417ded1f0cafcb5d0cf8a",
+    "bytes": 3778
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiv_baseline_v2/fbf_CL_baseline_config.json",
+    "sha256": "f9390b2e0adf94232d296f40d3a5be135a28ce481bfb5169fd5c765327079278",
+    "bytes": 391197
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiv_baseline_v2/loam_CL_baseline.csv",
+    "sha256": "4ecadd6c5c22071b49614913ae1cae176f37f5fc178e1d185db0081adeeeceac",
+    "bytes": 536478
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiv_baseline_v2/loam_CL_baseline.json",
+    "sha256": "01c7e3fd6e38403c6e23266e52a8e9b30afcfcfc325225d11f4570e9a384fbc6",
+    "bytes": 3781
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiv_baseline_v2/loam_CL_baseline_config.json",
+    "sha256": "52cd20bb97332ea69591acf39e9af5ee086b69638532887a948796cde1341a21",
+    "bytes": 391205
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiv_baseline_v2/request.json",
+    "sha256": "bc72f1444879f7bc5abc01339f2c7fdd96364dfc841a496674d580e2f369956a",
+    "bytes": 229
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiv_baseline_v2/sand_CL_baseline.csv",
+    "sha256": "6a07c9755b668ebb24ff0c37a26a8c0e4aae7fca98d5849d3eb4fd5786d045f4",
+    "bytes": 537415
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiv_baseline_v2/sand_CL_baseline.json",
+    "sha256": "66cb59c06121871db3cdc774e8d18e4d1635c02bac6de91dde5c59c00048e01b",
+    "bytes": 3783
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiv_baseline_v2/sand_CL_baseline_config.json",
+    "sha256": "c2d8cbb98cf1045f683afc06f67d997e41009c9be8bf5f81f02cc3bd9c3a2a67",
+    "bytes": 391205
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiv_baseline_v2/silt_CL_baseline.csv",
+    "sha256": "5622429c16842fcb03ac8f33acaffef4b34a0f8fd573a7b9e8337de9c296f4d4",
+    "bytes": 539938
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiv_baseline_v2/silt_CL_baseline.json",
+    "sha256": "9db7948690c6881caf142f020d0e3903fedbd7bee34d86ac8e59c35709d5d50f",
+    "bytes": 3786
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiv_baseline_v2/silt_CL_baseline_config.json",
+    "sha256": "8ef56ded9908e605ba8561fddd3457279efcb081621e386933d9e32d5b4d5e8f",
+    "bytes": 391204
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiv_baseline_v2/summary.csv",
+    "sha256": "fb8266588be0e24f7b8ee85970dde836cd23fa862d7767dfa9524d6154a8aa07",
+    "bytes": 9399
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiv_contact_calibration/request.json",
+    "sha256": "9c9fe5465ee46e7152e9e0a1c9be037c2941a6bcddf78c97baf29e2ba911cb19",
+    "bytes": 246
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiv_contact_calibration/silt_CL_gap1mm.csv",
+    "sha256": "7c63a73f2315519e41c5e011db97e85a2e33e9e07e9c01ff4cb47a093adabbac",
+    "bytes": 539831
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiv_contact_calibration/silt_CL_gap1mm.json",
+    "sha256": "545a4cfb5d97a0225b48868e62d062e7346666d6e2e7d0d597bf167b6947d6d4",
+    "bytes": 3800
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiv_contact_calibration/silt_CL_gap1mm_config.json",
+    "sha256": "f8f91c3d4eda61117840d30ea7e798195d9e4247028d7b55c390a48553f671f8",
+    "bytes": 391247
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiv_contact_calibration/silt_EVU_baseline.csv",
+    "sha256": "761381522a66752db53d703d9cd6411233ec2dcc3dbe5bfcc88db5c03c24f3a0",
+    "bytes": 70206
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiv_contact_calibration/silt_EVU_baseline.json",
+    "sha256": "ba0bff6b18b3e86a8ba46a49d10347dfe291d5a97160366ae8cb74c51f4a4916",
+    "bytes": 3784
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiv_contact_calibration/silt_EVU_baseline_config.json",
+    "sha256": "b06113dbd5d06a491102362202f6fe021661113790ea466d8c00b7965d336787",
+    "bytes": 166350
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiv_contact_calibration/silt_PV_baseline.csv",
+    "sha256": "026edd154c5e9afc18d44d8e0f966dd53e6dda423edfc66eda167bdcfdbba249",
+    "bytes": 70069
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiv_contact_calibration/silt_PV_baseline.json",
+    "sha256": "b7bebdb5972c3ee54902f8d0f0dc7da40f837bfbf892f0a9db8b019f754d3865",
+    "bytes": 3776
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiv_contact_calibration/silt_PV_baseline_config.json",
+    "sha256": "eb0134f92de14bbe0c5e78032db865672fc60cd557d42767d7bc2042b5eff4e6",
+    "bytes": 164721
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiv_contact_calibration/summary.csv",
+    "sha256": "5637e70bc33882bab144783d9c1453fc8237d7578fbe6f1861f6938c3e428e60",
+    "bytes": 7532
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiv_frozen_evaluation/request.json",
+    "sha256": "f77cbedc22a4ecb02b3cb6556e5cbb8e78eaaed17fa8a022d6ca14c84051725c",
+    "bytes": 405
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiv_frozen_evaluation/silt_CL_calibrated.csv",
+    "sha256": "533bd0117c3b8c6051d1c25eff2574a028a059fd81a39af2f3be0844283bfd25",
+    "bytes": 539379
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiv_frozen_evaluation/silt_CL_calibrated.json",
+    "sha256": "ac1c301b18ee11c944999ab75a41e4ad3974a287ae543dddadc61167333bf50f",
+    "bytes": 3807
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiv_frozen_evaluation/silt_CL_calibrated_config.json",
+    "sha256": "744c52824abcc20640007930576913edd5d24309bc490318fd2249729cfd006a",
+    "bytes": 391329
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiv_frozen_evaluation/silt_EVU_calibrated.csv",
+    "sha256": "c490fb1f9f3197010836d4f57295b20b0557aab8b7960a30e38efaff70035c8b",
+    "bytes": 69964
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiv_frozen_evaluation/silt_EVU_calibrated.json",
+    "sha256": "89d408715e14fc860d304c2094ccbbdaf2052c2c33c51f6cc96479a30bb522ef",
+    "bytes": 3803
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiv_frozen_evaluation/silt_EVU_calibrated_config.json",
+    "sha256": "70c6add9da46b7535acb1133be207dac8485a22b396ceef6242f1699ed51ced8",
+    "bytes": 166475
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiv_frozen_evaluation/silt_PV_calibrated.csv",
+    "sha256": "b593e2b8e73c65fb7e2e55ccb2bea6de6926e3fa7f53d4971d8d59102515b791",
+    "bytes": 69978
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiv_frozen_evaluation/silt_PV_calibrated.json",
+    "sha256": "a45198966ce29cf3a46712844069a05f8e05fa7221ad5d127a9e85bb3847fce4",
+    "bytes": 3798
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiv_frozen_evaluation/silt_PV_calibrated_config.json",
+    "sha256": "a547e72ec8f9c2ac71cbf04d46684b4556e90556443d0d6e821d16f8933f0fed",
+    "bytes": 164846
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/mfiv_frozen_evaluation/summary.csv",
+    "sha256": "cfbe1de7acaa10e6e5df5cb235d1da0c63f1ba0cfccfe9b9346954b410bda6b3",
+    "bytes": 7580
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/numerical/known_head_equivalence.json",
+    "sha256": "275a988ca23d8324194b58c88d496e91a77d44e799c0d5d1948be90705de1291",
+    "bytes": 455
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/PAUSED_AT_USER_REQUEST.json",
+    "sha256": "c63dc3ee51019c0fcfe91c1ab26153d1e0e54cc15566c042dc9b28baa0142138",
+    "bytes": 3071
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/radial_cass/cass_0p001.csv",
+    "sha256": "6a416c5d3775ee3d0355c02cd3e06a54a6f8f541cff2c9a3e37487f2efc3112a",
+    "bytes": 112445
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/radial_cass/cass_0p001.json",
+    "sha256": "8a48ea1f0feeae558175023cc2a7da1b6a34c304bf10f3532afa953fda2db482",
+    "bytes": 2444
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/radial_cass/cass_0p001_constitutive.csv",
+    "sha256": "29fe83eb3bb66ed6a385f9747710bac0cced444fdbf77681b7bdc2949b790fbb",
+    "bytes": 45225
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/radial_cass/cass_0p001_final_field.csv",
+    "sha256": "6088a6459db9dc605eb1a6156fc438683e9feccd9e2f1eb40caf416d3234c6dd",
+    "bytes": 28684
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/radial_cass/cass_0p01.csv",
+    "sha256": "135dbfa8d136e80accfb4467cf4af37fb9a619b4c4d7b420d8d4e36e9f14ed7e",
+    "bytes": 112372
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/radial_cass/cass_0p01.json",
+    "sha256": "98bf3a64d01dd6441049788e8e759536841745b435afa0f3d3168cd9e8afc171",
+    "bytes": 2443
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/radial_cass/cass_0p01_constitutive.csv",
+    "sha256": "29fe83eb3bb66ed6a385f9747710bac0cced444fdbf77681b7bdc2949b790fbb",
+    "bytes": 45225
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/radial_cass/cass_0p01_final_field.csv",
+    "sha256": "1ebfdd22ebc41b1005796828e7114e9b4ffb50f3dcbe75af24d693ad8b0a0f73",
+    "bytes": 28689
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/radial_cass/cass_0p1.csv",
+    "sha256": "b46f5ebafe1a3ba17de5af32a1e9764da71dae7378b4a406c5a6c97190fd2f0e",
+    "bytes": 112423
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/radial_cass/cass_0p1.json",
+    "sha256": "08238f83502793bab99279156cf0f08ee461d0afb76b2140b8d8daf77981c350",
+    "bytes": 2444
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/radial_cass/cass_0p1_constitutive.csv",
+    "sha256": "29fe83eb3bb66ed6a385f9747710bac0cced444fdbf77681b7bdc2949b790fbb",
+    "bytes": 45225
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/radial_cass/cass_0p1_final_field.csv",
+    "sha256": "b55bb990182a6d5a1ebd06683e59a9e07bcbd5a5e77923f1fd7fdfe308714a12",
+    "bytes": 28671
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/radial_cass/summary.csv",
+    "sha256": "039f139611dcd7a27217918bf63c594c59bd1aa5328b66dd09fb5ada17eb0e24",
+    "bytes": 5042
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/radial_dry_endpoint/baseline.csv",
+    "sha256": "d09e8806a96c0fcc63b053faa692fd6f15ed491c4de4620366ba892dfe3e1dc6",
+    "bytes": 112597
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/radial_dry_endpoint/baseline.json",
+    "sha256": "fd2ac84ad979b514e01a9ad7b2428bf754f6fead029628ea7a2bd40a02b3d24f",
+    "bytes": 1466
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/radial_dry_endpoint/baseline_constitutive.csv",
+    "sha256": "29fe83eb3bb66ed6a385f9747710bac0cced444fdbf77681b7bdc2949b790fbb",
+    "bytes": 45225
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/radial_dry_endpoint/baseline_final_field.csv",
+    "sha256": "8df6cd9da7c556aa979e047e8be1868d441f997420e4505f66a3c4404f3b6dcb",
+    "bytes": 28627
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/radial_dry_endpoint/beta0.csv",
+    "sha256": "c3685279c54378e1e1479b0231a742344414c52e233ac6198165496ed37c8d00",
+    "bytes": 109947
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/radial_dry_endpoint/beta0.json",
+    "sha256": "07230eb40138faa013322265e9fc356bfd8fd69cd486cba62f8cab8f23927927",
+    "bytes": 1462
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/radial_dry_endpoint/beta0_constitutive.csv",
+    "sha256": "29fe83eb3bb66ed6a385f9747710bac0cced444fdbf77681b7bdc2949b790fbb",
+    "bytes": 45225
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/radial_dry_endpoint/beta0_final_field.csv",
+    "sha256": "325cf6f9336b8184ae7dedd3915060f4ed283dfdb791dc3b7795a9be2ea976e1",
+    "bytes": 28531
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/radial_dry_endpoint/beta1.csv",
+    "sha256": "ddd3e903c64edb7cec21df9d909face9b0a37e5360ed96e93ee11e5cd4c75689",
+    "bytes": 110194
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/radial_dry_endpoint/beta1.json",
+    "sha256": "ea7cb7bce80b7780456dc1f506ec471c107b1425d24c43dde1bb2a897196af33",
+    "bytes": 1462
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/radial_dry_endpoint/beta1_constitutive.csv",
+    "sha256": "29fe83eb3bb66ed6a385f9747710bac0cced444fdbf77681b7bdc2949b790fbb",
+    "bytes": 45225
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/radial_dry_endpoint/beta1_final_field.csv",
+    "sha256": "7583c0be8c2ddb3bb5ec90e6d7c8eb32f2eebf925f875e719757b0dc151e1cd7",
+    "bytes": 28537
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/radial_dry_endpoint/no_liquid.csv",
+    "sha256": "d6432b65b533bc4f5f204b00dff19ab10a23d9d29e342e047387ec7c036630b6",
+    "bytes": 72132
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/radial_dry_endpoint/no_liquid.json",
+    "sha256": "8ab319ae35f86d72c9988c9d4077610bb89be0adc6117464727e962cc3cc81c2",
+    "bytes": 1557
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/radial_dry_endpoint/no_liquid_constitutive.csv",
+    "sha256": "dca11c4ffa10bf131c73fb9ff7c8f59b76cb23b504824440c8d170378979b8f1",
+    "bytes": 34486
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/radial_dry_endpoint/no_liquid_final_field.csv",
+    "sha256": "8256a9d8f5ba946e95b780492e2dfc6b179bfac12f4b6992aaa66769f9da2b99",
+    "bytes": 28723
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/radial_dry_endpoint/retention_mualem.csv",
+    "sha256": "2a24774d4bd81efca570c3371cfa075bd431ac635c4079756cf7623187d44348",
+    "bytes": 112645
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/radial_dry_endpoint/retention_mualem.json",
+    "sha256": "77eebc32318b9bd4ce234d85aff876cc2797dba8b8ac01dd1e5c5fa340e162a8",
+    "bytes": 1472
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/radial_dry_endpoint/retention_mualem_constitutive.csv",
+    "sha256": "6a0567e0a50bd030af82f94fdb36aa453f6c3512727d2a121740bdf24ee6064d",
+    "bytes": 45249
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/radial_dry_endpoint/retention_mualem_final_field.csv",
+    "sha256": "d0e9fd6983990a069cccaebcdc70f5e63db2ebf0aaa55bccbb6c29a6c07768b2",
+    "bytes": 28612
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/radial_dry_endpoint/summary.csv",
+    "sha256": "80724aae5f0c6b88dd8b3d0796cdaf46d5ab7547fff04ace7c0206cf0f5dcbfe",
+    "bytes": 4481
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/radial_dry_endpoint/thermal_liquid.csv",
+    "sha256": "2b3f4ad0ec08ed9e10d11ccb6be0e5142c2b4d52f5a82510a98344653c416b8d",
+    "bytes": 112759
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/radial_dry_endpoint/thermal_liquid.json",
+    "sha256": "03b539dbda7651a8212b2f7e9f7ba60317f3c81a3e20514b7d6924040ebcce03",
+    "bytes": 1471
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/radial_dry_endpoint/thermal_liquid_constitutive.csv",
+    "sha256": "29fe83eb3bb66ed6a385f9747710bac0cced444fdbf77681b7bdc2949b790fbb",
+    "bytes": 45225
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/radial_dry_endpoint/thermal_liquid_final_field.csv",
+    "sha256": "c82bb95ff7bc063617a694cd542b37997dffbef68ca91e7b02eb91481a87a7dc",
+    "bytes": 28622
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/radial_fine/baseline.csv",
+    "sha256": "d08c3186217a804eecbf04192ca0d7a92204e48c72616dcbe30244b0f3e0e6b5",
+    "bytes": 226289
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/radial_fine/baseline.json",
+    "sha256": "4725c4a73e436ecb522fdf5763c9282cb65b085959680abfcb745817931aa747",
+    "bytes": 1466
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/radial_fine/baseline_constitutive.csv",
+    "sha256": "29fe83eb3bb66ed6a385f9747710bac0cced444fdbf77681b7bdc2949b790fbb",
+    "bytes": 45225
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/radial_fine/baseline_final_field.csv",
+    "sha256": "147efe63a232aa9a5a7667e65789527535d73007f9b1443b518d3989ffa6235b",
+    "bytes": 57211
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/radial_fine/beta1.csv",
+    "sha256": "e053a38549577f17617e8d91f38561d4717373d3699218d9961c483192b3c5d2",
+    "bytes": 221651
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/radial_fine/beta1.json",
+    "sha256": "74a6f4d67de09c4c161c2b7497a0680f4ee54ff9715355e7e739f5ab44bc2e5f",
+    "bytes": 1464
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/radial_fine/beta1_constitutive.csv",
+    "sha256": "29fe83eb3bb66ed6a385f9747710bac0cced444fdbf77681b7bdc2949b790fbb",
+    "bytes": 45225
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/radial_fine/beta1_final_field.csv",
+    "sha256": "e6407e0f51585e2cce9cd1f969eb7618b9c49e2e4699a8af61fc564b878f11c7",
+    "bytes": 57055
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/radial_fine/summary.csv",
+    "sha256": "8ea0986320d207785f8a53504cdc46d2d43b4ae5a28d6fbe7948c3c64aa59af5",
+    "bytes": 1887
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/radial_water/baseline.csv",
+    "sha256": "0a2bff8fe9f5590acce5bf9b37f3e33e04fab2450d44d93d890e1fdd4b99d6f6",
+    "bytes": 29619
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/radial_water/baseline.json",
+    "sha256": "0240b8bb6f01e917f8fa42bad0032c8af7b727131ecc7748c05326cfb2db0905",
+    "bytes": 1518
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/radial_water/baseline_constitutive.csv",
+    "sha256": "427944624ba20f7ce2d305609c5674eb0767960cc6a45dd1776066d512371dc2",
+    "bytes": 41438
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/radial_water/baseline_final_field.csv",
+    "sha256": "04dbebdf44ec6c446f23cea6e98c51129cbbbe00a75cf687d1cb4e8790879d56",
+    "bytes": 28586
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/radial_water/beta0.csv",
+    "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+    "bytes": 2
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/radial_water/beta0.json",
+    "sha256": "86afed6fd1cc5b6250a661d58667772c8372637d9c3651fe34d6d0a72ab440e8",
+    "bytes": 1227
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/radial_water/beta0_constitutive.csv",
+    "sha256": "427944624ba20f7ce2d305609c5674eb0767960cc6a45dd1776066d512371dc2",
+    "bytes": 41438
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/radial_water/beta0_final_field.csv",
+    "sha256": "2b00a9c792523d0de3ea9942a30796d268ca9722a27396a7e63f50eb1c8c587c",
+    "bytes": 24300
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/radial_water/beta1.csv",
+    "sha256": "ddd3e903c64edb7cec21df9d909face9b0a37e5360ed96e93ee11e5cd4c75689",
+    "bytes": 110194
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/radial_water/beta1.json",
+    "sha256": "855e19d3d96da58da4a53e5b54be15874c616fa5b74af71aa49fd61beb939f6d",
+    "bytes": 1425
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/radial_water/beta1_constitutive.csv",
+    "sha256": "427944624ba20f7ce2d305609c5674eb0767960cc6a45dd1776066d512371dc2",
+    "bytes": 41438
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/radial_water/beta1_final_field.csv",
+    "sha256": "7583c0be8c2ddb3bb5ec90e6d7c8eb32f2eebf925f875e719757b0dc151e1cd7",
+    "bytes": 28537
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/radial_water/head_boundary.csv",
+    "sha256": "f3aa73ac039d4b060409a46781be23ea6a66973768b6b2a37f78581db2e4f78c",
+    "bytes": 29527
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/radial_water/head_boundary.json",
+    "sha256": "b812cb72e47fd20d3e607fb8ae5ead5862c5042753ae67a7bb54b2392abc3d24",
+    "bytes": 1542
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/radial_water/head_boundary_constitutive.csv",
+    "sha256": "427944624ba20f7ce2d305609c5674eb0767960cc6a45dd1776066d512371dc2",
+    "bytes": 41438
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/radial_water/head_boundary_final_field.csv",
+    "sha256": "0fb637cfe8f623525745af45ec571ef1217bfd7828aba0b77668aee9e6cf5513",
+    "bytes": 28568
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/radial_water/no_heat.csv",
+    "sha256": "1d7a017e4b01a10407f8408579a97912cf9b445e914289f539ba971f0ea7d74f",
+    "bytes": 69835
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/radial_water/no_heat.json",
+    "sha256": "25208e8944313d423c4a8b3ffd2e15ece53b2c58e3dc78a8dd96f69d22fe2653",
+    "bytes": 1270
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/radial_water/no_heat_constitutive.csv",
+    "sha256": "427944624ba20f7ce2d305609c5674eb0767960cc6a45dd1776066d512371dc2",
+    "bytes": 41438
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/radial_water/no_heat_final_field.csv",
+    "sha256": "203aa0fc22490cc14034695a275be7f6f0136721adf7ef9a696b07789ca1b66b",
+    "bytes": 17718
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/radial_water/no_liquid.csv",
+    "sha256": "bab117997fca57d551cfa5e0c31fd22b76b0664bfbfe439a514623c11d366897",
+    "bytes": 4173
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/radial_water/no_liquid.json",
+    "sha256": "3bf94ae98c971cc6e189cc82722584d0aea539e758e5fd66c7a4e707384b4e3c",
+    "bytes": 1516
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/radial_water/no_liquid_constitutive.csv",
+    "sha256": "b4d3bc06c5ffbfe094dd48f69bd56eb5e12fe9da9cd70389ed45e9af9dd2f785",
+    "bytes": 30699
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/radial_water/no_liquid_final_field.csv",
+    "sha256": "b4d7d9a03df89fc789b6c8085afc18bd9510e71b5208fe896c6e986ffaca42db",
+    "bytes": 28601
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/radial_water/no_vapour.csv",
+    "sha256": "eadff5c36edc3baed81277f4f98829745b4468975e7d3faa3c010cf83b8c873b",
+    "bytes": 87219
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/radial_water/no_vapour.json",
+    "sha256": "bf9c26d8207d7dc4c58686c8ede1b8ad8a085e134f06b769b3e98e8b45fbfc59",
+    "bytes": 1302
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/radial_water/no_vapour_constitutive.csv",
+    "sha256": "427944624ba20f7ce2d305609c5674eb0767960cc6a45dd1776066d512371dc2",
+    "bytes": 41438
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/radial_water/no_vapour_final_field.csv",
+    "sha256": "b4beb198a2531b42ff82a5e37a66cf4e09b3c770eed1e54302d763b07e4672ff",
+    "bytes": 24249
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/radial_water/retention_mualem.csv",
+    "sha256": "8aa252d1c913b28d5f431bf6e99a8292c73af2eb4e648c7389579add998b3084",
+    "bytes": 27972
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/radial_water/retention_mualem.json",
+    "sha256": "76b49cf8744d0da5e80dbcc99e45cf2538126d90237d0d9f2088403aedb226d4",
+    "bytes": 1523
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/radial_water/retention_mualem_constitutive.csv",
+    "sha256": "de01269e35c768bdcb49876531ac3ed1f3033842caa834e9f9f0bc3bb2a98029",
+    "bytes": 41457
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/radial_water/retention_mualem_final_field.csv",
+    "sha256": "9f3c23c2c223436c990f0d8cbdabc17a89ca76314ec721e7f88d45aaf787226b",
+    "bytes": 28612
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/radial_water/summary.csv",
+    "sha256": "c1c940723caa789b9a0cdfa920e51546b4de4dca3756fae018cfde03f7c583ec",
+    "bytes": 6229
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/radial_water/thermal_liquid.csv",
+    "sha256": "798a6660966907ee8f73a38b67c319fd7f045a94ffa427ff64f5f42d535f0ad5",
+    "bytes": 24455
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/radial_water/thermal_liquid.json",
+    "sha256": "d06fd1bc2fe976c5aca87051447efcb11a75d4b8c15a24f4c30c1abb58ab10dd",
+    "bytes": 1525
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/radial_water/thermal_liquid_constitutive.csv",
+    "sha256": "427944624ba20f7ce2d305609c5674eb0767960cc6a45dd1776066d512371dc2",
+    "bytes": 41438
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/radial_water/thermal_liquid_final_field.csv",
+    "sha256": "88f1370a0a75e276633da6ac5dba64b396726b0c260b6665b31c682135035aa7",
+    "bytes": 28587
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/sf_internal/summary.csv",
+    "sha256": "4c692393c245c92079258883e382f4193cb3afebcd4d76aa61e70532f7dd6c6a",
+    "bytes": 14986
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/sf_internal/V_baseline.json",
+    "sha256": "a600d134686ae1a7c0bfe12988563eff0394f4870836b49a7ae491bf91d96749",
+    "bytes": 2932
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/sf_internal/V_concentric.json",
+    "sha256": "2cc9c806fc91e28e75dabf076c319a703c14fe22e2d434f07ca32ac40aad51b1",
+    "bytes": 2934
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/sf_internal/V_fine.json",
+    "sha256": "6ce14bc4a9c355a085b2fe5a9af36793023f140b59f363053eb108b67941dd1c",
+    "bytes": 2928
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/sf_internal/V_gap1mm.json",
+    "sha256": "4ec1c1cb55448faf6c2aacef14daeb29ef8f80074dc6f88f48dc35025e98caab",
+    "bytes": 2930
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/sf_internal/V_molecular_air.json",
+    "sha256": "2d299109914a38aefd4c1e0f52250e2245bb74a51896658a3ce5f987b3199b40",
+    "bytes": 2937
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/sf_internal/VI_baseline.json",
+    "sha256": "0c4b6a36de12c404c782f35d4c1588a7193371818116450b7b38268ecdd7c8be",
+    "bytes": 2933
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/sf_internal/VI_concentric.json",
+    "sha256": "55df97a66afb562ecaa93d911899cf0cbd192ed92a3809bb88b9b83e974c6087",
+    "bytes": 2935
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/sf_internal/VI_fine.json",
+    "sha256": "3f3e09d528fc374498f3f3368d435a147a5c2975345ae3dcb74f338143603fa4",
+    "bytes": 2929
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/sf_internal/VI_gap1mm.json",
+    "sha256": "636fca9e85e5b1e0c0484d8d710db184b37065148c8a0b4ceb584046e57d7574",
+    "bytes": 2931
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/sf_internal_v2/summary.csv",
+    "sha256": "283f2d0c85291e6086df6f2635f6548b3d2d5400b8db554778e77d89307a4482",
+    "bytes": 20194
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/sf_internal_v2/V_baseline.csv",
+    "sha256": "789cba2f448f56f06945ec66ef31db02beb5f8a3dd89b8c94ba8bdfa0e512daf",
+    "bytes": 1349827
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/sf_internal_v2/V_baseline.json",
+    "sha256": "c66ccef954ecb796fcf9ed8ae7e4ec7eccc74e055709c67fee87c6caf5df8ae9",
+    "bytes": 4168
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/sf_internal_v2/V_baseline_config.json",
+    "sha256": "e4ac8b28fa1e27373fd2f35c02552dc5c75725b7acd8434e3d97925a353310e1",
+    "bytes": 902406
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/sf_internal_v2/V_concentric.csv",
+    "sha256": "d8c6cd6fc6717c9c04abf8cb4756fe182846558624cb9d1f5cb837227831e516",
+    "bytes": 1341976
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/sf_internal_v2/V_concentric.json",
+    "sha256": "962a46da7c531c64ebf382e7934e9056dd7018bbdf45add706f97e9d7bc6d061",
+    "bytes": 4170
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/sf_internal_v2/V_concentric_config.json",
+    "sha256": "1ca4cd3fde99320a0fbb71f74be60f1b2c249748bd27948801f3d9c4305ef0d5",
+    "bytes": 902408
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/sf_internal_v2/V_fine.csv",
+    "sha256": "a686df78b02327dfee2d77d9ff197a68a37df8a7f5b4b27e745b64403da08711",
+    "bytes": 1346429
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/sf_internal_v2/V_fine.json",
+    "sha256": "e979bfe6ba612b73145a9d89e89c456c8fcad7d7b05408980bf49cb114231c6c",
+    "bytes": 4160
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/sf_internal_v2/V_fine_config.json",
+    "sha256": "b866f88822db1459f5f108fe410cc5503261f742ae9664a6d1f3e520ea03b56f",
+    "bytes": 902403
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/sf_internal_v2/V_gap1mm.csv",
+    "sha256": "c052639b8035e4ff565ee605b5675f5c21f71534c7df219b0ce3be14637d8633",
+    "bytes": 1354598
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/sf_internal_v2/V_gap1mm.json",
+    "sha256": "7e823a3574918406137c24997b82255a08ad413d4514b3c40a46766a071e9f97",
+    "bytes": 4180
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/sf_internal_v2/V_gap1mm_config.json",
+    "sha256": "9bf113181f15cccf75b58e8e1e5dac41095d6d0ebfa76bacaa1d5d49b6db4592",
+    "bytes": 902449
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/sf_internal_v2/V_molecular_air.json",
+    "sha256": "29be9b2c2317d734e7ff38ae75a7d3324b6ffdce7c2e9de3f790753c65c4af6d",
+    "bytes": 2965
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/sf_internal_v2/VI_baseline.csv",
+    "sha256": "86a824d26f4a1a042b29ac7d90475d11c8082dca39047d6118e98bcaddbf992a",
+    "bytes": 1353912
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/sf_internal_v2/VI_baseline.json",
+    "sha256": "445607920e187cfa79b5d66a82890f40712135c03ab6852f9c8e8756c51cc95e",
+    "bytes": 4159
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/sf_internal_v2/VI_baseline_config.json",
+    "sha256": "27e1b850e9d6a478654bb2ab8ddf860281187ab47604d4c83855d2809d83bdc2",
+    "bytes": 902129
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/sf_internal_v2/VI_concentric.csv",
+    "sha256": "523e297c74b8cde9e654d816c3ad26d818b28a512449c29169fe4925e5b416da",
+    "bytes": 1360209
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/sf_internal_v2/VI_concentric.json",
+    "sha256": "447fa1546adf84ee457f1608a19854bbc9c4c1789954658d3ecde8ebe1c30029",
+    "bytes": 4165
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/sf_internal_v2/VI_concentric_config.json",
+    "sha256": "f0f0addec50d2ab1551fdd05ff445ab5802f11d3551c4b11c22f251e2d763442",
+    "bytes": 902131
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/sf_internal_v2/VI_fine.csv",
+    "sha256": "ffa6338331609bf28a43058b7eef0f16d0b7b2ecedf36838ca31c4782a1d60c3",
+    "bytes": 1348566
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/sf_internal_v2/VI_fine.json",
+    "sha256": "3381c2d545f43d379b0b162c457fd9beaf03a9b55db80136c4ac683b0be89287",
+    "bytes": 4155
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/sf_internal_v2/VI_fine_config.json",
+    "sha256": "8f86048e5ebee7543db0e090531e0e4d5fe708e8bb9979cff464bc3f4d0a1a7d",
+    "bytes": 902126
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/sf_internal_v2/VI_gap1mm.csv",
+    "sha256": "d4c78a19cd7b6bb8e977113a2529cfa564f645b32ba658ae0d1073861d35ddb4",
+    "bytes": 1360330
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/sf_internal_v2/VI_gap1mm.json",
+    "sha256": "7af7ffbc2faedaadd06f3fd02fb5b3f0eb0078ec7f06f45d6bd5a170980d06f1",
+    "bytes": 4172
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/sf_internal_v2/VI_gap1mm_config.json",
+    "sha256": "2e45db24424a515512f0d72a023d0f6820ca2f6f8868222fc8dfbf9082550231",
+    "bytes": 902172
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/source/current_processing_check.csv",
+    "sha256": "77136e0905bc69e0feee18e1ddc4b93cc1b15b1c3a66a15523eb8784e88d4388",
+    "bytes": 552
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/source/electrical_loss_check.csv",
+    "sha256": "d97dbd8049739335ae8a56efecd80703b3bf91df52a6b494a453288daec14c2a",
+    "bytes": 394
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/source/source_audit.json",
+    "sha256": "9087d1f64bbc0e77d60f15f8ad41bb0bca7c542738a4b3e28bc4e4cd44fea48d",
+    "bytes": 6740
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/source/workbook_mapping_check.csv",
+    "sha256": "f9f3af2d9d351ac7a1f92e79a987e10cec68c18bc5ab80850d63fb16efc56cfd",
+    "bytes": 1257
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/source_snapshots/182b7351df611cdcfc3b17a889af0ecb771430beceec06a3e2c1b5be4570849a.py",
+    "sha256": "182b7351df611cdcfc3b17a889af0ecb771430beceec06a3e2c1b5be4570849a",
+    "bytes": 27122
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/source_snapshots/36dbbcfb509cffc0ec0e94bd265d88f48c789b3eeb84ef9213e20346af06e1eb.py",
+    "sha256": "36dbbcfb509cffc0ec0e94bd265d88f48c789b3eeb84ef9213e20346af06e1eb",
+    "bytes": 9630
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/source_snapshots/44161b64bf6f543cf019c7e9903ed15e81e87bbc2523165ce7743b9bd5b00286.py",
+    "sha256": "44161b64bf6f543cf019c7e9903ed15e81e87bbc2523165ce7743b9bd5b00286",
+    "bytes": 23829
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/source_snapshots/44e025793b94ddf80e7ee4dd0128f828342042e2ad74b45e7b03fca48f280ad2.py",
+    "sha256": "44e025793b94ddf80e7ee4dd0128f828342042e2ad74b45e7b03fca48f280ad2",
+    "bytes": 9852
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/source_snapshots/51044f5f188d560d148ac035389829f7d0108b121299370f8511cd655b313cdd.py",
+    "sha256": "51044f5f188d560d148ac035389829f7d0108b121299370f8511cd655b313cdd",
+    "bytes": 27452
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/source_snapshots/5d94fd903567c3daf3d0c6dcb5689953907ed2a3ccb920aa41f77a176a4738cd.py",
+    "sha256": "5d94fd903567c3daf3d0c6dcb5689953907ed2a3ccb920aa41f77a176a4738cd",
+    "bytes": 26896
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/source_snapshots/6f2a49994b5a63cc39508056498601825e8ab508c2cc20e056daf02c225da375.py",
+    "sha256": "6f2a49994b5a63cc39508056498601825e8ab508c2cc20e056daf02c225da375",
+    "bytes": 27978
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/source_snapshots/73465a5fa1b1860ea2a406777ab36ac63c9240c7fbef81fb1c452a5e5d4e66c1.py",
+    "sha256": "73465a5fa1b1860ea2a406777ab36ac63c9240c7fbef81fb1c452a5e5d4e66c1",
+    "bytes": 24546
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/source_snapshots/e7ea15644d2ba0ae42c5b16437c42784027e1d2ece77f89bdc3fae33bd8bdb6a.py",
+    "sha256": "e7ea15644d2ba0ae42c5b16437c42784027e1d2ece77f89bdc3fae33bd8bdb6a",
+    "bytes": 25695
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/source_snapshots/fc7488e008aeab4ef680697d782e9b339f3e9c658b5c97c07c10f3fc6988d877.py",
+    "sha256": "fc7488e008aeab4ef680697d782e9b339f3e9c658b5c97c07c10f3fc6988d877",
+    "bytes": 23451
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/source_snapshots/final_paused_source/proposal/code/07_local_ground_model/cross_section_thermal_solver.py",
+    "sha256": "2f6c5f4428a90f3462959b064a36c42b07b660bbd128a38cc20654b6336a4cc4",
+    "bytes": 41859
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/source_snapshots/final_paused_source/proposal/code/07_local_ground_model/radial_thermal_solver.py",
+    "sha256": "93a2b049580ac7a03ec0acb8c2123e3f8fe20e01598034e52caaa0249f920385",
+    "bytes": 28006
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/source_snapshots/final_paused_source/soilsens/experiments/darmstadt/diagnostic_campaign.py",
+    "sha256": "200930a033c61eec912c1260c089dc632c7c6cebe007ce83e2f21e2b1dd7ad0e",
+    "bytes": 28588
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/source_snapshots/final_paused_source/soilsens/experiments/darmstadt/locked_temperature_hydraulics.py",
+    "sha256": "c060315f56ca68741cc914660e8c4d31742fe026fb6ea974639474364d683224",
+    "bytes": 10637
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/source_snapshots/final_paused_source/soilsens/experiments/darmstadt/radial_hydraulic_diagnostic.py",
+    "sha256": "cf41d77a503d81404fc3de37650868d3c50adde2622d1479bb754359f7873c36",
+    "bytes": 11388
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/source_snapshots/final_paused_source/soilsens/src/physics/coupled.py",
+    "sha256": "addf1763f43fb026c32be8057ed52f8f8e2d13e189859b9b19eaa1a28e9fcec6",
+    "bytes": 30982
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/source_snapshots/final_paused_source/soilsens/src/physics/hydro.py",
+    "sha256": "a01a6f9ef0bf8d805f119e4059c990517ebd22f451f60ea3c8f5131feb8883a1",
+    "bytes": 39560
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/source_snapshots/physical_before_head_reuse/soilsens/src/physics/__pycache__/hydro.cpython-312.pyc",
+    "sha256": "334c081f965d5a5fa67d22bddfdaf229cc0eb4a3d77e6f4d4867c7088cffe546",
+    "bytes": 69485
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/source_snapshots/physical_before_head_reuse/soilsens/src/physics/coupled.py",
+    "sha256": "0958cc7d63a96ecba9a6826cdbfea85ccb2b6cf66b87c93725216d6b2d8b2fe1",
+    "bytes": 30978
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/source_snapshots/physical_before_head_reuse/soilsens/src/physics/hydro.py",
+    "sha256": "b4697e7998bb73be52964210b52571dec161d478a6727821f18829ab0d106c79",
+    "bytes": 38719
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/source_snapshots/physical_v3_contact/proposal/code/07_local_ground_model/cross_section_thermal_solver.py",
+    "sha256": "2f6c5f4428a90f3462959b064a36c42b07b660bbd128a38cc20654b6336a4cc4",
+    "bytes": 41859
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/source_snapshots/physical_v3_contact/proposal/code/07_local_ground_model/radial_thermal_solver.py",
+    "sha256": "b55097d663bd5bcf912454b74eb60b7471db543513e1df2473c1f180b8bc1916",
+    "bytes": 27674
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/source_snapshots/physical_v3_contact/soilsens/src/physics/coupled.py",
+    "sha256": "b497e5f9138411bd6e9108ec6ab5443ad253ae433e12d44e9aedf98aa5d44e4c",
+    "bytes": 30093
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/source_snapshots/physical_v3_contact/soilsens/src/physics/hydro.py",
+    "sha256": "7f4501f98352dbedb11a09a03592a2866a324864cd9f20ac832e38c08219ecd0",
+    "bytes": 36428
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/source_snapshots/physical_v4_before_ownership/proposal/code/07_local_ground_model/cross_section_thermal_solver.py",
+    "sha256": "2f6c5f4428a90f3462959b064a36c42b07b660bbd128a38cc20654b6336a4cc4",
+    "bytes": 41859
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/source_snapshots/physical_v4_before_ownership/proposal/code/07_local_ground_model/radial_thermal_solver.py",
+    "sha256": "93a2b049580ac7a03ec0acb8c2123e3f8fe20e01598034e52caaa0249f920385",
+    "bytes": 28006
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/source_snapshots/physical_v4_before_ownership/soilsens/src/physics/coupled.py",
+    "sha256": "ef27a25b6665bd1f0c60c355875fd05c7fd3d72daae0d8e724ce6ec122cbd7df",
+    "bytes": 30748
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/source_snapshots/physical_v4_before_ownership/soilsens/src/physics/hydro.py",
+    "sha256": "b4697e7998bb73be52964210b52571dec161d478a6727821f18829ab0d106c79",
+    "bytes": 38719
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/source_snapshots/physical_v4_executed_before_table_length_fix/soilsens/src/physics/coupled.py",
+    "sha256": "3b962e090c5f508e605a251d36df7aebadc1070c681a301476bfbab68f243bcf",
+    "bytes": 30283
+  },
+  {
+    "path": "soilsens/results/darmstadt/mechanism_20261217/source_snapshots/physical_v4_preexposure/soilsens/src/physics/coupled.py",
+    "sha256": "6503b981ae9b5bcf61c0c00ebfa023df60629440de1d07af7622caf2c2eaf682",
+    "bytes": 30307
+  },
+  {
+    "path": "soilsens/src/physics/coupled.py",
+    "sha256": "addf1763f43fb026c32be8057ed52f8f8e2d13e189859b9b19eaa1a28e9fcec6",
+    "bytes": 30982,
+    "canonical_lf_sha256": "e89b2916a42d91a1512615a500c64d2268bb8a2d28405e1486c33c6c19874cbb"
+  },
+  {
+    "path": "soilsens/src/physics/hydro.py",
+    "sha256": "a01a6f9ef0bf8d805f119e4059c990517ebd22f451f60ea3c8f5131feb8883a1",
+    "bytes": 39560,
+    "canonical_lf_sha256": "38602ed1b8dc0a59b3d515e10d3c1aed915de46e63a208e00748463dd26ae62c"
+  },
+  {
+    "path": "soilsens/tests/test_contact_interface.py",
+    "sha256": "7218a6132b5d7e1f85bc92ec511084a56bda07d4939b17b0cae8ecad8fd696a3",
+    "bytes": 2505,
+    "canonical_lf_sha256": "be7498172312e247f613a6b2c9e24884d77ac0a0d07560ed69f1169545671361"
+  },
+  {
+    "path": "soilsens/tests/test_dry_options.py",
+    "sha256": "50bd5bf62a982294bddb05c89efa6d19659311cf98d722d2163708ba9441567f",
+    "bytes": 2795,
+    "canonical_lf_sha256": "ba9c4e36555f8d7bba273914f7de88fca5b31655e7395e17dc3f9b134170e7c4"
+  },
+  {
+    "path": "soilsens/tests/test_radial_hydraulic_diagnostic.py",
+    "sha256": "249128d603d282c3f710ae572e72f0d0c2b342a6340c1132ae795cf019ebc250",
+    "bytes": 2419,
+    "canonical_lf_sha256": "fb15030e97b09d290ffc36f318e06cb7aa85ba4e144df042d947ed41c4ac9e8a"
+  },
+  {
+    "path": "soilsens/V4_TRACEABILITY.md",
+    "sha256": "5731b4f36b59e0f9940038b4e14a208ba926a89e62e26002af2ca3b67b5c077f",
+    "bytes": 22360,
+    "canonical_lf_sha256": "09ceda58601704bbc44e44fbe44c3b343f412fcb3bbcb570c32a4437f68ffa52"
+  }
+]

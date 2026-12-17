@@ -1,0 +1,9 @@
+# User-requested paused Darmstadt research checkpoint
+
+This commit is a complete preservation checkpoint, not a completed final investigation. Read [resume instructions](../../soilsens/docs/DARMSTADT_RESUME.md), [the hypothesis register](../../soilsens/results/darmstadt/mechanism_20261217/hypothesis_register.csv), [pause state](../../soilsens/results/darmstadt/mechanism_20261217/PAUSED_AT_USER_REQUEST.json), and [current findings](outputs/Darmstadt_Paused_Checkpoint.md).
+
+The solver, tests and reusable diagnostic runners are in their normal source paths. All new experimental configurations, trajectories, numerical results, failures, invalidated subsets, material-curve holdouts, source snapshots and accepted partial NPZ states are under `soilsens/results/darmstadt/mechanism_20261217`. Archived workspace scripts and console logs are retained here under work/investigation. The complete prior audit/reconstruction remains frozen in `research/20261217_physics_checkpoint` and is not overwritten.
+
+Original workbook, governing specification hashes, original paper/data DOI attribution, package versions and pinned numerical requirements remain in the first checkpoint. Dataset attribution: Verschaffel-Drefke et al. (2021), DOI 10.48328/tudatalib-665, CC BY-NC 4.0. The reports cite primary literature; full-text literature extracts are not redistributed.
+
+Use only the Codex correction branch. The user authorised pushing it but prohibited a main merge. Incomplete, failed and invalid controls are never silently promoted to completed evidence. A manifest captures this checkpoint and result files; live source hashes additionally allow explicitly recorded LF normalisation, while archived evidence has Git text conversion disabled. Reproduce verification with the test command in DARMSTADT_RESUME.md.

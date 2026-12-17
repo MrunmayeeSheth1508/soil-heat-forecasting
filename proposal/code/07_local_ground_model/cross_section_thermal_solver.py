@@ -433,6 +433,10 @@ def build_model(cfg, refine=1.0, footprint_correction=None):
     off = g.N
     for ci, cab in enumerate(cfg["cables"]):
         ct = cfg["cable_types"][cab["cable_type"]]
+        contact = cab.get("thermal_contact", {})
+        R_contact = float(val(contact.get("resistance_K_m_per_W", 0.0)))
+        if not math.isfinite(R_contact) or R_contact < 0.0:
+            raise R.ConfigError("Cable contact resistance must be finite and nonnegative (K m/W)")
         mats_c = cfg["materials"]
         rin = [0.0]; rout = [val(ct["layers"][0]["r_inner_m"])]; mref = [ct["conductor"]["material_ref"]]; nn = [3]
         for L in ct["layers"]:
@@ -464,7 +468,7 @@ def build_model(cfg, refine=1.0, footprint_correction=None):
             else:
                 R_corr = 0.0
         chains.append(dict(cable=cab, ct=ct, idx=np.arange(off, off + n_c), G=Gc, G_surf=G_surf, C=Cs, area=areas, is_cond=isc, foot=foot[ci], n=n_c,
-                           G_surf_raw=G_surf_raw, r_eff_m=r_eff, r_s_m=r_s, R_footprint_corr=R_corr, footprint_correction=footprint_correction))
+                           G_surf_raw=G_surf_raw, r_eff_m=r_eff, r_s_m=r_s, R_contact=R_contact, R_footprint_corr=R_corr, footprint_correction=footprint_correction))
         off += n_c
     Ntot = off
     mdl = Model()

@@ -1,0 +1,10 @@
+{
+  "root": ".",
+  "out": "soilsens\\results\\darmstadt\\mechanism_20261217\\mfiii_spatial_history",
+  "stage": "mfiii",
+  "cases": "initial_matched_720h,wide_moisture_zone,narrow_moisture_zone",
+  "beds": "sand,silt,loam",
+  "end": 648.0,
+  "dt": 0.5,
+  "hfine": 0.004
+}

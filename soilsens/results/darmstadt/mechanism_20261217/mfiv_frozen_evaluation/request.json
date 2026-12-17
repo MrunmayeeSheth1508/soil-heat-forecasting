@@ -1,0 +1,10 @@
+{
+  "root": "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting",
+  "out": "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\darmstadt\\mechanism_20261217\\mfiv_frozen_evaluation",
+  "stage": "mfiv",
+  "cases": "CL_calibrated,EVU_calibrated,PV_calibrated",
+  "beds": "silt",
+  "end": 648.0,
+  "dt": 0.5,
+  "hfine": 0.006
+}

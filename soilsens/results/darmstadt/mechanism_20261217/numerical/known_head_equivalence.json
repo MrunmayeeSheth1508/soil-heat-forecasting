@@ -1,0 +1,16 @@
+{
+  "cells": 15000,
+  "evaluations": 40,
+  "old_s": 0.21288950002053753,
+  "new_s": 0.04253669996978715,
+  "speed_ratio": 5.004842880894571,
+  "field_relative_differences_Kl_Kv_Cm_mass_f": [
+    0.0,
+    6.378141299791539e-16,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "old_source_sha256": "b4697e7998bb73be52964210b52571dec161d478a6727821f18829ab0d106c79",
+  "new_source_sha256": "a01a6f9ef0bf8d805f119e4059c990517ebd22f451f60ea3c8f5131feb8883a1"
+}

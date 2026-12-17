@@ -29,7 +29,7 @@ import radial_thermal_solver as R               # noqa: E402
 
 from . import hydro as H                        # noqa: E402
 
-FORMULATION_VERSION = "conservative_phase_enthalpy_v2"
+FORMULATION_VERSION = "conservative_phase_enthalpy_v5_owned_materials"
 T_CAP_REF = X2D.T_CAP_REF
 COUPLED_SCOPE = ("reduced coupled heat-liquid-vapour model on the 2D cross-section; first-order sequential coupling; surface is closed "
                  "unless a surface model is enabled; no shrinkage or moisture-dependent contact resistance; native-soil hydraulic "
@@ -49,6 +49,9 @@ class PropertyTables:
 
     def __init__(self, materials: dict, phi_max=0.6, n=1500):
         self.th = np.linspace(0.0005, phi_max, n)
+        if any(M.get("conductivity",{}).get("dry_extension")=="constant_to_zero" for M in materials.values()):
+            self.th=np.r_[np.geomspace(1e-8,self.th[0],40)[:-1],self.th]
+        n=len(self.th)
         self.k, self.C, self.ok = {}, {}, {}
         for name, M in materials.items():
             needs = M.get("conductivity", {}).get("type") != "constant" or M.get("heat_capacity", {}).get("type") != "constant_volumetric"
@@ -89,6 +92,9 @@ class CoupledModel:
                  theta_native0=None, backfill_init="scenario", surface=None, balanced=True, k_scale=1.0, footprint_correction=True):
         """hydraulic_map: config material id -> name in hydraulic_materials (HydraulicMaterial).
         surface: optional physics.surface.SurfaceWater; None keeps the top boundary CLOSED (the V4 reduced baseline)."""
+        # Own mutable constitutive state: cached material factories may be shared
+        # by callers, while experiment-specific coefficients belong to one model.
+        hydraulic_materials=copy.deepcopy(hydraulic_materials)
         self.surface = surface
         self.balanced = balanced
         if surface is not None:
@@ -345,6 +351,13 @@ class CoupledModel:
                   total_water_m3_per_m=self.hy.total_water_m3_per_m(th.T_field()),
                   total_water_change_m3_per_m=self.hy.total_water_m3_per_m(th.T_field())-water_before,
                   balance_gross_m3_per_s=self.hy.balance_gross_m3_per_s())
+        dry_cells=0
+        for name,material in self.cfg["materials"].items():
+            closure=material.get("conductivity",{})
+            if closure.get("dry_extension")=="constant_to_zero":
+                lower=R.measured_curve(closure["dataset_material_id"])[0][0]
+                dry_cells+=int(((self.th.mat==name)&self.ground&(self.hy.theta<lower)).sum())
+        diag["thermal_dry_extension_cell_seconds"]=dry_cells*dt_s
         if r is not None:diag.update(r.diag)
         self.t_h=t_new
         return diag

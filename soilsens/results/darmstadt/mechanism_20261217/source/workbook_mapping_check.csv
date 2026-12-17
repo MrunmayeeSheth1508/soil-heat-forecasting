@@ -1,0 +1,16 @@
+sensor_id,n,max_time_difference_h,max_value_difference,workbook_label
+SF_V_VI_LOAD_V,12278,2.2737367544323206e-13,0.0,Electrical load (V)
+SF_V_VI_LOAD_VI,12278,2.2737367544323206e-13,0.0,Electrical load (VI)
+SF_V_VI_config_V_conductor,12278,2.2737367544323206e-13,0.0,Conductor Temperature
+SF_V_VI_config_V_protection_pipe,12278,2.2737367544323206e-13,0.0,Protection Pipe Temperature
+SF_V_VI_config_VI_conductor,12278,2.2737367544323206e-13,0.0,Conductor Temperature
+SF_V_VI_config_VI_protection_pipe,12278,2.2737367544323206e-13,0.0,Protection Pipe Temperature
+MF_IV_CL_LOAD_IV,5598,1.1368683772161603e-13,0.0,Electrical load (IV)
+MF_IV_CL_conductor_silt,5598,1.1368683772161603e-13,0.0,Conductor Temperature
+MF_IV_CL_conductor_sand,5598,1.1368683772161603e-13,0.0,Conductor Temperature
+MF_IV_CL_conductor_fluidized_backfill,5598,1.1368683772161603e-13,0.0,Conductor Temperature
+MF_IV_CL_conductor_loam,5598,1.1368683772161603e-13,0.0,Conductor Temperature
+MF_III_CL_LOAD_II,5009,5.684341886080802e-14,0.0,Electrical load (IV)
+MF_III_CL_sheath_silt,5009,5.684341886080802e-14,0.0,Sheat Temperature
+MF_III_CL_sheath_sand,5009,5.684341886080802e-14,0.0,Sheat Temperature
+MF_III_CL_sheath_loam,5009,5.684341886080802e-14,0.0,Sheat Temperature

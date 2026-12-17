@@ -1,0 +1,30 @@
+{
+  "effective_R_K_m_W": 0.5060574634028165,
+  "calibration_experiment": "MF_IV_CL_silt only",
+  "calibration_start_h": 24.0,
+  "calibration_end_h": 336.0,
+  "criterion": "Zero time-integrated mean DC-temperature bias using the two declared resistance sensitivities; no MAE minimisation",
+  "baseline_bias_C": -12.616779106255622,
+  "one_mm_equivalent_bias_C": -3.8935833722542226,
+  "sensitivity_R_K_m_W": 0.3498863116123086,
+  "calibration_status": "Frozen before calibrated EVU/PV evaluation; no further adjustment from holdouts",
+  "identifiability": "Effective missing thermal resistance, confounded with moisture, initial field, contact and construction; not a measurement of cable-soil contact",
+  "independent_evaluation_records": [
+    "MF_IV_EVU_silt",
+    "MF_IV_PV_silt"
+  ],
+  "provenance": [
+    {
+      "path": "soilsens/results/darmstadt/mechanism_20261217/mfiv_baseline_v2/silt_CL_baseline.csv",
+      "sha256": "5622429c16842fcb03ac8f33acaffef4b34a0f8fd573a7b9e8337de9c296f4d4"
+    },
+    {
+      "path": "soilsens/results/darmstadt/mechanism_20261217/mfiv_contact_calibration/silt_CL_gap1mm.csv",
+      "sha256": "7c63a73f2315519e41c5e011db97e85a2e33e9e07e9c01ff4cb47a093adabbac"
+    },
+    {
+      "path": "SoilSens_Ampacity_Dataset/02_Electricity_and_Cables/Experimental_Temperatures.csv",
+      "sha256": "1d8937a127b32d9411634425e9dc9c692684584d74fa79efd119ccbb0dde459c"
+    }
+  ]
+}

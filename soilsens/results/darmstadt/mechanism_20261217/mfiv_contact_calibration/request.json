@@ -1,0 +1,10 @@
+{
+  "root": ".",
+  "out": "soilsens\\results\\darmstadt\\mechanism_20261217\\mfiv_contact_calibration",
+  "stage": "mfiv",
+  "cases": "CL_gap1mm,EVU_baseline,PV_baseline",
+  "beds": "silt",
+  "end": 648.0,
+  "dt": 0.5,
+  "hfine": 0.006
+}
