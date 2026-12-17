@@ -1,0 +1,12 @@
+{
+  "id": "09_CO_Montrose_11_ENE_20200501__COND_GLOBAL__rating",
+  "command": [
+    "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "soilsens/experiments/coupled/framework_engineering.py",
+    "--job",
+    "09_CO_Montrose_11_ENE_20200501__COND_GLOBAL__rating"
+  ],
+  "exit_code": 0,
+  "runtime_s": 5.161198377609253,
+  "finished_utc": "2026-12-17T17:26:35.032784+00:00"
+}

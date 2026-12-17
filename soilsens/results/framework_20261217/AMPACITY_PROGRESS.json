@@ -1,9 +1,13 @@
 {
-  "updated_utc": "2026-12-17T17:25:29.557906+00:00",
+  "updated_utc": "2026-12-17T17:26:59.456979+00:00",
   "requested": 45,
-  "completed": 17,
-  "successful": 17,
+  "completed": 27,
+  "successful": 19,
   "active_workers": [
+    {
+      "pid": 6464,
+      "job": "09_CO_Montrose_11_ENE_20200501__observed_future__rating"
+    },
     {
       "pid": 13412,
       "job": "18_AL_Fairhope_3_NE_20201126__GRUr_V4+PM__rating"
@@ -13,12 +17,8 @@
       "job": "04_CO_La_Junta_17_WSW_20200812__observed_future__rating"
     },
     {
-      "pid": 16820,
-      "job": "04_CO_La_Junta_17_WSW_20200812__GRUr_V4+VM__rating"
-    },
-    {
-      "pid": 27040,
-      "job": "04_CO_La_Junta_17_WSW_20200812__GRUr_V4__rating"
+      "pid": 21500,
+      "job": "13_ND_Northgate_5_ESE_20200522__fixed_reference__rating"
     },
     {
       "pid": 30032,
@@ -205,6 +205,78 @@
         "peak_plus_1_C": 90.42983598848173,
         "refinement_shrinks": 0
       }
+    },
+    {
+      "id": "04_CO_La_Junta_17_WSW_20200812__GRUr_V4__rating",
+      "status": "ok",
+      "I_star_A": 767.3163414001465,
+      "verification": {
+        "satisfies_limit_refined": true,
+        "resolved_thermal_upper_bracket": true,
+        "plus_1_exceeds": true,
+        "peak_plus_1_C": 90.4298471816191,
+        "refinement_shrinks": 0
+      }
+    },
+    {
+      "id": "04_CO_La_Junta_17_WSW_20200812__GRUr_V4+VM__rating",
+      "status": "ok",
+      "I_star_A": 767.3163414001465,
+      "verification": {
+        "satisfies_limit_refined": true,
+        "resolved_thermal_upper_bracket": true,
+        "plus_1_exceeds": true,
+        "peak_plus_1_C": 90.4298363856297,
+        "refinement_shrinks": 0
+      }
+    },
+    {
+      "id": "09_CO_Montrose_11_ENE_20200501__fixed_reference__rating",
+      "status": "dry_range_unsupported",
+      "I_star_A": null,
+      "verification": null
+    },
+    {
+      "id": "09_CO_Montrose_11_ENE_20200501__persistence__rating",
+      "status": "dry_range_unsupported",
+      "I_star_A": null,
+      "verification": null
+    },
+    {
+      "id": "09_CO_Montrose_11_ENE_20200501__STAT_DIURNAL__rating",
+      "status": "dry_range_unsupported",
+      "I_star_A": null,
+      "verification": null
+    },
+    {
+      "id": "09_CO_Montrose_11_ENE_20200501__COND_GLOBAL__rating",
+      "status": "dry_range_unsupported",
+      "I_star_A": null,
+      "verification": null
+    },
+    {
+      "id": "09_CO_Montrose_11_ENE_20200501__LGBMp_V3__rating",
+      "status": "dry_range_unsupported",
+      "I_star_A": null,
+      "verification": null
+    },
+    {
+      "id": "09_CO_Montrose_11_ENE_20200501__GRUr_V4+PM__rating",
+      "status": "dry_range_unsupported",
+      "I_star_A": null,
+      "verification": null
+    },
+    {
+      "id": "09_CO_Montrose_11_ENE_20200501__GRUr_V4__rating",
+      "status": "dry_range_unsupported",
+      "I_star_A": null,
+      "verification": null
+    },
+    {
+      "id": "09_CO_Montrose_11_ENE_20200501__GRUr_V4+VM__rating",
+      "status": "dry_range_unsupported",
+      "I_star_A": null,
+      "verification": null
     },
     {
       "id": "18_AL_Fairhope_3_NE_20201126__GRUr_V4+VM__rating",

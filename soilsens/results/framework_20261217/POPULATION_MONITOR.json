@@ -1,16 +1,9 @@
 {
-  "completed": 144,
+  "completed": 151,
   "requested": 171,
   "pending_ids": [
     "04_CO_La_Junta_17_WSW_20200812__GRUr_V4+VM__rating",
     "04_CO_La_Junta_17_WSW_20200812__observed_future__rating",
-    "09_CO_Montrose_11_ENE_20200501__fixed_reference__rating",
-    "09_CO_Montrose_11_ENE_20200501__persistence__rating",
-    "09_CO_Montrose_11_ENE_20200501__STAT_DIURNAL__rating",
-    "09_CO_Montrose_11_ENE_20200501__COND_GLOBAL__rating",
-    "09_CO_Montrose_11_ENE_20200501__LGBMp_V3__rating",
-    "09_CO_Montrose_11_ENE_20200501__GRUr_V4+PM__rating",
-    "09_CO_Montrose_11_ENE_20200501__GRUr_V4__rating",
     "09_CO_Montrose_11_ENE_20200501__GRUr_V4+VM__rating",
     "09_CO_Montrose_11_ENE_20200501__observed_future__rating",
     "13_ND_Northgate_5_ESE_20200522__fixed_reference__rating",

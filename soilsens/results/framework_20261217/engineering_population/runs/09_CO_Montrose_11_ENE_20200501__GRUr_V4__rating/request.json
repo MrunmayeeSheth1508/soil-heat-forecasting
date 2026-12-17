@@ -1,0 +1,14 @@
+{
+  "id": "09_CO_Montrose_11_ENE_20200501__GRUr_V4",
+  "case_id": "09_CO_Montrose_11_ENE_20200501",
+  "station": "CO_Montrose_11_ENE",
+  "issue": "2020-05-01 08:00:00",
+  "stratum": "moist",
+  "mode": "trained_forecast",
+  "model": "GRUr_V4",
+  "environment": "soilsens\\results\\framework_20261217\\engineering_population\\09_CO_Montrose_11_ENE_20200501\\GRUr_V4.npz",
+  "environment_sha256": "735548fc7d6bc52622c42fa1f8d8ecb368cc0460bf949dbb7c7865f1a599ecc7",
+  "label": "GRUr_V4",
+  "kind": "rating",
+  "job_id": "09_CO_Montrose_11_ENE_20200501__GRUr_V4__rating"
+}

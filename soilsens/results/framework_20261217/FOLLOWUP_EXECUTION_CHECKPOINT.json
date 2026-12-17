@@ -1,7 +1,7 @@
 {
-  "time_utc": "20261217T172555Z",
-  "ratings_completed": 19,
-  "ratings_successful": 18,
+  "time_utc": "20261217T172709Z",
+  "ratings_completed": 28,
+  "ratings_successful": 19,
   "workers": [
     {
       "pid": 6112,
@@ -49,13 +49,6 @@
         "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
         "-u",
         "C:/Users/jtani/.codex/worktrees/soilsens-physics/soil-heat-forecasting/soilsens/experiments/coupled/finalize_population.py"
-      ]
-    },
-    {
-      "pid": 29928,
-      "command": [
-        "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
-        "soilsens/scripts/consolidate_surface_variants.py"
       ]
     },
     {
@@ -112,15 +105,6 @@
       ]
     },
     {
-      "pid": 16820,
-      "command": [
-        "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
-        "soilsens/experiments/coupled/framework_engineering.py",
-        "--job",
-        "04_CO_La_Junta_17_WSW_20200812__GRUr_V4+VM__rating"
-      ]
-    },
-    {
       "pid": 14352,
       "command": [
         "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
@@ -130,12 +114,21 @@
       ]
     },
     {
-      "pid": 29472,
+      "pid": 21500,
       "command": [
         "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
         "soilsens/experiments/coupled/framework_engineering.py",
         "--job",
-        "09_CO_Montrose_11_ENE_20200501__persistence__rating"
+        "13_ND_Northgate_5_ESE_20200522__fixed_reference__rating"
+      ]
+    },
+    {
+      "pid": 356,
+      "command": [
+        "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "soilsens/experiments/coupled/framework_engineering.py",
+        "--job",
+        "13_ND_Northgate_5_ESE_20200522__persistence__rating"
       ]
     },
     {

@@ -202,5 +202,113 @@
     "exit_code": 0,
     "runtime_s": 5.196708679199219,
     "finished_utc": "2026-12-17T17:25:52.034851+00:00"
+  },
+  {
+    "id": "09_CO_Montrose_11_ENE_20200501__persistence__rating",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "09_CO_Montrose_11_ENE_20200501__persistence__rating"
+    ],
+    "exit_code": 0,
+    "runtime_s": 31.832641124725342,
+    "finished_utc": "2026-12-17T17:26:23.868495+00:00"
+  },
+  {
+    "id": "09_CO_Montrose_11_ENE_20200501__STAT_DIURNAL__rating",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "09_CO_Montrose_11_ENE_20200501__STAT_DIURNAL__rating"
+    ],
+    "exit_code": 0,
+    "runtime_s": 6.001091241836548,
+    "finished_utc": "2026-12-17T17:26:29.870586+00:00"
+  },
+  {
+    "id": "09_CO_Montrose_11_ENE_20200501__COND_GLOBAL__rating",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "09_CO_Montrose_11_ENE_20200501__COND_GLOBAL__rating"
+    ],
+    "exit_code": 0,
+    "runtime_s": 5.161198377609253,
+    "finished_utc": "2026-12-17T17:26:35.032784+00:00"
+  },
+  {
+    "id": "09_CO_Montrose_11_ENE_20200501__LGBMp_V3__rating",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "09_CO_Montrose_11_ENE_20200501__LGBMp_V3__rating"
+    ],
+    "exit_code": 0,
+    "runtime_s": 5.2433412075042725,
+    "finished_utc": "2026-12-17T17:26:40.277126+00:00"
+  },
+  {
+    "id": "09_CO_Montrose_11_ENE_20200501__GRUr_V4+PM__rating",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "09_CO_Montrose_11_ENE_20200501__GRUr_V4+PM__rating"
+    ],
+    "exit_code": 0,
+    "runtime_s": 4.932498216629028,
+    "finished_utc": "2026-12-17T17:26:45.211626+00:00"
+  },
+  {
+    "id": "09_CO_Montrose_11_ENE_20200501__GRUr_V4__rating",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "09_CO_Montrose_11_ENE_20200501__GRUr_V4__rating"
+    ],
+    "exit_code": 0,
+    "runtime_s": 5.160494804382324,
+    "finished_utc": "2026-12-17T17:26:50.373123+00:00"
+  },
+  {
+    "id": "09_CO_Montrose_11_ENE_20200501__GRUr_V4+VM__rating",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "09_CO_Montrose_11_ENE_20200501__GRUr_V4+VM__rating"
+    ],
+    "exit_code": 0,
+    "runtime_s": 5.051772832870483,
+    "finished_utc": "2026-12-17T17:26:55.426896+00:00"
+  },
+  {
+    "id": "04_CO_La_Junta_17_WSW_20200812__GRUr_V4+VM__rating",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "04_CO_La_Junta_17_WSW_20200812__GRUr_V4+VM__rating"
+    ],
+    "exit_code": 0,
+    "runtime_s": 1478.9324111938477,
+    "finished_utc": "2026-12-17T17:26:56.765167+00:00"
+  },
+  {
+    "id": "09_CO_Montrose_11_ENE_20200501__observed_future__rating",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "09_CO_Montrose_11_ENE_20200501__observed_future__rating"
+    ],
+    "exit_code": 0,
+    "runtime_s": 5.420590877532959,
+    "finished_utc": "2026-12-17T17:27:00.848487+00:00"
   }
 ]

@@ -1,0 +1,13 @@
+{
+  "updated_utc": "20261217T172553Z",
+  "checkpoint_return_code": 0,
+  "trigger": {
+    "ratings": 19,
+    "replays": 15,
+    "quarter": false,
+    "cyclic": false,
+    "resolution": true
+  },
+  "log": "soilsens\\results\\framework_20261217\\periodic_checkpoint_20261217T172553Z.log",
+  "scope": "Helper briefly freezes task-owned numerical workers, regenerates complete-only derived evidence, commits and resumes in finally, then pushes only correction branch. At45receipts the dedicated population finalizer owns final replays/checkpoint."
+}

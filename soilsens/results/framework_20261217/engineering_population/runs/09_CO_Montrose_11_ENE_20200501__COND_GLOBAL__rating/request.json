@@ -1,0 +1,14 @@
+{
+  "id": "09_CO_Montrose_11_ENE_20200501__COND_GLOBAL",
+  "case_id": "09_CO_Montrose_11_ENE_20200501",
+  "station": "CO_Montrose_11_ENE",
+  "issue": "2020-05-01 08:00:00",
+  "stratum": "moist",
+  "mode": "trained_forecast",
+  "model": "COND_GLOBAL",
+  "environment": "soilsens\\results\\framework_20261217\\engineering_population\\09_CO_Montrose_11_ENE_20200501\\COND_GLOBAL.npz",
+  "environment_sha256": "6b7906525037877378304fdd17b1f1e43051dea8c8d60a78cd20e62b0fb12434",
+  "label": "COND_GLOBAL",
+  "kind": "rating",
+  "job_id": "09_CO_Montrose_11_ENE_20200501__COND_GLOBAL__rating"
+}
