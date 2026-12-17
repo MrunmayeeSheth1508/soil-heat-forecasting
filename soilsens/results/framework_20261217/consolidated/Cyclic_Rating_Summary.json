@@ -42,5 +42,23 @@
       "refinement_shrinks": 0
     },
     "runtime_s": 1128.4
+  },
+  "finer_timestep_postverification": {
+    "protocol": {
+      "dt_h": 0.125,
+      "pre_h": 96.0,
+      "horizon_h": 72.0,
+      "prior_A": 250.0,
+      "tested_multiplier": 0.9620170593261719,
+      "source_rating": "soilsens/results/framework_20261217/waveform_current_search/COMPLETED.json",
+      "scope": "Full96h warmup and72h horizon with exact declared loading events. Numerical timestep only changes; physical parameters, forecast and shape amplitudes fixed. If this exposes a temperature-limit violation, a separate1h/.125h multiplier search is required and preserved. Original.25h rating is never overwritten."
+    },
+    "solver_status": "ok",
+    "tested_multiplier": 0.9620170593261719,
+    "finer_peak_C": 89.87089911663826,
+    "original_quarter_peak_C": 89.7950264050704,
+    "rating_check_status": "passes_finer_timestep",
+    "accepted_multiplier": 0.9620170593261719,
+    "accepted_RMS_A": 721.5127944946289
   }
 }

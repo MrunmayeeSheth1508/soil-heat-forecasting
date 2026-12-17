@@ -1,9 +1,7 @@
 {
-  "completed": 162,
+  "completed": 164,
   "requested": 171,
   "pending_ids": [
-    "13_ND_Northgate_5_ESE_20200522__COND_GLOBAL__rating",
-    "13_ND_Northgate_5_ESE_20200522__LGBMp_V3__rating",
     "13_ND_Northgate_5_ESE_20200522__GRUr_V4+PM__rating",
     "13_ND_Northgate_5_ESE_20200522__GRUr_V4__rating",
     "13_ND_Northgate_5_ESE_20200522__GRUr_V4+VM__rating",

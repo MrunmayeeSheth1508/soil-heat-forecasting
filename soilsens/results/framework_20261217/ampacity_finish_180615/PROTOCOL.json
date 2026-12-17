@@ -1,0 +1,12 @@
+{
+  "workers": 1,
+  "pending": 4,
+  "excluded_active": [
+    "13_ND_Northgate_5_ESE_20200522__COND_GLOBAL__rating",
+    "13_ND_Northgate_5_ESE_20200522__GRUr_V4+PM__rating",
+    "13_ND_Northgate_5_ESE_20200522__LGBMp_V3__rating",
+    "18_AL_Fairhope_3_NE_20201126__STAT_DIURNAL__rating",
+    "18_AL_Fairhope_3_NE_20201126__persistence__rating"
+  ],
+  "scope": "One released slot; exact frozen requests and source-bound journals. Existing five-worker queues retain their owners. Per-job OS locks and completed checks serialize any later overlap. No physics/input changes or completed recomputation."
+}

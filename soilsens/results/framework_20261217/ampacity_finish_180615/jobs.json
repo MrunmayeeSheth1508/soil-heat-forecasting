@@ -1,0 +1,34 @@
+[
+  {
+    "id": "18_AL_Fairhope_3_NE_20201126__fixed_reference__rating",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "18_AL_Fairhope_3_NE_20201126__fixed_reference__rating"
+    ]
+  },
+  {
+    "id": "13_ND_Northgate_5_ESE_20200522__observed_future__rating",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "13_ND_Northgate_5_ESE_20200522__observed_future__rating"
+    ]
+  },
+  {
+    "id": "13_ND_Northgate_5_ESE_20200522__GRUr_V4+VM__rating",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "13_ND_Northgate_5_ESE_20200522__GRUr_V4+VM__rating"
+    ]
+  },
+  {
+    "id": "13_ND_Northgate_5_ESE_20200522__GRUr_V4__rating",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "13_ND_Northgate_5_ESE_20200522__GRUr_V4__rating"
+    ]
+  }
+]

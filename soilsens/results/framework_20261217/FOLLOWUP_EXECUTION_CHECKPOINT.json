@@ -1,7 +1,7 @@
 {
-  "time_utc": "20261217T175924Z",
-  "ratings_completed": 36,
-  "ratings_successful": 27,
+  "time_utc": "20261217T180834Z",
+  "ratings_completed": 39,
+  "ratings_successful": 30,
   "workers": [
     {
       "pid": 6112,
@@ -44,10 +44,10 @@
       ]
     },
     {
-      "pid": 27564,
+      "pid": 16316,
       "command": [
         "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
-        "soilsens/scripts/consolidate_surface_variants.py"
+        "soilsens/scripts/consolidate_execution_followup.py"
       ]
     },
     {
@@ -120,30 +120,30 @@
       ]
     },
     {
-      "pid": 10940,
+      "pid": 17404,
       "command": [
         "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
         "soilsens/experiments/coupled/framework_engineering.py",
         "--job",
-        "13_ND_Northgate_5_ESE_20200522__COND_GLOBAL__rating"
+        "13_ND_Northgate_5_ESE_20200522__GRUr_V4__rating"
       ]
     },
     {
-      "pid": 30452,
+      "pid": 18012,
       "command": [
         "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
         "soilsens/experiments/coupled/framework_engineering.py",
         "--job",
-        "13_ND_Northgate_5_ESE_20200522__LGBMp_V3__rating"
+        "13_ND_Northgate_5_ESE_20200522__GRUr_V4+VM__rating"
       ]
     },
     {
-      "pid": 27508,
+      "pid": 16368,
       "command": [
         "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
         "soilsens/experiments/coupled/framework_engineering.py",
         "--job",
-        "13_ND_Northgate_5_ESE_20200522__GRUr_V4+PM__rating"
+        "13_ND_Northgate_5_ESE_20200522__observed_future__rating"
       ]
     },
     {
@@ -152,6 +152,52 @@
         "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
         "-u",
         "C:/Users/jtani/Documents/Codex/2026-12-17/c-users-jtani-gemini-antigravity-scratch/work/framework/sustain_framework.py"
+      ]
+    },
+    {
+      "pid": 23580,
+      "command": [
+        "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\jtani\\Documents\\Codex\\2026-12-17\\c-users-jtani-gemini-antigravity-scratch\\work\\run_continuation_batch.py",
+        "--root",
+        "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting",
+        "--jobs",
+        "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\framework_20261217\\ampacity_finish_180615\\jobs.json",
+        "--workers",
+        "1"
+      ]
+    },
+    {
+      "pid": 26916,
+      "command": [
+        "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "soilsens/experiments/coupled/framework_engineering.py",
+        "--job",
+        "18_AL_Fairhope_3_NE_20201126__fixed_reference__rating"
+      ]
+    },
+    {
+      "pid": 28828,
+      "command": [
+        "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "work/framework/finish_ampacity_queue.py"
+      ]
+    },
+    {
+      "pid": 20916,
+      "command": [
+        "\\??\\C:\\WINDOWS\\system32\\conhost.exe",
+        "0x4"
+      ]
+    },
+    {
+      "pid": 29668,
+      "command": [
+        "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1216-1161-0_26.1216.1161.0_x64__3k8sg7r9htsxt\\dependencies\\native\\powershell\\pwsh.exe",
+        "-Command",
+        "try { [Console]::OutputEncoding=[System.Text.Encoding]::UTF8 } catch {}\npython -u work/framework/finish_ampacity_queue.py"
       ]
     }
   ],

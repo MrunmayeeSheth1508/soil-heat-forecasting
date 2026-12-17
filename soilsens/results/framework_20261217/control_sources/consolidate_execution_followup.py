@@ -41,7 +41,10 @@ def main():
   rated=json.loads(rating.read_text())
   if rated['status']=='ok':
    f=trajectory(rating,rated);axes[1].plot(f.t_h,f.T_conductor_max_C,'k--',label='Permissible cyclic multiplier')
-   (O/'Cyclic_Rating_Summary.json').write_text(json.dumps({k:rated.get(k) for k in ['status','multiplier','permissible_RMS_A','permissible_peak_current_A','peak_C','min_margin_C','search']},indent=2))
+   rating_summary={k:rated.get(k) for k in ['status','multiplier','permissible_RMS_A','permissible_peak_current_A','peak_C','min_margin_C','search']}
+   post=B/'waveform_fine_postverification/COMPLETED.json'
+   if post.exists():rating_summary['finer_timestep_postverification']=json.loads(post.read_text())
+   (O/'Cyclic_Rating_Summary.json').write_text(json.dumps(rating_summary,indent=2))
  axes[0].set_ylabel('Current per conductor (A)');axes[1].set_ylabel('Conductor hotspot (°C)');axes[2].set_ylabel('Mean backfill VWC (m³/m³)');axes[2].set_xlabel('Forecast horizon (h)');axes[1].axhline(90.,c='gray',ls=':')
  for ax in axes:ax.grid(alpha=.2);ax.legend(fontsize=8);ax.set_xlim(0,72)
  fig.suptitle('Same750A RMS / same forecast and prior loading; equal I²dt does not imply equal Joule heat')

@@ -1,6 +1,6 @@
 {
-  "updated_utc": "2026-12-17T17:56:54.121266+00:00",
-  "rating_receipts": 36,
+  "updated_utc": "2026-12-17T18:06:51.531221+00:00",
+  "rating_receipts": 37,
   "replay_receipts": 24,
   "surface_complete": [
     true,
@@ -9,7 +9,7 @@
   ],
   "additional_complete": true,
   "fine_rating_complete": false,
-  "rain_complete": false,
-  "rain_case_receipts": 2,
+  "rain_complete": true,
+  "rain_case_receipts": 3,
   "scope": "Derived evidence refreshed only from complete receipts; accepted partial states are retained without scoring. These tables continue changing as background workers finish."
 }

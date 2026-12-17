@@ -16,7 +16,7 @@ def main():
  try:
   verification=json.loads((B/'CURRENT_VERIFICATION.json').read_text())
   assert all(hashlib.sha256((R/path).read_bytes()).hexdigest()==value for path,value in verification['verified_sources'].items()),'Production sources changed after recorded verification'
-  roots=['sustain_framework.py','boost_ampacity_queue.py','finalize_population.py','local_surface_diagnostic.py','additional_engineering_suite.py','incremental_rating_replays.py','early_rating_replays.py','monitor_completed_results.py','watch_followup_results.py','engineering_transport_ablations.py','fixed_waveform_engineering.py','waveform_current_search.py','engineering_resolution.py','continue_engineering_resolution.py','engineering_resolution_rating.py','rainfall_engineering.py']
+  roots=['sustain_framework.py','boost_ampacity_queue.py','finish_ampacity_queue.py','finalize_population.py','local_surface_diagnostic.py','additional_engineering_suite.py','incremental_rating_replays.py','early_rating_replays.py','monitor_completed_results.py','watch_followup_results.py','engineering_transport_ablations.py','fixed_waveform_engineering.py','waveform_current_search.py','engineering_resolution.py','continue_engineering_resolution.py','engineering_resolution_rating.py','rainfall_engineering.py','waveform_fine_postverification.py']
   for p in psutil.process_iter(['cmdline']):
    try:
     if any(Path(a).name in roots for a in (p.info['cmdline'] or [])):
@@ -93,14 +93,22 @@ Left: final completed-population figures and model-reference conclusions, full r
 Resume: read FOLLOWUP_EXECUTION_CHECKPOINT.json and AMPACITY_PROGRESS.json. Retain COMPLETED.json receipts. Engineering workers restore strictly bound journals and skip completed jobs; no completed training or full experiment needs repetition. For interrupted surface experiments use local_surface_diagnostic.py --resume-state <acceptedNPZ> --state-sha <SHA> --resume-records <progressCSV> --resume-issue <issueNPZ>, with the original h-max-y, dt and840h end in a new output directory. Preserve old partial folders and their source snapshots.
 '''
   status=status.replace('220 tests',str(verification['tests_passed'])+' tests')
+  status=status.replace('Five bounded workers now use','Bounded workers now use')
+  status=status.replace('with5bounded workers','with bounded workers')
+  status=status.replace('34 requirement groups',str(len(pd.read_csv(B/'consolidated/V4_Current_Requirement_Register.csv')))+' requirement groups')
+  quarter=B/'local_surface_20mm_quarter/cass_cond_gain7_integral_rain.json'
+  if quarter.exists() and json.loads(quarter.read_text())['status']=='ok':
+   status=status.replace('The matched 20 mm / 15-minute timestep control continues; accepted states are recorded in FOLLOWUP_EXECUTION_CHECKPOINT.json.','The matched 20 mm / 15-minute control has also completed all840h: full sheath MAE7.389C and drying80.046%. Versus30minutes, global sheath/conductor peak differences are0.017/0.054C; mean absolute trajectory changes0.030/0.081C. Brief conductor differences reach1.518C at shared endpoints (3.477C with coarse-output interpolation). Exact raw-current RMS bins differ by timestep; see Surface_Timestep_Endpoint_Check.csv and Surface_Timestep_Load_Events.csv. Uniform transient convergence is not claimed. Accepted states are recorded in FOLLOWUP_EXECUTION_CHECKPOINT.json.')
   status=status.replace('full_verification_waveform.txt',Path(verification['log']).name)
   status=status.replace('final full-development refit policy and capped-run convergence','capped-run convergence (the retained-checkpoint policy is now explicit in FORECAST_SELECTION_POLICY.md)')
   cyclic=B/'waveform_current_search/COMPLETED.json'
   if cyclic.exists():
    d=json.loads(cyclic.read_text())
-   if d['status']=='ok':status=status.replace('The cyclic permissible-multiplier search is active, separately from the primary 45 constant-current searches.',f"The cyclic permissible multiplier is {d['multiplier']:.6f}, RMS {d['permissible_RMS_A']:.3f} A and peak current {d['permissible_peak_current_A']:.3f} A, with conductor peak {d['peak_C']:.4f} C. This is separate from the primary45constant-current searches.")
+   if d['status']=='ok':status=status.replace('The cyclic permissible-multiplier search is active, separately from the primary 45 constant-current searches.',f"The cyclic permissible multiplier at the verified15minute timestep is {d['multiplier']:.6f}, RMS {d['permissible_RMS_A']:.3f} A and peak current {d['permissible_peak_current_A']:.3f} A, with conductor peak {d['peak_C']:.4f} C. This is separate from the primary45constant-current searches;7.5minute postverification is retained separately.")
   initfix=B/'INITIALIZATION_CORRECTION_COMPLETED.json'
   if initfix.exists():status+='\n\nThe public service now initializes native moisture at the declared warm-up start. The controlled extra-buffer discrepancy was0.643429C and is now below1e-10C; source-bound in-flight runs were not migrated. See INITIALIZATION_CORRECTION_COMPLETED.json and CURRENT_VERIFICATION.json.\n'
+  post=B/'waveform_fine_postverification/COMPLETED.json'
+  if post.exists():status+='\n\nFiner waveform check: '+json.dumps(json.loads(post.read_text()))+'\n'
   (B/'PRIORITY_STATUS_CURRENT.md').write_text(status,encoding='utf8')
   for name in ['PROGRESS.md','V4_TRACEABILITY.md']:
    p=R/'soilsens'/name;old=p.read_text(encoding='utf8')

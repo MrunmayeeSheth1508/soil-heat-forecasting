@@ -1,6 +1,6 @@
 # V4 current evidence register
 
-Generated UTC: 2026-12-17T17:59:39.242512+00:00. Completed experiments, physical accuracy and remaining scope are separate.
+Generated UTC: 2026-12-17T18:08:50.163635+00:00. Completed experiments, physical accuracy and remaining scope are separate.
 
 | Priority | V4 | Requirement | Current status | Limitation |
 |---|---|---|---|---|
@@ -23,18 +23,21 @@ Generated UTC: 2026-12-17T17:59:39.242512+00:00. Completed experiments, physical
 | 0 | 16.4;22.3 | Full840h cable spatial/angular/timestep controls | completed_declared_controls | Does not imply every material/domain/installation is converged. |
 | 0 | 16.7;22.3 | Rainfall surface resolution and local evaporation | partial_convergence | 10/20mm840h runs complete; moisture-front sensitivity remains.15minute control is separately tracked. Experimental boundary variant is isolated. |
 | 0 | 22.4;22.7 | Prior-loading and warm-up sensitivity | completed_representative_scenarios | 48/96/144h initialization effects are not forecast uncertainty; unknown experimental prehistory remains. |
+| 0 | 22.4 | Declared native-moisture initialization time | corrected_and_verified | Unused older override history formerly shifted the controlled peak by0.643429C; after correction the discrepancy is0.0C. Issued exact-window population remains unchanged. |
 | 2 | 22.2;22.4 | Pierre station material and porosity reconciliation | unresolved_station_assignment | Clay-rich station is not identified by Darmstadt sand proxy; missing density/porosity cannot be invented. |
 | 2 | 16.7;22.5 | Bounded nested work, rollback, durable restart and corruption redo | implemented_and_verified | Refusals and unresolved thermal brackets never become successful currents. |
 | 3 | 22.6 | Distinct forecasts with matched observed histories | frozen_and_verified | 20stratified cases become14input-admissible and12supported nine-mode fixed comparisons. |
 | 3 | 22.6 | Full72h fixed-current matched population | completed126assessments | 108successes,18wet-property-range refusals. Model-reference differences, not measured cable error. |
-| 3 | 16.8;22.5 | 45whole-horizon ampacity searches | active_36_complete_27_successful | Retain all failed/pending cases. Five bounded workers; refined brackets and +1A checks required. |
+| 3 | 16.8;22.5 | 45whole-horizon ampacity searches | active_39_complete_30_successful | Retain all failed/pending cases. Five bounded workers; refined brackets and +1A checks required. |
 | 3 | 22.5;22.6 | Forecast-derived currents replayed under observed environment | active_complete_receipts_only | Retrospective model-reference limit exceedance, not measured ampacity or safety certification. |
 | 4 | 16.8;22.5 | Declared fixed waveform actually applied | corrected_and_tested | Frozen constant-load population retains the exact old service bytes; no journal identity is weakened. |
 | 4 | 16.8;22.5 | Whole-horizon cyclic multiplier limit | completed_ok | Fixed750A-RMS cyclic trajectories are diagnostic proposed loads, not permissible ratings. |
+| 4 | 16.8;22.3;22.5 | 7.5minute postverification of rated waveform | completed_passes_finer_timestep | If the finer check exceeds90C, the original current is not declared finer-verified; a separate refined search is preserved. |
 | 4 | 17;22.6 | Single, trefoil, ducted and two-circuit geometry; catalogue sizes | completed_representative_scenarios | One frozen environment and declared sand installation; not a complete factorial material/installation matrix. |
 | 4 | 17;22.5 | Two-circuit whole72h permissible current | completed_verified_search | 523.548A per conductor;90C criterion; specified construction and assumed prior load. |
 | 4 | 17;22.6 | Circuit-spacing effect with controlled trench/domain | completed_controlled_comparison | 450A/conductor; gap0.3→0.6m changes peak−4.149C. Combined default-trench scenario remains separate. |
 | 4 | 16.7;22.6 | Thermal/liquid/vapour feedback ablations | completed_latest_forecast_scenarios | Entire prehistory follows each ablation. Conductive-reference convention retained; no latent contribution added back. |
+| 4 | 16.7;22.4;22.6 | Matched surface-enabled rain information experiment | completed_attempts | Same2cm grid and observed history. Future rain is unavailable in deployable GRU mode; observed with/without rain isolates rain information. Epot0is explicit, not measured evaporation. |
 | 4 | 22.6;22.7 | Full material/climate/initial-state factorial and uncertainty | partial | Representative historical scenarios exist; no complete current matched matrix or probabilistic physical uncertainty. |
 | 5 | 21.1;24.5 | Preserve original inverse-soil research and negative findings | preserved | Identifiability failures and original inverse-study results are not replaced by forecasting scores. |
 | 5 | 23.1;24.4 | Exact sources, commands, accepted states and branch checkpoints | implemented_active_checkpoints | Live working tree changes during computation. Main is never merged; final synthesis remains open. |

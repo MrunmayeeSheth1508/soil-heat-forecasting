@@ -1,0 +1,14 @@
+{
+  "id": "13_ND_Northgate_5_ESE_20200522__GRUr_V4+VM",
+  "case_id": "13_ND_Northgate_5_ESE_20200522",
+  "station": "ND_Northgate_5_ESE",
+  "issue": "2020-05-22 08:00:00",
+  "stratum": "ordinary",
+  "mode": "trained_forecast",
+  "model": "GRUr_V4+VM",
+  "environment": "soilsens\\results\\framework_20261217\\engineering_population\\13_ND_Northgate_5_ESE_20200522\\GRUr_V4+VM.npz",
+  "environment_sha256": "e0de4a944425695ad9186e36f37b516d6def010723067815b415ed79401fd53f",
+  "label": "GRUr_V4+VM",
+  "kind": "rating",
+  "job_id": "13_ND_Northgate_5_ESE_20200522__GRUr_V4+VM__rating"
+}
