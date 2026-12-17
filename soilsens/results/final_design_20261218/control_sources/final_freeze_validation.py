@@ -33,7 +33,18 @@ def main():
  assert set(comparison['mode'])=={'observed_future','persistence','GRUr_V4'} and len(comparison)==3
  assert comparison.replay_end_h.eq(72.).all() and (comparison.refined_upper_A>comparison.refined_lower_A).all()
  assert comparison.loc[comparison['mode']=='observed_future','current_error_A'].iloc[0]==0.
+ inputs=[]
+ for mode in ['persistence','GRUr_V4','observed_future']:
+  d=json.loads((B/'engineering'/('closed_reference_rain_'+mode+'_rating')/'COMPLETED.json').read_text())
+  assert d['assessment_source_sha256']=='d1ba43993b46491f12635b008c0bc52badcfa38dfc75dc398bc96cc25d7115c9'
+  assert d['pre_h']==96. and d['horizon_h']==72. and d['prior_A']==250.
+  assert d['search']['verified_dt_h']==.25
+  inputs.append(d['environment_sha256'])
+ assert len(set(inputs))==3,'Forecast comparison reused identical environmental inputs'
  field=json.loads((B/'FINAL_FIELD_PROVENANCE.json').read_text());assert field['signatures_verified'] and field['t_h']==840.
+ assert hashlib.sha256((R/field['state']).read_bytes()).hexdigest()==field['state_sha256']
+ runtime=json.loads((B/'NUMERICAL_RUNTIME.json').read_text())
+ assert hashlib.sha256((B/runtime['all_package_versions_path']).read_bytes()).hexdigest()==runtime['all_package_versions_sha256']
  physical=json.loads((B/'PHYSICAL_COMPLETED.json').read_text());assert physical['status']=='ok' and physical['completed_end_h']==840.
  detail=json.loads((R/physical['folder']/'cass_cond_gain7_integral_rain.json').read_text())
  assert detail['initial_state_conditioning'] is False and detail['warm_mode']=='thermal' and detail['warm_h']==96.
@@ -43,7 +54,13 @@ def main():
  register=pd.read_csv(R/'soilsens/results/framework_20261217/consolidated/Ampacity_45_Register.csv');assert len(register)==45 and register.status.eq('ok').sum()==36
  assert len(list((R/'soilsens/results/framework_20261217/engineering_population/retrospective_rating_replays').glob('*/COMPLETED.json')))==32
  files={}
- selected=list(B.glob('*.csv'))+list(B.glob('*.json'))+[B/'FINAL_DESIGN_RESULTS.md',B/'REPRODUCE_FINAL.md',B/'API_UI_HANDOVER.md']+list((B/'engineering').glob('*/COMPLETED.json'))
+ selected=list(B.glob('*.csv'))+list(B.glob('*.json'))+list(B.glob('*.png'))+list(B.glob('*.pdf'))+[B/'runtime_packages.txt',B/'FINAL_DESIGN_RESULTS.md',B/'REPRODUCE_FINAL.md',B/'API_UI_HANDOVER.md']+list((B/'engineering').glob('*/COMPLETED.json'))
+ for receipt in (B/'engineering').glob('*/COMPLETED.json'):
+  d=json.loads(receipt.read_text())
+  if d['status']=='ok':
+   folder=receipt.parent/'details'/d['run_id']
+   selected.extend(folder/name for name in ['config.json','result.json','trajectory_at_limit.csv','warm_up.csv'])
+ selected.extend([R/field['state'],R/physical['folder']/'cass_cond_gain7_integral_rain.csv',R/physical['folder']/'cass_cond_gain7_integral_rain.json'])
  for p in selected:
   if p.name in ['FINAL_RESEARCH_FREEZE.json','LIVE_STATUS.json','CAMPAIGN_INTERRUPTED.json','FINALIZER_INTERRUPTED.json']:continue
   files[str(p.relative_to(R))]=hashlib.sha256(p.read_bytes()).hexdigest()

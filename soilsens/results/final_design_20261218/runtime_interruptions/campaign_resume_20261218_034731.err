@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "C:\Users\jtani\Documents\Codex\2026-12-17\c-users-jtani-gemini-antigravity-scratch\work\framework\final_design_campaign.py", line 137, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "C:\Users\jtani\Documents\Codex\2026-12-17\c-users-jtani-gemini-antigravity-scratch\work\framework\final_design_campaign.py", line 127, in main
+    if index in [0,3,5,6,7,8,9]:checkpoint('Checkpoint final-design revalidation '+job['id'])
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jtani\Documents\Codex\2026-12-17\c-users-jtani-gemini-antigravity-scratch\work\framework\final_design_campaign.py", line 48, in checkpoint
+    if completed.returncode:raise RuntimeError('Checkpoint/push failed; inspect checkpoint_log.txt')
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Checkpoint/push failed; inspect checkpoint_log.txt

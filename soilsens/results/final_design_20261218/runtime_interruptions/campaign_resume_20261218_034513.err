@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "C:\Users\jtani\Documents\Codex\2026-12-17\c-users-jtani-gemini-antigravity-scratch\work\framework\final_design_campaign.py", line 120, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "C:\Users\jtani\Documents\Codex\2026-12-17\c-users-jtani-gemini-antigravity-scratch\work\framework\final_design_campaign.py", line 109, in main
+    execute([sys.executable,'-u',str(W/'final_revalidation.py'),'--job',job['id']],job['id'],B/'logs'/(job['id']+'.log'))
+  File "C:\Users\jtani\Documents\Codex\2026-12-17\c-users-jtani-gemini-antigravity-scratch\work\framework\final_design_campaign.py", line 68, in execute
+    if process.returncode:raise RuntimeError(label+' runner failed; inspect '+str(log))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: operational_closed_screening_dry_GRU runner failed; inspect C:\Users\jtani\.codex\worktrees\soilsens-physics\soil-heat-forecasting\soilsens\results\final_design_20261218\logs\operational_closed_screening_dry_GRU.log

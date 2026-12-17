@@ -1,0 +1,23 @@
+{
+  "recorded_utc": "2026-12-17T22:24:26.054242+00:00",
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "executable": "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "machine": "AMD64",
+  "selected_package_versions": {
+    "numpy": "2.2.6",
+    "scipy": "1.17.1",
+    "pandas": "3.0.2",
+    "torch": "2.6.0+cu124",
+    "lightgbm": "4.7.0",
+    "scikit-learn": "1.8.0",
+    "matplotlib": "3.10.9",
+    "pytest": "9.0.3",
+    "psutil": "7.2.2",
+    "openpyxl": "3.1.5"
+  },
+  "all_package_versions_path": "runtime_packages.txt",
+  "all_package_versions_sha256": "c6ff5a4fa111499aea43a52206a25e3b1206706d65fd22241011e43e63d8ea30",
+  "thread_policy": "Campaign numerical runners set OMP_NUM_THREADS=1 and OPENBLAS_NUM_THREADS=1 before numerical imports; one numerical worker at a time.",
+  "scope": "Observed Windows execution environment, recorded without installing or upgrading packages. A new environment installation has not been independently tested by this metadata record."
+}

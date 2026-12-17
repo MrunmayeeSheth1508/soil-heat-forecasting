@@ -63,6 +63,34 @@ def reference_rating_comparison(receipts):
  plt.close(fig)
 
 
+def refresh_adoption_registers():
+ records=json.loads((B/'DESIGN_ADOPTION_REGISTER.json').read_text());by_id={d['id']:d for d in records}
+ for d in records:
+  d['evidence']='; '.join(dict.fromkeys(d['evidence'].split('; ')))
+ by_id['D30']['evidence']='Full 72 h/48 h warm-up controls diagnosed a 0.208961 C thermal-buffer offset. The 233-test gate covers varying/fractional starts; both corrected full 72 h runs peak at 76.9515038666 C and all 289 temperature/moisture samples match exactly. See Final_Matched_Equivalence.csv.'
+ by_id['D30']['previous_result_impact']='Affected extra-buffer initializations are superseded diagnostics. Exact-window population and 48/96/144 h warm-up sensitivity remain unchanged; the independent Darmstadt initializer is unaffected. See INITIALIZATION_EVIDENCE_IMPACT_AUDIT.csv and COMPLETED_STAGE_REUSE.json.'
+ if (B/'PHYSICAL_COMPLETED.json').exists():
+  by_id['D09']['evidence']='233-test production gate including dry/wet, unequal-area and mixed-material routing; complete production 840 h electrical/rainfall reference; exact full 72 h matches to all three earlier pointwise rainfall engineering trajectories. See Final_Darmstadt_Matched_Metrics.csv and Final_Matched_Equivalence.csv.'
+  by_id['D09']['previous_result_impact']='Row-mean evaporation results remain superseded controls. Runtime-patched engineering outputs have complete production equivalence. The final full-duration physical rerun also refines cable, angular and timestep resolution, so its improvement is not assigned solely to evaporation.'
+ if (B/'ENGINEERING_COMPLETED.json').exists():
+  by_id['D13']['evidence']='45 retained screening requests/36 valid ratings/32 observed-environment replays; three new fine-reference constant-current searches and the final cyclic search, each with resolved refined thermal bracket and +1 A check. See Final_Engineering_Register.csv.'
+  by_id['D28']['evidence']='233-test gate; actual registered forecaster through final API; complete corrected initialization pair; reference constant/cyclic searches and matched surface engineering. See Final_Engineering_Register.csv and Final_Matched_Equivalence.csv.'
+  p=B/'engineering/cyclic_screening_fine_rating/COMPLETED.json'
+  if p.exists():
+   d=json.loads(p.read_text())
+   if d['status']=='ok':by_id['D14']['evidence']=f"Final complete 72 h cyclic multiplier {d['multiplier']:.9g}; accepted peak {d['peak_C']:.9g} C, verified at {d['search']['verified_dt_h']} h with accepted trajectory at {d['search']['accepted_trajectory_dt_h']} h. Resolved refined bracket and conservative-envelope +1 A check; historical coarse/fine controls remain separately versioned."
+ (B/'DESIGN_ADOPTION_REGISTER.json').write_text(json.dumps(records,indent=2))
+ pd.DataFrame(records).to_csv(B/'DESIGN_ADOPTION_REGISTER.csv',index=False)
+ impact=json.loads((B/'EVIDENCE_IMPACT_REGISTER.json').read_text())
+ for d in impact:
+  if d['evidence_group']=='Runtime-patched pointwise full840h and rain engineering':
+   d['status']='historical_controls_with_production_revalidation'
+   d['reason']='All three complete engineering trajectories match production exactly; final full 840 h physical production rerun is complete with explicitly finer cable/angular/time settings.'
+   d['final_use']='Reuse engineering equivalence with original provenance. Keep historical physical variants as controls; use the named final reference rerun for final-design physical metrics, without isolating evaporation from simultaneous numerical refinement.'
+ (B/'EVIDENCE_IMPACT_REGISTER.json').write_text(json.dumps(impact,indent=2))
+ pd.DataFrame(impact).to_csv(B/'EVIDENCE_IMPACT_REGISTER.csv',index=False)
+
+
 def main():
  rows=[];receipts={};frames={};sources=[]
  for p in sorted((B/'engineering').glob('*/COMPLETED.json')):
@@ -110,6 +138,7 @@ def main():
   d=json.loads(p.read_text())
   if d['status']=='ok' and d['completed_end_h']==840.:physical.append((folder,p,d))
  if physical:physical_results(physical[-1])
+ refresh_adoption_registers()
  (B/'FINAL_RESULTS_SCOPE.json').write_text(json.dumps(dict(generated_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),engineering_complete_receipts=len(rows),engineering_successful=sum(r['status']=='ok' for r in rows),physical_reference840h_complete=bool(physical),sources=sources,reused_unchanged_sources=unchanged,scope='Only complete72h/840h records scored. Separate fidelity, boundary, material, initialization and information modes; no field validation or full V4 completion claim. Earlier override replay API differed only in operational-hour normalization; its override branch and physical operators are unchanged.'),indent=2))
  print(pd.DataFrame(rows)[['case','status','peak_C','I_star_A','multiplier']].to_string(index=False) if rows else 'No completed final engineering receipts')
 

@@ -1,0 +1,25 @@
+{
+  "archived_utc": "2026-12-17T22:21:32.624293+00:00",
+  "logs": [
+    {
+      "path": "soilsens\\results\\final_design_20261218\\runtime_interruptions\\campaign_resume_20261218_034513.err",
+      "sha256": "534aa92dfa72e0c282c12110286f5c97ec8a8133d395f95decf1569a97c7bf77",
+      "scope": "Preserved runtime/controller refusal; see completed-stage source/equivalence inventory and current final status. Not a physical solver failure."
+    },
+    {
+      "path": "soilsens\\results\\final_design_20261218\\runtime_interruptions\\campaign_resume_20261218_034731.err",
+      "sha256": "cd057c43fe12ea921555e1dc30c7938e375f2b19913953644ef62152240f2f96",
+      "scope": "Preserved runtime/controller refusal; see completed-stage source/equivalence inventory and current final status. Not a physical solver failure."
+    },
+    {
+      "path": "soilsens\\results\\final_design_20261218\\runtime_interruptions\\finisher_resume_20261218_034513.err",
+      "sha256": "a959c66b6e4ba25f208dacdc8885c753e39b603113c7c3898a23422e797137d1",
+      "scope": "Preserved runtime/controller refusal; see completed-stage source/equivalence inventory and current final status. Not a physical solver failure."
+    },
+    {
+      "path": "soilsens\\results\\final_design_20261218\\runtime_interruptions\\finisher_resume_20261218_034731.err",
+      "sha256": "a959c66b6e4ba25f208dacdc8885c753e39b603113c7c3898a23422e797137d1",
+      "scope": "Preserved runtime/controller refusal; see completed-stage source/equivalence inventory and current final status. Not a physical solver failure."
+    }
+  ]
+}
