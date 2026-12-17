@@ -135,6 +135,11 @@ def make_model(env, cfg, hmap, *, transport=True, vapour=True, vapour_storage=Tr
 
 def assess_coupled(station, issue, mode, model="GRU_V3", *, T_limit_C=90.0, prior_A=250.0, proposed_A=None, search=True, save=True, shape_fn=None,
                    env_override=None, tag="", physics_profile=None, search_checkpoint_dir=None, I_guess=500.0, dt_h=1.0, pre_h=PRE_H, horizon_h=HORIZON_H, **kw):
+    """Assess constant loading or an explicit absolute-ampere waveform.
+
+    With search=False, shape_fn is applied at its supplied ampere values;
+    proposed_A must then be omitted. With search=True its multiplier is searched.
+    """
     t0 = time.time()
     profile_metadata=None
     if physics_profile is not None:
@@ -153,6 +158,16 @@ def assess_coupled(station, issue, mode, model="GRU_V3", *, T_limit_C=90.0, prio
                physics_version=C.FORMULATION_VERSION, prior_A=prior_A, pre_h=pre_h, horizon_h=horizon_h, load_shape=getattr(shape_fn,"spec",None), case=case_kw, physics=model_kw, scenario=scen, tag=tag, status="ok", scope=C.COUPLED_SCOPE)
     if profile_metadata is not None:out["physical_profile"]=profile_metadata
     try:
+        if shape_fn is not None and not search:
+            if proposed_A is not None:
+                raise ValueError("Fixed waveform uses absolute amperes; omit proposed_A to avoid ambiguous loading")
+            if search_checkpoint_dir is not None and not getattr(shape_fn,"spec",None):
+                raise ValueError("Persistent fixed waveform needs an explicit load-shape spec")
+            events=np.asarray(getattr(shape_fn,"events_h",()),dtype=float)
+            sample_times=np.unique(np.r_[0.,horizon_h,events[(events>=0.)&(events<=horizon_h)]])
+            samples=np.asarray([shape_fn(t) for t in np.r_[sample_times,.5*(sample_times[1:]+sample_times[:-1])]],dtype=float)
+            if not np.isfinite(samples).all() or np.any(samples<0.):
+                raise ValueError("Fixed waveform must supply finite nonnegative current amplitudes over the horizon")
         if env_override is not None:
             env = env_override
         else:
@@ -202,11 +217,12 @@ def assess_coupled(station, issue, mode, model="GRU_V3", *, T_limit_C=90.0, prio
                 from .search_checkpoint import SearchCheckpointStore
                 store=SearchCheckpointStore(search_checkpoint_dir,dict(case=case_kw,physics=model_kw,scenario=scen,environment_sha256=out["environment_sha256"],
                     physics_sha256=out["physics_source_sha256"],assessment_sha256=out["assessment_source_sha256"]))
-                store.bind(mdl,dict(kind="fixed_current",prior_A=prior_A,proposed_A=proposed_A,pre_h=pre_h,horizon_h=horizon_h,dt_h=dt_h))
+                store.bind(mdl,dict(kind="fixed_current",prior_A=prior_A,proposed_A=proposed_A,pre_h=pre_h,horizon_h=horizon_h,dt_h=dt_h,load_shape=out["load_shape"]))
             execute_warm=C.warm_up if store is None else store.warm_up
             execute_peak=C.peak_for if store is None else store.peak_for
             snap,warm=execute_warm(mdl,prior_A,t0=-pre_h,dt_h=dt_h)
-            pk,traj=execute_peak(mdl,snap,lambda t:prior_A if proposed_A is None else proposed_A,horizon_h,dt_h,record=True)
+            applied_current=shape_fn if shape_fn is not None else (lambda t:prior_A if proposed_A is None else proposed_A)
+            pk,traj=execute_peak(mdl,snap,applied_current,horizon_h,dt_h,record=True)
             if store is not None:out["search_checkpoint_reused"]=store.reused
             out["peak_C_at_proposed"] = pk
         if sf is not None:

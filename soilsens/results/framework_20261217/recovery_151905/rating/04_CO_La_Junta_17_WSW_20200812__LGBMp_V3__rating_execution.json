@@ -1,0 +1,12 @@
+{
+  "id": "04_CO_La_Junta_17_WSW_20200812__LGBMp_V3__rating",
+  "command": [
+    "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "soilsens/experiments/coupled/framework_engineering.py",
+    "--job",
+    "04_CO_La_Junta_17_WSW_20200812__LGBMp_V3__rating"
+  ],
+  "exit_code": 0,
+  "runtime_s": 1382.1337790489197,
+  "finished_utc": "2026-12-17T17:02:17.832756+00:00"
+}

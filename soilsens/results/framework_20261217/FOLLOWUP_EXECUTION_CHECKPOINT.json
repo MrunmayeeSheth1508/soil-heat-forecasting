@@ -1,7 +1,7 @@
 {
-  "time_utc": "20261217T165810Z",
-  "ratings_completed": 12,
-  "ratings_successful": 12,
+  "time_utc": "20261217T171916Z",
+  "ratings_completed": 17,
+  "ratings_successful": 17,
   "workers": [
     {
       "pid": 6112,
@@ -18,21 +18,21 @@
       ]
     },
     {
-      "pid": 29140,
+      "pid": 30032,
       "command": [
         "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
         "soilsens/experiments/coupled/framework_engineering.py",
         "--job",
-        "18_AL_Fairhope_3_NE_20201126__observed_future__rating"
+        "18_AL_Fairhope_3_NE_20201126__GRUr_V4__rating"
       ]
     },
     {
-      "pid": 28112,
+      "pid": 13412,
       "command": [
         "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
         "soilsens/experiments/coupled/framework_engineering.py",
         "--job",
-        "18_AL_Fairhope_3_NE_20201126__GRUr_V4+VM__rating"
+        "18_AL_Fairhope_3_NE_20201126__GRUr_V4+PM__rating"
       ]
     },
     {
@@ -41,6 +41,14 @@
         "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
         "-u",
         "work/framework/boost_ampacity_queue.py"
+      ]
+    },
+    {
+      "pid": 6240,
+      "command": [
+        "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:/Users/jtani/.codex/worktrees/soilsens-physics/soil-heat-forecasting/soilsens/experiments/coupled/finalize_population.py"
       ]
     },
     {
@@ -83,14 +91,6 @@
       ]
     },
     {
-      "pid": 28072,
-      "command": [
-        "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
-        "-u",
-        "soilsens/experiments/coupled/finalize_population.py"
-      ]
-    },
-    {
       "pid": 28372,
       "command": [
         "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
@@ -105,30 +105,30 @@
       ]
     },
     {
-      "pid": 15400,
+      "pid": 27040,
       "command": [
         "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
         "soilsens/experiments/coupled/framework_engineering.py",
         "--job",
-        "04_CO_La_Junta_17_WSW_20200812__COND_GLOBAL__rating"
+        "04_CO_La_Junta_17_WSW_20200812__GRUr_V4__rating"
       ]
     },
     {
-      "pid": 25940,
+      "pid": 16820,
       "command": [
         "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
         "soilsens/experiments/coupled/framework_engineering.py",
         "--job",
-        "04_CO_La_Junta_17_WSW_20200812__LGBMp_V3__rating"
+        "04_CO_La_Junta_17_WSW_20200812__GRUr_V4+VM__rating"
       ]
     },
     {
-      "pid": 20628,
+      "pid": 14352,
       "command": [
         "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
         "soilsens/experiments/coupled/framework_engineering.py",
         "--job",
-        "04_CO_La_Junta_17_WSW_20200812__GRUr_V4+PM__rating"
+        "04_CO_La_Junta_17_WSW_20200812__observed_future__rating"
       ]
     },
     {
@@ -140,30 +140,11 @@
       ]
     },
     {
-      "pid": 26956,
-      "command": [
-        "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
-        "-c",
-        "from multiprocessing.spawn import spawn_main; spawn_main(parent_pid=28956, pipe_handle=1560)",
-        "--multiprocessing-fork"
-      ]
-    },
-    {
-      "pid": 17800,
-      "command": [
-        "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
-        "-c",
-        "from multiprocessing.spawn import spawn_main; spawn_main(parent_pid=28956, pipe_handle=796)",
-        "--multiprocessing-fork"
-      ]
-    },
-    {
-      "pid": 28956,
+      "pid": 28684,
       "command": [
         "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
         "-u",
-        "soilsens/experiments/coupled/additional_engineering_suite.py",
-        "--wait-for-fixed"
+        "soilsens/experiments/coupled/engineering_resolution.py"
       ]
     },
     {
@@ -184,6 +165,14 @@
         "840",
         "--issue"
       ]
+    },
+    {
+      "pid": 30140,
+      "command": [
+        "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "soilsens/experiments/coupled/waveform_current_search.py"
+      ]
     }
   ],
   "physical": [
@@ -201,8 +190,8 @@
     },
     {
       "name": "local_surface_20mm_quarter",
-      "hour": 120.0,
-      "state_sha256": "ead84e9b0debb4c59a0f04adeefcd62308f67c369e54d51f3ba5dc07929b86cd"
+      "hour": 408.0,
+      "state_sha256": "c459bca626661f81bbfd102d5cd314ae12af95bc896b6f5efe4b1380aeeb3522"
     }
   ]
 }

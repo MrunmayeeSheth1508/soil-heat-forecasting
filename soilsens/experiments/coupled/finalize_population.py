@@ -17,7 +17,7 @@ def replay(request):
 
 
 def _replay_unlocked(request):
- from soilsens.src.assessment import coupled_service as S
+ from soilsens.experiments.coupled.framework_service import service; S=service()
  from soilsens.src.physics.environment import Environment
  name=request['job_id'];folder=P/'retrospective_rating_replays'/name;folder.mkdir(parents=True,exist_ok=True);receipt=folder/'COMPLETED.json'
  if receipt.exists():return json.loads(receipt.read_text())

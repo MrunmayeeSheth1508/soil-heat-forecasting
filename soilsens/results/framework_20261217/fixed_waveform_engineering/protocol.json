@@ -1,0 +1,74 @@
+{
+  "cases": [
+    {
+      "id": "constant750",
+      "shape": {
+        "t_h": [
+          0.0,
+          72.0
+        ],
+        "values_A": [
+          750.0,
+          750.0
+        ],
+        "interpolation": "hold"
+      }
+    },
+    {
+      "id": "daily_12h650",
+      "shape": {
+        "t_h": [
+          0.0,
+          12.0,
+          24.0,
+          36.0,
+          48.0,
+          60.0,
+          72.0
+        ],
+        "values_A": [
+          650.0,
+          838.1527307120105,
+          650.0,
+          838.1527307120105,
+          650.0,
+          838.1527307120105,
+          838.1527307120105
+        ],
+        "interpolation": "hold"
+      }
+    },
+    {
+      "id": "daily_18h700",
+      "shape": {
+        "t_h": [
+          0.0,
+          18.0,
+          24.0,
+          42.0,
+          48.0,
+          66.0,
+          72.0
+        ],
+        "values_A": [
+          700.0,
+          883.1760866327846,
+          700.0,
+          883.1760866327846,
+          700.0,
+          883.1760866327846,
+          883.1760866327846
+        ],
+        "interpolation": "hold"
+      }
+    }
+  ],
+  "environment_sha256": "70d5e7d85e593e465d11be8f08b3397d97ab30cb8db22150e1b574cd99feecbb",
+  "service_sha256": "d3a7ee916c24cd2b6787382b83961d2def10a69f12dcdf9ee05c553220eea4e3",
+  "current_RMS_A": 750.0,
+  "prior_A": 250.0,
+  "pre_h": 96.0,
+  "horizon_h": 72.0,
+  "dt_h": 0.25,
+  "scope": "Explicit engineering scenarios with identical integral I\u00b2dt, not identical Joule energy: resistance varies with temperature. Waveform current in absolute amperes is applied directly; all events are honored. Same forecast, sand study configuration and prior loading; no parameter fitting. Fixed-current peaks above90C are diagnostic failures of the proposed load, not rated permissible currents."
+}

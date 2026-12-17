@@ -20,7 +20,7 @@ def main():
   time.sleep(30)
  from soilsens.src.forecasting.development_residuals import development_residuals
  from soilsens.src.physics import environment as E
- from soilsens.src.assessment import coupled_service as S
+ from soilsens.experiments.coupled.framework_service import service; S=service()
  rT,rM,idx,data,metadata=development_residuals('GRUr_V4+VM');(O/'RESIDUAL_POOL.json').write_text(json.dumps(metadata,indent=2))
  path=P/'00_ND_Northgate_5_ESE_20210817/GRUr_V4+VM.npz';z=np.load(path);meta=json.loads(path.with_suffix('.json').read_text())
  base=E.Environment(z['t_h'],z['T'],z['theta'],z['rain'],'trained_forecast',meta['environment'],meta['flags']);rows=[]

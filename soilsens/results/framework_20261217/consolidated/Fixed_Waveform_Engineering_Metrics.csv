@@ -1,0 +1,4 @@
+case,current_RMS_A,peak_C,peak_time_h,time_above90_linear_h,final_theta_backfill,max_mass_relative,max_energy_defect_J_m,source,service_sha256
+constant750,750.0,80.53008363602153,72.0,0.0,0.1230677842120806,6.369896211327123e-13,2.1086343622300774e-06,soilsens\results\framework_20261217\fixed_waveform_engineering\constant750\COMPLETED.json,d3a7ee916c24cd2b6787382b83961d2def10a69f12dcdf9ee05c553220eea4e3
+daily_12h650,750.0,101.54892247316442,72.0,14.166424514878905,0.1231050435140405,6.369896211327123e-13,2.528140612412244e-06,soilsens\results\framework_20261217\fixed_waveform_engineering\daily_12h650\COMPLETED.json,d3a7ee916c24cd2b6787382b83961d2def10a69f12dcdf9ee05c553220eea4e3
+daily_18h700,750.0,110.19941886611156,72.0,14.198289085529279,0.123129477471733,6.369896211327123e-13,2.8719305191771127e-06,soilsens\results\framework_20261217\fixed_waveform_engineering\daily_18h700\COMPLETED.json,d3a7ee916c24cd2b6787382b83961d2def10a69f12dcdf9ee05c553220eea4e3

@@ -1,0 +1,6 @@
+{
+  "matching_result_files": 6,
+  "confirmed_old": 0,
+  "primary_population": "All171 frozen assessments use constant loading and are unaffected. Exact old service is pinned for its journals; corrected fixed-waveform implementation has separate source identity.",
+  "integrity": "No old result overwritten or silently rescored. Fixed and multiplier protocols are distinct."
+}

@@ -1,0 +1,14 @@
+{
+  "id": "04_CO_La_Junta_17_WSW_20200812__GRUr_V4",
+  "case_id": "04_CO_La_Junta_17_WSW_20200812",
+  "station": "CO_La_Junta_17_WSW",
+  "issue": "2020-08-12 08:00:00",
+  "stratum": "hot",
+  "mode": "trained_forecast",
+  "model": "GRUr_V4",
+  "environment": "soilsens\\results\\framework_20261217\\engineering_population\\04_CO_La_Junta_17_WSW_20200812\\GRUr_V4.npz",
+  "environment_sha256": "50c4b4092242dec74dfa81d3b8a8e8b806edcfc962910253951bdd8e71bd61ff",
+  "label": "GRUr_V4",
+  "kind": "rating",
+  "job_id": "04_CO_La_Junta_17_WSW_20200812__GRUr_V4__rating"
+}

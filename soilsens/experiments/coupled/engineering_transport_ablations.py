@@ -10,7 +10,7 @@ sys.path.insert(0,str(R));B=R/'soilsens/results/framework_20261217';O=B/'enginee
 
 def main():
  from soilsens.src.physics.environment import Environment
- from soilsens.src.assessment import coupled_service as S
+ from soilsens.experiments.coupled.framework_service import service; S=service()
  from soilsens.src.assessment.physics_profiles import resolve_physics_profile,PROFILE_NAME
  O.mkdir(exist_ok=True)
  original,metadata=resolve_physics_profile(PROFILE_NAME,{})

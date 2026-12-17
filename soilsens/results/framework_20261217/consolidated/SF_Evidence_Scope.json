@@ -1,0 +1,4 @@
+{
+  "complete_result_files": 16,
+  "limits": "Existing completed experiments consolidated without rerunning or choosing sectors on evaluation MAE. Each row retains exact solver/source provenance. Full reconstruction is thermal with specified cross-run moisture; conditional internal runs supply future measured pipe temperature and are not electrical predictions. Conductor-volume mean remains the published-series matching convention; pipe scores are separate. These results do not establish all SF configurations below4C or universal field validation."
+}

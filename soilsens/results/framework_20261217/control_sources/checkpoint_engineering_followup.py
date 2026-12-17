@@ -14,14 +14,14 @@ def git(*args):
 def main():
  frozen=[];seen=set();stamp=datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%SZ')
  try:
-  roots=['sustain_framework.py','boost_ampacity_queue.py','finalize_population.py','local_surface_diagnostic.py','additional_engineering_suite.py','incremental_rating_replays.py','early_rating_replays.py','monitor_completed_results.py','watch_followup_results.py','engineering_transport_ablations.py']
+  roots=['sustain_framework.py','boost_ampacity_queue.py','finalize_population.py','local_surface_diagnostic.py','additional_engineering_suite.py','incremental_rating_replays.py','early_rating_replays.py','monitor_completed_results.py','watch_followup_results.py','engineering_transport_ablations.py','fixed_waveform_engineering.py','waveform_current_search.py','engineering_resolution.py']
   for p in psutil.process_iter(['cmdline']):
    try:
     if any(Path(a).name in roots for a in (p.info['cmdline'] or [])):
      for q in p.children(recursive=True)+[p]:
       if q.pid not in seen:q.suspend();frozen.append(q);seen.add(q.pid)
    except (psutil.NoSuchProcess,psutil.AccessDenied):pass
-  for script in ['evaluate_population_progress.py','consolidate_engineering_extended.py','consolidate_surface_variants.py']:
+  for script in ['evaluate_population_progress.py','consolidate_engineering_extended.py','consolidate_surface_variants.py','consolidate_execution_followup.py','consolidate_sf_evidence.py','v4_current_matrix.py','audit_fixed_waveform_history.py']:
    subprocess.run([sys.executable,'soilsens/scripts/'+script],cwd=R,check=True,stdout=subprocess.DEVNULL)
   scope=json.loads((B/'consolidated/Engineering_Extended_Scope.json').read_text());n=scope['completed'];ok=scope['successful']
   physical=[]
@@ -72,15 +72,19 @@ Left: complete all45requests, retain refused cases, finish matched complete-clim
 
 ## Priority4 — V4 engineering and scientific suite
 
-Eleven additional full72h installation/size/depth/domain scenarios are complete. A separate controlled-spacing comparison holds trench/domain fixed:0.3→0.6m reduces peak by4.149C at450A per conductor. The full two-circuit rating continues independently. Earlier initial-history, climate, waveform, analytical/conservation and material scenarios remain preserved.
+Eleven additional full 72 h installation/size/depth/domain scenarios and the two-circuit rating are complete. A controlled-spacing comparison holds trench/domain fixed: 0.3→0.6 m reduces peak by 4.149 C at 450 A per conductor. The two-circuit permissible current is 523.548 A per conductor, with peak 89.9808 C, refined bracket [523.548,523.804] A, and +1 A peak 90.4903 C. Earlier initial-history, climate, analytical/conservation and material scenarios remain preserved.
 
 New matched transport ablations with the latest selected forecast are complete: frozen moisture76.599C, liquid-only78.986C, full coupled80.530C at750A. All use unchanged material parameters, conductive-reference convention,96h250A prehistory and72h future; prehistory itself follows each ablation, so initial states can differ. These are mechanism sensitivity experiments, not independent field validation.
 
-Left: finish the two-circuit rating and outstanding V4 population/matrices, broader materials/transport/climate/prehistory combinations and physical uncertainty. Code inspection also identifies that fixed-current service calls carrying shape_fn do not apply that waveform; current primary population uses constant loading and is unaffected. A correction must preserve/invalidate source-bound active journals explicitly; do not count fixed-current shaped scenarios as verified until corrected and rerun.
+The public fixed-current service now actually applies shape_fn, preserves event times, rejects ambiguous constant-plus-waveform loading, and binds waveform specifications into restart identity. Four new tests cover physical temperature response, event timing, exact completed restart, changed-waveform refusal, and unchanged constant-load results. The full suite now passes 220 tests. The ongoing constant-load population retains the exact previous service bytes and checksummed dependencies through framework_service.py; no accepted journal identity is rewritten or weakened. A complete 72 h constant-waveform run matches the old constant result exactly: 80.5301 C.
+
+Three complete engineering scenarios have the same 750 A RMS / integral I²dt: constant current peaks at 80.530 C; daily 12 h at 650 A / 12 h at 838.153 A peaks at 101.549 C; daily 18 h at 700 A / 6 h at 883.176 A peaks at 110.199 C. They have identical forecast, materials and 96 h prehistory. Equal I²dt does not imply equal Joule heat with temperature-dependent resistance. The cyclic permissible-multiplier search is active, separately from the primary 45 constant-current searches. Representative engineering angular/mesh controls are also active. Failed/partial cases are not scored.
+
+Left: finish the active searches and outstanding V4 population/matrices, broader materials/transport/climate/prehistory combinations and physical uncertainty. Full SF thermal reconstructions are preserved separately from measured-pipe conditional diagnostics: at 8 sectors SF V/VI conductor MAE is 8.49/6.65 C, while pipe MAE is 3.91/2.32 C. These do not establish universal errors below 4 C, nor are their cross-run moisture assumptions validated.
 
 ## Priority5 — reproducibility and synthesis
 
-New matched ampacity registers/plots retain all45requests including pending/refused cases and score only complete nine-mode groups. Installation, controlled-spacing, residual-path, physical field, forecasting, original716event, numerical convergence and MFIV material plots/tables are consolidated. Full suite214tests passes (full_verification_extended.txt), with2subsequent process-lock interruption checks passing separately. Runtime extensions have source snapshots and manifests. Main is unchanged; checkpoints target only codex/physics-audit-corrections.
+New matched ampacity registers/plots retain all 45 requests including pending/refused cases and score only complete nine-mode groups. Installation, controlled-spacing, residual-path, physical field, forecasting, original 716-event, numerical convergence, MFIV material, SF conductor/pipe and waveform plots/tables are consolidated. The current V4 register checks evidence paths for 34 requirement groups and distinguishes executed, partial and unresolved scope. The full suite passes 220 tests (full_verification_waveform.txt). Runtime extensions and the frozen service have exact source snapshots and manifests. Main is unchanged; checkpoints target only codex/physics-audit-corrections.
 
 Left: final completed-population figures and model-reference conclusions, full requirement-by-requirement V4 reconciliation and manuscript synthesis. This is an active checkpoint, not a declaration of completion.
 
@@ -89,7 +93,7 @@ Resume: read FOLLOWUP_EXECUTION_CHECKPOINT.json and AMPACITY_PROGRESS.json. Reta
   (B/'PRIORITY_STATUS_CURRENT.md').write_text(status,encoding='utf8')
   for name in ['PROGRESS.md','V4_TRACEABILITY.md']:
    p=R/'soilsens'/name;old=p.read_text(encoding='utf8')
-   prefix='# Verified engineering follow-up\n\nSee [Priority0–5 current status](results/framework_20261217/PRIORITY_STATUS_CURRENT.md) and FOLLOWUP_EXECUTION_CHECKPOINT.json.214full-suite tests plus2new replay-lock tests pass.126fixed assessments processed;45ampacity queue continues with5bounded workers. Historical entries below remain preserved.\n\n---\n\n'
+   prefix='# Verified waveform correction and engineering follow-up\n\nThe full suite passes 220 tests. See [Priority0–5 current status](results/framework_20261217/PRIORITY_STATUS_CURRENT.md), [current V4 evidence register](results/framework_20261217/consolidated/V4_Current_Requirement_Register.md) and FOLLOWUP_EXECUTION_CHECKPOINT.json. Fixed-waveform execution is corrected; the live constant-load population retains exact source-bound service bytes. The 45 ampacity assessments continue with five bounded workers. Historical entries below remain preserved.\n\n---\n\n'
    while old.startswith(prefix):old=old[len(prefix):]
    p.write_text(prefix+old,encoding='utf8')
   for p in W.glob('*.py'):shutil.copy2(p,B/'control_sources'/p.name)
@@ -99,7 +103,7 @@ Resume: read FOLLOWUP_EXECUTION_CHECKPOINT.json and AMPACITY_PROGRESS.json. Reta
   shutil.copy2(B/'PRIORITY_STATUS_CURRENT.md',outputs/'PRIORITY_STATUS_CURRENT.md')
   assert git('branch','--show-current').strip()=='codex/physics-audit-corrections'
   git('add','--all','--','.',':(exclude)**/*.tmp');git('diff','--cached','--check')
-  git('-c','gc.auto=0','-c','maintenance.auto=false','commit','--quiet','-m','Preserve completed840h fine rainfall run and live five-worker ampacity checkpoints')
+  git('-c','gc.auto=0','-c','maintenance.auto=false','commit','--quiet','-m','Correct fixed waveform service, verify220tests and checkpoint active ampacity evaluations')
   print('COMMITTED',git('rev-parse','HEAD').strip(),flush=True)
  finally:
   for p in frozen:

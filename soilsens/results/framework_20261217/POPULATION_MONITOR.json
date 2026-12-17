@@ -1,10 +1,7 @@
 {
-  "completed": 138,
+  "completed": 143,
   "requested": 171,
   "pending_ids": [
-    "04_CO_La_Junta_17_WSW_20200812__COND_GLOBAL__rating",
-    "04_CO_La_Junta_17_WSW_20200812__LGBMp_V3__rating",
-    "04_CO_La_Junta_17_WSW_20200812__GRUr_V4+PM__rating",
     "04_CO_La_Junta_17_WSW_20200812__GRUr_V4__rating",
     "04_CO_La_Junta_17_WSW_20200812__GRUr_V4+VM__rating",
     "04_CO_La_Junta_17_WSW_20200812__observed_future__rating",
@@ -32,9 +29,7 @@
     "18_AL_Fairhope_3_NE_20201126__COND_GLOBAL__rating",
     "18_AL_Fairhope_3_NE_20201126__LGBMp_V3__rating",
     "18_AL_Fairhope_3_NE_20201126__GRUr_V4+PM__rating",
-    "18_AL_Fairhope_3_NE_20201126__GRUr_V4__rating",
-    "18_AL_Fairhope_3_NE_20201126__GRUr_V4+VM__rating",
-    "18_AL_Fairhope_3_NE_20201126__observed_future__rating"
+    "18_AL_Fairhope_3_NE_20201126__GRUr_V4__rating"
   ],
   "scope": "Complete records include explicit failures; success requires result.status==ok"
 }

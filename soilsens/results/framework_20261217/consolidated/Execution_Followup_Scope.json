@@ -1,0 +1,25 @@
+{
+  "completed_fixed_waveforms": 3,
+  "completed_resolution_cases": [
+    "sectors8_mesh4",
+    "sectors16_mesh4"
+  ],
+  "waveform_rating_status": null,
+  "sources": [
+    {
+      "path": "soilsens\\results\\framework_20261217\\fixed_waveform_engineering\\constant750\\COMPLETED.json",
+      "sha256": "31155771cbdd83298ce87450cc49a1d2399ea667d9d5fabeed4993d838f76c75"
+    },
+    {
+      "path": "soilsens\\results\\framework_20261217\\fixed_waveform_engineering\\daily_12h650\\COMPLETED.json",
+      "sha256": "c76d475fad52d0f17fefd8d824beac80a4ee0ea304114fa9af0188b28e165781"
+    },
+    {
+      "path": "soilsens\\results\\framework_20261217\\fixed_waveform_engineering\\daily_18h700\\COMPLETED.json",
+      "sha256": "110a609966916ebff4a762506fb3a0db6803261f0f4c888f775a2046a1511da2"
+    }
+  ],
+  "current_meaning": "Waveform values are actual supplied amperes. Corresponding current search returns a multiplier, not an I_star_A constant.",
+  "exceedance_duration": "Linearly interpolated threshold crossings between accepted numerical records; distinct from raw sampled-indicator duration in the original runner summary.",
+  "limits": "One frozen sand installation/environment. Source identity and material assumptions explicit; these are numerical model assessments, not measured cable or ampacity validation."
+}

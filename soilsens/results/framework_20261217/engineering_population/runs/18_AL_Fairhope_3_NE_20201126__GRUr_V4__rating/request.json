@@ -1,0 +1,14 @@
+{
+  "id": "18_AL_Fairhope_3_NE_20201126__GRUr_V4",
+  "case_id": "18_AL_Fairhope_3_NE_20201126",
+  "station": "AL_Fairhope_3_NE",
+  "issue": "2020-11-26 08:00:00",
+  "stratum": "rain",
+  "mode": "trained_forecast",
+  "model": "GRUr_V4",
+  "environment": "soilsens\\results\\framework_20261217\\engineering_population\\18_AL_Fairhope_3_NE_20201126\\GRUr_V4.npz",
+  "environment_sha256": "2535a2aff72d8913797e71504ece1bd8660435be1b132308d93fe7bf03a5de6d",
+  "label": "GRUr_V4",
+  "kind": "rating",
+  "job_id": "18_AL_Fairhope_3_NE_20201126__GRUr_V4__rating"
+}

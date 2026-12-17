@@ -1,11 +1,11 @@
 {
   "requested_ratings": 45,
-  "completed": 12,
-  "successful": 12,
+  "completed": 17,
+  "successful": 17,
   "matched_complete_nine_mode_cases": [
     "00_ND_Northgate_5_ESE_20210817"
   ],
-  "completed_replays": 11,
+  "completed_replays": 15,
   "sources": [
     {
       "path": "soilsens\\results\\framework_20261217\\engineering_population\\runs\\00_ND_Northgate_5_ESE_20210817__fixed_reference__rating\\COMPLETED.json",
@@ -54,6 +54,26 @@
     {
       "path": "soilsens\\results\\framework_20261217\\engineering_population\\runs\\04_CO_La_Junta_17_WSW_20200812__STAT_DIURNAL__rating\\COMPLETED.json",
       "sha256": "f4b073e2ab8109d7242b24bc1751d27d7d2b0b4e695c7df326571920758ac1a0"
+    },
+    {
+      "path": "soilsens\\results\\framework_20261217\\engineering_population\\runs\\04_CO_La_Junta_17_WSW_20200812__COND_GLOBAL__rating\\COMPLETED.json",
+      "sha256": "d78b2628cff9be82543ea449829f22506937a3c806d0f1c863b058ac402e0fe4"
+    },
+    {
+      "path": "soilsens\\results\\framework_20261217\\engineering_population\\runs\\04_CO_La_Junta_17_WSW_20200812__LGBMp_V3__rating\\COMPLETED.json",
+      "sha256": "890ca01ee311698e989c8a59b7293b08f7a459e084bf9e94f126cbd049753381"
+    },
+    {
+      "path": "soilsens\\results\\framework_20261217\\engineering_population\\runs\\04_CO_La_Junta_17_WSW_20200812__GRUr_V4+PM__rating\\COMPLETED.json",
+      "sha256": "6db6bfe832b2f9714d3c7244baad863252f08d2e28406d4092c39e5484a2d2cc"
+    },
+    {
+      "path": "soilsens\\results\\framework_20261217\\engineering_population\\runs\\18_AL_Fairhope_3_NE_20201126__GRUr_V4+VM__rating\\COMPLETED.json",
+      "sha256": "443dcd3286677a0a8258eea55969cce362505e539817d6852722ad4a9bbdcea5"
+    },
+    {
+      "path": "soilsens\\results\\framework_20261217\\engineering_population\\runs\\18_AL_Fairhope_3_NE_20201126__observed_future__rating\\COMPLETED.json",
+      "sha256": "a917e17c49fbafc7eed9ebb16c02bed2100b06d943779260e220cf3b82f2238e"
     }
   ],
   "installation_case_count": 11,

@@ -25,7 +25,7 @@ def requests():
 
 def work(job):
  from soilsens.src.physics.environment import Environment
- from soilsens.src.assessment import coupled_service as S
+ from soilsens.experiments.coupled.framework_service import service; S=service()
  folder=O/job['id'];folder.mkdir(parents=True,exist_ok=True);receipt=folder/'COMPLETED.json'
  if receipt.exists():return json.loads(receipt.read_text())
  source=P/'00_ND_Northgate_5_ESE_20210817/GRUr_V4.npz';z=np.load(source);meta=json.loads(source.with_suffix('.json').read_text())

@@ -1,6 +1,6 @@
 # Current status against the comprehensive Priority0–5 prompt
 
-Checkpoint UTC: 20261217T165810Z. This supersedes active counts in earlier checkpoints; historical evidence remains preserved. The research stage is not complete.
+Checkpoint UTC: 20261217T171916Z. This supersedes active counts in earlier checkpoints; historical evidence remains preserved. The research stage is not complete.
 
 ## Priority0 — physical solver
 
@@ -30,21 +30,25 @@ Pierre's station evidence is clay-rich and cannot justify assigning measured san
 
 All126fixed750A assessments are processed:108successes and18wet-property-support refusals. There are12complete supported nine-mode cases, with identical histories and72h windows. JointGRU trajectory MAE against the subsequently observed-environment model is0.04738C versus0.30095C persistence; peak MAE0.20032 versus0.72805C. These are model-information comparisons, not measured cable errors.
 
-The45whole-horizon current searches have **12 complete records, 12 successful** at this snapshot. Five bounded workers now use the same frozen requests; OS locks and receipt checks prevent duplicate journal writers. Successful searches require refined thermal brackets and limit/+1A checks; no incomplete prefix is scored. 11 forecast-derived ratings already have complete observed-environment replays, and a released worker continues those in parallel. The first complete dry case has fixed-reference/persistence replays0.265/0.144C above90C, while jointGRU is0.329C below; small current differences must be read against0.5A search resolution.
+The45whole-horizon current searches have **17 complete records, 17 successful** at this snapshot. Five bounded workers now use the same frozen requests; OS locks and receipt checks prevent duplicate journal writers. Successful searches require refined thermal brackets and limit/+1A checks; no incomplete prefix is scored. 15 forecast-derived ratings already have complete observed-environment replays, and a released worker continues those in parallel. The first complete dry case has fixed-reference/persistence replays0.265/0.144C above90C, while jointGRU is0.329C below; small current differences must be read against0.5A search resolution.
 
 Left: complete all45requests, retain refused cases, finish matched complete-climate current/peak/exceedance comparisons and replays. There is no population-wide or measured safety/ampacity claim yet.
 
 ## Priority4 — V4 engineering and scientific suite
 
-Eleven additional full72h installation/size/depth/domain scenarios are complete. A separate controlled-spacing comparison holds trench/domain fixed:0.3→0.6m reduces peak by4.149C at450A per conductor. The full two-circuit rating continues independently. Earlier initial-history, climate, waveform, analytical/conservation and material scenarios remain preserved.
+Eleven additional full 72 h installation/size/depth/domain scenarios and the two-circuit rating are complete. A controlled-spacing comparison holds trench/domain fixed: 0.3→0.6 m reduces peak by 4.149 C at 450 A per conductor. The two-circuit permissible current is 523.548 A per conductor, with peak 89.9808 C, refined bracket [523.548,523.804] A, and +1 A peak 90.4903 C. Earlier initial-history, climate, analytical/conservation and material scenarios remain preserved.
 
 New matched transport ablations with the latest selected forecast are complete: frozen moisture76.599C, liquid-only78.986C, full coupled80.530C at750A. All use unchanged material parameters, conductive-reference convention,96h250A prehistory and72h future; prehistory itself follows each ablation, so initial states can differ. These are mechanism sensitivity experiments, not independent field validation.
 
-Left: finish the two-circuit rating and outstanding V4 population/matrices, broader materials/transport/climate/prehistory combinations and physical uncertainty. Code inspection also identifies that fixed-current service calls carrying shape_fn do not apply that waveform; current primary population uses constant loading and is unaffected. A correction must preserve/invalidate source-bound active journals explicitly; do not count fixed-current shaped scenarios as verified until corrected and rerun.
+The public fixed-current service now actually applies shape_fn, preserves event times, rejects ambiguous constant-plus-waveform loading, and binds waveform specifications into restart identity. Four new tests cover physical temperature response, event timing, exact completed restart, changed-waveform refusal, and unchanged constant-load results. The full suite now passes 220 tests. The ongoing constant-load population retains the exact previous service bytes and checksummed dependencies through framework_service.py; no accepted journal identity is rewritten or weakened. A complete 72 h constant-waveform run matches the old constant result exactly: 80.5301 C.
+
+Three complete engineering scenarios have the same 750 A RMS / integral I²dt: constant current peaks at 80.530 C; daily 12 h at 650 A / 12 h at 838.153 A peaks at 101.549 C; daily 18 h at 700 A / 6 h at 883.176 A peaks at 110.199 C. They have identical forecast, materials and 96 h prehistory. Equal I²dt does not imply equal Joule heat with temperature-dependent resistance. The cyclic permissible-multiplier search is active, separately from the primary 45 constant-current searches. Representative engineering angular/mesh controls are also active. Failed/partial cases are not scored.
+
+Left: finish the active searches and outstanding V4 population/matrices, broader materials/transport/climate/prehistory combinations and physical uncertainty. Full SF thermal reconstructions are preserved separately from measured-pipe conditional diagnostics: at 8 sectors SF V/VI conductor MAE is 8.49/6.65 C, while pipe MAE is 3.91/2.32 C. These do not establish universal errors below 4 C, nor are their cross-run moisture assumptions validated.
 
 ## Priority5 — reproducibility and synthesis
 
-New matched ampacity registers/plots retain all45requests including pending/refused cases and score only complete nine-mode groups. Installation, controlled-spacing, residual-path, physical field, forecasting, original716event, numerical convergence and MFIV material plots/tables are consolidated. Full suite214tests passes (full_verification_extended.txt), with2subsequent process-lock interruption checks passing separately. Runtime extensions have source snapshots and manifests. Main is unchanged; checkpoints target only codex/physics-audit-corrections.
+New matched ampacity registers/plots retain all 45 requests including pending/refused cases and score only complete nine-mode groups. Installation, controlled-spacing, residual-path, physical field, forecasting, original 716-event, numerical convergence, MFIV material, SF conductor/pipe and waveform plots/tables are consolidated. The current V4 register checks evidence paths for 34 requirement groups and distinguishes executed, partial and unresolved scope. The full suite passes 220 tests (full_verification_waveform.txt). Runtime extensions and the frozen service have exact source snapshots and manifests. Main is unchanged; checkpoints target only codex/physics-audit-corrections.
 
 Left: final completed-population figures and model-reference conclusions, full requirement-by-requirement V4 reconciliation and manuscript synthesis. This is an active checkpoint, not a declaration of completion.
 

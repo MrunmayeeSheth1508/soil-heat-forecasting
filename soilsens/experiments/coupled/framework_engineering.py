@@ -25,7 +25,7 @@ def prepare():
     from soilsens.src.forecasting import inference as I,data as D
     from soilsens.src.forecasting.registered_models import manifest
     from soilsens.src.physics import environment as E
-    from soilsens.src.assessment import coupled_service as S
+    from soilsens.experiments.coupled.framework_service import service; S=service()
     OUT.mkdir(exist_ok=True)
     if (OUT/'specs.json').exists():raise ValueError('Prepared population already exists; retain it or use a new stage directory')
     D.load_arrays=functools.lru_cache(maxsize=1)(D.load_arrays)
@@ -98,7 +98,7 @@ def work(identifier):
 
 def _work_exclusive(identifier):
     from soilsens.src.physics.environment import Environment
-    from soilsens.src.assessment import coupled_service as S
+    from soilsens.experiments.coupled.framework_service import service; S=service()
     requests=json.loads((OUT/'specs.json').read_text());spec=next(s for s in requests if s['job_id']==identifier)
     folder=OUT/'runs'/identifier;folder.mkdir(parents=True,exist_ok=True)
     if (folder/'COMPLETED.json').exists():print('SKIP_COMPLETED',identifier,flush=True);return

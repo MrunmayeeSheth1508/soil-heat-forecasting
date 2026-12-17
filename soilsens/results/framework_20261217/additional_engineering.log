@@ -9,3 +9,4 @@
 {'case': 'cable350', 'status': 'ok', 'peak_C': 36.358559270350035, 'I_star_A': None, 'runtime_s': 98.9}
 {'case': 'two_circuits_gap06', 'status': 'ok', 'peak_C': 56.5773072823754, 'I_star_A': None, 'runtime_s': 238.2}
 {'case': 'cable500', 'status': 'ok', 'peak_C': 29.214708173526226, 'I_star_A': None, 'runtime_s': 98.6}
+{'case': 'two_circuits_rating', 'status': 'ok', 'peak_C': 89.98080490469725, 'I_star_A': 523.5483646392822, 'runtime_s': 2539.6}
