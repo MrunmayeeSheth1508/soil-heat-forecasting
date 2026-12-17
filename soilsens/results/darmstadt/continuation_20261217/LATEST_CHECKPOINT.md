@@ -1,0 +1,5 @@
+# Comprehensive committed checkpoint
+
+Current installed suite:189 tests passed; subsequently6 restart tests passed with nonzero rainfall, evaporation and rain-water enthalpy. All battery-resumed physical cases, full1mm32/64sector controls, fixed750A comparisons, main forecast/ampacity comparisons, climate/pulsed, moisture-ablation, initial-history and material-sensitivity experiments are preserved. The bounded336h initial-state failure is retained beside its separately labelled physical-bounds follow-up. Remaining live worker/state details are in CHECKPOINT_ACTIVE_RUNS.json; completed cases must be skipped on resume.
+
+Primary evidence: matched_evaluation CSV/plots, ENGINEERING_CHECKPOINT.md, RESUME_CURRENT.md and per-case requests/source hashes/states. Latest working profiles remain explicit flags. A named recipe and separate surface mesh controls are drafted/proposed only, not yet installed/executed. Surface wetting-front resolution remains a known limitation. All prior results remain separate with source/version provenance. Source/draft archive: research/20261217_resume_engineering_checkpoint. No merge into main.

@@ -1,0 +1,11 @@
+from pathlib import Path
+r=Path(r'C:\Users\jtani\.codex\worktrees\soilsens-physics\soil-heat-forecasting')
+p=r/'soilsens/src/assessment/search_checkpoint.py';s=p.read_text(encoding='utf8').replace('import hashlib,json,os','import hashlib,json,os,uuid\nimport numpy as np')
+s=s.replace("generation='t_'+float(model.t_h).hex().replace('-','m').replace('+','p').replace('.','_')", "generation='t_'+float(model.t_h).hex().replace('-','m').replace('+','p').replace('.','_')+'_'+uuid.uuid4().hex[:12]")
+s=s.replace("spec=dict(I0=current(0.),events=list(getattr(current,'events_h',())),dt=dt_h,stop=stop_above,record=record)","spec=dict(multiplier=getattr(current,'search_multiplier',None),samples=[float(current(t)) for t in np.unique(np.r_[np.linspace(0.,horizon_h,9),getattr(current,'events_h',())])],events=list(getattr(current,'events_h',())),dt=dt_h,stop=stop_above,record=record)")
+p.write_text(s,encoding='utf8')
+p=r/'soilsens/src/physics/coupled.py';s=p.read_text(encoding='utf8');start=s.index('def find_current_limit(')
+s=s[:start]+s[start:].replace('peak_for(model,','execute_peak(model,')
+s=s.replace('        current.events_h = getattr(shape_fn, "events_h", ())','        current.search_multiplier = x\n        current.events_h = getattr(shape_fn, "events_h", ())')
+p.write_text(s,encoding='utf8')
+p=r/'soilsens/src/assessment/coupled_service.py';s=p.read_text(encoding='utf8').replace('store=SearchCheckpointStore(search_checkpoint_dir,dict(environment_sha256=', 'store=SearchCheckpointStore(search_checkpoint_dir,dict(case=case_kw,physics=model_kw,scenario=scen,environment_sha256=');p.write_text(s,encoding='utf8')

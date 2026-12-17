@@ -1,0 +1,18 @@
+STARTSTARTSTARTSTARTSTART    mfiv_angular_harmonic_CL_retry1_fbfsand_angular8_dt0125_retry1_continuedmfiv_angular_harmonic_CL_retry1_siltmfiv_angular_harmonic_CL_retry1_loam 
+
+
+
+mfiv_angular_harmonic_PV_retry1_loam
+DONE mfiv_angular_harmonic_PV_retry1_loam 0 41.2
+START mfiv_angular_harmonic_PV_retry1_fbf
+DONE mfiv_angular_harmonic_PV_retry1_fbf 0 49.5
+START sand_coupled_prehistory_retry1_continued
+DONE mfiv_angular_harmonic_CL_retry1_silt 0 121.9
+START sand_coupled_prehistory_336h_retry1_continued
+DONE mfiv_angular_harmonic_CL_retry1_loam 0 226.8
+START sand_rain_h2_continued
+DONE mfiv_angular_harmonic_CL_retry1_fbf 0 228.2
+DONE sand_coupled_prehistory_retry1_continued 0 592.2
+DONE sand_coupled_prehistory_336h_retry1_continued 0 873.1
+DONE sand_angular8_dt0125_retry1_continued 0 1236.5
+DONE sand_rain_h2_continued 0 1221.1

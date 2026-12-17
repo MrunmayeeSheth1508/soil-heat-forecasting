@@ -1,0 +1,15 @@
+{
+  "status": "verified",
+  "branch": "codex/physics-audit-corrections",
+  "tests_passed": 148,
+  "historical_files_unchanged": 501,
+  "historical_changes": [],
+  "executed_source_references_resolved": 4487,
+  "unique_executed_source_hashes": 50,
+  "missing_source_references": [],
+  "evidence_files": 260,
+  "evidence_manifest_sha256": "a75f9d34ee8a02236cfef782553bb37a6e9b3449c04a7ca5dede39d242f00e27",
+  "field_validation_claimed": false,
+  "merge_into_main": false,
+  "scope": "File bytes and source references verified before final commit; Git commit/push/clean-tree receipt is recorded after commit."
+}

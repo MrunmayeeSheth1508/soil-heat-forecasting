@@ -1,0 +1,18 @@
+{
+  "persistence": {
+    "input_model": "persistence",
+    "history_sha256": "e9566f647714ac10e9a20a0e5ebe40dadeebcadb44da8e4a1bb6513f9ce28238",
+    "future_sha256": "66bfa94f113a8a715014ba472c23018a8cd337a93b54617fb964fdcfa2224f45"
+  },
+  "trained_forecast": {
+    "input_model": "GRUp_V3",
+    "history_sha256": "e9566f647714ac10e9a20a0e5ebe40dadeebcadb44da8e4a1bb6513f9ce28238",
+    "future_sha256": "6d3b28ce129ad266d82a1582dd5c17dc168f6bcb642fc29750a86d59e4f37ae7"
+  },
+  "persistence_vs_trained": {
+    "max_temperature_difference_C": 5.789471166817593,
+    "max_moisture_difference": 0.0630329240227209,
+    "identical_history": true,
+    "identical_future": false
+  }
+}

@@ -1,0 +1,4 @@
+{
+  "use_in_scientific_summary": false,
+  "reason": "Invalidated: event-aligned time integration reused rounded-duration LU factors without residual refinement; cumulative energy defects were unacceptable."
+}

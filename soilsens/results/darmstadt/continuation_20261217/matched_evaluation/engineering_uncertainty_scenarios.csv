@@ -2,3 +2,7 @@ case,status,I_star_A,peak_C,error,plus_1_exceeds,source
 extensions_residual1001,ok,840.9538269042969,89.9886300143643,,True,soilsens\results\darmstadt\continuation_20261217\extensions_residual1001\result.json
 extensions_residual1002,ok,841.9461059570312,89.86719563331613,,True,soilsens\results\darmstadt\continuation_20261217\extensions_residual1002\result.json
 resumed_extensions_residual1003,ok,840.9538269042969,89.868153645136,,True,soilsens\results\darmstadt\continuation_20261217\resumed_extensions_residual1003\result.json
+resumed_extensions_warm48,ok,852.6554107666016,89.88979301649559,,True,soilsens\results\darmstadt\continuation_20261217\resumed_extensions_warm48\result.json
+resumed_extensions_warm144,ok,831.9992065429688,89.98908518859295,,True,soilsens\results\darmstadt\continuation_20261217\resumed_extensions_warm144\result.json
+resumed_extensions_pm,ok,841.4218902587891,89.85943426713365,,True,soilsens\results\darmstadt\continuation_20261217\resumed_extensions_pm\result.json
+resumed_extensions_balanced,ok,879.21875,89.94634483183692,,True,soilsens\results\darmstadt\continuation_20261217\resumed_extensions_balanced\result.json

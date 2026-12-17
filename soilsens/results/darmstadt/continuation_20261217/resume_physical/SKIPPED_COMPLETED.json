@@ -1,0 +1,20 @@
+[
+  "mfiv_angular_integral_CL_retry1",
+  "mfiv_angular_integral_EVU_retry1",
+  "mfiv_angular_integral_PV_retry1",
+  "sand_angular16_h4_retry1",
+  "sand_angular8_h2_retry1",
+  "sand_angular8_dt025_retry1",
+  "sand_angular16_h2_retry1",
+  "sand_angular32_h2_retry1",
+  "mfiv_angular_harmonic_CL_retry1/mfiv_CL_sand_corr",
+  "mfiv_angular_harmonic_EVU_retry1",
+  "mfiv_angular_harmonic_PV_retry1/mfiv_PV_sand_corr",
+  "mfiv_angular_harmonic_PV_retry1/mfiv_PV_silt_corr",
+  "residual1001",
+  "residual1002",
+  "silt_thermal",
+  "silt_coupled",
+  "loam_thermal",
+  "loam_coupled"
+]

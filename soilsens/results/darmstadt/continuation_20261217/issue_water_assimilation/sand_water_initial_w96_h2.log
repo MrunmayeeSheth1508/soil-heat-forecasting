@@ -1,0 +1,42 @@
+issue_water_shot -0.03 -0.030155020313585343
+issue_water_shot 0.030000000000000013 0.016493113374270466
+issue_water_shot 0.008786143748472135 -0.0010901541622080624
+issue_water_shot 0.01010139267141028 4.1074345000502444e-05
+issue_water_shot 0.010053636636552558 -2.945224127082202e-08
+issue_water_shot 0.010058636636552563 4.2734887820833345e-06
+cass_cond_gain7_integral 24.0 39.78847279337588 0.11036280418920863
+cass_cond_gain7_integral 48.0 41.84894091970497 0.10891469558489478
+cass_cond_gain7_integral 72.0 43.640739885740345 0.10745066911338796
+cass_cond_gain7_integral 96.0 43.573179478997226 0.10579000666091064
+cass_cond_gain7_integral 120.0 45.970781567570945 0.10452685875895609
+cass_cond_gain7_integral 144.0 47.8989588897252 0.10323031879545948
+cass_cond_gain7_integral 168.0 50.38211405931629 0.10206571706063682
+cass_cond_gain7_integral 192.0 51.07259648563642 0.10069131116723581
+cass_cond_gain7_integral 216.0 53.559655414816966 0.09934641452943459
+cass_cond_gain7_integral 240.0 53.07644816740579 0.09771904153336494
+cass_cond_gain7_integral 264.0 54.3501741947377 0.09593797153130344
+cass_cond_gain7_integral 288.0 54.70813052850568 0.09425917319167203
+cass_cond_gain7_integral 312.0 54.454448587738476 0.09240786118478231
+cass_cond_gain7_integral 336.0 54.40006755334992 0.09048400482920427
+cass_cond_gain7_integral 360.0 54.486104713963606 0.08865010112718982
+cass_cond_gain7_integral 384.0 54.29297075470814 0.08729979059200413
+cass_cond_gain7_integral 408.0 54.10277992648793 0.08527205679566033
+cass_cond_gain7_integral 432.0 54.34763693200561 0.08316634806070489
+cass_cond_gain7_integral 456.0 55.30486534072088 0.08300263153596123
+cass_cond_gain7_integral 480.0 55.68239184132716 0.07950466646869127
+cass_cond_gain7_integral 504.0 56.98937989288897 0.07572026481427437
+cass_cond_gain7_integral 528.0 58.471659625651164 0.07193831502818022
+cass_cond_gain7_integral 552.0 58.60076728950927 0.06755093299173223
+cass_cond_gain7_integral 576.0 59.09112693729739 0.062243553963376344
+cass_cond_gain7_integral 600.0 59.04632473016574 0.05722063114091835
+cass_cond_gain7_integral 624.0 59.307037393083164 0.05300647181797247
+cass_cond_gain7_integral 648.0 58.13605974495181 0.04840037376034769
+cass_cond_gain7_integral 672.0 58.763324569940174 0.04380674804404085
+cass_cond_gain7_integral 696.0 57.31225425647575 0.04053372928278108
+cass_cond_gain7_integral 720.0 59.892403051147674 0.03760498687408711
+cass_cond_gain7_integral 744.0 59.81340928618997 0.03400557601531565
+cass_cond_gain7_integral 768.0 60.077704993020404 0.030079440065663803
+cass_cond_gain7_integral 792.0 59.835542329633846 0.027068371419409206
+cass_cond_gain7_integral 816.0 58.61050742162907 0.024709821557435875
+cass_cond_gain7_integral 840.0 58.36454718102764 0.022498751084380052
+{"initial_water_assimilated": true, "initial_water_assimilation_scope": "Single issue-time VWC target; uniform prehistory theta offset within physical limits and +/-0.03 fraction scenario bounds. Bounds are a sensitivity envelope, not a Gaussian sensor error or inferred true prehistory. No sheath or future target used.", "resume_provenance": null, "numerical_budget_scope": "Complete run", "case": "cass_cond_gain7_integral", "status": "ok", "error": null, "completed_end_h": 840.0, "requested_end_h": 840.0, "source_sha256": {"soilsens/src/physics/coupled.py": "de87bfbbe5815e3ee3a67d389ea2c29c46bbc763470502b5c245d75d6e553560", "soilsens/src/physics/hydro.py": "956c902678892d42ede94eebce5170cad1c74f3bee532f193f58a9ac4ecda0b7", "soilsens/src/physics/initialization.py": "095df2b309eda0c458085b3b5ee64612fe4c3f61ee884e26ea85f26ad26f7375", "soilsens/src/physics/integral_conductivity.py": "e91a36ebe2e2e51e81923eab8f4fc0cf7309aa89d2d904001c6fa2bd7f2fb652", "soilsens/src/physics/angular_cable.py": "c886da942640b89c33912994f1418cbac7e10e75a9a18e9d65599c25b76b427e", "soilsens/experiments/darmstadt/checkpoint_io.py": "2cfa0077565b67f162b29afa5bd77821b46707774fd80372abde46206f33c47a", "soilsens/src/physics/surface.py": "42ff6e5bde8f9d01910f2b2a2ead8b1b8c4e046b61e67aceefa6f459699ebe79", "proposal/code/07_local_ground_model/cross_section_thermal_solver.py": "cd2562649cb0bb7e5c57e002c7fa22cf099ee8745e9f2372b207fffbfb84503d", "soilsens/experiments/darmstadt/radial_hydraulic_diagnostic.py": "5080a55cd3d797d5982ab1769d57b8f271c8b9e05a6f7bb126083fae7446a509", "soilsens/experiments/darmstadt/electrical_correction_screen.py": "4fa6c3a02332855f651f968e3e28b13bde6522701d339a3cf1dbf9f455287d4f"}, "formulation": "conservative_phase_enthalpy_v5_owned_materials", "physical_options": {"conductivity_convention": "conductive_reference", "property_reference_C": 20.0, "thermal_liquid_gain": 7.0, "liquid_face": "integral", "cable_angular_sectors": 8}, "initial_state_conditioning": true, "warm_mode": "coupled", "warm_h": 96.0, "dt_h": 0.5, "h_fine_m": 0.002, "initial_field_provenance": null, "initial_state_trials": [{"prehistory_theta_offset": 0.0, "issue_theta": 0.10360896594268137, "issue_sheath_C": 39.98605878310918}, {"prehistory_theta_offset": -0.03, "issue_theta": 0.08213025968641466, "issue_sheath_C": 48.03860525109125}, {"prehistory_theta_offset": 0.030000000000000013, "issue_theta": 0.12877839337427047, "issue_sheath_C": 37.50976849541183}, {"prehistory_theta_offset": 0.008786143748472135, "issue_theta": 0.11119512583779194, "issue_sheath_C": 38.840076886681295}, {"prehistory_theta_offset": 0.01010139267141028, "issue_theta": 0.1123263543450005, "issue_sheath_C": 38.68542084886071}, {"prehistory_theta_offset": 0.010053636636552558, "issue_theta": 0.11228525054775873, "issue_sheath_C": 38.68928064465881}, {"prehistory_theta_offset": 0.010058636636552563, "issue_theta": 0.11228955348878208, "issue_sheath_C": 38.68884257467683}, {"prehistory_theta_offset": 0.010053636636552558, "issue_theta": 0.11228525054775873, "issue_sheath_C": 38.68928064465881}], "prehistory_theta_offset": 0.010053636636552558, "property_reference_C": 20.0, "thermal_liquid": true, "legacy_thermal_liquid_flag": false, "clay_fraction": 0.01, "elapsed_s": 2471.325877428055, "max_step_energy_defect_J_m": 6.669783033430576e-06, "max_mass_relative": 3.845334853207293e-13, "surface_counters": null, "evaporation_Ra_MJ_m2_day": null, "evaporation_scope": null, "surface_assumptions": "Closed water boundaries", "scope": "Electrical current drives every t>0 step. Only issue-time sheath/moisture inform conditioned initial states; all conditioning removed at t=0. Reference 20 C decomposition is an explicit measurement-temperature scenario, not a fitted multiplier.", "temperature": {"n": 4865, "MAE": 8.730341634736833, "RMSE": 9.678445249099463, "bias": -7.714474722985885, "peak_error": -13.837088837619888}, "moisture": {"n": 1474, "MAE": 0.05124493518901332, "RMSE": 0.058538249862139895, "bias": 0.02559615367070773, "peak_error": -0.010485055810791358}, "model_drying_drop": 0.08978649946337867, "observed_drying_drop": 0.0008516800000000074, "initial_sheath_error_C": -8.28671935534119, "initial_theta_error": -2.945224127082202e-08}

@@ -1,0 +1,22 @@
+{
+  "id": "angular_stress",
+  "command": [
+    "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "soilsens/experiments/coupled/corrected_engineering.py",
+    "--root",
+    "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting",
+    "--out",
+    "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\darmstadt\\continuation_20261217\\resumed_engineering_angular_stress",
+    "--set",
+    "stress",
+    "--variants",
+    "corr",
+    "--angular",
+    "8",
+    "--liquid-face",
+    "integral"
+  ],
+  "exit_code": 0,
+  "runtime_s": 1691.8211255073547,
+  "finished_utc": "2026-12-17T13:20:46.089883+00:00"
+}

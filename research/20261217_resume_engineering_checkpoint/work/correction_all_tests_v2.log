@@ -1,0 +1,55 @@
+........................................................................ [ 43%]
+..........F............................................................. [ 86%]
+......................                                                   [100%]
+================================== FAILURES ===================================
+_____________ test_assessment_gap_policy_is_explicit_and_counted ______________
+
+    def test_assessment_gap_policy_is_explicit_and_counted():
+        from soilsens.src.physics.environment import Environment
+        from soilsens.src.assessment import coupled_service as service
+        from soilsens.src.physics.coupled import DryRangeUnsupported
+        t=np.arange(-96.,73.);env=Environment(t,np.full((5,len(t)),20.),np.full((5,len(t)),.10),np.zeros(len(t)),'persistence')
+        cfg,mapping=service.build_case(env,backfill_material='sand_bed',arrangement='single_direct',h_fine_m=.004)
+        cfg['local_state']['backfill']['theta']['value']=.018
+>       with pytest.raises(DryRangeUnsupported):service.make_model(env,cfg,mapping,backfill_init='scenario',balanced=False,dry_endpoint_head_m=-1e5)
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+soilsens\tests\test_physical_transport_options.py:109: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+soilsens\src\assessment\coupled_service.py:115: in make_model
+    m = C.CoupledModel(cfg, hmap, mats, refine=refine, transport=transport, vapour=vapour, vapour_storage=vapour_storage, thermal_liquid=thermal_liquid,
+soilsens\src\physics\coupled.py:113: in __init__
+    self.th = X2D.build_model(cfg, refine, footprint_correction=footprint_correction)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+proposal\code\07_local_ground_model\cross_section_thermal_solver.py:424: in build_model
+    cache[ck] = (R.conductivity(M, theta), R.heat_capacity(M, theta, T_CAP_REF))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+mat = {'conductivity': {'curve_type': 'thermal_conductivity_dryout', 'dataset_material_id': 'DARM_SAND', 'dry_extension': 'c...asis': 'sourced', 'source': 'same, 70 C', 'unit': 'J/kgK', 'value': 860.0}, 'type': 'bulk_porous'}, 'kind': 'backfill'}
+theta = 0.018
+
+    def conductivity(mat, theta=None):
+        c = mat["conductivity"]
+        if c["type"] == "constant":
+            return float(val(c["k_W_per_mK"]))
+        if theta is None:
+            raise ConfigError("moisture-dependent material needs a local theta (scenario or measured)")
+        if c["type"] == "measured_curve":
+            curve = measured_curve(c["dataset_material_id"])
+            xs, ys = curve
+            extension=c.get("dry_extension")
+            if extension not in (None,"constant_to_zero"):
+                raise ConfigError("Unknown dry thermal conductivity extension")
+            if extension=="constant_to_zero" and 0.<=theta<xs.min():
+                return float(ys[0])  # declared finite dry-matrix limit; theta is not clipped
+            if not (xs.min() <= theta <= xs.max()):
+                raise ValueError(f"theta={theta:.4f} outside the measured curve range [{xs.min():.4f}, {xs.max():.4f}]")
+            if c["gap_policy"] == "error" and curve_gap_at(curve, theta):
+>               raise ValueError(f"theta={theta:.4f} lies in a gap of the measured curve of {c['dataset_material_id']}; not interpolated")
+E               ValueError: theta=0.0180 lies in a gap of the measured curve of DARM_SAND; not interpolated
+
+proposal\code\07_local_ground_model\radial_thermal_solver.py:164: ValueError
+=========================== short test summary info ===========================
+FAILED soilsens/tests/test_physical_transport_options.py::test_assessment_gap_policy_is_explicit_and_counted
+1 failed, 165 passed in 126.70s (0:02:06)

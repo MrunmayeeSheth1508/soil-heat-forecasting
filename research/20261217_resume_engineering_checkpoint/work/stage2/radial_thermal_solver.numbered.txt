@@ -1,0 +1,497 @@
+   1: """
+   2: radial_thermal_solver.py - transient multilayer-cylinder cable-ground model (single long cable).
+   3: 
+   4: THE SINGLE-CABLE RADIAL FOUNDATION.  It is NOT yet a representation of the ground surface, rectangular trenches, trefoil
+   5: geometry or neighbouring circuits; configurations needing those are refused (use the planned cross_section_2d solver).
+   6: 
+   7: Model (per metre of cable, axisymmetric):
+   8:     C_v(r,t) dT/dt = (1/r) d/dr ( r k(r,t) dT/dr ) + q_v(r,t)
+   9: Regions, from the axis outwards (each its own material, its own heat capacity, its own temperature):
+  10:     conductor -> insulation/shield/jacket (cable layers) -> [duct interior -> duct wall] -> BACKFILL -> NEARBY NATIVE SOIL -> far boundary
+  11: 
+  12: Background and local-state rules
+  13: ---------------------------------
+  14: Background (undisturbed environment) temperature is applied ONLY at the far boundary r = R_far (Dirichlet, time-varying).
+  15: It never directly overwrites a local cell.  Local moisture is currently a FIXED prescribed scenario; local temperature
+  16: evolves through heat conduction.  In the intended final coupling, background conditions influence local states through heat
+  17: and water transport -- not by overwriting them.  That transport is not yet implemented; the current stage is thermal-only.
+  18: 
+  19: R_far is a steady-resistance approximation
+  20: -------------------------------------------
+  21: Setting R_far to any finite radius approximates a particular steady-state radial thermal resistance and places a Dirichlet
+  22: condition at that circle.  This does NOT establish the correct transient far-field behaviour, make the circular boundary
+  23: equivalent to the actual ground surface, or guarantee that cable heating is negligible at that radius.  The 2D
+  24: cross-section solver handles the actual geometry (rectangular trench, ground surface, mutual cable heating).
+  25: 
+  26: Numerics: finite volume, log-spaced cells, node at the geometric centre of a cell, conductance between neighbouring nodes
+  27:     G = 2*pi / ( ln(r_face/r_i)/k_i + ln(r_j/r_face)/k_j )
+  28: so the interface carries the same heat flow from both sides (flux continuity) and temperature is continuous there.
+  29: Backward-Euler in time with Picard iteration for the temperature-dependent conductor loss. The discrete energy balance
+  30: (stored energy + heat leaving the far boundary = heat generated) is exact by construction and reported as a residual.
+  31: Small residuals establish discrete conservation; they do not exclude mesh errors, incorrect boundaries, source placement or
+  32: geometry errors.  Accuracy under mesh and time-step refinement should be verified separately.
+  33: 
+  34: What this model does NOT do (kept explicit):
+  35:   * no moisture transport: moisture values are labelled scenarios; NO dry-out time or thermal-runaway output is produced
+  36:   * no ground surface / air coupling, no neighbouring cables, no trench shape (radial far radius stands in for them)
+  37:   * conductor-loss only unless the config gives a screen-loss factor and dielectric loss
+  38:   * bulk volumetric heat capacity of porous materials = rho_dry*c_solid(T) + theta*rho_w*c_w (grain-density based
+  39:     'volumetric' values from the source tables are NOT used)
+  40: 
+  41: Run self-tests:  python -m pytest code/07_local_ground_model -q     (from proposal/)
+  42: """
+  43: import json
+  44: import math
+  45: from pathlib import Path
+  46: 
+  47: import numpy as np
+  48: import pandas as pd
+  49: from scipy.linalg import solve_banded
+  50: import jsonschema
+  51: 
+  52: HERE = Path(__file__).resolve()
+  53: PROPOSAL = HERE.parents[2]
+  54: PKG = PROPOSAL.parent / "SoilSens_Ampacity_Dataset"
+  55: SCHEMA = json.loads(HERE.with_name("installation_schema.json").read_text(encoding="utf-8"))
+  56: RHO_W, C_W = 1000.0, 4182.0
+  57: GAP_PTS = 0.02
+  58: 
+  59: 
+  60: # ----------------------------------------------------------------------------------------------- configuration
+  61: def val(x):
+  62:     return x["value"] if isinstance(x, dict) and "value" in x else x
+  63: 
+  64: 
+  65: class ConfigError(ValueError):
+  66:     pass
+  67: 
+  68: 
+  69: def validate_config(cfg):
+  70:     """schema validation + semantic rules (no silent defaults, background only at the far boundary)."""
+  71:     jsonschema.Draft202012Validator(SCHEMA).validate(cfg)
+  72:     mats = cfg["materials"]
+  73:     for t, ct in cfg["cable_types"].items():
+  74:         for L in ct["layers"]:
+  75:             if L["material_ref"] not in mats:
+  76:                 raise ConfigError(f"layer material {L['material_ref']} undefined")
+  77:         if ct["conductor"]["material_ref"] not in mats:
+  78:             raise ConfigError("conductor material undefined")
+  79:         prev = None
+  80:         for L in ct["layers"]:
+  81:             if prev is not None and abs(val(L["r_inner_m"]) - prev) > 1e-9:
+  82:                 raise ConfigError(f"cable layers of {t} are not contiguous at {L['name']}")
+  83:             if val(L["r_outer_m"]) <= val(L["r_inner_m"]):
+  84:                 raise ConfigError("layer with non-positive thickness")
+  85:             prev = val(L["r_outer_m"])
+  86:     for key in ("material_ref",):
+  87:         for ref in (cfg["installation"]["backfill"][key], cfg["installation"]["native_soil"][key]):
+  88:             if ref not in mats:
+  89:                 raise ConfigError(f"material {ref} undefined")
+  90:     if cfg["background"]["applied_at"]["location"] not in ("far_boundary", "far_boundary_and_surface"):
+  91:         raise ConfigError("background may only be applied at the domain boundary")
+  92:     return True
+  93: 
+  94: 
+  95: def load_config(path_or_dict):
+  96:     cfg = path_or_dict if isinstance(path_or_dict, dict) else json.loads(Path(path_or_dict).read_text(encoding="utf-8"))
+  97:     validate_config(cfg)
+  98:     return cfg
+  99: 
+ 100: 
+ 101: # ----------------------------------------------------------------------------------------------- materials
+ 102: _CURVE_CACHE = {}
+ 103: 
+ 104: 
+ 105: def measured_curve(dataset_material_id):
+ 106:     if dataset_material_id in _CURVE_CACHE:
+ 107:         return _CURVE_CACHE[dataset_material_id]
+ 108:     C = pd.read_csv(PKG / "03_Installation_and_Materials" / "Material_Curves.csv", low_memory=False)
+ 109:     c = C[(C.material_id == dataset_material_id) & (C.curve_type == "thermal_conductivity_dryout")]
+ 110:     if len(c) == 0:
+ 111:         raise ConfigError(f"no thermal conductivity curve for {dataset_material_id}")
+ 112:     assert (c.x_unit == "%").all(), "moisture axis must be volumetric percent"
+ 113:     x = c.x_value.values / 100.0
+ 114:     y = c.y_value.values
+ 115:     if not (x.min() >= 0 and x.max() < 0.7):
+ 116:         raise ConfigError("moisture fraction out of range after % -> m3/m3")
+ 117:     g = pd.DataFrame({"x": np.round(x * 200) / 200, "y": y}).groupby("x").y.median()
+ 118:     dry_x, dry_y = float(x.min()), float(y[np.argmin(x)])
+ 119:     xs = np.r_[dry_x, g.index.values[g.index.values > dry_x]]
+ 120:     ys = np.r_[dry_y, g.values[g.index.values > dry_x]]
+ 121:     _CURVE_CACHE[dataset_material_id] = (xs, ys)
+ 122:     return xs, ys
+ 123: 
+ 124: 
+ 125: def curve_gap_at(curve, theta):
+ 126:     xs, _ = curve
+ 127:     j = int(np.clip(np.searchsorted(xs, theta), 1, len(xs) - 1))
+ 128:     return (xs.min() <= theta <= xs.max()) and (xs[j] - xs[j - 1] > GAP_PTS) and (xs[j - 1] < theta < xs[j])
+ 129: 
+ 130: 
+ 131: def johansen_k(theta, porosity, rho_dry, q, coarse):
+ 132:     """unfrozen mineral-soil Johansen/Dai approximation with the V4 constants (no silent clipping of theta)."""
+ 133:     if not (0.0 < theta <= porosity):
+ 134:         raise ValueError(f"theta={theta} outside (0, porosity={porosity}]; no silent clipping")
+ 135:     k_dry = (0.135 * rho_dry + 64.7) / (2700.0 - 0.947 * rho_dry)
+ 136:     k_o = 2.0 if q > 0.2 else 3.0
+ 137:     k_s = 8.8 ** q * k_o ** (1 - q)
+ 138:     k_sat = k_s ** (1 - porosity) * 0.57 ** porosity
+ 139:     Sr = theta / porosity
+ 140:     if coarse:
+ 141:         Ke = 0.7 * math.log10(Sr) + 1.0 if Sr > 0.05 else 0.0
+ 142:     else:
+ 143:         Ke = math.log10(Sr) + 1.0 if Sr > 0.1 else 0.0
+ 144:     return k_dry + max(Ke, 0.0) * (k_sat - k_dry)
+ 145: 
+ 146: 
+ 147: def conductivity(mat, theta=None):
+ 148:     c = mat["conductivity"]
+ 149:     if c["type"] == "constant":
+ 150:         return float(val(c["k_W_per_mK"]))
+ 151:     if theta is None:
+ 152:         raise ConfigError("moisture-dependent material needs a local theta (scenario or measured)")
+ 153:     if c["type"] == "measured_curve":
+ 154:         curve = measured_curve(c["dataset_material_id"])
+ 155:         xs, ys = curve
+ 156:         if not (xs.min() <= theta <= xs.max()):
+ 157:             raise ValueError(f"theta={theta:.4f} outside the measured curve range [{xs.min():.4f}, {xs.max():.4f}]")
+ 158:         if c["gap_policy"] == "error" and curve_gap_at(curve, theta):
+ 159:             raise ValueError(f"theta={theta:.4f} lies in a gap of the measured curve of {c['dataset_material_id']}; not interpolated")
+ 160:         return float(np.interp(theta, xs, ys))
+ 161:     if c["type"] == "johansen_approximation":
+ 162:         return johansen_k(theta, float(val(c["porosity"])), float(val(c["dry_bulk_density_kg_per_m3"])),
+ 163:                           float(val(c["quartz_proxy"])), bool(c.get("coarse", True)))
+ 164:     raise ConfigError(f"unknown conductivity type {c['type']}")
+ 165: 
+ 166: 
+ 167: def heat_capacity(mat, theta=None, T_C=20.0):
+ 168:     h = mat["heat_capacity"]
+ 169:     if h["type"] == "constant_volumetric":
+ 170:         return float(val(h["Cv_J_per_m3K"]))
+ 171:     if theta is None:
+ 172:         raise ConfigError("bulk porous heat capacity needs theta")
+ 173:     cs20 = float(val(h["solid_specific_heat_20C_J_per_kgK"]))
+ 174:     cs70 = float(val(h["solid_specific_heat_70C_J_per_kgK"]))
+ 175:     cs = cs20 + (cs70 - cs20) * float(np.clip((T_C - 20.0) / 50.0, 0.0, 1.0))
+ 176:     return float(val(h["dry_bulk_density_kg_per_m3"])) * cs + theta * RHO_W * C_W      # BULK basis
+ 177: 
+ 178: 
+ 179: # ----------------------------------------------------------------------------------------------- geometry / regions
+ 180: def build_regions(cfg, refine=1):
+ 181:     if "radial_single_cable" not in cfg["solver_support"]:
+ 182:         raise NotImplementedError(f"case {cfg['case_id']}: radial solver is not listed in solver_support {cfg['solver_support']}; "
+ 183:                                   "use the cross-section solver (neighbouring cables / trench / surface need it)")
+ 184:     if len(cfg["cables"]) != 1:
+ 185:         raise NotImplementedError("radial solver handles exactly one cable; multiple cables need the 2D cross-section solver")
+ 186:     cab = cfg["cables"][0]
+ 187:     ct = cfg["cable_types"][cab["cable_type"]]
+ 188:     mats = cfg["materials"]
+ 189:     inst = cfg["installation"]
+ 190:     reg = []
+ 191:     r_c = val(ct["layers"][0]["r_inner_m"])
+ 192:     reg.append(dict(name="conductor", kind="conductor", r_in=0.0, r_out=r_c, mat=ct["conductor"]["material_ref"], n=4 * refine, scale="lin"))
+ 193:     for L in ct["layers"]:
+ 194:         reg.append(dict(name=L["name"], kind="cable_layer", r_in=val(L["r_inner_m"]), r_out=val(L["r_outer_m"]), mat=L["material_ref"], n=5 * refine, scale="log"))
+ 195:     r = reg[-1]["r_out"]
+ 196:     if cab.get("duct_ref"):
+ 197:         d = next(x for x in inst.get("ducts", []) if x["duct_id"] == cab["duct_ref"])
+ 198:         r_di = val(d["inner_diameter_m"]) / 2
+ 199:         r_do = r_di + val(d["wall_m"])
+ 200:         if r_di <= r:
+ 201:             raise ConfigError("duct inner radius must exceed the cable outer radius")
+ 202:         reg.append(dict(name="duct_interior", kind="duct_interior", r_in=r, r_out=r_di, mat=d["interior_material_ref"], n=8 * refine, scale="log"))
+ 203:         reg.append(dict(name="duct_wall", kind="duct_wall", r_in=r_di, r_out=r_do, mat=d["wall_material_ref"], n=4 * refine, scale="log"))
+ 204:         r = r_do
+ 205:     bf = inst["backfill"]
+ 206:     if bf["shape"] != "circle_equivalent":
+ 207:         raise NotImplementedError("rectangular backfill needs the 2D cross-section solver; give an equivalent radius only as a labelled approximation")
+ 208:     r_bf = val(bf["outer_radius_m"])
+ 209:     if r_bf <= r:
+ 210:         raise ConfigError("backfill outer radius must exceed the duct/cable outer radius")
+ 211:     reg.append(dict(name="backfill", kind="backfill", r_in=r, r_out=r_bf, mat=bf["material_ref"], n=24 * refine, scale="log"))
+ 212:     R_far = val(cfg["domain"]["far_radius_m"])
+ 213:     if R_far <= r_bf:
+ 214:         raise ConfigError("far radius must exceed the backfill radius")
+ 215:     reg.append(dict(name="native_soil_near", kind="native", r_in=r_bf, r_out=R_far, mat=inst["native_soil"]["material_ref"], n=60 * refine, scale="log"))
+ 216:     return reg, ct, cab
+ 217: 
+ 218: 
+ 219: def build_grid(cfg, refine=1):
+ 220:     regions, ct, cab = build_regions(cfg, refine)
+ 221:     r_in, r_out, r_node, rid, k, Cv_fun = [], [], [], [], [], []
+ 222:     ls = cfg["local_state"]
+ 223:     theta_of = {"backfill": float(val(ls["backfill"]["theta"])), "native": float(val(ls["native_near"]["theta"]))}
+ 224:     for ri, R in enumerate(regions):
+ 225:         n = R["n"]
+ 226:         edges = np.linspace(R["r_in"], R["r_out"], n + 1) if R["scale"] == "lin" else np.geomspace(R["r_in"], R["r_out"], n + 1)
+ 227:         mat = cfg["materials"][R["mat"]]
+ 228:         th = theta_of.get(R["kind"])
+ 229:         kk = conductivity(mat, th)
+ 230:         for a, b in zip(edges[:-1], edges[1:]):
+ 231:             r_in.append(a); r_out.append(b); rid.append(ri)
+ 232:             r_node.append(b / math.sqrt(2.0) if a == 0.0 else math.sqrt(a * b))
+ 233:             k.append(kk)
+ 234:         R["theta"] = th
+ 235:         R["k"] = kk
+ 236:     r_in, r_out, r_node, k = map(np.array, (r_in, r_out, r_node, k))
+ 237:     rid = np.array(rid)
+ 238:     area = math.pi * (r_out ** 2 - r_in ** 2)
+ 239:     N = len(k)
+ 240:     G = np.zeros(N - 1)
+ 241:     for i in range(N - 1):
+ 242:         rf = r_out[i]
+ 243:         G[i] = 2 * math.pi / (math.log(rf / r_node[i]) / k[i] + math.log(r_node[i + 1] / rf) / k[i + 1])
+ 244:     Gb = 2 * math.pi * k[-1] / math.log(r_out[-1] / r_node[-1])
+ 245:     return dict(regions=regions, ct=ct, cab=cab, r_in=r_in, r_out=r_out, r_node=r_node, rid=rid, k=k, area=area, G=G, Gb=Gb, N=N,
+ 246:                 theta_of=theta_of)
+ 247: 
+ 248: 
+ 249: # ----------------------------------------------------------------------------------------------- losses
+ 250: def conductor_loss_per_m(ct, I, Tc):
+ 251:     c = ct["conductor"]
+ 252:     R = float(val(c["R_dc_ref_ohm_per_m"])) * (1 + float(val(c["alpha_per_K"])) * (Tc - float(val(c["T_ref_C"]))))
+ 253:     qc = I ** 2 * R * (1 + float(val(ct["losses"]["skin_proximity_factor_Y"])))
+ 254:     return qc
+ 255: 
+ 256: 
+ 257: def source_vector(grid, I, Tc, cfg):
+ 258:     ct = grid["ct"]
+ 259:     qc = conductor_loss_per_m(ct, I, Tc)
+ 260:     lam1 = float(val(ct["losses"].get("screen_loss_factor_lambda1", {"value": 0.0})))
+ 261:     q_diel = float(val(ct["losses"]["dielectric_W_per_m"]))
+ 262:     S = np.zeros(grid["N"])
+ 263:     cond = grid["rid"] == 0
+ 264:     S[cond] += qc * grid["area"][cond] / grid["area"][cond].sum()
+ 265:     if lam1 != 0.0:
+ 266:         sc = [i for i, R in enumerate(grid["regions"]) if R["name"].lower().startswith("screen")]
+ 267:         if not sc:
+ 268:             raise ConfigError("screen_loss_factor_lambda1 given but the cable has no layer named 'screen*'")
+ 269:         m = np.isin(grid["rid"], sc)
+ 270:         S[m] += lam1 * qc * grid["area"][m] / grid["area"][m].sum()
+ 271:     if q_diel != 0.0:
+ 272:         ins = [i for i, R in enumerate(grid["regions"]) if R["name"].lower().startswith("insulation")]
+ 273:         if not ins:
+ 274:             raise ConfigError("dielectric loss given but no layer named 'insulation*'")
+ 275:         m = np.isin(grid["rid"], ins)
+ 276:         S[m] += q_diel * grid["area"][m] / grid["area"][m].sum()
+ 277:     return S, qc * (1 + lam1) + q_diel
+ 278: 
+ 279: 
+ 280: # ----------------------------------------------------------------------------------------------- series helpers
+ 281: def _series_hold(t_new, s):
+ 282:     t = np.asarray(s["t_h"], float); v = np.asarray(s["values"], float)
+ 283:     idx = np.clip(np.searchsorted(t, t_new, side="right") - 1, 0, len(t) - 1)
+ 284:     return v[idx]
+ 285: 
+ 286: 
+ 287: def _series_lin(t_new, s):
+ 288:     return np.interp(t_new, np.asarray(s["t_h"], float), np.asarray(s["values"], float))
+ 289: 
+ 290: 
+ 291: # ----------------------------------------------------------------------------------------------- transient solve
+ 292: def simulate(cfg, dt_s=600.0, refine=1, future_current_A=None, include_history=False, picard=20, validate=True):
+ 293:     """Run previous-load history then the assessment window. Returns DataFrame (+ attrs)."""
+ 294:     if validate:
+ 295:         validate_config(cfg)
+ 296:     g = build_grid(cfg, refine)
+ 297:     N = g["N"]; regions = g["regions"]; ct = g["ct"]
+ 298:     mats = cfg["materials"]
+ 299:     hist = cfg["loading"]["previous"]["current_A"]
+ 300:     fut = cfg["loading"]["future"]["current_A"]
+ 301:     t_hist0 = float(hist["t_h"][0])
+ 302:     t0 = float(fut["t_h"][0])
+ 303:     t_end = float(fut["t_h"][-1])
+ 304:     if t_hist0 >= t0:
+ 305:         raise ConfigError("previous loading must start before the assessment window")
+ 306:     hist_len = t0 - t_hist0
+ 307:     warnings = []
+ 308:     if hist_len < 72.0:
+ 309:         warnings.append(f"previous-load history is only {hist_len:.0f} h; the local ground may not be in a representative thermal state (several days needed)")
+ 310:     bg = cfg["background"]["temperature"]
+ 311:     ls = cfg["local_state"]
+ 312:     # initial temperature: cable layers/duct = background at start; backfill and native cells = their own local initial states
+ 313:     T = np.empty(N)
+ 314:     T[:] = float(_series_lin(t_hist0, bg))
+ 315:     bf_i = [i for i, R in enumerate(regions) if R["kind"] == "backfill"]
+ 316:     nat_i = [i for i, R in enumerate(regions) if R["kind"] == "native"]
+ 317:     T[np.isin(g["rid"], bf_i)] = float(val(ls["backfill"]["T_initial_C"]))
+ 318:     T[np.isin(g["rid"], nat_i)] = float(val(ls["native_near"]["T_initial_C"]))
+ 319:     # heat capacities
+ 320:     def capacities(Tvec):
+ 321:         Cv = np.empty(N)
+ 322:         for ri, R in enumerate(regions):
+ 323:             m = g["rid"] == ri
+ 324:             th = R["theta"]
+ 325:             Cv[m] = heat_capacity(mats[R["mat"]], th, Tvec[m].mean())
+ 326:         return Cv * g["area"]
+ 327:     t_grid = np.arange(t_hist0, t_end + 1e-9, dt_s / 3600.0)
+ 328:     cond = g["rid"] == 0
+ 329:     w_c = g["area"][cond] / g["area"][cond].sum()
+ 330:     rows = []
+ 331:     Gl = np.r_[0.0, g["G"]]; Gr = np.r_[g["G"], g["Gb"]]
+ 332:     gen_cum = out_cum = stored_cum = 0.0
+ 333:     gen_a0 = out_a0 = stored_a0 = None
+ 334:     stored_reg_cum = {ri: 0.0 for ri in range(len(regions))}
+ 335:     for n in range(1, len(t_grid)):
+ 336:         t_old, t_new = t_grid[n - 1], t_grid[n]
+ 337:         tm = 0.5 * (t_old + t_new)
+ 338:         I = float(_series_hold(tm, hist)) if tm < t0 else (float(_series_hold(tm, fut)) if future_current_A is None else float(future_current_A))
+ 339:         Tbg_new = float(_series_lin(t_new, bg))
+ 340:         C = capacities(T)
+ 341:         Tn = T.copy()
+ 342:         converged = False
+ 343:         for _pic in range(picard):
+ 344:             Tc = float((Tn[cond] * w_c).sum())
+ 345:             S, qtot = source_vector(g, I, Tc, cfg)
+ 346:             ab = np.zeros((3, N)); ab[1] = C / dt_s + Gl + Gr; ab[0, 1:] = -g["G"]; ab[2, :-1] = -g["G"]
+ 347:             rhs = C / dt_s * T + S
+ 348:             rhs[-1] += g["Gb"] * Tbg_new
+ 349:             Tnew = solve_banded((1, 1), ab, rhs)
+ 350:             converged = np.max(np.abs(Tnew - Tn)) < 1e-9
+ 351:             Tn = Tnew
+ 352:             if converged:
+ 353:                 break
+ 354:         if not converged:
+ 355:             raise ConfigError(
+ 356:                 f"Picard iteration did not converge at t={t_new:.4f} h (I={I:.1f} A) after {picard} iterations; "
+ 357:                 "increase picard= or reduce dt_s")
+ 358:         Tc = float((Tn[cond] * w_c).sum())
+ 359:         S, qtot = source_vector(g, I, Tc, cfg)            # implicit-state source used in the energy balance
+ 360:         Qb = g["Gb"] * (Tn[-1] - Tbg_new)
+ 361:         dE_cells = C * (Tn - T)
+ 362:         gen_cum += float(S.sum()) * dt_s
+ 363:         out_cum += Qb * dt_s
+ 364:         stored_cum += float(dE_cells.sum())
+ 365:         in_window = t_new >= t0 - 1e-9
+ 366:         if in_window and gen_a0 is None:
+ 367:             gen_a0 = gen_cum - float(S.sum()) * dt_s; out_a0 = out_cum - Qb * dt_s; stored_a0 = stored_cum - float(dE_cells.sum())
+ 368:         if in_window:
+ 369:             for ri in range(len(regions)):
+ 370:                 stored_reg_cum[ri] += float(dE_cells[g["rid"] == ri].sum())
+ 371:         T = Tn
+ 372:         if in_window or include_history:
+ 373:             rec = dict(t_h=t_new, I_A=I, T_background_C=Tbg_new, T_conductor_C=Tc, heat_generated_W_per_m=float(S.sum()),
+ 374:                        heat_out_far_boundary_W_per_m=Qb)
+ 375:             for ri, R in enumerate(regions):
+ 376:                 m = g["rid"] == ri
+ 377:                 rec[f"T_{R['name']}_C"] = float((T[m] * g["area"][m]).sum() / g["area"][m].sum())
+ 378:             for ri in range(len(regions) - 1):
+ 379:                 last = np.where(g["rid"] == ri)[0][-1]
+ 380:                 rec[f"Q_{regions[ri]['name']}_to_{regions[ri+1]['name']}_W_per_m"] = float(g["G"][last] * (T[last] - T[last + 1]))
+ 381:             if gen_a0 is not None:
+ 382:                 for ri, R in enumerate(regions):
+ 383:                     rec[f"stored_dE_{R['name']}_J_per_m"] = stored_reg_cum[ri]
+ 384:                 rec["stored_dE_total_J_per_m"] = stored_cum - stored_a0
+ 385:                 rec["energy_balance_residual_J_per_m"] = (gen_cum - gen_a0) - (stored_cum - stored_a0) - (out_cum - out_a0)
+ 386:             rows.append(rec)
+ 387:     df = pd.DataFrame(rows)
+ 388:     # Enthalpy cross-check: compare stored_dE_total against integral of Cv*dT for each region.
+ 389:     # Because Cv depends on T, the discrete dE accumulation (Cv evaluated at t_old) differs from
+ 390:     # the material enthalpy change int_{T_init}^{T_final} Cv(T) dT.  Compute the latter from the
+ 391:     # final temperature profile and the initial temperature stored in local_state, and report the
+ 392:     # fractional difference.  A large value flags temperature-dependent Cv effects that the linear
+ 393:     # approximation misses; it is informational, not a failure criterion.
+ 394:     enthalpy_check = {}
+ 395:     if gen_a0 is not None and len(df) > 0:
+ 396:         mats_cfg = cfg["materials"]
+ 397:         ls_cfg = cfg["local_state"]
+ 398:         for ri, R in enumerate(g["regions"]):
+ 399:             m = g["rid"] == ri
+ 400:             T_init = float(val(ls_cfg["backfill"]["T_initial_C"]) if R["kind"] == "backfill"
+ 401:                            else val(ls_cfg["native_near"]["T_initial_C"]) if R["kind"] == "native"
+ 402:                            else _series_lin(t_grid[0], cfg["background"]["temperature"]))
+ 403:             T_final_col = f"T_{R['name']}_C"
+ 404:             if T_final_col in df.columns:
+ 405:                 T_final = float(df[T_final_col].iloc[-1])
+ 406:                 mat = mats_cfg[R["mat"]]
+ 407:                 # integrate Cv(T) dT using trapezoidal rule over 10 temperature points
+ 408:                 Ts = np.linspace(T_init, T_final, 10)
+ 409:                 Cvs = np.array([heat_capacity(mat, R["theta"], float(tt)) for tt in Ts])
+ 410:                 dH = float(np.trapezoid(Cvs, Ts)) * float(g["area"][m].sum())
+ 411:                 enthalpy_check[R["name"]] = dict(dH_J_per_m=dH,
+ 412:                                                   stored_dE_J_per_m=stored_reg_cum[ri],
+ 413:                                                   frac_diff=(dH - stored_reg_cum[ri]) / max(abs(dH), 1e-12))
+ 414:     df.attrs.update(dict(
+ 415:         case_id=cfg["case_id"], warnings=warnings, solver="radial_single_cable (thermal only)",
+ 416:         moisture="scenario/measured local states; moisture transport NOT implemented; no dry-out time is computed",
+ 417:         scenario_parameters={"backfill_theta": g["theta_of"]["backfill"], "native_near_theta": g["theta_of"]["native"]},
+ 418:         regions=[dict(name=R["name"], kind=R["kind"], r_in_m=R["r_in"], r_out_m=R["r_out"], k_W_per_mK=R["k"], theta=R["theta"]) for R in regions],
+ 419:         background_applied_at="far boundary only (Dirichlet), r_far=%.4f m" % val(cfg["domain"]["far_radius_m"]),
+ 420:         total_generated_J_per_m=gen_cum, total_out_J_per_m=out_cum, total_stored_J_per_m=stored_cum,
+ 421:         history_hours=hist_len, enthalpy_check=enthalpy_check))
+ 422:     return df
+ 423: 
+ 424: 
+ 425: def steady_state(cfg, current_A, T_background_C, refine=1, picard=40):
+ 426:     """steady solution at constant current and constant boundary temperature; returns (T_cells, grid, q_total)."""
+ 427:     g = build_grid(cfg, refine)
+ 428:     N = g["N"]
+ 429:     cond = g["rid"] == 0
+ 430:     w_c = g["area"][cond] / g["area"][cond].sum()
+ 431:     Tn = np.full(N, float(T_background_C))
+ 432:     converged_ss = False
+ 433:     for _p in range(picard):
+ 434:         Tc = float((Tn[cond] * w_c).sum())
+ 435:         S, q = source_vector(g, current_A, Tc, cfg)
+ 436:         ab = np.zeros((3, N))
+ 437:         Gl = np.r_[0.0, g["G"]]; Gr = np.r_[g["G"], g["Gb"]]
+ 438:         ab[1] = Gl + Gr; ab[0, 1:] = -g["G"]; ab[2, :-1] = -g["G"]
+ 439:         rhs = S.copy(); rhs[-1] += g["Gb"] * T_background_C
+ 440:         Tnew = solve_banded((1, 1), ab, rhs)
+ 441:         if np.max(np.abs(Tnew - Tn)) < 1e-10:
+ 442:             Tn = Tnew; converged_ss = True; break
+ 443:         Tn = Tnew
+ 444:     if not converged_ss:
+ 445:         raise ConfigError(
+ 446:             f"steady_state Picard did not converge after {picard} iterations "
+ 447:             f"(I={current_A:.1f} A, Tbg={T_background_C:.1f} C); increase picard=")
+ 448:     return Tn, g, q
+ 449: 
+ 450: 
+ 451: # ----------------------------------------------------------------------------------------------- current search
+ 452: def peak_conductor_temperature(cfg, current_A, dt_s=600.0, refine=1):
+ 453:     df = simulate(cfg, dt_s=dt_s, refine=refine, future_current_A=current_A)
+ 454:     return float(df.T_conductor_C.max()), df
+ 455: 
+ 456: 
+ 457: def max_constant_current(cfg, T_limit_C, dt_s=600.0, refine=1, I_lo=1.0, tol_A=0.05, monotone_check=True):
+ 458:     """largest constant future current whose WHOLE-window conductor temperature stays <= T_limit_C (thermal-only, scenario moisture).
+ 459:     Returns dict(feasible, I_star_A, peak_C, monotone_ok). If the limit is already exceeded at I_lo the case is INFEASIBLE."""
+ 460:     p_lo, _ = peak_conductor_temperature(cfg, I_lo, dt_s, refine)
+ 461:     if p_lo > T_limit_C:
+ 462:         return dict(feasible=False, I_star_A=None, peak_C=p_lo, monotone_ok=True,
+ 463:                     note="limit exceeded at the lowest current under the stated initial state (infeasible, not a rating)")
+ 464:     I_hi = max(10.0, 2 * I_lo)
+ 465:     while peak_conductor_temperature(cfg, I_hi, dt_s, refine)[0] <= T_limit_C:
+ 466:         I_hi *= 2
+ 467:         if I_hi > 1e5:
+ 468:             raise RuntimeError("no upper bracket found")
+ 469:     mono = True
+ 470:     if monotone_check:
+ 471:         pts = np.linspace(I_lo, I_hi, 6)
+ 472:         pk = [peak_conductor_temperature(cfg, i, dt_s, refine)[0] for i in pts]
+ 473:         mono = bool(np.all(np.diff(pk) >= -1e-9))      # non-decreasing: below the previous load the window peak is the initial state (flat)
+ 474:         if not mono:
+ 475:             return dict(feasible=None, I_star_A=None, peak_C=None, monotone_ok=False,
+ 476:                         note="monotonicity check failed: peak conductor temperature does not increase with current; "
+ 477:                              "the loading history or the starting state is inconsistent with a simple rating search; "
+ 478:                              "inspect the time series before trusting any result")
+ 479:     lo, hi = I_lo, I_hi
+ 480:     while hi - lo > tol_A:
+ 481:         mid = 0.5 * (lo + hi)
+ 482:         if peak_conductor_temperature(cfg, mid, dt_s, refine)[0] <= T_limit_C:
+ 483:             lo = mid
+ 484:         else:
+ 485:             hi = mid
+ 486:     pk, _ = peak_conductor_temperature(cfg, lo, dt_s, refine)
+ 487:     return dict(feasible=True, I_star_A=lo, peak_C=pk, monotone_ok=mono,
+ 488:                 note="thermal-only radial model; local moisture states are scenarios; whole-window constraint, not hourly maxima")
+ 489: 
+ 490: 
+ 491: if __name__ == "__main__":
+ 492:     import sys
+ 493:     cfgp = sys.argv[1] if len(sys.argv) > 1 else str(HERE.parent / "examples" / "example_pge_reference_single_cable_radial.json")
+ 494:     cfg = load_config(cfgp)
+ 495:     df = simulate(cfg)
+ 496:     print(df[["t_h", "I_A", "T_background_C", "T_conductor_C"]].tail(3).to_string(index=False))
+ 497:     print("warnings:", df.attrs["warnings"]); print("moisture:", df.attrs["moisture"])

@@ -1,0 +1,110 @@
+{
+  "initial_water_assimilated": true,
+  "initial_water_assimilation_scope": "Single issue-time VWC target; uniform prehistory theta offset within physical limits and +/-0.03 fraction scenario bounds. Bounds are a sensitivity envelope, not a Gaussian sensor error or inferred true prehistory. No sheath or future target used.",
+  "resume_provenance": null,
+  "numerical_budget_scope": "Complete run",
+  "case": "cass_cond_gain7_integral",
+  "status": "ok",
+  "error": null,
+  "completed_end_h": 840.0,
+  "requested_end_h": 840.0,
+  "source_sha256": {
+    "soilsens/src/physics/coupled.py": "de87bfbbe5815e3ee3a67d389ea2c29c46bbc763470502b5c245d75d6e553560",
+    "soilsens/src/physics/hydro.py": "956c902678892d42ede94eebce5170cad1c74f3bee532f193f58a9ac4ecda0b7",
+    "soilsens/src/physics/initialization.py": "095df2b309eda0c458085b3b5ee64612fe4c3f61ee884e26ea85f26ad26f7375",
+    "soilsens/src/physics/integral_conductivity.py": "e91a36ebe2e2e51e81923eab8f4fc0cf7309aa89d2d904001c6fa2bd7f2fb652",
+    "soilsens/src/physics/angular_cable.py": "c886da942640b89c33912994f1418cbac7e10e75a9a18e9d65599c25b76b427e",
+    "soilsens/experiments/darmstadt/checkpoint_io.py": "2cfa0077565b67f162b29afa5bd77821b46707774fd80372abde46206f33c47a",
+    "soilsens/src/physics/surface.py": "42ff6e5bde8f9d01910f2b2a2ead8b1b8c4e046b61e67aceefa6f459699ebe79",
+    "proposal/code/07_local_ground_model/cross_section_thermal_solver.py": "cd2562649cb0bb7e5c57e002c7fa22cf099ee8745e9f2372b207fffbfb84503d",
+    "soilsens/experiments/darmstadt/radial_hydraulic_diagnostic.py": "5080a55cd3d797d5982ab1769d57b8f271c8b9e05a6f7bb126083fae7446a509",
+    "soilsens/experiments/darmstadt/electrical_correction_screen.py": "4fa6c3a02332855f651f968e3e28b13bde6522701d339a3cf1dbf9f455287d4f"
+  },
+  "formulation": "conservative_phase_enthalpy_v5_owned_materials",
+  "physical_options": {
+    "conductivity_convention": "conductive_reference",
+    "property_reference_C": 20.0,
+    "thermal_liquid_gain": 7.0,
+    "liquid_face": "integral",
+    "cable_angular_sectors": 8
+  },
+  "initial_state_conditioning": true,
+  "warm_mode": "coupled",
+  "warm_h": 96.0,
+  "dt_h": 0.5,
+  "h_fine_m": 0.002,
+  "initial_field_provenance": null,
+  "initial_state_trials": [
+    {
+      "prehistory_theta_offset": 0.0,
+      "issue_theta": 0.10360896594268137,
+      "issue_sheath_C": 39.98605878310918
+    },
+    {
+      "prehistory_theta_offset": -0.03,
+      "issue_theta": 0.08213025968641466,
+      "issue_sheath_C": 48.03860525109125
+    },
+    {
+      "prehistory_theta_offset": 0.030000000000000013,
+      "issue_theta": 0.12877839337427047,
+      "issue_sheath_C": 37.50976849541183
+    },
+    {
+      "prehistory_theta_offset": 0.008786143748472135,
+      "issue_theta": 0.11119512583779194,
+      "issue_sheath_C": 38.840076886681295
+    },
+    {
+      "prehistory_theta_offset": 0.01010139267141028,
+      "issue_theta": 0.1123263543450005,
+      "issue_sheath_C": 38.68542084886071
+    },
+    {
+      "prehistory_theta_offset": 0.010053636636552558,
+      "issue_theta": 0.11228525054775873,
+      "issue_sheath_C": 38.68928064465881
+    },
+    {
+      "prehistory_theta_offset": 0.010058636636552563,
+      "issue_theta": 0.11228955348878208,
+      "issue_sheath_C": 38.68884257467683
+    },
+    {
+      "prehistory_theta_offset": 0.010053636636552558,
+      "issue_theta": 0.11228525054775873,
+      "issue_sheath_C": 38.68928064465881
+    }
+  ],
+  "prehistory_theta_offset": 0.010053636636552558,
+  "property_reference_C": 20.0,
+  "thermal_liquid": true,
+  "legacy_thermal_liquid_flag": false,
+  "clay_fraction": 0.01,
+  "elapsed_s": 2471.325877428055,
+  "max_step_energy_defect_J_m": 6.669783033430576e-06,
+  "max_mass_relative": 3.845334853207293e-13,
+  "surface_counters": null,
+  "evaporation_Ra_MJ_m2_day": null,
+  "evaporation_scope": null,
+  "surface_assumptions": "Closed water boundaries",
+  "scope": "Electrical current drives every t>0 step. Only issue-time sheath/moisture inform conditioned initial states; all conditioning removed at t=0. Reference 20 C decomposition is an explicit measurement-temperature scenario, not a fitted multiplier.",
+  "temperature": {
+    "n": 4865,
+    "MAE": 8.730341634736833,
+    "RMSE": 9.678445249099463,
+    "bias": -7.714474722985885,
+    "peak_error": -13.837088837619888
+  },
+  "moisture": {
+    "n": 1474,
+    "MAE": 0.05124493518901332,
+    "RMSE": 0.058538249862139895,
+    "bias": 0.02559615367070773,
+    "peak_error": -0.010485055810791358
+  },
+  "model_drying_drop": 0.08978649946337867,
+  "observed_drying_drop": 0.0008516800000000074,
+  "initial_sheath_error_C": -8.28671935534119,
+  "initial_theta_error": -2.945224127082202e-08
+}

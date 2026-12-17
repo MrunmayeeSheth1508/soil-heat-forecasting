@@ -1,0 +1,61 @@
+[
+  {
+    "id": "two_circuits_continue",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/coupled/corrected_engineering.py",
+      "--root",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting",
+      "--out",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\darmstadt\\continuation_20261217\\engineering_angular_two_circuits",
+      "--set",
+      "installations",
+      "--arrangement",
+      "two_circuits",
+      "--variants",
+      "corr",
+      "--angular",
+      "8",
+      "--liquid-face",
+      "integral",
+      "--resume"
+    ],
+    "exit_code": 0,
+    "runtime_s": 20.95595932006836,
+    "finished_utc": "2026-12-17T13:50:23.706127+00:00"
+  },
+  {
+    "id": "sand_angular16_h1_continue",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/darmstadt/electrical_correction_screen.py",
+      "--root",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting",
+      "--out",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\darmstadt\\continuation_20261217\\continued_sand_angular16_h1",
+      "--angular",
+      "16",
+      "--h-fine",
+      ".001",
+      "--dt",
+      ".5",
+      "--warm-mode",
+      "thermal",
+      "--cases",
+      "cass_cond_gain7_integral",
+      "--end",
+      "840",
+      "--resume-state",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\darmstadt\\continuation_20261217\\sand_angular16_h1\\cass_cond_gain7_integral_accepted_state.npz",
+      "--resume-sha",
+      "4372a006b919faf5690425e5063cfa1f2b34b626bfd619c4aee65f505a07fd60",
+      "--resume-records",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\darmstadt\\continuation_20261217\\sand_angular16_h1\\cass_cond_gain7_integral_progress.csv",
+      "--resume-issue",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\darmstadt\\continuation_20261217\\sand_angular16_h1\\cass_cond_gain7_integral_issue_state.npz"
+    ],
+    "exit_code": 0,
+    "runtime_s": 294.10971760749817,
+    "finished_utc": "2026-12-17T13:54:56.859886+00:00"
+  }
+]

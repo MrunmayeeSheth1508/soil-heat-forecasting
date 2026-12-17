@@ -1,3 +1,9 @@
+# Latest comprehensive checkpoint
+
+See [LATEST_CHECKPOINT.md](results/darmstadt/continuation_20261217/LATEST_CHECKPOINT.md) and CHECKPOINT_ACTIVE_RUNS.json for current completed/partial runs and exact resume points. Installed solver/assessment code passes189 tests, with6 strengthened restart checks. Draft profiles/surface-grid changes are not yet implemented. All historical evidence is preserved; main is unchanged.
+
+---
+
 # Verified resumed engineering checkpoint
 
 See [ENGINEERING_CHECKPOINT.md](results/darmstadt/continuation_20261217/ENGINEERING_CHECKPOINT.md) and matched_evaluation for completed angular/integral forecast, ampacity and field-transfer results. **189-test suite passes**, with strengthened nonzero-surface restart verification. Remaining controls are active; completed cases were not rerun. Earlier entries are historical. Main is unchanged.

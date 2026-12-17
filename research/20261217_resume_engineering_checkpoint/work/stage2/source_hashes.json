@@ -1,0 +1,67 @@
+[
+  {
+    "path": "proposal/code/07_local_ground_model/radial_thermal_solver.py",
+    "sha256": "162cf2854bb94bc3c0b92c12a4f12976b4fc3da8cc083e46f3c3c869a04a3172",
+    "lines": 497
+  },
+  {
+    "path": "proposal/code/07_local_ground_model/cross_section_thermal_solver.py",
+    "sha256": "b50f5a5a957bdd76f790acb24aea99b2ced20c1a9277e08dfda5ae775aadf082",
+    "lines": 709
+  },
+  {
+    "path": "proposal/code/07_local_ground_model/local_moisture_transport.py",
+    "sha256": "f5b9e6038f1e7b08bfa1910e75e75ccd87f6b419ba600276a3d427804f228e63",
+    "lines": 486
+  },
+  {
+    "path": "proposal/code/07_local_ground_model/make_examples.py",
+    "sha256": "cb3f64e740ac9f5026fadce56ff80193e9d94844ba8cfe8db5c1bdb3e954c9c6",
+    "lines": 184
+  },
+  {
+    "path": "proposal/code/07_local_ground_model/reconstruct_darmstadt.py",
+    "sha256": "9eed71550f53df11f67895ee5ed97f1c65246ae57b1d2d68383ce42293e6f44d",
+    "lines": 401
+  },
+  {
+    "path": "soilsens/src/physics/hydro.py",
+    "sha256": "0ceb2654729ed46644331ff7d6d36ee5833ff40be67ed6a762c0c591aa682903",
+    "lines": 606
+  },
+  {
+    "path": "soilsens/src/physics/coupled.py",
+    "sha256": "fb6e4cb8953f94a1f22867fe9fc9626c0fe1ca6a71fe299732aff7203296d9b1",
+    "lines": 416
+  },
+  {
+    "path": "soilsens/src/physics/environment.py",
+    "sha256": "0b1330d0d7d76bda15f81f681ffd1d1a02d887c6d01a3a044f06140bfb111d9c",
+    "lines": 174
+  },
+  {
+    "path": "soilsens/src/physics/installation.py",
+    "sha256": "a68abd22f4d375d30afcb23c66b0e0663239ecaa0bff2d6452da0486dfd1ad16",
+    "lines": 163
+  },
+  {
+    "path": "soilsens/src/physics/surface.py",
+    "sha256": "64aa0677e0df3f3cdf8022e19079d7b802175fa05fe38712e02ba9ed784ef24c",
+    "lines": 46
+  },
+  {
+    "path": "soilsens/src/assessment/coupled_service.py",
+    "sha256": "316340d2342e244545c7763eb93314d70c0e0a760b32f52f7ccbda06fd746c9f",
+    "lines": 175
+  },
+  {
+    "path": "soilsens/experiments/coupled/run_matched.py",
+    "sha256": "20101666217990a48c88617a60aa248712c7dc6082407769859a975650674073",
+    "lines": 112
+  },
+  {
+    "path": "soilsens/experiments/darmstadt/mf_iii_coupled.py",
+    "sha256": "3329dae14c5453075150628d7e6a9c503eac24c7acefe9403da8f96306d1ba68",
+    "lines": 204
+  }
+]

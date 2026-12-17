@@ -1,0 +1,5 @@
+{
+  "reason": "Tool environment refresh terminated numerical worker processes; continuing journals and accepted physical state, not restarting finished cases.",
+  "engineering": "Existing journal",
+  "physical_checkpoint": "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\darmstadt\\continuation_20261217\\sand_angular16_h1\\cass_cond_gain7_integral_accepted_state.npz"
+}

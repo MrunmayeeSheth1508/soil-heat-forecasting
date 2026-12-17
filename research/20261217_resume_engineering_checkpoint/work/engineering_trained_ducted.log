@@ -1,0 +1,122 @@
+candidate 0.0 dt 1.0
+candidate_completed 21.24359691077651
+candidate 500.0 dt 1.0
+candidate_completed 66.76777921123707
+candidate 800.0 dt 1.0
+candidate_completed 91.76687719867701
+candidate 650.0 dt 1.0
+candidate_completed 93.79437034699222
+candidate 575.0 dt 1.0
+candidate_completed 90.51370387711384
+candidate 537.5 dt 1.0
+candidate_completed 77.85535183145052
+candidate 556.25 dt 1.0
+candidate_completed 84.03822004795458
+candidate 565.625 dt 1.0
+candidate_completed 87.30599559259358
+candidate 570.3125 dt 1.0
+candidate_completed 88.98629259887744
+candidate 572.65625 dt 1.0
+candidate_completed 89.83835159141145
+candidate 573.828125 dt 1.0
+candidate_completed 90.26739840745086
+candidate 573.2421875 dt 1.0
+candidate_completed 90.05262235904138
+candidate 572.94921875 dt 1.0
+candidate_completed 89.94542390537416
+candidate 0.0 dt 0.25
+candidate_completed 21.24110510960245
+candidate 573.2421875 dt 0.25
+candidate_completed 90.07151743098363
+candidate 286.62109375 dt 0.25
+candidate_completed 26.83903527265036
+candidate 429.931640625 dt 0.25
+candidate_completed 49.8879165311935
+candidate 501.5869140625 dt 0.25
+candidate_completed 67.217599417559
+candidate 537.41455078125 dt 0.25
+candidate_completed 77.84358478506755
+candidate 555.328369140625 dt 0.25
+candidate_completed 83.74055158171274
+candidate 564.2852783203125 dt 0.25
+candidate_completed 86.84946482105613
+candidate 568.7637329101562 dt 0.25
+candidate_completed 88.44604307464078
+candidate 571.0029602050781 dt 0.25
+candidate_completed 89.2551290027603
+candidate 572.1225738525391 dt 0.25
+candidate_completed 89.66240543330777
+candidate 572.6823806762695 dt 0.25
+candidate_completed 89.86673136068842
+candidate 572.9622840881348 dt 0.25
+candidate_completed 89.96906679948259
+candidate 573.94921875 dt 0.25
+candidate_completed 90.33082002394778
+candidate 572.94921875 dt 0.25
+candidate_completed 89.96428742164362
+candidate 573.94921875 dt 1.0
+candidate_completed 90.3118485930193
+candidate 572.94921875 dt 0.25
+candidate_completed 89.96428742164362
+trained_forecast_single_ducted_base ok 572.94921875 89.96428742164362 None
+candidate 0.0 dt 1.0
+candidate_completed 21.30845598785568
+candidate 500.0 dt 1.0
+candidate_completed 67.01137275729054
+candidate 800.0 dt 1.0
+candidate_completed 91.90421029766925
+candidate 650.0 dt 1.0
+candidate_completed 93.99093193797496
+candidate 575.0 dt 1.0
+candidate_completed 90.54731753989667
+candidate 537.5 dt 1.0
+candidate_completed 78.14672343630184
+candidate 556.25 dt 1.0
+candidate_completed 84.35679408294331
+candidate 565.625 dt 1.0
+candidate_completed 87.6390529385135
+candidate 570.3125 dt 1.0
+candidate_completed 89.32681923501843
+candidate 572.65625 dt 1.0
+candidate_completed 90.18267062890888
+candidate 571.484375 dt 1.0
+candidate_completed 89.75373812686531
+candidate 572.0703125 dt 1.0
+candidate_completed 89.96795195332896
+candidate 572.36328125 dt 1.0
+candidate_completed 90.0752480902722
+candidate 0.0 dt 0.25
+candidate_completed 21.306164478155807
+candidate 572.36328125 dt 0.25
+candidate_completed 90.09283992310016
+candidate 286.181640625 dt 0.25
+candidate_completed 26.875703673205273
+candidate 429.2724609375 dt 0.25
+candidate_completed 49.92297356040686
+candidate 500.81787109375 dt 0.25
+candidate_completed 67.24914843139703
+candidate 536.590576171875 dt 0.25
+candidate_completed 77.8714325252245
+candidate 554.4769287109375 dt 0.25
+candidate_completed 83.76560402466876
+candidate 563.4201049804688 dt 0.25
+candidate_completed 86.87278621576795
+candidate 567.8916931152344 dt 0.25
+candidate_completed 88.46840075540614
+candidate 570.1274871826172 dt 0.25
+candidate_completed 89.276978227376
+candidate 571.2453842163086 dt 0.25
+candidate_completed 89.6839936169716
+candidate 571.8043327331543 dt 0.25
+candidate_completed 89.88818728971268
+candidate 572.0838069915771 dt 0.25
+candidate_completed 89.99045615694385
+candidate 573.0703125 dt 0.25
+candidate_completed 90.35237076452324
+candidate 572.0703125 dt 0.25
+candidate_completed 89.98551543824655
+candidate 573.0703125 dt 1.0
+candidate_completed 90.33471039928523
+candidate 572.0703125 dt 0.25
+candidate_completed 89.98551543824655
+trained_forecast_single_ducted_corr ok 572.0703125 89.98551543824655 None

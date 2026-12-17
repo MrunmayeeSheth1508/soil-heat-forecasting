@@ -1,0 +1,28 @@
+STARTSTARTSTARTSTARTSTARTSTART      persistence_previous_corrangular_trained_forecastangular_observed_futureangular_persistenceangular_ductedresidual1003
+
+
+
+
+
+DONE angular_ducted 0 1649.9
+START warm48
+DONE residual1003 0 1695.4
+START warm144
+DONE angular_observed_future 0 1696.0
+START pm
+DONE angular_persistence 0 1710.2
+START trefoil
+DONE angular_trained_forecast 0 1714.3
+START balanced
+DONE persistence_previous_corr 0 2086.4
+START kminus15
+DONE balanced 0 1081.5
+START kplus15
+DONE warm48 0 1172.9
+START angular_stress
+DONE pm 0 1602.7
+DONE warm144 0 1724.2
+DONE kminus15 0 1661.9
+DONE kplus15 0 957.1
+DONE trefoil 0 2394.6
+DONE angular_stress 0 1691.8

@@ -1,0 +1,22 @@
+[
+  {
+    "id": "angular_two_circuits",
+    "args": [
+      "soilsens/experiments/coupled/corrected_engineering.py",
+      "--root",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting",
+      "--out",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\darmstadt\\continuation_20261217\\engineering_angular_two_circuits",
+      "--set",
+      "installations",
+      "--arrangement",
+      "two_circuits",
+      "--variants",
+      "corr",
+      "--angular",
+      "8",
+      "--liquid-face",
+      "integral"
+    ]
+  }
+]

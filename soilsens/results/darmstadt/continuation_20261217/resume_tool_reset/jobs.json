@@ -1,0 +1,53 @@
+[
+  {
+    "id": "two_circuits_continue",
+    "args": [
+      "soilsens/experiments/coupled/corrected_engineering.py",
+      "--root",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting",
+      "--out",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\darmstadt\\continuation_20261217\\engineering_angular_two_circuits",
+      "--set",
+      "installations",
+      "--arrangement",
+      "two_circuits",
+      "--variants",
+      "corr",
+      "--angular",
+      "8",
+      "--liquid-face",
+      "integral",
+      "--resume"
+    ]
+  },
+  {
+    "id": "sand_angular16_h1_continue",
+    "args": [
+      "soilsens/experiments/darmstadt/electrical_correction_screen.py",
+      "--root",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting",
+      "--out",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\darmstadt\\continuation_20261217\\continued_sand_angular16_h1",
+      "--angular",
+      "16",
+      "--h-fine",
+      ".001",
+      "--dt",
+      ".5",
+      "--warm-mode",
+      "thermal",
+      "--cases",
+      "cass_cond_gain7_integral",
+      "--end",
+      "840",
+      "--resume-state",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\darmstadt\\continuation_20261217\\sand_angular16_h1\\cass_cond_gain7_integral_accepted_state.npz",
+      "--resume-sha",
+      "4372a006b919faf5690425e5063cfa1f2b34b626bfd619c4aee65f505a07fd60",
+      "--resume-records",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\darmstadt\\continuation_20261217\\sand_angular16_h1\\cass_cond_gain7_integral_progress.csv",
+      "--resume-issue",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\darmstadt\\continuation_20261217\\sand_angular16_h1\\cass_cond_gain7_integral_issue_state.npz"
+    ]
+  }
+]

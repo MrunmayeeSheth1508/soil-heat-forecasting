@@ -1,0 +1,4 @@
+{"name": "sand_CL_baseline", "status": "failed", "error": "ConfigError('cables C1 and C3 overlap')"}
+{"name": "silt_CL_baseline", "status": "failed", "error": "ConfigError('cables C1 and C3 overlap')"}
+{"name": "loam_CL_baseline", "status": "failed", "error": "ConfigError('cables C1 and C3 overlap')"}
+{"name": "fbf_CL_baseline", "status": "failed", "error": "ConfigError('cables C1 and C3 overlap')"}

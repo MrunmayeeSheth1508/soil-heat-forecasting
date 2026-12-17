@@ -1,0 +1,7 @@
+[
+  {
+    "record": "soilsens/results/darmstadt/mechanism_20261217/constitutive_holdout/provenance.json",
+    "source": "SoilSens_Ampacity_Dataset/03_Installation_and_Materials/Material_Curves.csv",
+    "sha256": "6af4c054fba2ff546c3e766d4f472a256d3b9dfcdec9fa3da8bf66cd66f2b326"
+  }
+]

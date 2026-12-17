@@ -1,0 +1,14 @@
+
+def test_assessment_gap_policy_is_explicit_and_counted():
+    from soilsens.src.physics.environment import Environment
+    from soilsens.src.assessment import coupled_service as service
+    from soilsens.src.physics.coupled import DryRangeUnsupported
+    t=np.arange(-96.,73.);env=Environment(t,np.full((5,len(t)),20.),np.full((5,len(t)),.10),np.zeros(len(t)),'persistence')
+    cfg,mapping=service.build_case(env,backfill_material='sand_bed',arrangement='single_direct',h_fine_m=.004)
+    cfg['local_state']['backfill']['theta']['value']=.018
+    with pytest.raises(DryRangeUnsupported):service.make_model(env,cfg,mapping,backfill_init='scenario',balanced=False,dry_endpoint_head_m=-1e5)
+    model,_,_=service.make_model(env,cfg,mapping,backfill_init='scenario',balanced=False,dry_endpoint_head_m=-1e5,measured_gap_policy='interpolate_labelled')
+    model.initialise(0.);model.step(0.,1/3600)
+    assert model.last_diagnostics['thermal_interpolated_gap_cell_seconds']>0
+    assert model.last_diagnostics['mass_residual']<1e-8
+    assert cfg['materials']['sand_bed']['conductivity']['gap_policy']=='error' # caller config remains owned

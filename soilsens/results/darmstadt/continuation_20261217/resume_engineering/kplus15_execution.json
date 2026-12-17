@@ -1,0 +1,16 @@
+{
+  "id": "kplus15",
+  "command": [
+    "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "soilsens/experiments/coupled/engineering_extensions.py",
+    "--root",
+    "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting",
+    "--out",
+    "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\darmstadt\\continuation_20261217\\resumed_extensions_kplus15",
+    "--case",
+    "kplus15"
+  ],
+  "exit_code": 0,
+  "runtime_s": 957.0853652954102,
+  "finished_utc": "2026-12-17T13:08:04.282797+00:00"
+}

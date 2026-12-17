@@ -1,0 +1,1 @@
+trained_forecast_two_circuits_corr prior_load_solver_failure None None AttributeError("'Model' object has no attribute 'T'")

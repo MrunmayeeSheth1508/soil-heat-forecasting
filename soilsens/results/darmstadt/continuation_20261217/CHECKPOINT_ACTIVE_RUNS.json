@@ -1,0 +1,305 @@
+{
+  "created_utc": "2026-12-17T13:55:25.321037+00:00",
+  "active_workers": [],
+  "accepted_checkpoints": [
+    {
+      "path": "soilsens\\results\\darmstadt\\continuation_20261217\\continued_mfiv_angular_harmonic_CL_retry1_fbf\\mfiv_CL_fbf_corr_accepted_state.npz",
+      "t_h": 912.0,
+      "sha256": "f2eded1f3cabf6897b676e48d93ed7a5f8fa716960ba952a736e195031b5d9b4"
+    },
+    {
+      "path": "soilsens\\results\\darmstadt\\continuation_20261217\\continued_mfiv_angular_harmonic_CL_retry1_loam\\mfiv_CL_loam_corr_accepted_state.npz",
+      "t_h": 912.0,
+      "sha256": "12eb06eedc0f89439ca1defcb434820a62e2066d321dfb3885dc42fd16a7d902"
+    },
+    {
+      "path": "soilsens\\results\\darmstadt\\continuation_20261217\\continued_mfiv_angular_harmonic_CL_retry1_silt\\mfiv_CL_silt_corr_accepted_state.npz",
+      "t_h": 912.0,
+      "sha256": "a7aeb6778d169d3e90599f103eca56245a94fad3d57471e3c5370e6069d4d786"
+    },
+    {
+      "path": "soilsens\\results\\darmstadt\\continuation_20261217\\continued_mfiv_angular_harmonic_PV_retry1_fbf\\mfiv_PV_fbf_corr_accepted_state.npz",
+      "t_h": 120.0,
+      "sha256": "5a75ea97d6275b8307a585066c1bd2725da3786b064fc096e63512807a004475"
+    },
+    {
+      "path": "soilsens\\results\\darmstadt\\continuation_20261217\\continued_mfiv_angular_harmonic_PV_retry1_loam\\mfiv_PV_loam_corr_accepted_state.npz",
+      "t_h": 120.0,
+      "sha256": "2478082ee63123de65f86d3348a92ef2d3196169f58a6292acf66c56974907b1"
+    },
+    {
+      "path": "soilsens\\results\\darmstadt\\continuation_20261217\\continued_sand_angular16_h1\\cass_cond_gain7_integral_accepted_state.npz",
+      "t_h": 840.0,
+      "sha256": "5aba9224307faa30a2e73b3b75b55581eeada381b470150ccb3698c4c56fa3e1"
+    },
+    {
+      "path": "soilsens\\results\\darmstadt\\continuation_20261217\\continued_sand_angular8_dt0125_retry1_continued\\cass_cond_gain7_integral_accepted_state.npz",
+      "t_h": 840.0,
+      "sha256": "85ce2f0083c17fc8bad85e4636bc0a65afc9037f005e0493f66c1eb83a63ed41"
+    },
+    {
+      "path": "soilsens\\results\\darmstadt\\continuation_20261217\\continued_sand_coupled_prehistory_336h_retry1_continued\\cass_cond_gain7_integral_accepted_state.npz",
+      "t_h": 840.0,
+      "sha256": "6ab78b71373f884a4d220f5c5c6c8005701ea333995d5c8f14de45c3770e7888"
+    },
+    {
+      "path": "soilsens\\results\\darmstadt\\continuation_20261217\\continued_sand_coupled_prehistory_retry1_continued\\cass_cond_gain7_integral_accepted_state.npz",
+      "t_h": 840.0,
+      "sha256": "331ef46ebf016ee74c2570dcd37651f1c29cf9e987b42e25a3ecaee483abc9e6"
+    },
+    {
+      "path": "soilsens\\results\\darmstadt\\continuation_20261217\\continued_sand_rain_h2_continued\\cass_cond_gain7_integral_rain_accepted_state.npz",
+      "t_h": 840.0,
+      "sha256": "872c54b4a16d0487602aac2e7a25c1f10acd50f88e4a44bb8f94563ccf4b928c"
+    },
+    {
+      "path": "soilsens\\results\\darmstadt\\continuation_20261217\\mfiii_loam_coupled\\base_cond_gain1_integral_accepted_state.npz",
+      "t_h": 840.0,
+      "sha256": "a8cf2bae52ffaf5028993a4d3d723a0ded0866c1696d730f6bd35089a6826455"
+    },
+    {
+      "path": "soilsens\\results\\darmstadt\\continuation_20261217\\mfiii_loam_thermal\\base_cond_gain1_integral_accepted_state.npz",
+      "t_h": 840.0,
+      "sha256": "365c9b8d163e991fb6194a54d0b71e203e6aeb6245bf46dfa3f19f17bd9628ee"
+    },
+    {
+      "path": "soilsens\\results\\darmstadt\\continuation_20261217\\mfiii_silt_coupled\\base_cond_gain1_integral_accepted_state.npz",
+      "t_h": 840.0,
+      "sha256": "19ffd3c4583f20a4442c123c35352bdb9c32630de6c46509595331295ee7f351"
+    },
+    {
+      "path": "soilsens\\results\\darmstadt\\continuation_20261217\\mfiii_silt_thermal\\base_cond_gain1_integral_accepted_state.npz",
+      "t_h": 840.0,
+      "sha256": "533a36344fdb2dff184b101625d082ee605a075edaa63b2b6bf1b6204703ce49"
+    },
+    {
+      "path": "soilsens\\results\\darmstadt\\continuation_20261217\\mfiv_angular_harmonic_CL_retry1\\mfiv_CL_sand_corr_accepted_state.npz",
+      "t_h": 912.0,
+      "sha256": "38f8434fc1520d4455cf243ba00373170a0da8738363daed1b8472c6ab7dcb4a"
+    },
+    {
+      "path": "soilsens\\results\\darmstadt\\continuation_20261217\\mfiv_angular_harmonic_CL_retry1\\mfiv_CL_silt_corr_accepted_state.npz",
+      "t_h": 408.0,
+      "sha256": "1a7cbfb5c456626d9b2ea21eae6187a1482a4eaaf8b50f4cdbf0768528553536"
+    },
+    {
+      "path": "soilsens\\results\\darmstadt\\continuation_20261217\\mfiv_angular_harmonic_EVU_retry1\\mfiv_EVU_fbf_corr_accepted_state.npz",
+      "t_h": 120.0,
+      "sha256": "ef69bf5f8ad4562aac36670a368c0c1bac1bb73b0c7a64f52d34072516128c27"
+    },
+    {
+      "path": "soilsens\\results\\darmstadt\\continuation_20261217\\mfiv_angular_harmonic_EVU_retry1\\mfiv_EVU_loam_corr_accepted_state.npz",
+      "t_h": 120.0,
+      "sha256": "53bc33d845ab25d5175cda5b1aec7abda9af3d38a23faac60bab748fa7912d6f"
+    },
+    {
+      "path": "soilsens\\results\\darmstadt\\continuation_20261217\\mfiv_angular_harmonic_EVU_retry1\\mfiv_EVU_sand_corr_accepted_state.npz",
+      "t_h": 120.0,
+      "sha256": "7da209cbb6cb4a0b9dc5f74e47cd1bb46ee1311e582ab7c809d8b93189432632"
+    },
+    {
+      "path": "soilsens\\results\\darmstadt\\continuation_20261217\\mfiv_angular_harmonic_EVU_retry1\\mfiv_EVU_silt_corr_accepted_state.npz",
+      "t_h": 120.0,
+      "sha256": "236f0251867cd0a63fc0aec669ff459d274f4e8a0c5bdea6d1123e0e6914b1c7"
+    },
+    {
+      "path": "soilsens\\results\\darmstadt\\continuation_20261217\\mfiv_angular_harmonic_PV_retry1\\mfiv_PV_sand_corr_accepted_state.npz",
+      "t_h": 120.0,
+      "sha256": "7080167b6a2dd51f811845c4345631e9d4120ca97157959b25e013b6d3b0efe3"
+    },
+    {
+      "path": "soilsens\\results\\darmstadt\\continuation_20261217\\mfiv_angular_harmonic_PV_retry1\\mfiv_PV_silt_corr_accepted_state.npz",
+      "t_h": 120.0,
+      "sha256": "052785b43a3ec0dbf0fe8c2872ae21c4d2d757e3dc191a24a3cfe5e0aa8f5903"
+    },
+    {
+      "path": "soilsens\\results\\darmstadt\\continuation_20261217\\mfiv_angular_integral_CL\\mfiv_CL_sand_corr_accepted_state.npz",
+      "t_h": 336.0,
+      "sha256": "1e97474af186170a6f50615b0884dcc20fc92c895adf388d97522eabdfa58df7"
+    },
+    {
+      "path": "soilsens\\results\\darmstadt\\continuation_20261217\\mfiv_angular_integral_CL_retry1\\mfiv_CL_fbf_corr_accepted_state.npz",
+      "t_h": 912.0,
+      "sha256": "e07874e1d5584f03bc06f8bf23f5b238aecebefef5a10e95830ce4b2c01a64bc"
+    },
+    {
+      "path": "soilsens\\results\\darmstadt\\continuation_20261217\\mfiv_angular_integral_CL_retry1\\mfiv_CL_loam_corr_accepted_state.npz",
+      "t_h": 912.0,
+      "sha256": "0dc39408543bcb01487c262909ee7a062e59c0aba089327d3ec51ba7f0f5f7eb"
+    },
+    {
+      "path": "soilsens\\results\\darmstadt\\continuation_20261217\\mfiv_angular_integral_CL_retry1\\mfiv_CL_sand_corr_accepted_state.npz",
+      "t_h": 912.0,
+      "sha256": "029edbe60273c57b286314534acf9503dde8e9eecefdd99ec3c982516521b605"
+    },
+    {
+      "path": "soilsens\\results\\darmstadt\\continuation_20261217\\mfiv_angular_integral_CL_retry1\\mfiv_CL_silt_corr_accepted_state.npz",
+      "t_h": 912.0,
+      "sha256": "83106248b3262a63ffa74626b3f2d71e7a7bb9e577fbf665c5f145b2d2359980"
+    },
+    {
+      "path": "soilsens\\results\\darmstadt\\continuation_20261217\\mfiv_angular_integral_EVU\\mfiv_EVU_loam_corr_accepted_state.npz",
+      "t_h": 72.0,
+      "sha256": "ff6d5f7ec10c43343f1c3ff64945dc0f6017738bf4f06c514bfe49c0d758e7bd"
+    },
+    {
+      "path": "soilsens\\results\\darmstadt\\continuation_20261217\\mfiv_angular_integral_EVU\\mfiv_EVU_sand_corr_accepted_state.npz",
+      "t_h": 120.0,
+      "sha256": "5dac4f48a5b2e45e9ffe3f009cd6d89767512eb91e48e5902e429f63b883454c"
+    },
+    {
+      "path": "soilsens\\results\\darmstadt\\continuation_20261217\\mfiv_angular_integral_EVU\\mfiv_EVU_silt_corr_accepted_state.npz",
+      "t_h": 120.0,
+      "sha256": "3780f5772210fbc9aa1599bcb76fba41e1de884e04f88daa07d745c6b895b5de"
+    },
+    {
+      "path": "soilsens\\results\\darmstadt\\continuation_20261217\\mfiv_angular_integral_EVU_retry1\\mfiv_EVU_fbf_corr_accepted_state.npz",
+      "t_h": 120.0,
+      "sha256": "0d0fae427b6f1b9ca6b1903ef3a9a090f48cda21743f3076401785a1464308cd"
+    },
+    {
+      "path": "soilsens\\results\\darmstadt\\continuation_20261217\\mfiv_angular_integral_EVU_retry1\\mfiv_EVU_loam_corr_accepted_state.npz",
+      "t_h": 120.0,
+      "sha256": "4b9afd8d1b0b4cd0a682256a2d48aa58e96a18040db43b0735280e5c320a0275"
+    },
+    {
+      "path": "soilsens\\results\\darmstadt\\continuation_20261217\\mfiv_angular_integral_EVU_retry1\\mfiv_EVU_sand_corr_accepted_state.npz",
+      "t_h": 120.0,
+      "sha256": "5dac4f48a5b2e45e9ffe3f009cd6d89767512eb91e48e5902e429f63b883454c"
+    },
+    {
+      "path": "soilsens\\results\\darmstadt\\continuation_20261217\\mfiv_angular_integral_EVU_retry1\\mfiv_EVU_silt_corr_accepted_state.npz",
+      "t_h": 120.0,
+      "sha256": "3780f5772210fbc9aa1599bcb76fba41e1de884e04f88daa07d745c6b895b5de"
+    },
+    {
+      "path": "soilsens\\results\\darmstadt\\continuation_20261217\\mfiv_angular_integral_PV\\mfiv_PV_loam_corr_accepted_state.npz",
+      "t_h": 72.0,
+      "sha256": "a065c89d0ca685e99396100d943425d8406fa8df6083880eb7581b4c9781d312"
+    },
+    {
+      "path": "soilsens\\results\\darmstadt\\continuation_20261217\\mfiv_angular_integral_PV\\mfiv_PV_sand_corr_accepted_state.npz",
+      "t_h": 120.0,
+      "sha256": "1ddaf43d6e6736cef43f4a4c2ce2eecf337f4020f17e5aac24f0404bce084800"
+    },
+    {
+      "path": "soilsens\\results\\darmstadt\\continuation_20261217\\mfiv_angular_integral_PV\\mfiv_PV_silt_corr_accepted_state.npz",
+      "t_h": 120.0,
+      "sha256": "c51431fabaf187157b842ad8528c5df8b1485b50911c157d34e379e8e06e13c4"
+    },
+    {
+      "path": "soilsens\\results\\darmstadt\\continuation_20261217\\mfiv_angular_integral_PV_retry1\\mfiv_PV_fbf_corr_accepted_state.npz",
+      "t_h": 120.0,
+      "sha256": "2c116a002ee55e9c21f6de96476813daaa8f0e86d45ef71d7e6b552b1e4bacf9"
+    },
+    {
+      "path": "soilsens\\results\\darmstadt\\continuation_20261217\\mfiv_angular_integral_PV_retry1\\mfiv_PV_loam_corr_accepted_state.npz",
+      "t_h": 120.0,
+      "sha256": "23175ac468df2fefa90dd75d452a44cf39af5ee06075b6be99f8f36a5906bf27"
+    },
+    {
+      "path": "soilsens\\results\\darmstadt\\continuation_20261217\\mfiv_angular_integral_PV_retry1\\mfiv_PV_sand_corr_accepted_state.npz",
+      "t_h": 120.0,
+      "sha256": "1ddaf43d6e6736cef43f4a4c2ce2eecf337f4020f17e5aac24f0404bce084800"
+    },
+    {
+      "path": "soilsens\\results\\darmstadt\\continuation_20261217\\mfiv_angular_integral_PV_retry1\\mfiv_PV_silt_corr_accepted_state.npz",
+      "t_h": 120.0,
+      "sha256": "c51431fabaf187157b842ad8528c5df8b1485b50911c157d34e379e8e06e13c4"
+    },
+    {
+      "path": "soilsens\\results\\darmstadt\\continuation_20261217\\sand_angular16_h1\\cass_cond_gain7_integral_accepted_state.npz",
+      "t_h": 720.0,
+      "sha256": "4372a006b919faf5690425e5063cfa1f2b34b626bfd619c4aee65f505a07fd60"
+    },
+    {
+      "path": "soilsens\\results\\darmstadt\\continuation_20261217\\sand_angular16_h2_retry1\\cass_cond_gain7_integral_accepted_state.npz",
+      "t_h": 840.0,
+      "sha256": "cad32cb72b0d3d26dc36dd03d3777ad0037bf766ec9345aa46ff9bcf8ccc852b"
+    },
+    {
+      "path": "soilsens\\results\\darmstadt\\continuation_20261217\\sand_angular16_h4\\cass_cond_gain7_integral_accepted_state.npz",
+      "t_h": 240.0,
+      "sha256": "5631de4ad02ff1f0e8d9082692426a483175d7a38635a58a3b06dc4ec2bae90f"
+    },
+    {
+      "path": "soilsens\\results\\darmstadt\\continuation_20261217\\sand_angular16_h4_retry1\\cass_cond_gain7_integral_accepted_state.npz",
+      "t_h": 840.0,
+      "sha256": "c099c091013cc6d20b44140ed98bf9861ec61e4200ab21a407649e2b4d73305d"
+    },
+    {
+      "path": "soilsens\\results\\darmstadt\\continuation_20261217\\sand_angular32_h1\\cass_cond_gain7_integral_accepted_state.npz",
+      "t_h": 840.0,
+      "sha256": "9002fe50e80e6285763d422f310a3f1ba9797fdc0d18cca65aeaf11e1df496b7"
+    },
+    {
+      "path": "soilsens\\results\\darmstadt\\continuation_20261217\\sand_angular32_h2_dt025\\cass_cond_gain7_integral_accepted_state.npz",
+      "t_h": 840.0,
+      "sha256": "c3743f88ef9bba1a59f0296d182f3a2f3390041212c944cd5919c2765b9c4436"
+    },
+    {
+      "path": "soilsens\\results\\darmstadt\\continuation_20261217\\sand_angular32_h2_retry1\\cass_cond_gain7_integral_accepted_state.npz",
+      "t_h": 840.0,
+      "sha256": "4a6ac4b1b59b4dd3c992f1d85a6e71b436e2dd7437754f63a594a41af52cd72b"
+    },
+    {
+      "path": "soilsens\\results\\darmstadt\\continuation_20261217\\sand_angular64_h1\\cass_cond_gain7_integral_accepted_state.npz",
+      "t_h": 840.0,
+      "sha256": "aaacf7bc77f54405420db871bade9264f6f7d53b492b98b5ec8621d7fd04856a"
+    },
+    {
+      "path": "soilsens\\results\\darmstadt\\continuation_20261217\\sand_angular8_dt0125_retry1\\cass_cond_gain7_integral_accepted_state.npz",
+      "t_h": 360.0,
+      "sha256": "be092298126e0981c2ff384a58ba44ce0eb2480e62fbfa2c7869b5735e993db4"
+    },
+    {
+      "path": "soilsens\\results\\darmstadt\\continuation_20261217\\sand_angular8_dt025\\cass_cond_gain7_integral_accepted_state.npz",
+      "t_h": 120.0,
+      "sha256": "2ed92343c2bd4503ba0138cc74a5d07600d4c3eb1a90b6bafb647db484455fb4"
+    },
+    {
+      "path": "soilsens\\results\\darmstadt\\continuation_20261217\\sand_angular8_dt025_retry1\\cass_cond_gain7_integral_accepted_state.npz",
+      "t_h": 840.0,
+      "sha256": "c16d876c0ca986a764982968695ef58561a0b69825fbbb7d8133a22569f60596"
+    },
+    {
+      "path": "soilsens\\results\\darmstadt\\continuation_20261217\\sand_angular8_h2\\cass_cond_gain7_integral_accepted_state.npz",
+      "t_h": 72.0,
+      "sha256": "5be2d6e6fafd6394a82be398a725f9ac571fe32bb1a05fb0a1996054dc122f1f"
+    },
+    {
+      "path": "soilsens\\results\\darmstadt\\continuation_20261217\\sand_angular8_h2_retry1\\cass_cond_gain7_integral_accepted_state.npz",
+      "t_h": 840.0,
+      "sha256": "00d8e85183ae1f3ece74b43251e464fab0ec2445b63a3f393a2889e1b8e0444c"
+    },
+    {
+      "path": "soilsens\\results\\darmstadt\\continuation_20261217\\sand_coupled_prehistory_retry1\\cass_cond_gain7_integral_accepted_state.npz",
+      "t_h": 24.0,
+      "sha256": "55d4617c7a698d6bcbff87b35948a5a07dd576fae99b4e2c3420115cd3be611d"
+    },
+    {
+      "path": "soilsens\\results\\darmstadt\\continuation_20261217\\sand_rain_h2\\cass_cond_gain7_integral_rain_accepted_state.npz",
+      "t_h": 144.0,
+      "sha256": "ef4117f1660012d8a0d8a501b4b299b14f69dd280b494259bfac4a638e212148"
+    },
+    {
+      "path": "soilsens\\results\\darmstadt\\continuation_20261217\\sand_water_initial_physical_w336_h4\\cass_cond_gain7_integral_accepted_state.npz",
+      "t_h": 840.0,
+      "sha256": "392f610ef490fa2bb45560eeaa0bcabce7aa546c26bdad806c9277364543c122"
+    },
+    {
+      "path": "soilsens\\results\\darmstadt\\continuation_20261217\\sand_water_initial_w96_h2\\cass_cond_gain7_integral_accepted_state.npz",
+      "t_h": 840.0,
+      "sha256": "908e45650e3d5ff8114bfef73141f4042227285ea62416f8354489e0a13ceb88"
+    },
+    {
+      "path": "soilsens\\results\\darmstadt\\continuation_20261217\\sand_water_initial_w96_h4\\cass_cond_gain7_integral_accepted_state.npz",
+      "t_h": 840.0,
+      "sha256": "2c493dd07ad910ea3fa5e3c68756693c8e4deca7dda79f5ab0a1bb5e28ed42ba"
+    }
+  ],
+  "search_resume": "Run the original engineering command with --resume and the same output directory; journal identities are strict. Completed cases are skipped.",
+  "physical_resume": "Use latest accepted NPZ+SHA, matching progress CSV truncated to checkpoint time, and original issue state via the implemented resume CLI. Never import t>0 as t=0.",
+  "active_resume_queue": "resume_tool_reset/jobs.json; any completed output must be skipped",
+  "workers_resume_after_local_commit": true
+}
