@@ -1,1 +1,12 @@
 REUSE operational_closed_screening_dry_GRU
+Traceback (most recent call last):
+  File "C:\Users\jtani\Documents\Codex\2026-12-17\c-users-jtani-gemini-antigravity-scratch\work\framework\final_revalidation.py", line 84, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "C:\Users\jtani\Documents\Codex\2026-12-17\c-users-jtani-gemini-antigravity-scratch\work\framework\final_revalidation.py", line 80, in main
+    if a.job is None or a.job==job['id']:run(job)
+                                         ^^^^^^^^
+  File "C:\Users\jtani\Documents\Codex\2026-12-17\c-users-jtani-gemini-antigravity-scratch\work\framework\final_revalidation.py", line 45, in run
+    old=json.loads(receipt.read_text());assert old['protocol']==protocol,'Completed receipt belongs to different sources/request';print('REUSE',job['id'],flush=True);return old
+                                               ^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Completed receipt belongs to different sources/request

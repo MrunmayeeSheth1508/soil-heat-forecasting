@@ -27,6 +27,7 @@ def main():
  for name,f in [('Final_Compatible_Screening_Fixed',fixed),('Final_Compatible_Screening_Ratings',ratings),('Final_Compatible_Screening_Replays',replays)]:
   f=f.copy();f['physical_profile']='sand_closed_screening_v2 compatible';f['evidence_status']='Reused unchanged operators/input windows, with production equivalence';f.to_csv(B/(name+'.csv'),index=False)
  newratings=register[register.case.str.endswith('_rating')].copy();newreplays=register[register.case.str.endswith('_observed_replay')].copy()
+ reference_text=md(pd.read_csv(B/'Final_Reference_Rating_Comparison.csv')[['mode','current_A','current_error_A','refined_lower_A','refined_upper_A','observed_replay_peak_C','observed_replay_exceedance_C','observed_replay_time_above_limit_h']]) if (B/'Final_Reference_Rating_Comparison.csv').exists() else 'Reference rating and replay comparison is not complete yet.'
  surface_text=md(pd.read_csv(B/'Final_Surface_Reference_Matched.csv')[['observable','n','MAE','RMSE','bias','peak_difference']]) if (B/'Final_Surface_Reference_Matched.csv').exists() else 'Fine surface engineering pair is not complete yet.'
  physical_text='The final reference840h run is not complete and is not scored. Historical full840h controls remain explicitly versioned.';physical_caveat=''
  if physical_complete:
@@ -77,6 +78,10 @@ The final-reference matched rain-case searches and subsequent observed-environme
 
 {md(newreplays[['case','status','peak_C']])}
 
+{reference_text}
+
+Current errors above use the subsequently observed-environment rating as the model reference. The replay column applies each forecast-derived current to the identical observed environmental arrays over the complete 72 h. Time above the limit uses linear crossings between accepted 0.25 h output samples. These results cover one final-reference case; they supplement the broader screening population without establishing a general forecast ranking or field safety.
+
 The exact recommended surface-reference engineering profile is checked separately at750A using observed and GRU environmental inputs. Both runs retain identical past forcing and the explicit zero-demand scenario. The following are modeled-state differences, not measured cable/moisture errors; future rain is unavailable in the GRU mode, so differences are not attributed solely to temperature forecasting.
 
 {surface_text}
@@ -123,6 +128,39 @@ The prior two-circuit523.548A/conductor, installation/spacing controls, transpor
 
 Use REPRODUCE_FINAL.md for exact commands and resume procedures, API_UI_HANDOVER.md for the request/status/units/provenance contract, and FINAL_V4_TRACEABILITY.csv for implemented/executed/unresolved scope. Figures are generated from the cited complete tables and state signatures. UI files are unchanged. Verified commits are pushed only to codex/physics-audit-corrections; main is not merged.
 '''
+ # Improve prose spacing without touching numeric values or tabulated identifiers.
+ for before,after in {
+  'full72hcheck':'full 72 h check','further0.208961Cthermal':'further 0.208961°C thermal',
+  'new complete72hcorrected':'new complete 72 h corrected','a+1Acheck':'a +1 A check',
+  'screening/reference:4mm/8sectors versus2mm/32sectors':'screening/reference: 4 mm/8 sectors versus 2 mm/32 sectors',
+  'caps20mm versus10mm':'caps 20 mm versus 10 mm','clay0.01':'clay fraction 0.01',
+  'conductive-reference20C':'conductive reference at 20°C','gain7cross':'gain 7 cross',
+  'uses1h/.25h':'uses 1 h/0.25 h','uses.125h':'uses 0.125 h',
+  'Prior250A/96h':'Prior 250 A/96 h','identical96h':'identical 96 h',
+  'exact96h':'exact 96 h','full72h':'full 72 h','Only complete72h':'Only complete 72 h',
+  'and0–72h':'and 0–72 h','above90C':'above 90°C','at750A':'at 750 A',
+  'all24–840h':'all 24–840 h','thermal-only96h':'thermal-only 96 h',
+  'Hargreaves/Ra25is':'Hargreaves/Ra25 is','Earlier4mm/8sector':'Earlier 4 mm/8 sector',
+  'final2mm/32sector/.25h':'final 2 mm/32 sector/0.25 h',
+  'Primary24–648h':'Primary 24–648 h','and648–840h':'and 648–840 h',
+  'closed-water1mm64sector5.78C/76.5%drying':'closed-water 1 mm/64 sector result (5.78°C MAE, 76.5% drying)',
+  'Full840h32sector2→1mm and1mm32→64sector':'Full 840 h checks at 32 sectors (2→1 mm) and 1 mm (32→64 sectors)',
+  'most0.26C and0.23C':'most 0.26°C and 0.23°C','Surface10/20mm':'Surface 10/20 mm',
+  'All12MFIV':'All 12 MF IV','are8.49/6.65C':'are 8.49/6.65°C','MAEs3.91/2.32C':'MAEs 3.91/2.32°C',
+  'GRUr_V4seed20260003checkpoint/scaler and2012–2015training/2016–2017internal-validation':'GRUr_V4 seed 20260003 checkpoint/scaler and 2012–2015 training/2016–2017 internal-validation',
+  'across17999retrospective':'across 17,999 retrospective','original716-event':'original 716-event',
+  'Original716events/99clusters retain20cm72h mean eventMAE0.5855C':'Original 716 events/99 clusters retain a 20 cm/72 h mean event MAE of 0.5855°C',
+  'conduction0.9412C, and50cm0.2966C versus persistence0.3951C':'conduction at 0.9412°C, and 50 cm MAE of 0.2966°C versus persistence at 0.3951°C',
+  'The126fixed750Arequests yielded108successes/18wet-property refusals, leaving12complete':'The 126 fixed 750 A requests yielded 108 successes/18 wet-property refusals, leaving 12 complete',
+  'All45rating requests are terminal:36valid and9wet-end':'All 45 rating requests are terminal: 36 valid and 9 wet-end',
+  'giving4complete nine-mode cases and32observed-environment':'giving 4 complete nine-mode cases and 32 observed-environment',
+  'GRUcurrent MAE0.806A versus persistence1.506A':'GRU current MAE of 0.806 A versus persistence at 1.506 A',
+  'All12paired':'All 12 paired','with750Apeak79.947–80.829C':'with 750 A peaks of 79.947–80.829°C',
+  'interval.48/96/144hprehistory':'interval. The 48/96/144 h prehistory',
+  'two-circuit523.548A/conductor':'two-circuit 523.548 A/conductor',
+  'Similar8sector4mm and32sector2mm currents at.5Asearch':'Similar 8 sector/4 mm and 32 sector/2 mm currents at 0.5 A search',
+  'separate16sector and full840hcontrols':'separate 16 sector and full 840 h controls'
+ }.items():report=report.replace(before,after)
  (B/'FINAL_DESIGN_RESULTS.md').write_text(report,encoding='utf8')
  state=dict(generated_utc=now,targeted_stage_complete=complete,main_engineering_complete=main_complete,physical_reference_complete=physical_complete,reference_replays_complete=replays_complete,initialization_revalidation_complete=initialization_complete,surface_reference_engineering_complete=surface_complete,full_V4_or_field_validation_complete=False)
  (B/'FINAL_DELIVERY_STATUS.json').write_text(json.dumps(state,indent=2))

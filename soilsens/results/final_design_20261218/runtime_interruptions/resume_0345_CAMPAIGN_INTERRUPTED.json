@@ -1,0 +1,5 @@
+{
+  "time_utc": "2026-12-17T22:15:39.256271+00:00",
+  "error": "RuntimeError('operational_closed_screening_dry_GRU runner failed; inspect C:\\\\Users\\\\jtani\\\\.codex\\\\worktrees\\\\soilsens-physics\\\\soil-heat-forecasting\\\\soilsens\\\\results\\\\final_design_20261218\\\\logs\\\\operational_closed_screening_dry_GRU.log')",
+  "resume": "Run this same final_design_campaign.py. Completed engineering requests skip; candidate journals restore; physical resumes latest accepted source-bound state into a new attempt folder."
+}

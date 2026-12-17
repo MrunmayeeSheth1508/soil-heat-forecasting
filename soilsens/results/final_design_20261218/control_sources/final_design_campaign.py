@@ -54,7 +54,7 @@ def checkpoint(message,process=None):
 
 def execute(command,label,log,physical=False):
  checked_sources();log.parent.mkdir(parents=True,exist_ok=True)
- with log.open('w') as stream:
+ with log.open('a') as stream:
   process=subprocess.Popen(command,cwd=R,stdout=stream,stderr=subprocess.STDOUT)
   last=-1.;last_commit=time.monotonic()
   while process.poll() is None:
@@ -67,6 +67,23 @@ def execute(command,label,log,physical=False):
    time.sleep(15.)
   if process.returncode:raise RuntimeError(label+' runner failed; inspect '+str(log))
  checked_sources();status()
+
+
+def retained_completion(job):
+ """Reuse explicitly inventoried, immutable completed stages without reopening journals."""
+ receipt=B/'engineering'/job['id']/'COMPLETED.json'
+ if not receipt.exists():return False
+ manifest=B/'COMPLETED_STAGE_REUSE.json'
+ if not manifest.exists():return False
+ records=json.loads(manifest.read_text());entry=records['cases'].get(job['id'])
+ if entry is None:return False
+ assert hashlib.sha256(receipt.read_bytes()).hexdigest()==entry['receipt_sha256'],'Changed completed-stage receipt'
+ data=json.loads(receipt.read_text());assert data['protocol']['job']==job
+ assert data['protocol']['source_sha256']==entry['executed_sources']
+ assert data['protocol']['runner_sha256']==hashlib.sha256((W/'final_revalidation.py').read_bytes()).hexdigest()
+ for record in records['evidence']:
+  assert hashlib.sha256((R/record['path']).read_bytes()).hexdigest()==record['sha256'],'Changed reuse evidence'
+ print('RETAIN COMPLETE STAGE',job['id'],entry['scope'],flush=True);status();return True
 
 
 def physical():
@@ -106,7 +123,7 @@ def main():
    all_jobs=jobs()
    # A single numerical process at a time. Gate physics after the short production-equivalence cases.
    for index,job in enumerate(all_jobs):
-    execute([sys.executable,'-u',str(W/'final_revalidation.py'),'--job',job['id']],job['id'],B/'logs'/(job['id']+'.log'))
+    if not retained_completion(job):execute([sys.executable,'-u',str(W/'final_revalidation.py'),'--job',job['id']],job['id'],B/'logs'/(job['id']+'.log'))
     if index in [0,3,5,6,7,8,9]:checkpoint('Checkpoint final-design revalidation '+job['id'])
     if index==5:physical();checkpoint('Checkpoint final production840h surface reconstruction')
    atomic(B/'ENGINEERING_COMPLETED.json',dict(requested=len(all_jobs),completed=len(all_jobs)))

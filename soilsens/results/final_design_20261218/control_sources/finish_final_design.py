@@ -13,7 +13,7 @@ def checked():
 
 
 def execute(name):
- with (B/(name+'.log')).open('w') as stream:
+ with (B/(name+'.log')).open('a') as stream:
   p=subprocess.run([sys.executable,'-u',str(W/(name+'.py'))],cwd=R,stdout=stream,stderr=subprocess.STDOUT)
  if p.returncode:raise RuntimeError(name+' failed; inspect the saved log')
 
@@ -39,9 +39,9 @@ def main():
  tests=json.loads((B/'CURRENT_VERIFICATION.json').read_text())['tests_passed']
  text=f'''# Final design consolidation status
 
-The consolidated production solver/API passes{tests}tests. The final adoption stage status is **{'complete' if state['targeted_stage_complete'] else 'incomplete; see explicit pending/failed records'}**. See [final design and results](results/final_design_20261218/FINAL_DESIGN_RESULTS.md), [exact recommended settings](results/final_design_20261218/RECOMMENDED_CONFIGURATIONS.json), [adoption register](results/final_design_20261218/DESIGN_ADOPTION_REGISTER.csv), [current V4 traceability](results/final_design_20261218/FINAL_V4_TRACEABILITY.csv), [reproducibility](results/final_design_20261218/REPRODUCE_FINAL.md) and [API/UI handover](results/final_design_20261218/API_UI_HANDOVER.md).
+The consolidated production solver/API passes {tests} tests. The final adoption stage status is **{'complete' if state['targeted_stage_complete'] else 'incomplete; see explicit pending/failed records'}**. See [final design and results](results/final_design_20261218/FINAL_DESIGN_RESULTS.md), [exact recommended settings](results/final_design_20261218/RECOMMENDED_CONFIGURATIONS.json), [adoption register](results/final_design_20261218/DESIGN_ADOPTION_REGISTER.csv), [current V4 traceability](results/final_design_20261218/FINAL_V4_TRACEABILITY.csv), [reproducibility](results/final_design_20261218/REPRODUCE_FINAL.md) and [API/UI handover](results/final_design_20261218/API_UI_HANDOVER.md).
 
-Pointwise evaporation and actual top-cell materials are integrated in production, native moisture uses the declared warm-up start, waveforms and full-horizon search verification remain applied, and forecast checkpoints/features/training are unchanged. Earlier sources/results remain separately versioned, including the45request screening campaign and32replays. Silt/loam accuracy, station-specific native materials, atmospheric demand, wetting-front convergence and full V4/field validation remain unresolved scope. UI remains unchanged; main is not merged.
+Pointwise evaporation and actual top-cell materials are integrated in production, native moisture uses the declared warm-up start, waveforms and full-horizon search verification remain applied, and forecast checkpoints/features/training are unchanged. Earlier sources/results remain separately versioned, including the 45-request screening campaign and 32 replays. Silt/loam accuracy, station-specific native materials, atmospheric demand, wetting-front convergence and full V4/field validation remain unresolved scope. UI remains unchanged; main is not merged.
 
 ---
 

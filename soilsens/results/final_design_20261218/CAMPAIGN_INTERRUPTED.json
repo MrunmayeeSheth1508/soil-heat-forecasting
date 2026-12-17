@@ -1,5 +1,5 @@
 {
-  "time_utc": "2026-12-17T19:18:10.689849+00:00",
+  "time_utc": "2026-12-17T22:17:34.988617+00:00",
   "error": "RuntimeError('Checkpoint/push failed; inspect checkpoint_log.txt')",
   "resume": "Run this same final_design_campaign.py. Completed engineering requests skip; candidate journals restore; physical resumes latest accepted source-bound state into a new attempt folder."
 }

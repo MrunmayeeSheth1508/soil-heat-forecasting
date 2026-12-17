@@ -30,6 +30,39 @@ def compare(label,before,after):
  return rows
 
 
+def reference_rating_comparison(receipts):
+ """Compare verified limits and their complete observed-environment replays."""
+ reference='closed_reference_rain_observed_future_rating'
+ if reference not in receipts:return
+ observed,observed_frame=trajectory(receipts[reference]);rows=[]
+ fig,ax=plt.subplots(figsize=(10,4.8),layout='constrained')
+ for mode in ['observed_future','persistence','GRUr_V4']:
+  rating_name='closed_reference_rain_'+mode+'_rating'
+  replay_name=reference if mode=='observed_future' else 'reference_rain_'+mode+'_observed_replay'
+  if rating_name not in receipts or replay_name not in receipts:continue
+  rating,_=trajectory(receipts[rating_name]);replay,f=trajectory(receipts[replay_name])
+  assert np.array_equal(f.t_h.to_numpy(),observed_frame.t_h.to_numpy())
+  assert rating['design']['profile_id']==observed['design']['profile_id']=='sand_closed_reference_v2'
+  assert replay['environment_sha256']==observed['environment_sha256']
+  assert rating['pre_h']==observed['pre_h']==96. and rating['horizon_h']==observed['horizon_h']==72.
+  assert all(rating['search']['verification'][k] for k in ['satisfies_limit_refined','resolved_thermal_upper_bracket','plus_1_exceeds'])
+  t=f.t_h.to_numpy();temp=f.T_conductor_max_C.to_numpy();limit=rating['T_limit_C'];delta=temp-limit
+  above_h=0.
+  for width,a,b in zip(np.diff(t),delta[:-1],delta[1:]):
+   if a>0 and b>0:above_h+=width
+   elif a>0:above_h+=width*a/(a-b)
+   elif b>0:above_h+=width*b/(b-a)
+  lo,hi=rating['search']['refined_thermal_bracket'];error=rating['I_star_A']-observed['I_star_A']
+  rows.append(dict(mode=mode,current_A=rating['I_star_A'],observed_reference_current_A=observed['I_star_A'],current_error_A=error,current_error_pct=100*error/observed['I_star_A'],refined_lower_A=lo,refined_upper_A=hi,forecast_boundary_peak_C=rating['peak_C'],observed_replay_peak_C=float(temp.max()),observed_replay_margin_C=float(limit-temp.max()),observed_replay_exceedance_C=float(max(0.,temp.max()-limit)),observed_replay_time_above_limit_h=above_h,exceedance_integration='linear crossings between 0.25h accepted output samples',replay_end_h=float(t[-1]),profile='sand_closed_reference_v2',evidence='Retrospective model reference; one matched case, not measured ampacity or field safety validation'))
+  ax.plot(t,temp,label=f"{mode}: {rating['I_star_A']:.2f} A")
+ if rows:
+  pd.DataFrame(rows).to_csv(B/'Final_Reference_Rating_Comparison.csv',index=False)
+  ax.axhline(90.,color='k',ls=':',label='Conductor limit');ax.set(xlabel='Assessment time (h)',ylabel='Conductor hotspot (°C)',xlim=(0,72));ax.grid(alpha=.2);ax.legend(fontsize=8)
+  fig.suptitle('Fine-reference rated currents replayed under the same observed environment\nSpecified sand installation and 96 h history; retrospective model comparison')
+  fig.savefig(B/'Final_Reference_Rating_Replays.png',dpi=175);fig.savefig(B/'Final_Reference_Rating_Replays.pdf')
+ plt.close(fig)
+
+
 def main():
  rows=[];receipts={};frames={};sources=[]
  for p in sorted((B/'engineering').glob('*/COMPLETED.json')):
@@ -44,6 +77,7 @@ def main():
     row.update(verification_dt_h=d['search']['verified_dt_h'],accepted_dt_h=d['search']['accepted_trajectory_dt_h'],peak_plus1_C=v['peak_plus_1_C'])
   rows.append(row);sources.append(dict(path=str(p.relative_to(R)),sha256=digest(p)))
  pd.DataFrame(rows).to_csv(B/'Final_Engineering_Register.csv',index=False)
+ reference_rating_comparison(receipts)
  matched=[]
  old_dry=OLD/'engineering_population/runs/00_ND_Northgate_5_ESE_20210817__GRUr_V4__fixed/COMPLETED.json'
  pairs=[('closed screening new API',old_dry,'closed_screening_dry_GRU'),('operational forecast through final API',old_dry,'operational_closed_screening_dry_GRU'),('closed reference new API',OLD/'engineering_resolution/sectors32_mesh2/COMPLETED.json','closed_reference_dry_GRU')]

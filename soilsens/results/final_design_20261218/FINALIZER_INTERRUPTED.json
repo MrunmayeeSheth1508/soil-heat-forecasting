@@ -1,0 +1,5 @@
+{
+  "updated_utc": "2026-12-17T22:17:47.073232+00:00",
+  "error": "RuntimeError('Main targeted stage interrupted; no completion is declared. Resume final_design_campaign.py first.')",
+  "scope": "No final completion is claimed from an interrupted step; numerical journals and failed experiment evidence remain on disk."
+}

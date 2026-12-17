@@ -1,7 +1,7 @@
 soilsens/results/framework_20261217/frozen_assessment_service/coupled_service.py -text
 soilsens/results/final_design_20261218/baseline_sources/** -text -diff
 
-soilsens/results/final_design_20261218/control_sources/** -text
+soilsens/results/final_design_20261218/control_sources/** -text whitespace=cr-at-eol
 
 soilsens/results/final_design_20261218/verified_sources/** -text -diff
 
