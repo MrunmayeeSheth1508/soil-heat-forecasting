@@ -1,0 +1,40 @@
+{
+  "job": {
+    "id": "closed_reference_rain_observed_future_rating",
+    "case": "18_AL_Fairhope_3_NE_20201126",
+    "source": "observed_future",
+    "mode": "observed_future",
+    "boundary": "closed",
+    "fidelity": "reference",
+    "search": true
+  },
+  "source_sha256": {
+    "soilsens\\src\\physics\\__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "soilsens\\src\\physics\\adapter.py": "172b22c87a20e474fa361bad88c00c96ad88ddee33f441eb614f991ead0d9448",
+    "soilsens\\src\\physics\\angular_cable.py": "c886da942640b89c33912994f1418cbac7e10e75a9a18e9d65599c25b76b427e",
+    "soilsens\\src\\physics\\coupled.py": "302a9515fd632f13ca9fab856e652d9fada0e86909c82cbad8fb293d5746672d",
+    "soilsens\\src\\physics\\environment.py": "56f741d521afdb92d14030499fe6a41e0ad756988d74b796305357e8a73f9704",
+    "soilsens\\src\\physics\\hydro.py": "89f2eff87367fa4ccf8d57f8508960052bf1dedccfa16a2740d175a389843161",
+    "soilsens\\src\\physics\\initialization.py": "095df2b309eda0c458085b3b5ee64612fe4c3f61ee884e26ea85f26ad26f7375",
+    "soilsens\\src\\physics\\installation.py": "769ee18a6a17acf77b8d396cb006abc84786afbeac6d60dbcad2831cd665bbc5",
+    "soilsens\\src\\physics\\integral_conductivity.py": "e91a36ebe2e2e51e81923eab8f4fc0cf7309aa89d2d904001c6fa2bd7f2fb652",
+    "soilsens\\src\\physics\\loading.py": "e79c37245435c74ee6b7ffe049ef69ab968c0aa5db489d10f3dca26149290b59",
+    "soilsens\\src\\physics\\surface.py": "43c3a05c4b8ab544e47a98af29171a0cb49cd0a2676ee8c91ff3feb4dd4ce0e3",
+    "soilsens\\src\\assessment\\__init__.py": "13e7d173df186beb2c1d7eac5ee0837ab42e0dad7b4a9cb9d18ccc2d0cd002ce",
+    "soilsens\\src\\assessment\\coupled_service.py": "d1ba43993b46491f12635b008c0bc52badcfa38dfc75dc398bc96cc25d7115c9",
+    "soilsens\\src\\assessment\\final_design.py": "deffa67af8873ec00e5dab3995c337f7b044d436c3769dbec354463ce7cb90a2",
+    "soilsens\\src\\assessment\\physics_profiles.py": "a8ec6b13008e3f4835284dbafea6b931f40b139ee860252eb65562d9485cf055",
+    "soilsens\\src\\assessment\\search_checkpoint.py": "8bf9efda8e159d9343b647a2be3717613a054bff68869e7148bb1ac4898731f3",
+    "soilsens\\src\\assessment\\service.py": "2617e09f643931f167a089f5cb116e11ee4f9dcf04186a4019eb93ccf70c16dc",
+    "soilsens\\src\\forecasting\\__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "soilsens\\src\\forecasting\\baselines.py": "72a917a99a276308a2ead138b86d0375ffda7d98b3ffbc463c89241dc8ef6ac5",
+    "soilsens\\src\\forecasting\\causal_features.py": "6f2527113e85adae08d826e840f3d226663e2684729493b406437424bb4a9395",
+    "soilsens\\src\\forecasting\\data.py": "4e567a581f53539245e0b1ab618abb4b32a380ce01a97a9ba6c9b96d677f07c6",
+    "soilsens\\src\\forecasting\\development_residuals.py": "ba089cd584207f6b30fa10d2805f0f09eab34d6fe8f6394c8e469dcd8d9398c7",
+    "soilsens\\src\\forecasting\\inference.py": "dbd4395ba92d99cdb39b6f7084a7931e032534a9e6b2b49017c5ee3f3a967b28",
+    "soilsens\\src\\forecasting\\operational_baselines.py": "1149589be59192dfb2f5e0dcd45743d59366a07439cbff3e6191136a9527849a",
+    "soilsens\\src\\forecasting\\registered_models.py": "b82c14cbda97cba787a63ffc2284ec86db0eb26089c6acb49dd3b1d7ae0c3bcd",
+    "soilsens\\src\\forecasting\\train.py": "4421680492b387464191ba1305f815ba73eb56850f625b51b10223b1f42bea5c"
+  },
+  "runner_sha256": "0c76f31491ad9b0d663d3e749f7ac4e301ce866300184353ad9fca2ca5d50915"
+}

@@ -12,6 +12,42 @@ B=R/'soilsens/results/final_design_20261218';OLD=R/'soilsens/results/framework_2
 def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 
 
+def reference_environment_metrics():
+ """Score the exact archived inputs of the fine-reference engineering case."""
+ folder=OLD/'engineering_population/18_AL_Fairhope_3_NE_20201126'
+ metadata=json.loads((folder/'observed_future.json').read_text())
+ assert metadata['flags']['moisture_hours_invalid_or_missing_in_window']==0
+ assert metadata['flags']['moisture_hours_causally_filled']==0
+ with np.load(folder/'observed_future.npz') as z:observed={k:z[k].copy() for k in z.files}
+ rows=[];arrays={};t=observed['t_h'];future=(t>0)&(t<=72.);past=t<=0
+ assert future.sum()==72
+ for mode in ['persistence','GRUr_V4','observed_future']:
+  path=folder/(mode+'.npz')
+  with np.load(path) as z:data={k:z[k].copy() for k in z.files}
+  arrays[mode]=data
+  assert np.array_equal(data['t_h'],t)
+  for key in ['T','theta']:assert np.array_equal(data[key][:,past],observed[key][:,past])
+  assert np.array_equal(data['rain'][past],observed['rain'][past])
+  for variable,key,unit in [('temperature','T','C'),('moisture','theta','m3/m3')]:
+   for depth,index in [(str(d),i) for i,d in enumerate([5,10,20,50,100])]+[('all',None)]:
+    truth=observed[key][:,future] if index is None else observed[key][index,future]
+    prediction=data[key][:,future] if index is None else data[key][index,future]
+    error=(prediction-truth).ravel();assert np.isfinite(error).all()
+    rows.append(dict(mode=mode,variable=variable,depth_cm=depth,unit=unit,n=len(error),start_lead_h=1.,end_lead_h=72.,MAE=float(abs(error).mean()),RMSE=float(np.sqrt(np.mean(error**2))),bias=float(error.mean()),peak_error=float(prediction.max()-truth.max()),source=str(path.relative_to(R)),source_sha256=digest(path),scope='One matched engineering issue; exact archived input arrays versus observed future, no filled moisture observations. Not a new independent forecasting benchmark. Rain is unavailable in forecast modes and is not scored as a predicted zero.'))
+ pd.DataFrame(rows).to_csv(B/'Final_Reference_Environmental_Metrics.csv',index=False)
+ fig,axes=plt.subplots(2,2,figsize=(11,6),sharex=True,layout='constrained');shown=(t>=-24)&(t<=72)
+ for col,(depth,index) in enumerate([(5,0),(100,4)]):
+  for row,(key,label) in enumerate([('T','Temperature (°C)'),('theta','VWC (m³/m³)')]):
+   ax=axes[row,col]
+   for mode,style in [('observed_future','k-'),('persistence','C0--'),('GRUr_V4','C1-')]:ax.plot(t[shown],arrays[mode][key][index,shown],style,label=mode)
+   ax.axvline(0,color='gray',ls=':');ax.grid(alpha=.2);ax.set(ylabel=label,xlim=(-24,72))
+   if row==0:ax.set_title(f'{depth} cm depth')
+   else:ax.set_xlabel('Time from issue (h)')
+ axes[0,0].legend(fontsize=8)
+ fig.suptitle('Environmental inputs for the final-reference engineering case\nSame observed history; observed future is a retrospective reference, not a forecast')
+ fig.savefig(B/'Final_Reference_Environmental_Inputs.png',dpi=175);fig.savefig(B/'Final_Reference_Environmental_Inputs.pdf');plt.close(fig)
+
+
 def trajectory(receipt):
  data=json.loads(receipt.read_text());p=receipt.parent/'details'/data['run_id']/'trajectory_at_limit.csv'
  frame=pd.read_csv(p);assert frame.t_h.iloc[0]==0 and frame.t_h.iloc[-1]==72.,str(p)
@@ -92,6 +128,7 @@ def refresh_adoption_registers():
 
 
 def main():
+ reference_environment_metrics()
  rows=[];receipts={};frames={};sources=[]
  for p in sorted((B/'engineering').glob('*/COMPLETED.json')):
   d=json.loads(p.read_text());name=p.parent.name;receipts[name]=p

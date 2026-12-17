@@ -41,6 +41,9 @@ def main():
   assert d['search']['verified_dt_h']==.25
   inputs.append(d['environment_sha256'])
  assert len(set(inputs))==3,'Forecast comparison reused identical environmental inputs'
+ environmental=pd.read_csv(B/'Final_Reference_Environmental_Metrics.csv')
+ assert len(environmental)==36 and environmental.loc[environmental.depth_cm=='all','n'].eq(360).all()
+ assert environmental.loc[environmental['mode']=='observed_future','MAE'].eq(0.).all()
  field=json.loads((B/'FINAL_FIELD_PROVENANCE.json').read_text());assert field['signatures_verified'] and field['t_h']==840.
  assert hashlib.sha256((R/field['state']).read_bytes()).hexdigest()==field['state_sha256']
  runtime=json.loads((B/'NUMERICAL_RUNTIME.json').read_text())

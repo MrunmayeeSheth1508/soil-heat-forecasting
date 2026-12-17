@@ -1,8 +1,8 @@
 {
-  "updated_utc": "2026-12-17T22:35:41.520051+00:00",
+  "updated_utc": "2026-12-17T22:55:13.197730+00:00",
   "active": null,
   "engineering_requested": 10,
-  "engineering_completed": 8,
+  "engineering_completed": 9,
   "engineering": [
     {
       "id": "operational_closed_screening_dry_GRU",
@@ -59,6 +59,13 @@
       "I_star_A": 752.0217895507812,
       "multiplier": null,
       "peak_C": 89.90000536701184
+    },
+    {
+      "id": "closed_reference_rain_observed_future_rating",
+      "status": "ok",
+      "I_star_A": 751.1441707611084,
+      "multiplier": null,
+      "peak_C": 89.90661831117727
     }
   ],
   "physical": [

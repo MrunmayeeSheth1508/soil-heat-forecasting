@@ -28,6 +28,10 @@ def main():
   f=f.copy();f['physical_profile']='sand_closed_screening_v2 compatible';f['evidence_status']='Reused unchanged operators/input windows, with production equivalence';f.to_csv(B/(name+'.csv'),index=False)
  newratings=register[register.case.str.endswith('_rating')].copy();newreplays=register[register.case.str.endswith('_observed_replay')].copy()
  reference_text=md(pd.read_csv(B/'Final_Reference_Rating_Comparison.csv')[['mode','current_A','current_error_A','refined_lower_A','refined_upper_A','observed_replay_peak_C','observed_replay_exceedance_C','observed_replay_time_above_limit_h']]) if (B/'Final_Reference_Rating_Comparison.csv').exists() else 'Reference rating and replay comparison is not complete yet.'
+ environmental_text=''
+ if (B/'Final_Reference_Environmental_Metrics.csv').exists():
+  environmental=pd.read_csv(B/'Final_Reference_Environmental_Metrics.csv')
+  environmental_text=md(environmental[environmental.depth_cm=='all'][['mode','variable','unit','n','MAE','RMSE','bias']])
  surface_text=md(pd.read_csv(B/'Final_Surface_Reference_Matched.csv')[['observable','n','MAE','RMSE','bias','peak_difference']]) if (B/'Final_Surface_Reference_Matched.csv').exists() else 'Fine surface engineering pair is not complete yet.'
  physical_text='The final reference840h run is not complete and is not scored. Historical full840h controls remain explicitly versioned.';physical_caveat=''
  if physical_complete:
@@ -81,6 +85,10 @@ The final-reference matched rain-case searches and subsequent observed-environme
 {reference_text}
 
 Current errors above use the subsequently observed-environment rating as the model reference. The replay column applies each forecast-derived current to the identical observed environmental arrays over the complete 72 h. Time above the limit uses linear crossings between accepted 0.25 h output samples. These results cover one final-reference case; they supplement the broader screening population without establishing a general forecast ranking or field safety.
+
+The exact environmental inputs for this same issue are scored below at leads 1–72 h over five observed depths; depth-specific metrics remain in Final_Reference_Environmental_Metrics.csv. Past arrays are identical across modes, and this case has no filled moisture observations. These are one-issue environmental forecast errors, not measured cable errors or a new independent forecasting benchmark. Unavailable future rain is not scored as a predicted zero.
+
+{environmental_text}
 
 The exact recommended surface-reference engineering profile is checked separately at750A using observed and GRU environmental inputs. Both runs retain identical past forcing and the explicit zero-demand scenario. The following are modeled-state differences, not measured cable/moisture errors; future rain is unavailable in the GRU mode, so differences are not attributed solely to temperature forecasting.
 
