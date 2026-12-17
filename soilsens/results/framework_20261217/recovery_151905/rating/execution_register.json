@@ -310,5 +310,17 @@
     "exit_code": 0,
     "runtime_s": 5.420590877532959,
     "finished_utc": "2026-12-17T17:27:00.848487+00:00"
+  },
+  {
+    "id": "04_CO_La_Junta_17_WSW_20200812__observed_future__rating",
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "04_CO_La_Junta_17_WSW_20200812__observed_future__rating"
+    ],
+    "exit_code": 0,
+    "runtime_s": 1508.5955386161804,
+    "finished_utc": "2026-12-17T17:28:40.654021+00:00"
   }
 ]

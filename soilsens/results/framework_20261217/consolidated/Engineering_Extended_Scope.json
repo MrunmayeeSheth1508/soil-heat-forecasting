@@ -1,11 +1,12 @@
 {
   "requested_ratings": 45,
-  "completed": 28,
-  "successful": 19,
+  "completed": 31,
+  "successful": 22,
   "matched_complete_nine_mode_cases": [
-    "00_ND_Northgate_5_ESE_20210817"
+    "00_ND_Northgate_5_ESE_20210817",
+    "04_CO_La_Junta_17_WSW_20200812"
   ],
-  "completed_replays": 15,
+  "completed_replays": 17,
   "sources": [
     {
       "path": "soilsens\\results\\framework_20261217\\engineering_population\\runs\\00_ND_Northgate_5_ESE_20210817__fixed_reference__rating\\COMPLETED.json",
@@ -76,6 +77,10 @@
       "sha256": "413beb3ac41b85edd77408c4c90aa81f8a09aea569a666670da986a31f6f0daa"
     },
     {
+      "path": "soilsens\\results\\framework_20261217\\engineering_population\\runs\\04_CO_La_Junta_17_WSW_20200812__observed_future__rating\\COMPLETED.json",
+      "sha256": "cbedda931f448ad5ada882136c82bd1bb3ffef7e4eaad8829e97bb3fa3f661f9"
+    },
+    {
       "path": "soilsens\\results\\framework_20261217\\engineering_population\\runs\\09_CO_Montrose_11_ENE_20200501__fixed_reference__rating\\COMPLETED.json",
       "sha256": "3c6a476f9fee110c6927e51b12360dd1988bb19afa05fb00714ef1f26225201e"
     },
@@ -110,6 +115,14 @@
     {
       "path": "soilsens\\results\\framework_20261217\\engineering_population\\runs\\09_CO_Montrose_11_ENE_20200501__observed_future__rating\\COMPLETED.json",
       "sha256": "9c3819fa7d4d6ce60c755b5fa1bdac47d4a41baf9625a73fdbac94ba2347088d"
+    },
+    {
+      "path": "soilsens\\results\\framework_20261217\\engineering_population\\runs\\18_AL_Fairhope_3_NE_20201126__GRUr_V4+PM__rating\\COMPLETED.json",
+      "sha256": "daa9952d24bc6359afcd66797ff674a150e2b4e561187657676afdb57d454401"
+    },
+    {
+      "path": "soilsens\\results\\framework_20261217\\engineering_population\\runs\\18_AL_Fairhope_3_NE_20201126__GRUr_V4__rating\\COMPLETED.json",
+      "sha256": "13700dcf744002c8fe97e5fb77e89928b792f9ae1ebd4df2fe25afdeb54d3f86"
     },
     {
       "path": "soilsens\\results\\framework_20261217\\engineering_population\\runs\\18_AL_Fairhope_3_NE_20201126__GRUr_V4+VM__rating\\COMPLETED.json",

@@ -22,10 +22,11 @@ def main():
     prior_A=250.,proposed_A=500.,search=False,save=False,dt_h=.5,pre_h=2.,horizon_h=2.)
    assert d['status']=='ok';rows.append(dict(label=label,peak_C=d['peak_C_at_proposed'],**starts[-1]))
  finally:S.C.warm_up=original
- result=dict(service_sha256=hashlib.sha256(Path(S.__file__).read_bytes()).hexdigest(),cases=rows,peak_difference_C=rows[0]['peak_C']-rows[1]['peak_C'],
-  requested_initial_theta=.10,diagnosis='make_model samples native theta0 at env.t_h[0], while warm_up starts at -pre_h. An extended override can therefore initialize water at an unused older time.',
+ difference=rows[0]['peak_C']-rows[1]['peak_C'];corrected=abs(difference)<1e-10
+ result=dict(service_sha256=hashlib.sha256(Path(S.__file__).read_bytes()).hexdigest(),cases=rows,peak_difference_C=difference,
+  requested_initial_theta=.10,correction_verified=corrected,diagnosis=('Declared-start moisture sampling makes unused older history invariant.' if corrected else 'make_model samples native theta0 at env.t_h[0], while warm_up starts at -pre_h. An extended override can therefore initialize water at an unused older time.'),
   primary_scope='Frozen primary population, waveform and current engineering-resolution studies all use env.t_h[0]==-pre_h and are unaffected by this particular discrepancy.',
-  correction_pending='Apply explicit declared initialization time or exact interval crop, with a buffer-invariance regression. Active public-service source-bound studies must first finish or be explicitly pinned; no journal identities are weakened.')
+  correction_pending=None if corrected else 'Apply explicit declared initialization time or exact interval crop, with a buffer-invariance regression. Active public-service source-bound studies must first finish or be explicitly pinned; no journal identities are weakened.')
  (B/'INITIALIZATION_BUFFER_DIAGNOSTIC.json').write_text(json.dumps(result,indent=2));print(json.dumps(result,indent=2))
 
 

@@ -1,28 +1,28 @@
 {
-  "updated_utc": "2026-12-17T17:26:59.456979+00:00",
+  "updated_utc": "2026-12-17T17:32:36.113745+00:00",
   "requested": 45,
-  "completed": 27,
-  "successful": 19,
+  "completed": 31,
+  "successful": 22,
   "active_workers": [
     {
-      "pid": 6464,
-      "job": "09_CO_Montrose_11_ENE_20200501__observed_future__rating"
-    },
-    {
-      "pid": 13412,
-      "job": "18_AL_Fairhope_3_NE_20201126__GRUr_V4+PM__rating"
-    },
-    {
-      "pid": 14352,
-      "job": "04_CO_La_Junta_17_WSW_20200812__observed_future__rating"
+      "pid": 356,
+      "job": "13_ND_Northgate_5_ESE_20200522__persistence__rating"
     },
     {
       "pid": 21500,
       "job": "13_ND_Northgate_5_ESE_20200522__fixed_reference__rating"
     },
     {
-      "pid": 30032,
-      "job": "18_AL_Fairhope_3_NE_20201126__GRUr_V4__rating"
+      "pid": 27864,
+      "job": "18_AL_Fairhope_3_NE_20201126__LGBMp_V3__rating"
+    },
+    {
+      "pid": 29400,
+      "job": "13_ND_Northgate_5_ESE_20200522__STAT_DIURNAL__rating"
+    },
+    {
+      "pid": 30008,
+      "job": "18_AL_Fairhope_3_NE_20201126__COND_GLOBAL__rating"
     }
   ],
   "records": [
@@ -231,6 +231,18 @@
       }
     },
     {
+      "id": "04_CO_La_Junta_17_WSW_20200812__observed_future__rating",
+      "status": "ok",
+      "I_star_A": 766.4382934570312,
+      "verification": {
+        "satisfies_limit_refined": true,
+        "resolved_thermal_upper_bracket": true,
+        "plus_1_exceeds": true,
+        "peak_plus_1_C": 90.34433285014536,
+        "refinement_shrinks": 0
+      }
+    },
+    {
       "id": "09_CO_Montrose_11_ENE_20200501__fixed_reference__rating",
       "status": "dry_range_unsupported",
       "I_star_A": null,
@@ -277,6 +289,36 @@
       "status": "dry_range_unsupported",
       "I_star_A": null,
       "verification": null
+    },
+    {
+      "id": "09_CO_Montrose_11_ENE_20200501__observed_future__rating",
+      "status": "dry_range_unsupported",
+      "I_star_A": null,
+      "verification": null
+    },
+    {
+      "id": "18_AL_Fairhope_3_NE_20201126__GRUr_V4+PM__rating",
+      "status": "ok",
+      "I_star_A": 752.0217895507812,
+      "verification": {
+        "satisfies_limit_refined": true,
+        "resolved_thermal_upper_bracket": true,
+        "plus_1_exceeds": true,
+        "peak_plus_1_C": 90.23324460210584,
+        "refinement_shrinks": 0
+      }
+    },
+    {
+      "id": "18_AL_Fairhope_3_NE_20201126__GRUr_V4__rating",
+      "status": "ok",
+      "I_star_A": 752.0217895507812,
+      "verification": {
+        "satisfies_limit_refined": true,
+        "resolved_thermal_upper_bracket": true,
+        "plus_1_exceeds": true,
+        "peak_plus_1_C": 90.23324167832062,
+        "refinement_shrinks": 0
+      }
     },
     {
       "id": "18_AL_Fairhope_3_NE_20201126__GRUr_V4+VM__rating",

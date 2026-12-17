@@ -52,7 +52,7 @@ def main():
   d=json.loads(path.read_text())
   if d['status']=='ok':frames[d['request']['id']]=trajectory(path,d)
  comparisons=[]
- for name,a,b in [('angular8to16','sectors8_mesh4','sectors16_mesh4'),('angular16to32','sectors16_mesh4','sectors32_mesh4'),('mesh4to2mm_at32','sectors32_mesh4','sectors32_mesh2')]:
+ for name,a,b in [('angular8to16','sectors8_mesh4','sectors16_mesh4'),('mesh4to2mm_at16','sectors16_mesh4','sectors16_mesh2'),('angular16to32_at2mm','sectors16_mesh2','sectors32_mesh2')]:
   if a not in frames or b not in frames:continue
   f,g=frames[a],frames[b];t=np.union1d(f.t_h,g.t_h)
   for column in ['T_conductor_max_C','theta_near_cable_mean']:

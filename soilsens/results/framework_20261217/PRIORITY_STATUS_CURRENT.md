@@ -1,6 +1,6 @@
 # Current status against the comprehensive Priority0–5 prompt
 
-Checkpoint UTC: 20261217T172709Z. This supersedes active counts in earlier checkpoints; historical evidence remains preserved. The research stage is not complete.
+Checkpoint UTC: 20261217T173306Z. This supersedes active counts in earlier checkpoints; historical evidence remains preserved. The research stage is not complete.
 
 ## Priority0 — physical solver
 
@@ -18,7 +18,7 @@ Three purged seeds for each primary GRUV1–V4, blocked temporal evaluation, six
 
 The latest selected-model residual support is implemented with station/time alignment and delivered-moisture checks. All12full72h joint residual-path engineering propagations succeed; peak range79.947–80.829C at750A. This empirical spread excludes physical/model/initial-state uncertainty and is not an ampacity confidence interval.
 
-Left: static soil/site feature support, final full-development refit policy and capped-run convergence, broader learning alternatives and the full direct LightGBM representation. Retrospective evaluation remains familiar data, not prospective confirmation.
+Left: static soil/site feature support, capped-run convergence (the retained-checkpoint policy is now explicit in FORECAST_SELECTION_POLICY.md), broader learning alternatives and the full direct LightGBM representation. Retrospective evaluation remains familiar data, not prospective confirmation.
 
 ## Priority2 — Pierre and execution failures
 
@@ -30,7 +30,7 @@ Pierre's station evidence is clay-rich and cannot justify assigning measured san
 
 All126fixed750A assessments are processed:108successes and18wet-property-support refusals. There are12complete supported nine-mode cases, with identical histories and72h windows. JointGRU trajectory MAE against the subsequently observed-environment model is0.04738C versus0.30095C persistence; peak MAE0.20032 versus0.72805C. These are model-information comparisons, not measured cable errors.
 
-The45whole-horizon current searches have **28 complete records, 19 successful** at this snapshot. Five bounded workers now use the same frozen requests; OS locks and receipt checks prevent duplicate journal writers. Successful searches require refined thermal brackets and limit/+1A checks; no incomplete prefix is scored. 15 forecast-derived ratings already have complete observed-environment replays, and a released worker continues those in parallel. The first complete dry case has fixed-reference/persistence replays0.265/0.144C above90C, while jointGRU is0.329C below; small current differences must be read against0.5A search resolution.
+The45whole-horizon current searches have **31 complete records, 22 successful** at this snapshot. Five bounded workers now use the same frozen requests; OS locks and receipt checks prevent duplicate journal writers. Successful searches require refined thermal brackets and limit/+1A checks; no incomplete prefix is scored. 17 forecast-derived ratings already have complete observed-environment replays, and a released worker continues those in parallel. The first complete dry case has fixed-reference/persistence replays0.265/0.144C above90C, while jointGRU is0.329C below; small current differences must be read against0.5A search resolution.
 
 Left: complete all45requests, retain refused cases, finish matched complete-climate current/peak/exceedance comparisons and replays. There is no population-wide or measured safety/ampacity claim yet.
 
@@ -42,7 +42,7 @@ New matched transport ablations with the latest selected forecast are complete: 
 
 The public fixed-current service now actually applies shape_fn, preserves event times, rejects ambiguous constant-plus-waveform loading, and binds waveform specifications into restart identity. Four new tests cover physical temperature response, event timing, exact completed restart, changed-waveform refusal, and unchanged constant-load results. The full suite now passes 220 tests. The ongoing constant-load population retains the exact previous service bytes and checksummed dependencies through framework_service.py; no accepted journal identity is rewritten or weakened. A complete 72 h constant-waveform run matches the old constant result exactly: 80.5301 C.
 
-Three complete engineering scenarios have the same 750 A RMS / integral I²dt: constant current peaks at 80.530 C; daily 12 h at 650 A / 12 h at 838.153 A peaks at 101.549 C; daily 18 h at 700 A / 6 h at 883.176 A peaks at 110.199 C. They have identical forecast, materials and 96 h prehistory. Equal I²dt does not imply equal Joule heat with temperature-dependent resistance. The cyclic permissible-multiplier search is active, separately from the primary 45 constant-current searches. Representative engineering angular/mesh controls are also active. Failed/partial cases are not scored.
+Three complete engineering scenarios have the same 750 A RMS / integral I²dt: constant current peaks at 80.530 C; daily 12 h at 650 A / 12 h at 838.153 A peaks at 101.549 C; daily 18 h at 700 A / 6 h at 883.176 A peaks at 110.199 C. They have identical forecast, materials and 96 h prehistory. Equal I²dt does not imply equal Joule heat with temperature-dependent resistance. The cyclic permissible multiplier is 0.962017, RMS 721.513 A and peak current 806.317 A, with conductor peak 89.7950 C. This is separate from the primary45constant-current searches. Representative engineering angular/mesh controls are also active. Failed/partial cases are not scored.
 
 Left: finish the active searches and outstanding V4 population/matrices, broader materials/transport/climate/prehistory combinations and physical uncertainty. Full SF thermal reconstructions are preserved separately from measured-pipe conditional diagnostics: at 8 sectors SF V/VI conductor MAE is 8.49/6.65 C, while pipe MAE is 3.91/2.32 C. These do not establish universal errors below 4 C, nor are their cross-run moisture assumptions validated.
 

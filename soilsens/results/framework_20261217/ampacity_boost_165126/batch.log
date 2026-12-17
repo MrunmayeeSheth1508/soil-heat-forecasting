@@ -4,3 +4,7 @@ DONE 18_AL_Fairhope_3_NE_20201126__GRUr_V4+VM__rating 0 1215.9
 START 18_AL_Fairhope_3_NE_20201126__GRUr_V4__rating
 DONE 18_AL_Fairhope_3_NE_20201126__observed_future__rating 0 1224.8
 START 18_AL_Fairhope_3_NE_20201126__GRUr_V4+PM__rating
+DONE 18_AL_Fairhope_3_NE_20201126__GRUr_V4__rating 0 1227.0
+START 18_AL_Fairhope_3_NE_20201126__LGBMp_V3__rating
+DONE 18_AL_Fairhope_3_NE_20201126__GRUr_V4+PM__rating 0 1229.9
+START 18_AL_Fairhope_3_NE_20201126__COND_GLOBAL__rating

@@ -6,7 +6,7 @@
     "sectors16_mesh4",
     "sectors32_mesh2"
   ],
-  "waveform_rating_status": null,
+  "waveform_rating_status": "ok",
   "sources": [
     {
       "path": "soilsens\\results\\framework_20261217\\fixed_waveform_engineering\\constant750\\COMPLETED.json",

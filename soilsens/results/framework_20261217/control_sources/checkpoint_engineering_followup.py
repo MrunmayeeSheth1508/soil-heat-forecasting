@@ -14,7 +14,9 @@ def git(*args):
 def main():
  frozen=[];seen=set();stamp=datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%SZ')
  try:
-  roots=['sustain_framework.py','boost_ampacity_queue.py','finalize_population.py','local_surface_diagnostic.py','additional_engineering_suite.py','incremental_rating_replays.py','early_rating_replays.py','monitor_completed_results.py','watch_followup_results.py','engineering_transport_ablations.py','fixed_waveform_engineering.py','waveform_current_search.py','engineering_resolution.py']
+  verification=json.loads((B/'CURRENT_VERIFICATION.json').read_text())
+  assert all(hashlib.sha256((R/path).read_bytes()).hexdigest()==value for path,value in verification['verified_sources'].items()),'Production sources changed after recorded verification'
+  roots=['sustain_framework.py','boost_ampacity_queue.py','finalize_population.py','local_surface_diagnostic.py','additional_engineering_suite.py','incremental_rating_replays.py','early_rating_replays.py','monitor_completed_results.py','watch_followup_results.py','engineering_transport_ablations.py','fixed_waveform_engineering.py','waveform_current_search.py','engineering_resolution.py','continue_engineering_resolution.py']
   for p in psutil.process_iter(['cmdline']):
    try:
     if any(Path(a).name in roots for a in (p.info['cmdline'] or [])):
@@ -90,10 +92,20 @@ Left: final completed-population figures and model-reference conclusions, full r
 
 Resume: read FOLLOWUP_EXECUTION_CHECKPOINT.json and AMPACITY_PROGRESS.json. Retain COMPLETED.json receipts. Engineering workers restore strictly bound journals and skip completed jobs; no completed training or full experiment needs repetition. For interrupted surface experiments use local_surface_diagnostic.py --resume-state <acceptedNPZ> --state-sha <SHA> --resume-records <progressCSV> --resume-issue <issueNPZ>, with the original h-max-y, dt and840h end in a new output directory. Preserve old partial folders and their source snapshots.
 '''
+  status=status.replace('220 tests',str(verification['tests_passed'])+' tests')
+  status=status.replace('full_verification_waveform.txt',Path(verification['log']).name)
+  status=status.replace('final full-development refit policy and capped-run convergence','capped-run convergence (the retained-checkpoint policy is now explicit in FORECAST_SELECTION_POLICY.md)')
+  cyclic=B/'waveform_current_search/COMPLETED.json'
+  if cyclic.exists():
+   d=json.loads(cyclic.read_text())
+   if d['status']=='ok':status=status.replace('The cyclic permissible-multiplier search is active, separately from the primary 45 constant-current searches.',f"The cyclic permissible multiplier is {d['multiplier']:.6f}, RMS {d['permissible_RMS_A']:.3f} A and peak current {d['permissible_peak_current_A']:.3f} A, with conductor peak {d['peak_C']:.4f} C. This is separate from the primary45constant-current searches.")
+  initfix=B/'INITIALIZATION_CORRECTION_COMPLETED.json'
+  if initfix.exists():status+='\n\nThe public service now initializes native moisture at the declared warm-up start. The controlled extra-buffer discrepancy was0.643429C and is now below1e-10C; source-bound in-flight runs were not migrated. See INITIALIZATION_CORRECTION_COMPLETED.json and CURRENT_VERIFICATION.json.\n'
   (B/'PRIORITY_STATUS_CURRENT.md').write_text(status,encoding='utf8')
   for name in ['PROGRESS.md','V4_TRACEABILITY.md']:
    p=R/'soilsens'/name;old=p.read_text(encoding='utf8')
    prefix='# Verified waveform correction and engineering follow-up\n\nThe full suite passes 220 tests. See [Priority0–5 current status](results/framework_20261217/PRIORITY_STATUS_CURRENT.md), [current V4 evidence register](results/framework_20261217/consolidated/V4_Current_Requirement_Register.md) and FOLLOWUP_EXECUTION_CHECKPOINT.json. Fixed-waveform execution is corrected; the live constant-load population retains exact source-bound service bytes. The 45 ampacity assessments continue with five bounded workers. Historical entries below remain preserved.\n\n---\n\n'
+   prefix=prefix.replace('220 tests',str(verification['tests_passed'])+' tests')
    while old.startswith(prefix):old=old[len(prefix):]
    p.write_text(prefix+old,encoding='utf8')
   for p in W.glob('*.py'):shutil.copy2(p,B/'control_sources'/p.name)
@@ -103,7 +115,7 @@ Resume: read FOLLOWUP_EXECUTION_CHECKPOINT.json and AMPACITY_PROGRESS.json. Reta
   shutil.copy2(B/'PRIORITY_STATUS_CURRENT.md',outputs/'PRIORITY_STATUS_CURRENT.md')
   assert git('branch','--show-current').strip()=='codex/physics-audit-corrections'
   git('add','--all','--','.',':(exclude)**/*.tmp');git('diff','--cached','--check')
-  git('-c','gc.auto=0','-c','maintenance.auto=false','commit','--quiet','-m','Correct fixed waveform service, verify220tests and checkpoint active ampacity evaluations')
+  git('-c','gc.auto=0','-c','maintenance.auto=false','commit','--quiet','-m','Checkpoint verified physical service and ampacity experiment milestones')
   print('COMMITTED',git('rev-parse','HEAD').strip(),flush=True)
  finally:
   for p in frozen:
@@ -114,4 +126,7 @@ Resume: read FOLLOWUP_EXECUTION_CHECKPOINT.json and AMPACITY_PROGRESS.json. Reta
  print('PUSHED',flush=True)
 
 
-if __name__=='__main__':main()
+if __name__=='__main__':
+ sys.path.insert(0,str(R))
+ from soilsens.experiments.coupled.replay_lock import replay_lock
+ with replay_lock(B/'checkpoint_operation_lock'):main()

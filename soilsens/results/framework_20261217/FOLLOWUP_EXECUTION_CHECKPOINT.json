@@ -1,7 +1,7 @@
 {
-  "time_utc": "20261217T172709Z",
-  "ratings_completed": 28,
-  "ratings_successful": 19,
+  "time_utc": "20261217T173306Z",
+  "ratings_completed": 31,
+  "ratings_successful": 22,
   "workers": [
     {
       "pid": 6112,
@@ -18,21 +18,21 @@
       ]
     },
     {
-      "pid": 30032,
+      "pid": 27864,
       "command": [
         "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
         "soilsens/experiments/coupled/framework_engineering.py",
         "--job",
-        "18_AL_Fairhope_3_NE_20201126__GRUr_V4__rating"
+        "18_AL_Fairhope_3_NE_20201126__LGBMp_V3__rating"
       ]
     },
     {
-      "pid": 13412,
+      "pid": 30008,
       "command": [
         "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
         "soilsens/experiments/coupled/framework_engineering.py",
         "--job",
-        "18_AL_Fairhope_3_NE_20201126__GRUr_V4+PM__rating"
+        "18_AL_Fairhope_3_NE_20201126__COND_GLOBAL__rating"
       ]
     },
     {
@@ -57,6 +57,13 @@
         "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
         "-u",
         "C:/Users/jtani/.codex/worktrees/soilsens-physics/soil-heat-forecasting/soilsens/scripts/watch_followup_results.py"
+      ]
+    },
+    {
+      "pid": 8084,
+      "command": [
+        "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "soilsens/scripts/evaluate_population_progress.py"
       ]
     },
     {
@@ -105,15 +112,6 @@
       ]
     },
     {
-      "pid": 14352,
-      "command": [
-        "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
-        "soilsens/experiments/coupled/framework_engineering.py",
-        "--job",
-        "04_CO_La_Junta_17_WSW_20200812__observed_future__rating"
-      ]
-    },
-    {
       "pid": 21500,
       "command": [
         "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
@@ -129,6 +127,15 @@
         "soilsens/experiments/coupled/framework_engineering.py",
         "--job",
         "13_ND_Northgate_5_ESE_20200522__persistence__rating"
+      ]
+    },
+    {
+      "pid": 29400,
+      "command": [
+        "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "soilsens/experiments/coupled/framework_engineering.py",
+        "--job",
+        "13_ND_Northgate_5_ESE_20200522__STAT_DIURNAL__rating"
       ]
     },
     {
@@ -157,14 +164,6 @@
         "840",
         "--issue"
       ]
-    },
-    {
-      "pid": 30140,
-      "command": [
-        "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
-        "-u",
-        "soilsens/experiments/coupled/waveform_current_search.py"
-      ]
     }
   ],
   "physical": [
@@ -182,8 +181,8 @@
     },
     {
       "name": "local_surface_20mm_quarter",
-      "hour": 504.0,
-      "state_sha256": "6c24de4b39569fb8560545f7bf18abb9c9ca35a28f804a1abe34e5e54d7c2ba3"
+      "hour": 600.0,
+      "state_sha256": "d3821cd9a2abde1fe202cba88c47a48cc110cb9187a51d279420057d472b5d97"
     }
   ]
 }
