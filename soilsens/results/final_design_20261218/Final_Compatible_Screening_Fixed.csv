@@ -1,0 +1,10 @@
+mode,cases,trajectory_MAE_C,trajectory_RMSE_C,peak_MAE_C,peak_bias_C,exceeding_cases,physical_profile,evidence_status
+COND_GLOBAL,12,0.0896964629770699,0.1337539945474723,0.328727418708997,0.2129992771950585,4,sand_closed_screening_v2 compatible,"Reused unchanged operators/input windows, with production equivalence"
+GRUr_V4,12,0.0473844051100578,0.0743044043857955,0.2003193020519038,0.0899673071314151,4,sand_closed_screening_v2 compatible,"Reused unchanged operators/input windows, with production equivalence"
+GRUr_V4+PM,12,0.0473826364345196,0.0743020597101794,0.2003127076808054,0.0899570500594162,4,sand_closed_screening_v2 compatible,"Reused unchanged operators/input windows, with production equivalence"
+GRUr_V4+VM,12,0.0473826466422678,0.0743020730868119,0.2003127722341785,0.0899572332402307,4,sand_closed_screening_v2 compatible,"Reused unchanged operators/input windows, with production equivalence"
+LGBMp_V3,12,0.093807349939378,0.1371091198727919,0.3549432226005038,-0.1467232669113679,4,sand_closed_screening_v2 compatible,"Reused unchanged operators/input windows, with production equivalence"
+STAT_DIURNAL,12,0.0896916369917299,0.1337450799595435,0.3286917471280617,0.2129308279854385,4,sand_closed_screening_v2 compatible,"Reused unchanged operators/input windows, with production equivalence"
+fixed_reference,12,0.4031781203849156,0.5193016891838867,1.0176063028319462,-1.0176063028319462,4,sand_closed_screening_v2 compatible,"Reused unchanged operators/input windows, with production equivalence"
+observed_future,12,0.0,0.0,0.0,0.0,4,sand_closed_screening_v2 compatible,"Reused unchanged operators/input windows, with production equivalence"
+persistence,12,0.300947707504789,0.3846709575807543,0.7280484465774073,-0.7184920924444084,4,sand_closed_screening_v2 compatible,"Reused unchanged operators/input windows, with production equivalence"
