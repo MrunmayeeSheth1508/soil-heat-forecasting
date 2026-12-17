@@ -22,6 +22,7 @@ def args():
     a.add_argument('--depth-shift',type=float,default=0.)
     a.add_argument('--xhalf',type=float)
     a.add_argument('--domain-depth',type=float)
+    a.add_argument('--sand-cass-clay',type=float,help='Unfitted sand-only Cass/Saito clay-fraction scenario with explicit dry endpoint; not a calibrated default')
     a.add_argument('--surface-rain-only',action='store_true',help='Separate scenario: measured hour-ending rain, Epot=0, rain temperature=air; not a full atmospheric balance')
     a.add_argument('--balanced',action='store_true',help='Declared maintained background; default off for physical redistribution')
     a.add_argument('--prescribed-policy',choices=['refuse','clip_labelled'],default='refuse')
@@ -29,6 +30,12 @@ def args():
     a.add_argument('--warmup-water',choices=['evolve','fixed'],default='evolve',help='fixed preserves first-observed liquid moisture for the issue-time initial state; evolve back-extends it through assumed prehistory')
     a.add_argument('--top-boundary',choices=['dirichlet_profile','adiabatic'],default='dirichlet_profile',help='adiabatic is a declared zero-heat-flux sensitivity, not a measured surface condition')
     return a.parse_args()
+
+
+def execution_identity(cfg,case,mode,options,loading_processing,source_hashes):
+    """Identify physical execution, including optional scenarios, across output paths."""
+    controls={k:v for k,v in vars(options).items() if k not in ('root','out')}
+    return hashlib.sha256(json.dumps([2,cfg,case,mode,controls,loading_processing,source_hashes],sort_keys=True).encode()).hexdigest()
 
 def main(a):
     a.root=a.root.resolve()
@@ -42,7 +49,7 @@ def main(a):
     T,L,W,M=D.load()
     (a.out/'request.json').write_text(json.dumps({k:str(v) if isinstance(v,Path) else v for k,v in vars(a).items()},indent=2),encoding='utf8')
     source_hashes={str(p.relative_to(a.root)):hashlib.sha256(p.read_bytes()).hexdigest() for p in
-        [a.root/'soilsens/src/physics/coupled.py',a.root/'soilsens/src/physics/hydro.py',a.root/'proposal/code/07_local_ground_model/cross_section_thermal_solver.py',a.root/'soilsens/src/physics/surface.py',a.root/'soilsens/experiments/darmstadt/checkpoint_io.py',Path(__file__).resolve()]}
+        [a.root/'soilsens/src/physics/coupled.py',a.root/'soilsens/src/physics/hydro.py',a.root/'proposal/code/07_local_ground_model/cross_section_thermal_solver.py',a.root/'soilsens/src/physics/surface.py',a.root/'soilsens/experiments/darmstadt/checkpoint_io.py',a.root/'soilsens/experiments/darmstadt/radial_hydraulic_diagnostic.py',Path(__file__).resolve()]}
 
     def moisture(sensor):
         raw=M[M.sensor_id==sensor].sort_values('elapsed_time_h')
@@ -109,6 +116,13 @@ def main(a):
         cfg['loading']['previous']['current_A']['t_h'][0]=-warm_h-2.
         kw=dict(transport=mode in ('liquid','liquid_vapour'),vapour=mode=='liquid_vapour',vapour_storage=mode=='liquid_vapour')
         mats={name:M3.hyd(name) for name in {bed,'sand'}}
+        cass_clay=getattr(a,'sand_cass_clay',None)
+        if cass_clay is not None:
+            if bed!='sand':raise ValueError('The declared Cass scenario is for sand only')
+            from soilsens.experiments.darmstadt.radial_hydraulic_diagnostic import CassHydraulicMaterial
+            mats={'sand':CassHydraulicMaterial('sand',mats['sand'].dataset_id,mats['sand'].phi,clay_fraction=cass_clay,dry_endpoint_head_m=-1e5)}
+            cfg['materials']['sand']['conductivity']['dry_extension']='constant_to_zero'
+            cfg['materials']['sand']['conductivity']['dry_extension_source']='Unmeasured dry-matrix continuation for the separately declared literature-shaped vapour scenario; not fitted'
         model=C.CoupledModel(cfg,{bed:bed,'sand':'sand'},mats,thermal_liquid=False,gravity=True,
              far_head=None,balanced=a.balanced,backfill_init='scenario',footprint_correction=True,**kw)
         model.initialise(-warm_h)
@@ -179,6 +193,7 @@ def main(a):
         except Exception as e:status,error='failed',repr(e)
         result=pd.DataFrame(rows)
         info=dict(bed=bed,case=case,mode=mode,status=status,error=error,requested_end_h=a.end,dt_h=a.dt,h_fine_m=a.hfine,
+             sand_cass_clay_scenario=cass_clay,
              surface_rain_only=rain_only,surface_counters=model.surface.snapshot() if model.surface else None,surface_assumptions='Measured hour-ending rain; min(rain,Ksat) infiltration with runoff; Epot=0; rain temperature=air; no ponding or atmospheric energy balance' if rain_only else 'Closed water boundaries',
              completed_end_h=float(model.t_h),n_cells=int(model.g.N),balanced=a.balanced,
              top_boundary=cfg['domain']['cross_section']['top'],
@@ -211,7 +226,7 @@ def main(a):
         save_checkpoint(model,a.out/(label+'_final_state.npz'),context=dict(case=case,bed=bed,mode=mode,status=status,surface_rain_only=rain_only,source_sha256=source_hashes))
         info['runtime_s']=round(time.time()-started,2)
         info['config_sha256']=hashlib.sha256(json.dumps(cfg,sort_keys=True).encode()).hexdigest()
-        info['execution_sha256']=hashlib.sha256(json.dumps([cfg,case,mode,a.dt,a.hfine,a.balanced,info['loading_processing'],source_hashes],sort_keys=True).encode()).hexdigest()
+        info['execution_sha256']=execution_identity(cfg,case,mode,a,info['loading_processing'],source_hashes)
         (a.out/(label+'_config.json')).write_text(json.dumps(cfg,indent=2),encoding='utf8')
         path.write_text(json.dumps(info,indent=2),encoding='utf8');summaries.append(info)
         pd.DataFrame(summaries).to_csv(a.out/'summary.csv',index=False)

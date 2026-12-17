@@ -1,0 +1,43 @@
+{
+  "mode": "retention_mualem",
+  "status": "ok",
+  "error": null,
+  "completed_end_h": 648.0,
+  "requested_end_h": 648.0,
+  "dt_h": 1.0,
+  "formulation": "conservative_phase_enthalpy_v5_owned_materials",
+  "temperature_field_sha256": "4dcdb544e079a3d5733dded88542ce1fd0139d9ab13bbf996019f2ef7d9cde01",
+  "temperature_field_source": "soilsens\\results\\darmstadt\\mechanism_20261217\\locked_temperature\\temperature_field.npz",
+  "scope": "Same locked 2D temperature field for every hydraulic mode; observed sheath and unmeasured spatial thermal-field assumptions are inputs; no independent validation",
+  "model_drying_drop": 0.07942676567016188,
+  "theta_probe_end": 0.032858514329838114,
+  "theta_min_end": 0.000529676862692895,
+  "conditional_moisture_MAE": 0.05565289919025625,
+  "water_mass_defect_max_m3_m": 1.5498713423767185e-13,
+  "water_local_defect_max_m3_m": 5.738422906883915e-15,
+  "thermostat_heat_net_J_m": 221679280.62268344,
+  "thermostat_heat_gross_J_m": 1007252141.781209,
+  "energy_ledger_defect_max_J_m": 5.704350769519806e-09,
+  "boundary_water_m3_m": 0.0,
+  "balance_water_m3_m": 0.0,
+  "balance_gross_rate_m3_s": 0.0,
+  "region_flux_ledger": {
+    "region_liquid_in_m3": -3.7022688094733956e-06,
+    "region_vapour_in_m3": -0.00022450416204485528,
+    "region_balance_in_m3": 0.0,
+    "region_water_change_m3": -0.0002282064308543296,
+    "region_mass_defect_m3": -7.284549520835987e-19
+  },
+  "material_assumptions": {
+    "theta_s": "published Darmstadt porosity (V4 section 16.7)",
+    "theta_r": "assumed 0.001 (explicit default)",
+    "retention": "measured Darmstadt curve used directly (monotone envelope); log-linear to psi_sat in any unsampled wet interval (psi_sat=-0.01 m, assumed)",
+    "K_range": "measured K interpolated in log units inside the measured range; Mualem-van Genuchten continuation anchored to the measured end points outside it (assumption)",
+    "tortuosity": "assumed 0.66 (De Vries)",
+    "beta_thermal": "assumed 4 (thermal vapour enhancement), not fitted",
+    "pore_connectivity": "0.5 (Mualem), assumed",
+    "dry_endpoint": "Unmeasured log-head adsorptive continuation below original endpoint to theta=1e-8 at h=-100000.0 m; original capillary K floor retained; not a film-flow fit"
+  },
+  "background_profile_source": "soilsens\\results\\darmstadt\\mechanism_20261217\\locked_temperature\\temperature_field_config.json",
+  "runtime_s": 818.1460099220276
+}

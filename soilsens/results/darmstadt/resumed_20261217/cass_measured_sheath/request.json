@@ -1,0 +1,14 @@
+{
+  "root": ".",
+  "out": "soilsens\\results\\darmstadt\\resumed_20261217\\cass_measured_sheath",
+  "stage": "hydraulic",
+  "cases": "dry_endpoint_cass_0p01",
+  "beds": "sand",
+  "end": 648.0,
+  "dt": 0.5,
+  "hfine": 0.004,
+  "resume_state": null,
+  "resume_progress": null,
+  "resume_sha": null,
+  "setup_only": false
+}

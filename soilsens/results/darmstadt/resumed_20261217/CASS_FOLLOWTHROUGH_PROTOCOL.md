@@ -1,0 +1,5 @@
+# Follow-through after the common-temperature Cass result
+
+The predeclared unfitted clay=0.01 Cass/Saito common-temperature scenario completed with drying 0.1105357 and conditional moisture MAE 0.0136325. This is strong conditional evidence that this hydraulic family can produce severe drying under the supplied spatial temperature field. That field is unmeasured and thermostatted, so it is not field validation.
+
+Before adopting any closure, evaluate the same already-declared central clay scenario with (1) measured sheath but evolving coupled soil temperature, 648 h, 4 mm/0.5 h; and (2) same-run electrical heating with predicted cable/soil temperature, full 840 h, 6 mm/0.5 h. No clay-fraction search, MAE minimisation or geometry/contact adjustment is introduced. The chosen 0.01 scenario was recorded in the source/requests before its common-temperature outcome. These evaluations test transfer out of the full-temperature reservoir, not a newly calibrated physical model. Default conservative physics remains unchanged.

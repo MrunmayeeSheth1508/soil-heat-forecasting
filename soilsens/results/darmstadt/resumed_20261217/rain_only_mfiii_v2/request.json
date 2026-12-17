@@ -1,0 +1,19 @@
+{
+  "root": "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting",
+  "out": "soilsens\\results\\darmstadt\\resumed_20261217\\rain_only_mfiii_v2",
+  "beds": "sand,silt,loam",
+  "cases": "reconciled",
+  "modes": "liquid_vapour",
+  "end": 840.0,
+  "dt": 0.5,
+  "hfine": 0.006,
+  "depth_shift": 0.0,
+  "xhalf": null,
+  "domain_depth": null,
+  "surface_rain_only": true,
+  "balanced": false,
+  "prescribed_policy": "refuse",
+  "warm_h": 96.0,
+  "warmup_water": "fixed",
+  "top_boundary": "dirichlet_profile"
+}
