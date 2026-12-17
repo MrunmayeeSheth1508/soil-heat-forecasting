@@ -62,8 +62,12 @@ def main():
   d=json.loads(receipt.read_text())
   if d['status']=='ok':
    folder=receipt.parent/'details'/d['run_id']
+   trajectory=pd.read_csv(folder/'trajectory_at_limit.csv')
+   assert trajectory.t_h.iloc[0]==0. and trajectory.t_h.iloc[-1]==72. and (np.diff(trajectory.t_h)>0).all(),str(receipt)
+   assert np.isfinite(trajectory[['T_conductor_max_C','theta_near_cable_mean','theta_backfill_mean','theta_native_mean']]).all().all(),str(receipt)
    selected.extend(folder/name for name in ['config.json','result.json','trajectory_at_limit.csv','warm_up.csv'])
  selected.extend([R/field['state'],R/physical['folder']/'cass_cond_gain7_integral_rain.csv',R/physical['folder']/'cass_cond_gain7_integral_rain.json'])
+ selected.extend(p for p in (B/'control_sources').iterdir() if p.is_file())
  for p in selected:
   if p.name in ['FINAL_RESEARCH_FREEZE.json','LIVE_STATUS.json','CAMPAIGN_INTERRUPTED.json','FINALIZER_INTERRUPTED.json']:continue
   files[str(p.relative_to(R))]=hashlib.sha256(p.read_bytes()).hexdigest()

@@ -10,7 +10,9 @@ B=R/'soilsens/results/final_design_20261218';OLD=R/'soilsens/results/framework_2
 
 
 def md(frame):
- def val(x):return f'{x:.6g}' if isinstance(x,(float,np.floating)) else str(x)
+ def val(x):
+  if pd.isna(x):return '—'
+  return f'{x:.6g}' if isinstance(x,(float,np.floating)) else str(x)
  if frame.empty:return 'No complete records yet.'
  return '| '+' | '.join(frame.columns)+' |\n| '+' | '.join(['---']*len(frame.columns))+' |\n'+'\n'.join('| '+' | '.join(val(v) for v in row)+' |' for row in frame.itertuples(index=False,name=None))
 
@@ -78,13 +80,15 @@ Only complete72h trajectories are scored. Rows marked superseded thermal-buffer 
 
 The final-reference matched rain-case searches and subsequent observed-environment replays are below. Their environmental inputs differ by information mode, while physical settings and observed prehistory are matched. Small current differences must be interpreted against the thermal brackets and numerical sensitivity.
 
-{md(newratings[['case','status','I_star_A','multiplier','peak_C']])}
+{md(newratings[['case','status','I_star_A','multiplier','waveform_rms_A','waveform_peak_A','peak_C']])}
+
+Waveform RMS is integrated exactly over its declared 0–72 h piecewise loading. Its RMS and peak amperes describe the scaled waveform; they do not imply thermal equivalence to a constant current.
 
 {md(newreplays[['case','status','peak_C']])}
 
 {reference_text}
 
-Current errors above use the subsequently observed-environment rating as the model reference. The replay column applies each forecast-derived current to the identical observed environmental arrays over the complete 72 h. Time above the limit uses linear crossings between accepted 0.25 h output samples. These results cover one final-reference case; they supplement the broader screening population without establishing a general forecast ranking or field safety.
+Current errors above use the subsequently observed-environment rating as the model reference. The replay column applies each forecast-derived current to the identical observed environmental arrays over the complete 72 h. Equal forecast-derived currents produce coincident observed-environment replays by construction. The CSV also reports complete-trajectory temperature MAE/RMSE/bias/peak error for each forecast versus its replay at the identical current; these are model-reference errors, not instrumented cable errors. Time above the limit uses linear crossings between accepted 0.25 h output samples. These results cover one final-reference case; they supplement the broader screening population without establishing a general forecast ranking or field safety.
 
 The exact environmental inputs for this same issue are scored below at leads 1–72 h over five observed depths; depth-specific metrics remain in Final_Reference_Environmental_Metrics.csv. Past arrays are identical across modes, and this case has no filled moisture observations. These are one-issue environmental forecast errors, not measured cable errors or a new independent forecasting benchmark. Unavailable future rain is not scored as a predicted zero.
 

@@ -14,3 +14,6 @@ soilsens/results/final_design_20261218/logs/*.log -text -diff
 soilsens/results/final_design_20261218/verified_sources_*/** -text -diff
 
 soilsens/results/final_design_20261218/executed_physical_sources/** -text -diff
+
+# Freeze serialized evidence byte-for-byte so recorded SHA256 values survive checkout.
+soilsens/results/final_design_20261218/** -text whitespace=cr-at-eol

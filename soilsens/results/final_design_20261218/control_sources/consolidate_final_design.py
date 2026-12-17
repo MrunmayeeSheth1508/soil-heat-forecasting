@@ -71,13 +71,14 @@ def reference_rating_comparison(receipts):
  reference='closed_reference_rain_observed_future_rating'
  if reference not in receipts:return
  observed,observed_frame=trajectory(receipts[reference]);rows=[]
- fig,ax=plt.subplots(figsize=(10,4.8),layout='constrained')
+ fig,axes=plt.subplots(1,2,figsize=(12,4.8),layout='constrained');tails=[]
  for mode in ['observed_future','persistence','GRUr_V4']:
   rating_name='closed_reference_rain_'+mode+'_rating'
   replay_name=reference if mode=='observed_future' else 'reference_rain_'+mode+'_observed_replay'
   if rating_name not in receipts or replay_name not in receipts:continue
-  rating,_=trajectory(receipts[rating_name]);replay,f=trajectory(receipts[replay_name])
+  rating,forecast_frame=trajectory(receipts[rating_name]);replay,f=trajectory(receipts[replay_name])
   assert np.array_equal(f.t_h.to_numpy(),observed_frame.t_h.to_numpy())
+  assert np.array_equal(f.t_h.to_numpy(),forecast_frame.t_h.to_numpy())
   assert rating['design']['profile_id']==observed['design']['profile_id']=='sand_closed_reference_v2'
   assert replay['environment_sha256']==observed['environment_sha256']
   assert rating['pre_h']==observed['pre_h']==96. and rating['horizon_h']==observed['horizon_h']==72.
@@ -90,10 +91,16 @@ def reference_rating_comparison(receipts):
    elif b>0:above_h+=width*b/(b-a)
   lo,hi=rating['search']['refined_thermal_bracket'];error=rating['I_star_A']-observed['I_star_A']
   rows.append(dict(mode=mode,current_A=rating['I_star_A'],observed_reference_current_A=observed['I_star_A'],current_error_A=error,current_error_pct=100*error/observed['I_star_A'],refined_lower_A=lo,refined_upper_A=hi,forecast_boundary_peak_C=rating['peak_C'],observed_replay_peak_C=float(temp.max()),observed_replay_margin_C=float(limit-temp.max()),observed_replay_exceedance_C=float(max(0.,temp.max()-limit)),observed_replay_time_above_limit_h=above_h,exceedance_integration='linear crossings between 0.25h accepted output samples',replay_end_h=float(t[-1]),profile='sand_closed_reference_v2',evidence='Retrospective model reference; one matched case, not measured ampacity or field safety validation'))
-  ax.plot(t,temp,label=f"{mode}: {rating['I_star_A']:.2f} A")
+  delta=forecast_frame.T_conductor_max_C.to_numpy()-temp
+  rows[-1].update(same_current_temperature_MAE_C=float(abs(delta).mean()),same_current_temperature_RMSE_C=float(np.sqrt(np.mean(delta**2))),same_current_temperature_bias_C=float(delta.mean()),same_current_temperature_peak_error_C=float(forecast_frame.T_conductor_max_C.max()-temp.max()))
+  for ax in axes:ax.plot(t,temp,label=f"{mode}: {rating['I_star_A']:.2f} A")
+  tails.append(temp[t>=48.])
  if rows:
   pd.DataFrame(rows).to_csv(B/'Final_Reference_Rating_Comparison.csv',index=False)
-  ax.axhline(90.,color='k',ls=':',label='Conductor limit');ax.set(xlabel='Assessment time (h)',ylabel='Conductor hotspot (°C)',xlim=(0,72));ax.grid(alpha=.2);ax.legend(fontsize=8)
+  for ax in axes:
+   ax.axhline(90.,color='k',ls=':',label='Conductor limit');ax.set(xlabel='Assessment time (h)',ylabel='Conductor hotspot (°C)');ax.grid(alpha=.2)
+  axes[0].set(xlim=(0,72),title='Complete assessment horizon');axes[0].legend(fontsize=8)
+  axes[1].set(xlim=(48,72),ylim=(min(float(x.min()) for x in tails)-.1,max(90.,max(float(x.max()) for x in tails))+.1),title='Final 24 h detail (different vertical scale)')
   fig.suptitle('Fine-reference rated currents replayed under the same observed environment\nSpecified sand installation and 96 h history; retrospective model comparison')
   fig.savefig(B/'Final_Reference_Rating_Replays.png',dpi=175);fig.savefig(B/'Final_Reference_Rating_Replays.pdf')
  plt.close(fig)
@@ -133,6 +140,16 @@ def main():
  for p in sorted((B/'engineering').glob('*/COMPLETED.json')):
   d=json.loads(p.read_text());name=p.parent.name;receipts[name]=p
   row=dict(case=name,status=d['status'],I_star_A=d.get('I_star_A'),multiplier=d.get('multiplier'),peak_C=d.get('peak_C_at_proposed',d.get('peak_C')),profile=d.get('design',{}).get('profile_id'),input_contract=d.get('design',{}).get('input_contract'),source=str(p.relative_to(R)),source_sha256=digest(p),error=d.get('error'))
+  row.update(waveform_rms_A=None,waveform_peak_A=None)
+  if d.get('multiplier') is not None:
+   shape=d['load_shape'];knots=np.asarray(shape['t_h'],float);values=np.asarray(shape['values_A'],float)
+   assert knots[0]<=0. and knots[-1]>=72.
+   t=np.unique(np.r_[0.,knots[(knots>0.)&(knots<72.)],72.])
+   if shape.get('interpolation','hold')=='hold':
+    v=values[np.searchsorted(knots,t[:-1],side='right')-1];square_integral=float(np.dot(np.diff(t),v*v));peak=float(max(v.max(),values[np.searchsorted(knots,72.,side='right')-1]))
+   else:
+    v=np.interp(t,knots,values);square_integral=float(np.dot(np.diff(t),(v[:-1]**2+v[:-1]*v[1:]+v[1:]**2)/3.));peak=float(v.max())
+   row.update(waveform_rms_A=d['multiplier']*np.sqrt(square_integral/72.),waveform_peak_A=d['multiplier']*peak)
   row['evidence_status']='superseded_thermal_buffer_diagnostic' if name in ['initialization48_full_buffer','initialization48_cropped'] else ('final_source' if 'thermal_reference_time_h' in d.get('initialization',{}) else 'verified_equivalent_exact_window')
   if d['status']=='ok':
    _,f=trajectory(p);frames[name]=f
@@ -140,6 +157,16 @@ def main():
    if 'search' in d:
     v=d['search']['verification'];assert all(v[k] for k in ['satisfies_limit_refined','resolved_thermal_upper_bracket','plus_1_exceeds'])
     row.update(verification_dt_h=d['search']['verified_dt_h'],accepted_dt_h=d['search']['accepted_trajectory_dt_h'],peak_plus1_C=v['peak_plus_1_C'])
+   if d.get('multiplier') is not None:
+    fig,axes=plt.subplots(2,1,figsize=(10,6),sharex=True,layout='constrained')
+    shape=d['load_shape'];times=np.asarray(shape['t_h'],float);current=np.asarray(shape['values_A'],float)*d['multiplier']
+    if shape.get('interpolation','hold')=='hold':axes[0].step(times,current,where='post')
+    else:axes[0].plot(times,current)
+    axes[0].set_ylabel('Current per conductor (A)');axes[1].plot(f.t_h,f.T_conductor_max_C,label='Accepted conductor hotspot');axes[1].axhline(d['T_limit_C'],color='k',ls=':',label='Temperature limit')
+    axes[1].set(xlabel='Assessment time (h)',ylabel='Conductor hotspot (°C)',xlim=(0,72));axes[1].legend(fontsize=8)
+    for ax in axes:ax.grid(alpha=.2)
+    fig.suptitle(f"Final cyclic screening rating (4 mm/8 sectors): multiplier {d['multiplier']:.6f}, RMS {row['waveform_rms_A']:.2f} A\nVerified at {d['search']['verified_dt_h']} h; saved accepted trajectory at {d['search']['accepted_trajectory_dt_h']} h")
+    fig.savefig(B/'Final_Cyclic_Revalidation.png',dpi=175);fig.savefig(B/'Final_Cyclic_Revalidation.pdf');plt.close(fig)
   rows.append(row);sources.append(dict(path=str(p.relative_to(R)),sha256=digest(p)))
  pd.DataFrame(rows).to_csv(B/'Final_Engineering_Register.csv',index=False)
  reference_rating_comparison(receipts)
