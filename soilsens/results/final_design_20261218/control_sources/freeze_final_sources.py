@@ -12,7 +12,7 @@ for relative,sha in record['verified_sources'].items():
  manifest[relative]=sha
 (B/'VERIFIED_SOURCE_ARCHIVE.json').write_text(json.dumps(dict(files_sha256=manifest,scope='Exact231-test source bytes, including line endings. Restoring these exact verified bytes is not a journal-signature migration. Historical baseline archives remain separately preserved.'),indent=2))
 p=R/'.gitattributes';text=p.read_text()
-for line in ['soilsens/results/final_design_20261218/control_sources/** -text','soilsens/results/final_design_20261218/verified_sources/** -text -diff']:
+for line in ['soilsens/results/final_design_20261218/control_sources/** -text','soilsens/results/final_design_20261218/verified_sources/** -text -diff','soilsens/results/final_design_20261218/checkpoint_log.txt -text -diff','soilsens/results/final_design_20261218/*.log -text -diff','soilsens/results/final_design_20261218/logs/*.log -text -diff']:
  if line not in text:text+='\n'+line+'\n'
 p.write_text(text)
 print('ARCHIVED_EXACT_VERIFIED_SOURCE_BYTES',len(manifest))

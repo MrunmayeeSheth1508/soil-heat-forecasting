@@ -4,3 +4,9 @@ soilsens/results/final_design_20261218/baseline_sources/** -text -diff
 soilsens/results/final_design_20261218/control_sources/** -text
 
 soilsens/results/final_design_20261218/verified_sources/** -text -diff
+
+soilsens/results/final_design_20261218/checkpoint_log.txt -text -diff
+
+soilsens/results/final_design_20261218/*.log -text -diff
+
+soilsens/results/final_design_20261218/logs/*.log -text -diff
