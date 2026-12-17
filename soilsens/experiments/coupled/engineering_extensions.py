@@ -37,6 +37,7 @@ if a.case=='two_circuits':kw['arrangement']='two_circuits'
 if a.case=='balanced':kw['balanced']=True
 if a.case=='kminus15':kw['k_scale']=.85
 if a.case=='kplus15':kw['k_scale']=1.15
+if a.case not in ['balanced','kminus15','kplus15']:kw['physics_profile']='sand_study_angular_integral_v1'
 columns=dict(t_h=env.t_h,rain_mm_h=env.rain_mm_h)
 for i,d in enumerate(E.DEPTHS_M):columns[f'T_{d}m_C']=env.T[i];columns[f'theta_{d}m']=env.theta[i]
 pd.DataFrame(columns).to_csv(a.out/'environment.csv',index=False)

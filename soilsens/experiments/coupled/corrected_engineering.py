@@ -163,6 +163,7 @@ def main():
             if variant == 'corr':
                 kw.update(vapour_model='cass_saito', clay_fraction=.01,
                           conductivity_convention='conductive_reference', thermal_liquid_gain=7.)
+            if variant=='corr' and a.angular is not None and a.angular>=8 and a.liquid_face=='integral':kw['physics_profile']='sand_study_angular_integral_v1'
             if scenario:
                 kw['scenario'] = scenario
             result = S.assess_coupled(station, issue, mode, selected_model, env_override=env,

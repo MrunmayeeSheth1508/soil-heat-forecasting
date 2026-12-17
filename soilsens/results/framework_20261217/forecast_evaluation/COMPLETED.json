@@ -1,0 +1,25 @@
+{
+  "models": [
+    "persistence",
+    "GRUr_V1",
+    "GRUp_V1",
+    "LGBMp_V1",
+    "GRUr_V2",
+    "GRUp_V2",
+    "LGBMp_V2",
+    "GRUr_V3",
+    "GRUp_V3",
+    "LGBMp_V3",
+    "GRUr_V4",
+    "GRUp_V4",
+    "LGBMp_V4",
+    "GRUr_V4+PM",
+    "GRUr_V4+VM",
+    "GRUp_V3+PM",
+    "GRUp_V3+VM",
+    "LGBMp_V3+VM"
+  ],
+  "selected_variant": "GRUr_V4",
+  "scope": "Matched finite-prediction masks across all listed models. Volumetric moisture target QC0<=theta<=1; zeros retained.2018-2021 retrospective evaluation, not untouched confirmation.",
+  "validation_selection_only": true
+}

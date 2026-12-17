@@ -1,0 +1,1978 @@
+{
+  "models": {
+    "GRUr_V1": {
+      "model_path": "soilsens\\results\\framework_20261217\\training\\V1_s20260002\\model.pt",
+      "model_sha256": "3d9e398efc2ce33adc30120ce07715ab0691ac3e7449f9b55efda87005a9f312",
+      "scaler_path": "soilsens\\models\\cache_purged\\scaler.pkl",
+      "scaler_sha256": "1728398ca30adbaf9b3d4c2dba81db6af2c2fa667a1410f0c1ef7ac5d8da0e9c",
+      "variant": "V1",
+      "seed": 20260002,
+      "protocol": "purged_replicated_v2",
+      "selection": "minimum exact valid-count standardized joint validation MAE among three declared seeds",
+      "validation_loss": 1.1768105669019866,
+      "predictions": {
+        "val": "soilsens\\results\\framework_20261217\\training\\V1_s20260002\\pred_val.npz",
+        "eval_all": "soilsens\\results\\framework_20261217\\training\\V1_s20260002\\pred_eval_all.npz",
+        "eval_spell": "soilsens\\results\\framework_20261217\\training\\V1_s20260002\\pred_eval_spell.npz"
+      },
+      "moisture_blend": {
+        "weights": [
+          [
+            0.025,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.05,
+            0.025,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.07500000000000001,
+            0.05,
+            0.025,
+            0.0,
+            0.0
+          ]
+        ],
+        "fit_period": "purged validation2016-2017 only",
+        "grid": "0:0.025:1; lower weight wins exact ties",
+        "prediction_sha256": "1f4cbfdc7166d8f83381364c70aef4c3db2a9537bb750c8b4325497cb16061d6",
+        "target_cache_sha256": "a4be95f0a2b09830e1e7703b4331c90e618734d3ec2977fad778bf6539bb066c",
+        "n_parameters": 15,
+        "baseline": "last valid moisture within preceding24hours; no future moisture/rain supplied",
+        "records": [
+          {
+            "lead_start": 1,
+            "lead_end": 24,
+            "depth_cm": 5,
+            "learned_weight": 0.025,
+            "n": 140979,
+            "development_MAE": 0.009834677644913576
+          },
+          {
+            "lead_start": 1,
+            "lead_end": 24,
+            "depth_cm": 10,
+            "learned_weight": 0.0,
+            "n": 145284,
+            "development_MAE": 0.007156762043685205
+          },
+          {
+            "lead_start": 1,
+            "lead_end": 24,
+            "depth_cm": 20,
+            "learned_weight": 0.0,
+            "n": 143609,
+            "development_MAE": 0.005157935796898862
+          },
+          {
+            "lead_start": 1,
+            "lead_end": 24,
+            "depth_cm": 50,
+            "learned_weight": 0.0,
+            "n": 132551,
+            "development_MAE": 0.004139033297489523
+          },
+          {
+            "lead_start": 1,
+            "lead_end": 24,
+            "depth_cm": 100,
+            "learned_weight": 0.0,
+            "n": 134491,
+            "development_MAE": 0.004077752552533046
+          },
+          {
+            "lead_start": 25,
+            "lead_end": 48,
+            "depth_cm": 5,
+            "learned_weight": 0.05,
+            "n": 140456,
+            "development_MAE": 0.018749021593993772
+          },
+          {
+            "lead_start": 25,
+            "lead_end": 48,
+            "depth_cm": 10,
+            "learned_weight": 0.025,
+            "n": 144778,
+            "development_MAE": 0.013584646283554429
+          },
+          {
+            "lead_start": 25,
+            "lead_end": 48,
+            "depth_cm": 20,
+            "learned_weight": 0.0,
+            "n": 143285,
+            "development_MAE": 0.009686059215727677
+          },
+          {
+            "lead_start": 25,
+            "lead_end": 48,
+            "depth_cm": 50,
+            "learned_weight": 0.0,
+            "n": 132286,
+            "development_MAE": 0.007116550438496595
+          },
+          {
+            "lead_start": 25,
+            "lead_end": 48,
+            "depth_cm": 100,
+            "learned_weight": 0.0,
+            "n": 134420,
+            "development_MAE": 0.006016284896798289
+          },
+          {
+            "lead_start": 49,
+            "lead_end": 72,
+            "depth_cm": 5,
+            "learned_weight": 0.07500000000000001,
+            "n": 139850,
+            "development_MAE": 0.024644127225147753
+          },
+          {
+            "lead_start": 49,
+            "lead_end": 72,
+            "depth_cm": 10,
+            "learned_weight": 0.05,
+            "n": 144386,
+            "development_MAE": 0.01800441553696818
+          },
+          {
+            "lead_start": 49,
+            "lead_end": 72,
+            "depth_cm": 20,
+            "learned_weight": 0.025,
+            "n": 142958,
+            "development_MAE": 0.012792340851375405
+          },
+          {
+            "lead_start": 49,
+            "lead_end": 72,
+            "depth_cm": 50,
+            "learned_weight": 0.0,
+            "n": 132014,
+            "development_MAE": 0.009213181847272232
+          },
+          {
+            "lead_start": 49,
+            "lead_end": 72,
+            "depth_cm": 100,
+            "learned_weight": 0.0,
+            "n": 134245,
+            "development_MAE": 0.007404171559296287
+          }
+        ]
+      }
+    },
+    "GRUp_V1": {
+      "protocol": "purged_historical_single_seed",
+      "variant": "V1",
+      "predictions": {
+        "val": "soilsens\\results\\forecast\\purged\\pred_gru_V1_val.npz",
+        "eval_all": "soilsens\\results\\forecast\\purged\\pred_gru_V1_eval_all.npz",
+        "eval_spell": "soilsens\\results\\forecast\\purged\\pred_gru_V1_eval_spell.npz"
+      },
+      "moisture_blend": {
+        "weights": [
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.025,
+            0.025,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.05,
+            0.025,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "fit_period": "purged validation2016-2017 only",
+        "grid": "0:0.025:1; lower weight wins exact ties",
+        "prediction_sha256": "d1e54fa41695b04b916bebac750a6a4d54a63dbdb9b21563867870ffd1c0cdee",
+        "target_cache_sha256": "a4be95f0a2b09830e1e7703b4331c90e618734d3ec2977fad778bf6539bb066c",
+        "n_parameters": 15,
+        "baseline": "last valid moisture within preceding24hours; no future moisture/rain supplied",
+        "records": [
+          {
+            "lead_start": 1,
+            "lead_end": 24,
+            "depth_cm": 5,
+            "learned_weight": 0.0,
+            "n": 140979,
+            "development_MAE": 0.009846849506743362
+          },
+          {
+            "lead_start": 1,
+            "lead_end": 24,
+            "depth_cm": 10,
+            "learned_weight": 0.0,
+            "n": 145284,
+            "development_MAE": 0.007156762043685205
+          },
+          {
+            "lead_start": 1,
+            "lead_end": 24,
+            "depth_cm": 20,
+            "learned_weight": 0.0,
+            "n": 143609,
+            "development_MAE": 0.005157935796898862
+          },
+          {
+            "lead_start": 1,
+            "lead_end": 24,
+            "depth_cm": 50,
+            "learned_weight": 0.0,
+            "n": 132551,
+            "development_MAE": 0.004139033297489523
+          },
+          {
+            "lead_start": 1,
+            "lead_end": 24,
+            "depth_cm": 100,
+            "learned_weight": 0.0,
+            "n": 134491,
+            "development_MAE": 0.004077752552533046
+          },
+          {
+            "lead_start": 25,
+            "lead_end": 48,
+            "depth_cm": 5,
+            "learned_weight": 0.025,
+            "n": 140456,
+            "development_MAE": 0.018807026442135607
+          },
+          {
+            "lead_start": 25,
+            "lead_end": 48,
+            "depth_cm": 10,
+            "learned_weight": 0.025,
+            "n": 144778,
+            "development_MAE": 0.013640280649670829
+          },
+          {
+            "lead_start": 25,
+            "lead_end": 48,
+            "depth_cm": 20,
+            "learned_weight": 0.0,
+            "n": 143285,
+            "development_MAE": 0.009686059215727677
+          },
+          {
+            "lead_start": 25,
+            "lead_end": 48,
+            "depth_cm": 50,
+            "learned_weight": 0.0,
+            "n": 132286,
+            "development_MAE": 0.007116550438496595
+          },
+          {
+            "lead_start": 25,
+            "lead_end": 48,
+            "depth_cm": 100,
+            "learned_weight": 0.0,
+            "n": 134420,
+            "development_MAE": 0.006016284896798289
+          },
+          {
+            "lead_start": 49,
+            "lead_end": 72,
+            "depth_cm": 5,
+            "learned_weight": 0.05,
+            "n": 139850,
+            "development_MAE": 0.02472234636487946
+          },
+          {
+            "lead_start": 49,
+            "lead_end": 72,
+            "depth_cm": 10,
+            "learned_weight": 0.025,
+            "n": 144386,
+            "development_MAE": 0.018092213054565775
+          },
+          {
+            "lead_start": 49,
+            "lead_end": 72,
+            "depth_cm": 20,
+            "learned_weight": 0.0,
+            "n": 142958,
+            "development_MAE": 0.012823472544053176
+          },
+          {
+            "lead_start": 49,
+            "lead_end": 72,
+            "depth_cm": 50,
+            "learned_weight": 0.0,
+            "n": 132014,
+            "development_MAE": 0.009213181847272232
+          },
+          {
+            "lead_start": 49,
+            "lead_end": 72,
+            "depth_cm": 100,
+            "learned_weight": 0.0,
+            "n": 134245,
+            "development_MAE": 0.007404171559296287
+          }
+        ]
+      }
+    },
+    "LGBMp_V1": {
+      "protocol": "purged_historical_single_seed",
+      "variant": "V1",
+      "predictions": {
+        "val": "soilsens\\results\\forecast\\purged\\pred_lgbm_V1_val.npz",
+        "eval_all": "soilsens\\results\\forecast\\purged\\pred_lgbm_V1_eval_all.npz",
+        "eval_spell": "soilsens\\results\\forecast\\purged\\pred_lgbm_V1_eval_spell.npz"
+      },
+      "moisture_blend": {
+        "weights": [
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.025,
+            0.025,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.05,
+            0.025,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "fit_period": "purged validation2016-2017 only",
+        "grid": "0:0.025:1; lower weight wins exact ties",
+        "prediction_sha256": "24ea1725578550cdb6c9a989f1b845ac84973a8559c92b48bd160311306e4f8c",
+        "target_cache_sha256": "a4be95f0a2b09830e1e7703b4331c90e618734d3ec2977fad778bf6539bb066c",
+        "n_parameters": 15,
+        "baseline": "last valid moisture within preceding24hours; no future moisture/rain supplied",
+        "records": [
+          {
+            "lead_start": 1,
+            "lead_end": 24,
+            "depth_cm": 5,
+            "learned_weight": 0.0,
+            "n": 140979,
+            "development_MAE": 0.009846849506743362
+          },
+          {
+            "lead_start": 1,
+            "lead_end": 24,
+            "depth_cm": 10,
+            "learned_weight": 0.0,
+            "n": 145284,
+            "development_MAE": 0.007156762043685205
+          },
+          {
+            "lead_start": 1,
+            "lead_end": 24,
+            "depth_cm": 20,
+            "learned_weight": 0.0,
+            "n": 143609,
+            "development_MAE": 0.005157935796898862
+          },
+          {
+            "lead_start": 1,
+            "lead_end": 24,
+            "depth_cm": 50,
+            "learned_weight": 0.0,
+            "n": 132551,
+            "development_MAE": 0.004139033297489523
+          },
+          {
+            "lead_start": 1,
+            "lead_end": 24,
+            "depth_cm": 100,
+            "learned_weight": 0.0,
+            "n": 134491,
+            "development_MAE": 0.004077752552533046
+          },
+          {
+            "lead_start": 25,
+            "lead_end": 48,
+            "depth_cm": 5,
+            "learned_weight": 0.025,
+            "n": 140456,
+            "development_MAE": 0.018736633230312334
+          },
+          {
+            "lead_start": 25,
+            "lead_end": 48,
+            "depth_cm": 10,
+            "learned_weight": 0.025,
+            "n": 144778,
+            "development_MAE": 0.013626575606525719
+          },
+          {
+            "lead_start": 25,
+            "lead_end": 48,
+            "depth_cm": 20,
+            "learned_weight": 0.0,
+            "n": 143285,
+            "development_MAE": 0.009686059215727677
+          },
+          {
+            "lead_start": 25,
+            "lead_end": 48,
+            "depth_cm": 50,
+            "learned_weight": 0.0,
+            "n": 132286,
+            "development_MAE": 0.007116550438496595
+          },
+          {
+            "lead_start": 25,
+            "lead_end": 48,
+            "depth_cm": 100,
+            "learned_weight": 0.0,
+            "n": 134420,
+            "development_MAE": 0.006016284896798289
+          },
+          {
+            "lead_start": 49,
+            "lead_end": 72,
+            "depth_cm": 5,
+            "learned_weight": 0.05,
+            "n": 139850,
+            "development_MAE": 0.024576092878825798
+          },
+          {
+            "lead_start": 49,
+            "lead_end": 72,
+            "depth_cm": 10,
+            "learned_weight": 0.025,
+            "n": 144386,
+            "development_MAE": 0.01804540145195396
+          },
+          {
+            "lead_start": 49,
+            "lead_end": 72,
+            "depth_cm": 20,
+            "learned_weight": 0.0,
+            "n": 142958,
+            "development_MAE": 0.012823472544053176
+          },
+          {
+            "lead_start": 49,
+            "lead_end": 72,
+            "depth_cm": 50,
+            "learned_weight": 0.0,
+            "n": 132014,
+            "development_MAE": 0.009213181847272232
+          },
+          {
+            "lead_start": 49,
+            "lead_end": 72,
+            "depth_cm": 100,
+            "learned_weight": 0.0,
+            "n": 134245,
+            "development_MAE": 0.007404171559296287
+          }
+        ]
+      }
+    },
+    "GRUr_V2": {
+      "model_path": "soilsens\\results\\framework_20261217\\training\\V2_s20260001\\model.pt",
+      "model_sha256": "3d8e08edbafd8886393577ef34db434b477b9992eb1f36ad10dbf6967913b76d",
+      "scaler_path": "soilsens\\models\\cache_purged\\scaler.pkl",
+      "scaler_sha256": "1728398ca30adbaf9b3d4c2dba81db6af2c2fa667a1410f0c1ef7ac5d8da0e9c",
+      "variant": "V2",
+      "seed": 20260001,
+      "protocol": "purged_replicated_v2",
+      "selection": "minimum exact valid-count standardized joint validation MAE among three declared seeds",
+      "validation_loss": 1.1626864106535526,
+      "predictions": {
+        "val": "soilsens\\results\\framework_20261217\\training\\V2_s20260001\\pred_val.npz",
+        "eval_all": "soilsens\\results\\framework_20261217\\training\\V2_s20260001\\pred_eval_all.npz",
+        "eval_spell": "soilsens\\results\\framework_20261217\\training\\V2_s20260001\\pred_eval_spell.npz"
+      },
+      "moisture_blend": {
+        "weights": [
+          [
+            0.025,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.05,
+            0.025,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.05,
+            0.025,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "fit_period": "purged validation2016-2017 only",
+        "grid": "0:0.025:1; lower weight wins exact ties",
+        "prediction_sha256": "a8827231869b8994382b37b861d8acccd1fbf52c22369621ee2a1894000532ac",
+        "target_cache_sha256": "a4be95f0a2b09830e1e7703b4331c90e618734d3ec2977fad778bf6539bb066c",
+        "n_parameters": 15,
+        "baseline": "last valid moisture within preceding24hours; no future moisture/rain supplied",
+        "records": [
+          {
+            "lead_start": 1,
+            "lead_end": 24,
+            "depth_cm": 5,
+            "learned_weight": 0.025,
+            "n": 140979,
+            "development_MAE": 0.009827936422972902
+          },
+          {
+            "lead_start": 1,
+            "lead_end": 24,
+            "depth_cm": 10,
+            "learned_weight": 0.0,
+            "n": 145284,
+            "development_MAE": 0.007156762043685205
+          },
+          {
+            "lead_start": 1,
+            "lead_end": 24,
+            "depth_cm": 20,
+            "learned_weight": 0.0,
+            "n": 143609,
+            "development_MAE": 0.005157935796898862
+          },
+          {
+            "lead_start": 1,
+            "lead_end": 24,
+            "depth_cm": 50,
+            "learned_weight": 0.0,
+            "n": 132551,
+            "development_MAE": 0.004139033297489523
+          },
+          {
+            "lead_start": 1,
+            "lead_end": 24,
+            "depth_cm": 100,
+            "learned_weight": 0.0,
+            "n": 134491,
+            "development_MAE": 0.004077752552533046
+          },
+          {
+            "lead_start": 25,
+            "lead_end": 48,
+            "depth_cm": 5,
+            "learned_weight": 0.05,
+            "n": 140456,
+            "development_MAE": 0.018754856545346765
+          },
+          {
+            "lead_start": 25,
+            "lead_end": 48,
+            "depth_cm": 10,
+            "learned_weight": 0.025,
+            "n": 144778,
+            "development_MAE": 0.013614430277044036
+          },
+          {
+            "lead_start": 25,
+            "lead_end": 48,
+            "depth_cm": 20,
+            "learned_weight": 0.0,
+            "n": 143285,
+            "development_MAE": 0.009686059215727677
+          },
+          {
+            "lead_start": 25,
+            "lead_end": 48,
+            "depth_cm": 50,
+            "learned_weight": 0.0,
+            "n": 132286,
+            "development_MAE": 0.007116550438496595
+          },
+          {
+            "lead_start": 25,
+            "lead_end": 48,
+            "depth_cm": 100,
+            "learned_weight": 0.0,
+            "n": 134420,
+            "development_MAE": 0.006016284896798289
+          },
+          {
+            "lead_start": 49,
+            "lead_end": 72,
+            "depth_cm": 5,
+            "learned_weight": 0.05,
+            "n": 139850,
+            "development_MAE": 0.02469887947973053
+          },
+          {
+            "lead_start": 49,
+            "lead_end": 72,
+            "depth_cm": 10,
+            "learned_weight": 0.025,
+            "n": 144386,
+            "development_MAE": 0.018090216559055107
+          },
+          {
+            "lead_start": 49,
+            "lead_end": 72,
+            "depth_cm": 20,
+            "learned_weight": 0.0,
+            "n": 142958,
+            "development_MAE": 0.012823472544053176
+          },
+          {
+            "lead_start": 49,
+            "lead_end": 72,
+            "depth_cm": 50,
+            "learned_weight": 0.0,
+            "n": 132014,
+            "development_MAE": 0.009213181847272232
+          },
+          {
+            "lead_start": 49,
+            "lead_end": 72,
+            "depth_cm": 100,
+            "learned_weight": 0.0,
+            "n": 134245,
+            "development_MAE": 0.007404171559296287
+          }
+        ]
+      }
+    },
+    "GRUp_V2": {
+      "protocol": "purged_historical_single_seed",
+      "variant": "V2",
+      "predictions": {
+        "val": "soilsens\\results\\forecast\\purged\\pred_gru_V2_val.npz",
+        "eval_all": "soilsens\\results\\forecast\\purged\\pred_gru_V2_eval_all.npz",
+        "eval_spell": "soilsens\\results\\forecast\\purged\\pred_gru_V2_eval_spell.npz"
+      },
+      "moisture_blend": {
+        "weights": [
+          [
+            0.025,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.05,
+            0.025,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.05,
+            0.025,
+            0.025,
+            0.0,
+            0.0
+          ]
+        ],
+        "fit_period": "purged validation2016-2017 only",
+        "grid": "0:0.025:1; lower weight wins exact ties",
+        "prediction_sha256": "c05da2424c3c7d944346f42e0a27b266335345ab89925846cb173572bafbe11b",
+        "target_cache_sha256": "a4be95f0a2b09830e1e7703b4331c90e618734d3ec2977fad778bf6539bb066c",
+        "n_parameters": 15,
+        "baseline": "last valid moisture within preceding24hours; no future moisture/rain supplied",
+        "records": [
+          {
+            "lead_start": 1,
+            "lead_end": 24,
+            "depth_cm": 5,
+            "learned_weight": 0.025,
+            "n": 140979,
+            "development_MAE": 0.009829223687374652
+          },
+          {
+            "lead_start": 1,
+            "lead_end": 24,
+            "depth_cm": 10,
+            "learned_weight": 0.0,
+            "n": 145284,
+            "development_MAE": 0.007156762043685205
+          },
+          {
+            "lead_start": 1,
+            "lead_end": 24,
+            "depth_cm": 20,
+            "learned_weight": 0.0,
+            "n": 143609,
+            "development_MAE": 0.005157935796898862
+          },
+          {
+            "lead_start": 1,
+            "lead_end": 24,
+            "depth_cm": 50,
+            "learned_weight": 0.0,
+            "n": 132551,
+            "development_MAE": 0.004139033297489523
+          },
+          {
+            "lead_start": 1,
+            "lead_end": 24,
+            "depth_cm": 100,
+            "learned_weight": 0.0,
+            "n": 134491,
+            "development_MAE": 0.004077752552533046
+          },
+          {
+            "lead_start": 25,
+            "lead_end": 48,
+            "depth_cm": 5,
+            "learned_weight": 0.05,
+            "n": 140456,
+            "development_MAE": 0.018768913337032355
+          },
+          {
+            "lead_start": 25,
+            "lead_end": 48,
+            "depth_cm": 10,
+            "learned_weight": 0.025,
+            "n": 144778,
+            "development_MAE": 0.013624658342696393
+          },
+          {
+            "lead_start": 25,
+            "lead_end": 48,
+            "depth_cm": 20,
+            "learned_weight": 0.0,
+            "n": 143285,
+            "development_MAE": 0.009686059215727677
+          },
+          {
+            "lead_start": 25,
+            "lead_end": 48,
+            "depth_cm": 50,
+            "learned_weight": 0.0,
+            "n": 132286,
+            "development_MAE": 0.007116550438496595
+          },
+          {
+            "lead_start": 25,
+            "lead_end": 48,
+            "depth_cm": 100,
+            "learned_weight": 0.0,
+            "n": 134420,
+            "development_MAE": 0.006016284896798289
+          },
+          {
+            "lead_start": 49,
+            "lead_end": 72,
+            "depth_cm": 5,
+            "learned_weight": 0.05,
+            "n": 139850,
+            "development_MAE": 0.02472025437651797
+          },
+          {
+            "lead_start": 49,
+            "lead_end": 72,
+            "depth_cm": 10,
+            "learned_weight": 0.025,
+            "n": 144386,
+            "development_MAE": 0.018090951834885877
+          },
+          {
+            "lead_start": 49,
+            "lead_end": 72,
+            "depth_cm": 20,
+            "learned_weight": 0.025,
+            "n": 142958,
+            "development_MAE": 0.012808343782730559
+          },
+          {
+            "lead_start": 49,
+            "lead_end": 72,
+            "depth_cm": 50,
+            "learned_weight": 0.0,
+            "n": 132014,
+            "development_MAE": 0.009213181847272232
+          },
+          {
+            "lead_start": 49,
+            "lead_end": 72,
+            "depth_cm": 100,
+            "learned_weight": 0.0,
+            "n": 134245,
+            "development_MAE": 0.007404171559296287
+          }
+        ]
+      }
+    },
+    "LGBMp_V2": {
+      "protocol": "purged_historical_single_seed",
+      "variant": "V2",
+      "predictions": {
+        "val": "soilsens\\results\\forecast\\purged\\pred_lgbm_V2_val.npz",
+        "eval_all": "soilsens\\results\\forecast\\purged\\pred_lgbm_V2_eval_all.npz",
+        "eval_spell": "soilsens\\results\\forecast\\purged\\pred_lgbm_V2_eval_spell.npz"
+      },
+      "moisture_blend": {
+        "weights": [
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.025,
+            0.025,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.05,
+            0.025,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "fit_period": "purged validation2016-2017 only",
+        "grid": "0:0.025:1; lower weight wins exact ties",
+        "prediction_sha256": "b5d474c95a596bd10431d5760adcdeb52b5503f39a9dc7e6095700178e8413e8",
+        "target_cache_sha256": "a4be95f0a2b09830e1e7703b4331c90e618734d3ec2977fad778bf6539bb066c",
+        "n_parameters": 15,
+        "baseline": "last valid moisture within preceding24hours; no future moisture/rain supplied",
+        "records": [
+          {
+            "lead_start": 1,
+            "lead_end": 24,
+            "depth_cm": 5,
+            "learned_weight": 0.0,
+            "n": 140979,
+            "development_MAE": 0.009846849506743362
+          },
+          {
+            "lead_start": 1,
+            "lead_end": 24,
+            "depth_cm": 10,
+            "learned_weight": 0.0,
+            "n": 145284,
+            "development_MAE": 0.007156762043685205
+          },
+          {
+            "lead_start": 1,
+            "lead_end": 24,
+            "depth_cm": 20,
+            "learned_weight": 0.0,
+            "n": 143609,
+            "development_MAE": 0.005157935796898862
+          },
+          {
+            "lead_start": 1,
+            "lead_end": 24,
+            "depth_cm": 50,
+            "learned_weight": 0.0,
+            "n": 132551,
+            "development_MAE": 0.004139033297489523
+          },
+          {
+            "lead_start": 1,
+            "lead_end": 24,
+            "depth_cm": 100,
+            "learned_weight": 0.0,
+            "n": 134491,
+            "development_MAE": 0.004077752552533046
+          },
+          {
+            "lead_start": 25,
+            "lead_end": 48,
+            "depth_cm": 5,
+            "learned_weight": 0.025,
+            "n": 140456,
+            "development_MAE": 0.01877944575191778
+          },
+          {
+            "lead_start": 25,
+            "lead_end": 48,
+            "depth_cm": 10,
+            "learned_weight": 0.025,
+            "n": 144778,
+            "development_MAE": 0.013647131848853362
+          },
+          {
+            "lead_start": 25,
+            "lead_end": 48,
+            "depth_cm": 20,
+            "learned_weight": 0.0,
+            "n": 143285,
+            "development_MAE": 0.009686059215727677
+          },
+          {
+            "lead_start": 25,
+            "lead_end": 48,
+            "depth_cm": 50,
+            "learned_weight": 0.0,
+            "n": 132286,
+            "development_MAE": 0.007116550438496595
+          },
+          {
+            "lead_start": 25,
+            "lead_end": 48,
+            "depth_cm": 100,
+            "learned_weight": 0.0,
+            "n": 134420,
+            "development_MAE": 0.006016284896798289
+          },
+          {
+            "lead_start": 49,
+            "lead_end": 72,
+            "depth_cm": 5,
+            "learned_weight": 0.05,
+            "n": 139850,
+            "development_MAE": 0.024664962395766217
+          },
+          {
+            "lead_start": 49,
+            "lead_end": 72,
+            "depth_cm": 10,
+            "learned_weight": 0.025,
+            "n": 144386,
+            "development_MAE": 0.018076578129155536
+          },
+          {
+            "lead_start": 49,
+            "lead_end": 72,
+            "depth_cm": 20,
+            "learned_weight": 0.0,
+            "n": 142958,
+            "development_MAE": 0.012823472544053176
+          },
+          {
+            "lead_start": 49,
+            "lead_end": 72,
+            "depth_cm": 50,
+            "learned_weight": 0.0,
+            "n": 132014,
+            "development_MAE": 0.009213181847272232
+          },
+          {
+            "lead_start": 49,
+            "lead_end": 72,
+            "depth_cm": 100,
+            "learned_weight": 0.0,
+            "n": 134245,
+            "development_MAE": 0.007404171559296287
+          }
+        ]
+      }
+    },
+    "GRUr_V3": {
+      "model_path": "soilsens\\results\\framework_20261217\\training\\V3_s20260002\\model.pt",
+      "model_sha256": "20a0ba1fa626e9109612de364d1d0337517d16d1ad728ed1ae20ba9511fba143",
+      "scaler_path": "soilsens\\models\\cache_purged\\scaler.pkl",
+      "scaler_sha256": "1728398ca30adbaf9b3d4c2dba81db6af2c2fa667a1410f0c1ef7ac5d8da0e9c",
+      "variant": "V3",
+      "seed": 20260002,
+      "protocol": "purged_replicated_v2",
+      "selection": "minimum exact valid-count standardized joint validation MAE among three declared seeds",
+      "validation_loss": 0.786831982418594,
+      "predictions": {
+        "val": "soilsens\\results\\framework_20261217\\training\\V3_s20260002\\pred_val.npz",
+        "eval_all": "soilsens\\results\\framework_20261217\\training\\V3_s20260002\\pred_eval_all.npz",
+        "eval_spell": "soilsens\\results\\framework_20261217\\training\\V3_s20260002\\pred_eval_spell.npz"
+      },
+      "moisture_blend": {
+        "weights": [
+          [
+            0.225,
+            0.2,
+            0.05,
+            0.05,
+            0.025
+          ],
+          [
+            0.47500000000000003,
+            0.42500000000000004,
+            0.2,
+            0.17500000000000002,
+            0.07500000000000001
+          ],
+          [
+            0.5750000000000001,
+            0.525,
+            0.325,
+            0.25,
+            0.125
+          ]
+        ],
+        "fit_period": "purged validation2016-2017 only",
+        "grid": "0:0.025:1; lower weight wins exact ties",
+        "prediction_sha256": "40346f2169ea25ee6405e23651a95a7c5698d4c98ebc0c2dc43498323031c2f6",
+        "target_cache_sha256": "a4be95f0a2b09830e1e7703b4331c90e618734d3ec2977fad778bf6539bb066c",
+        "n_parameters": 15,
+        "baseline": "last valid moisture within preceding24hours; no future moisture/rain supplied",
+        "records": [
+          {
+            "lead_start": 1,
+            "lead_end": 24,
+            "depth_cm": 5,
+            "learned_weight": 0.225,
+            "n": 140979,
+            "development_MAE": 0.009497030825403832
+          },
+          {
+            "lead_start": 1,
+            "lead_end": 24,
+            "depth_cm": 10,
+            "learned_weight": 0.2,
+            "n": 145284,
+            "development_MAE": 0.006898707393429653
+          },
+          {
+            "lead_start": 1,
+            "lead_end": 24,
+            "depth_cm": 20,
+            "learned_weight": 0.05,
+            "n": 143609,
+            "development_MAE": 0.0051496799296212635
+          },
+          {
+            "lead_start": 1,
+            "lead_end": 24,
+            "depth_cm": 50,
+            "learned_weight": 0.05,
+            "n": 132551,
+            "development_MAE": 0.004133368300596914
+          },
+          {
+            "lead_start": 1,
+            "lead_end": 24,
+            "depth_cm": 100,
+            "learned_weight": 0.025,
+            "n": 134491,
+            "development_MAE": 0.004077699509688421
+          },
+          {
+            "lead_start": 25,
+            "lead_end": 48,
+            "depth_cm": 5,
+            "learned_weight": 0.47500000000000003,
+            "n": 140456,
+            "development_MAE": 0.017688192358657435
+          },
+          {
+            "lead_start": 25,
+            "lead_end": 48,
+            "depth_cm": 10,
+            "learned_weight": 0.42500000000000004,
+            "n": 144778,
+            "development_MAE": 0.012824207248326405
+          },
+          {
+            "lead_start": 25,
+            "lead_end": 48,
+            "depth_cm": 20,
+            "learned_weight": 0.2,
+            "n": 143285,
+            "development_MAE": 0.009527011509607356
+          },
+          {
+            "lead_start": 25,
+            "lead_end": 48,
+            "depth_cm": 50,
+            "learned_weight": 0.17500000000000002,
+            "n": 132286,
+            "development_MAE": 0.007002232878938527
+          },
+          {
+            "lead_start": 25,
+            "lead_end": 48,
+            "depth_cm": 100,
+            "learned_weight": 0.07500000000000001,
+            "n": 134420,
+            "development_MAE": 0.005978934113414323
+          },
+          {
+            "lead_start": 49,
+            "lead_end": 72,
+            "depth_cm": 5,
+            "learned_weight": 0.5750000000000001,
+            "n": 139850,
+            "development_MAE": 0.023266856118672113
+          },
+          {
+            "lead_start": 49,
+            "lead_end": 72,
+            "depth_cm": 10,
+            "learned_weight": 0.525,
+            "n": 144386,
+            "development_MAE": 0.016979996856619013
+          },
+          {
+            "lead_start": 49,
+            "lead_end": 72,
+            "depth_cm": 20,
+            "learned_weight": 0.325,
+            "n": 142958,
+            "development_MAE": 0.01247692869671349
+          },
+          {
+            "lead_start": 49,
+            "lead_end": 72,
+            "depth_cm": 50,
+            "learned_weight": 0.25,
+            "n": 132014,
+            "development_MAE": 0.008989463573953149
+          },
+          {
+            "lead_start": 49,
+            "lead_end": 72,
+            "depth_cm": 100,
+            "learned_weight": 0.125,
+            "n": 134245,
+            "development_MAE": 0.007335344830938531
+          }
+        ]
+      }
+    },
+    "GRUp_V3": {
+      "protocol": "purged_historical_single_seed",
+      "variant": "V3",
+      "predictions": {
+        "val": "soilsens\\results\\forecast\\purged\\pred_gru_V3_val.npz",
+        "eval_all": "soilsens\\results\\forecast\\purged\\pred_gru_V3_eval_all.npz",
+        "eval_spell": "soilsens\\results\\forecast\\purged\\pred_gru_V3_eval_spell.npz"
+      },
+      "moisture_blend": {
+        "weights": [
+          [
+            0.2,
+            0.17500000000000002,
+            0.125,
+            0.05,
+            0.0
+          ],
+          [
+            0.42500000000000004,
+            0.375,
+            0.275,
+            0.17500000000000002,
+            0.05
+          ],
+          [
+            0.5750000000000001,
+            0.5,
+            0.4,
+            0.225,
+            0.07500000000000001
+          ]
+        ],
+        "fit_period": "purged validation2016-2017 only",
+        "grid": "0:0.025:1; lower weight wins exact ties",
+        "prediction_sha256": "cf7fe7a83447b5d43fca2b6257e894db8af5ecabb042112352994ce0932f6ac7",
+        "target_cache_sha256": "a4be95f0a2b09830e1e7703b4331c90e618734d3ec2977fad778bf6539bb066c",
+        "n_parameters": 15,
+        "baseline": "last valid moisture within preceding24hours; no future moisture/rain supplied",
+        "records": [
+          {
+            "lead_start": 1,
+            "lead_end": 24,
+            "depth_cm": 5,
+            "learned_weight": 0.2,
+            "n": 140979,
+            "development_MAE": 0.009565521340719876
+          },
+          {
+            "lead_start": 1,
+            "lead_end": 24,
+            "depth_cm": 10,
+            "learned_weight": 0.17500000000000002,
+            "n": 145284,
+            "development_MAE": 0.0069797977681795905
+          },
+          {
+            "lead_start": 1,
+            "lead_end": 24,
+            "depth_cm": 20,
+            "learned_weight": 0.125,
+            "n": 143609,
+            "development_MAE": 0.0050693433328273555
+          },
+          {
+            "lead_start": 1,
+            "lead_end": 24,
+            "depth_cm": 50,
+            "learned_weight": 0.05,
+            "n": 132551,
+            "development_MAE": 0.0041313173484146025
+          },
+          {
+            "lead_start": 1,
+            "lead_end": 24,
+            "depth_cm": 100,
+            "learned_weight": 0.0,
+            "n": 134491,
+            "development_MAE": 0.004077752552533046
+          },
+          {
+            "lead_start": 25,
+            "lead_end": 48,
+            "depth_cm": 5,
+            "learned_weight": 0.42500000000000004,
+            "n": 140456,
+            "development_MAE": 0.018002460670817136
+          },
+          {
+            "lead_start": 25,
+            "lead_end": 48,
+            "depth_cm": 10,
+            "learned_weight": 0.375,
+            "n": 144778,
+            "development_MAE": 0.013128262844551165
+          },
+          {
+            "lead_start": 25,
+            "lead_end": 48,
+            "depth_cm": 20,
+            "learned_weight": 0.275,
+            "n": 143285,
+            "development_MAE": 0.009309154418989827
+          },
+          {
+            "lead_start": 25,
+            "lead_end": 48,
+            "depth_cm": 50,
+            "learned_weight": 0.17500000000000002,
+            "n": 132286,
+            "development_MAE": 0.0070213715719293565
+          },
+          {
+            "lead_start": 25,
+            "lead_end": 48,
+            "depth_cm": 100,
+            "learned_weight": 0.05,
+            "n": 134420,
+            "development_MAE": 0.006006097237989966
+          },
+          {
+            "lead_start": 49,
+            "lead_end": 72,
+            "depth_cm": 5,
+            "learned_weight": 0.5750000000000001,
+            "n": 139850,
+            "development_MAE": 0.02351591435468035
+          },
+          {
+            "lead_start": 49,
+            "lead_end": 72,
+            "depth_cm": 10,
+            "learned_weight": 0.5,
+            "n": 144386,
+            "development_MAE": 0.017358325306409128
+          },
+          {
+            "lead_start": 49,
+            "lead_end": 72,
+            "depth_cm": 20,
+            "learned_weight": 0.4,
+            "n": 142958,
+            "development_MAE": 0.012231744565618471
+          },
+          {
+            "lead_start": 49,
+            "lead_end": 72,
+            "depth_cm": 50,
+            "learned_weight": 0.225,
+            "n": 132014,
+            "development_MAE": 0.009002580177252563
+          },
+          {
+            "lead_start": 49,
+            "lead_end": 72,
+            "depth_cm": 100,
+            "learned_weight": 0.07500000000000001,
+            "n": 134245,
+            "development_MAE": 0.007375357756696765
+          }
+        ]
+      }
+    },
+    "LGBMp_V3": {
+      "protocol": "purged_historical_single_seed",
+      "variant": "V3",
+      "predictions": {
+        "val": "soilsens\\results\\forecast\\purged\\pred_lgbm_V3_val.npz",
+        "eval_all": "soilsens\\results\\forecast\\purged\\pred_lgbm_V3_eval_all.npz",
+        "eval_spell": "soilsens\\results\\forecast\\purged\\pred_lgbm_V3_eval_spell.npz"
+      },
+      "moisture_blend": {
+        "weights": [
+          [
+            0.275,
+            0.25,
+            0.2,
+            0.125,
+            0.225
+          ],
+          [
+            0.4,
+            0.375,
+            0.275,
+            0.2,
+            0.225
+          ],
+          [
+            0.42500000000000004,
+            0.4,
+            0.30000000000000004,
+            0.225,
+            0.225
+          ]
+        ],
+        "fit_period": "purged validation2016-2017 only",
+        "grid": "0:0.025:1; lower weight wins exact ties",
+        "prediction_sha256": "e016734395acab2e77f9b9e7f0ab97d461e04c2ac65c608024b972f494ed4fa8",
+        "target_cache_sha256": "a4be95f0a2b09830e1e7703b4331c90e618734d3ec2977fad778bf6539bb066c",
+        "n_parameters": 15,
+        "baseline": "last valid moisture within preceding24hours; no future moisture/rain supplied",
+        "records": [
+          {
+            "lead_start": 1,
+            "lead_end": 24,
+            "depth_cm": 5,
+            "learned_weight": 0.275,
+            "n": 140979,
+            "development_MAE": 0.009462403020800723
+          },
+          {
+            "lead_start": 1,
+            "lead_end": 24,
+            "depth_cm": 10,
+            "learned_weight": 0.25,
+            "n": 145284,
+            "development_MAE": 0.006930765472683664
+          },
+          {
+            "lead_start": 1,
+            "lead_end": 24,
+            "depth_cm": 20,
+            "learned_weight": 0.2,
+            "n": 143609,
+            "development_MAE": 0.005037540095029355
+          },
+          {
+            "lead_start": 1,
+            "lead_end": 24,
+            "depth_cm": 50,
+            "learned_weight": 0.125,
+            "n": 132551,
+            "development_MAE": 0.004115042678419644
+          },
+          {
+            "lead_start": 1,
+            "lead_end": 24,
+            "depth_cm": 100,
+            "learned_weight": 0.225,
+            "n": 134491,
+            "development_MAE": 0.004015638237714401
+          },
+          {
+            "lead_start": 25,
+            "lead_end": 48,
+            "depth_cm": 5,
+            "learned_weight": 0.4,
+            "n": 140456,
+            "development_MAE": 0.018212461150134928
+          },
+          {
+            "lead_start": 25,
+            "lead_end": 48,
+            "depth_cm": 10,
+            "learned_weight": 0.375,
+            "n": 144778,
+            "development_MAE": 0.013206348073068717
+          },
+          {
+            "lead_start": 25,
+            "lead_end": 48,
+            "depth_cm": 20,
+            "learned_weight": 0.275,
+            "n": 143285,
+            "development_MAE": 0.009434223765806072
+          },
+          {
+            "lead_start": 25,
+            "lead_end": 48,
+            "depth_cm": 50,
+            "learned_weight": 0.2,
+            "n": 132286,
+            "development_MAE": 0.0070332941458090175
+          },
+          {
+            "lead_start": 25,
+            "lead_end": 48,
+            "depth_cm": 100,
+            "learned_weight": 0.225,
+            "n": 134420,
+            "development_MAE": 0.005931881337025864
+          },
+          {
+            "lead_start": 49,
+            "lead_end": 72,
+            "depth_cm": 5,
+            "learned_weight": 0.42500000000000004,
+            "n": 139850,
+            "development_MAE": 0.02407321138281603
+          },
+          {
+            "lead_start": 49,
+            "lead_end": 72,
+            "depth_cm": 10,
+            "learned_weight": 0.4,
+            "n": 144386,
+            "development_MAE": 0.017599875159669893
+          },
+          {
+            "lead_start": 49,
+            "lead_end": 72,
+            "depth_cm": 20,
+            "learned_weight": 0.30000000000000004,
+            "n": 142958,
+            "development_MAE": 0.012516177045663088
+          },
+          {
+            "lead_start": 49,
+            "lead_end": 72,
+            "depth_cm": 50,
+            "learned_weight": 0.225,
+            "n": 132014,
+            "development_MAE": 0.009058340319726164
+          },
+          {
+            "lead_start": 49,
+            "lead_end": 72,
+            "depth_cm": 100,
+            "learned_weight": 0.225,
+            "n": 134245,
+            "development_MAE": 0.0072961328411434954
+          }
+        ]
+      }
+    },
+    "GRUr_V4": {
+      "model_path": "soilsens\\results\\framework_20261217\\training\\V4_s20260003\\model.pt",
+      "model_sha256": "b6ceb4533ccbda3c74ef6ce8fc5b3f7a3f6b2867c5fd8afb50e9aad9f2135e1a",
+      "scaler_path": "soilsens\\models\\cache_purged\\scaler.pkl",
+      "scaler_sha256": "1728398ca30adbaf9b3d4c2dba81db6af2c2fa667a1410f0c1ef7ac5d8da0e9c",
+      "variant": "V4",
+      "seed": 20260003,
+      "protocol": "purged_replicated_v2",
+      "selection": "minimum exact valid-count standardized joint validation MAE among three declared seeds",
+      "validation_loss": 0.7854198723493178,
+      "predictions": {
+        "val": "soilsens\\results\\framework_20261217\\training\\V4_s20260003\\pred_val.npz",
+        "eval_all": "soilsens\\results\\framework_20261217\\training\\V4_s20260003\\pred_eval_all.npz",
+        "eval_spell": "soilsens\\results\\framework_20261217\\training\\V4_s20260003\\pred_eval_spell.npz"
+      },
+      "moisture_blend": {
+        "weights": [
+          [
+            0.30000000000000004,
+            0.325,
+            0.2,
+            0.07500000000000001,
+            0.0
+          ],
+          [
+            0.6000000000000001,
+            0.55,
+            0.4,
+            0.225,
+            0.05
+          ],
+          [
+            0.7000000000000001,
+            0.65,
+            0.47500000000000003,
+            0.325,
+            0.1
+          ]
+        ],
+        "fit_period": "purged validation2016-2017 only",
+        "grid": "0:0.025:1; lower weight wins exact ties",
+        "prediction_sha256": "1bec642c523256edb7e8d9d70179faca386735e5c9fba3384312eb3b41d33ac3",
+        "target_cache_sha256": "a4be95f0a2b09830e1e7703b4331c90e618734d3ec2977fad778bf6539bb066c",
+        "n_parameters": 15,
+        "baseline": "last valid moisture within preceding24hours; no future moisture/rain supplied",
+        "records": [
+          {
+            "lead_start": 1,
+            "lead_end": 24,
+            "depth_cm": 5,
+            "learned_weight": 0.30000000000000004,
+            "n": 140979,
+            "development_MAE": 0.009404893855778185
+          },
+          {
+            "lead_start": 1,
+            "lead_end": 24,
+            "depth_cm": 10,
+            "learned_weight": 0.325,
+            "n": 145284,
+            "development_MAE": 0.0067955841042548785
+          },
+          {
+            "lead_start": 1,
+            "lead_end": 24,
+            "depth_cm": 20,
+            "learned_weight": 0.2,
+            "n": 143609,
+            "development_MAE": 0.004970432962222235
+          },
+          {
+            "lead_start": 1,
+            "lead_end": 24,
+            "depth_cm": 50,
+            "learned_weight": 0.07500000000000001,
+            "n": 132551,
+            "development_MAE": 0.004124949183734783
+          },
+          {
+            "lead_start": 1,
+            "lead_end": 24,
+            "depth_cm": 100,
+            "learned_weight": 0.0,
+            "n": 134491,
+            "development_MAE": 0.004077752552533046
+          },
+          {
+            "lead_start": 25,
+            "lead_end": 48,
+            "depth_cm": 5,
+            "learned_weight": 0.6000000000000001,
+            "n": 140456,
+            "development_MAE": 0.017607953655994494
+          },
+          {
+            "lead_start": 25,
+            "lead_end": 48,
+            "depth_cm": 10,
+            "learned_weight": 0.55,
+            "n": 144778,
+            "development_MAE": 0.012693297972131342
+          },
+          {
+            "lead_start": 25,
+            "lead_end": 48,
+            "depth_cm": 20,
+            "learned_weight": 0.4,
+            "n": 143285,
+            "development_MAE": 0.009100828031423442
+          },
+          {
+            "lead_start": 25,
+            "lead_end": 48,
+            "depth_cm": 50,
+            "learned_weight": 0.225,
+            "n": 132286,
+            "development_MAE": 0.006975147328148624
+          },
+          {
+            "lead_start": 25,
+            "lead_end": 48,
+            "depth_cm": 100,
+            "learned_weight": 0.05,
+            "n": 134420,
+            "development_MAE": 0.006007923195835573
+          },
+          {
+            "lead_start": 49,
+            "lead_end": 72,
+            "depth_cm": 5,
+            "learned_weight": 0.7000000000000001,
+            "n": 139850,
+            "development_MAE": 0.023136933002542947
+          },
+          {
+            "lead_start": 49,
+            "lead_end": 72,
+            "depth_cm": 10,
+            "learned_weight": 0.65,
+            "n": 144386,
+            "development_MAE": 0.01689395174137744
+          },
+          {
+            "lead_start": 49,
+            "lead_end": 72,
+            "depth_cm": 20,
+            "learned_weight": 0.47500000000000003,
+            "n": 142958,
+            "development_MAE": 0.012067184656248592
+          },
+          {
+            "lead_start": 49,
+            "lead_end": 72,
+            "depth_cm": 50,
+            "learned_weight": 0.325,
+            "n": 132014,
+            "development_MAE": 0.008923172614840566
+          },
+          {
+            "lead_start": 49,
+            "lead_end": 72,
+            "depth_cm": 100,
+            "learned_weight": 0.1,
+            "n": 134245,
+            "development_MAE": 0.007369726318693272
+          }
+        ]
+      }
+    },
+    "GRUp_V4": {
+      "protocol": "purged_historical_single_seed",
+      "variant": "V4",
+      "predictions": {
+        "val": "soilsens\\results\\forecast\\purged\\pred_gru_V4_val.npz",
+        "eval_all": "soilsens\\results\\forecast\\purged\\pred_gru_V4_eval_all.npz",
+        "eval_spell": "soilsens\\results\\forecast\\purged\\pred_gru_V4_eval_spell.npz"
+      },
+      "moisture_blend": {
+        "weights": [
+          [
+            0.30000000000000004,
+            0.35000000000000003,
+            0.2,
+            0.0,
+            0.0
+          ],
+          [
+            0.55,
+            0.6000000000000001,
+            0.42500000000000004,
+            0.125,
+            0.07500000000000001
+          ],
+          [
+            0.675,
+            0.7000000000000001,
+            0.55,
+            0.17500000000000002,
+            0.1
+          ]
+        ],
+        "fit_period": "purged validation2016-2017 only",
+        "grid": "0:0.025:1; lower weight wins exact ties",
+        "prediction_sha256": "53c2f3af03967065f4b20dd0f8ec41b358a534b507eae113d7250087259249e2",
+        "target_cache_sha256": "a4be95f0a2b09830e1e7703b4331c90e618734d3ec2977fad778bf6539bb066c",
+        "n_parameters": 15,
+        "baseline": "last valid moisture within preceding24hours; no future moisture/rain supplied",
+        "records": [
+          {
+            "lead_start": 1,
+            "lead_end": 24,
+            "depth_cm": 5,
+            "learned_weight": 0.30000000000000004,
+            "n": 140979,
+            "development_MAE": 0.009397359880319834
+          },
+          {
+            "lead_start": 1,
+            "lead_end": 24,
+            "depth_cm": 10,
+            "learned_weight": 0.35000000000000003,
+            "n": 145284,
+            "development_MAE": 0.006778697185184228
+          },
+          {
+            "lead_start": 1,
+            "lead_end": 24,
+            "depth_cm": 20,
+            "learned_weight": 0.2,
+            "n": 143609,
+            "development_MAE": 0.0050145330333752035
+          },
+          {
+            "lead_start": 1,
+            "lead_end": 24,
+            "depth_cm": 50,
+            "learned_weight": 0.0,
+            "n": 132551,
+            "development_MAE": 0.004139033297489523
+          },
+          {
+            "lead_start": 1,
+            "lead_end": 24,
+            "depth_cm": 100,
+            "learned_weight": 0.0,
+            "n": 134491,
+            "development_MAE": 0.004077752552533046
+          },
+          {
+            "lead_start": 25,
+            "lead_end": 48,
+            "depth_cm": 5,
+            "learned_weight": 0.55,
+            "n": 140456,
+            "development_MAE": 0.017590466731362
+          },
+          {
+            "lead_start": 25,
+            "lead_end": 48,
+            "depth_cm": 10,
+            "learned_weight": 0.6000000000000001,
+            "n": 144778,
+            "development_MAE": 0.01262753192068163
+          },
+          {
+            "lead_start": 25,
+            "lead_end": 48,
+            "depth_cm": 20,
+            "learned_weight": 0.42500000000000004,
+            "n": 143285,
+            "development_MAE": 0.009135987019246561
+          },
+          {
+            "lead_start": 25,
+            "lead_end": 48,
+            "depth_cm": 50,
+            "learned_weight": 0.125,
+            "n": 132286,
+            "development_MAE": 0.007054641251793612
+          },
+          {
+            "lead_start": 25,
+            "lead_end": 48,
+            "depth_cm": 100,
+            "learned_weight": 0.07500000000000001,
+            "n": 134420,
+            "development_MAE": 0.005992732068064131
+          },
+          {
+            "lead_start": 49,
+            "lead_end": 72,
+            "depth_cm": 5,
+            "learned_weight": 0.675,
+            "n": 139850,
+            "development_MAE": 0.023078848442445607
+          },
+          {
+            "lead_start": 49,
+            "lead_end": 72,
+            "depth_cm": 10,
+            "learned_weight": 0.7000000000000001,
+            "n": 144386,
+            "development_MAE": 0.01674445782671129
+          },
+          {
+            "lead_start": 49,
+            "lead_end": 72,
+            "depth_cm": 20,
+            "learned_weight": 0.55,
+            "n": 142958,
+            "development_MAE": 0.012066109335853453
+          },
+          {
+            "lead_start": 49,
+            "lead_end": 72,
+            "depth_cm": 50,
+            "learned_weight": 0.17500000000000002,
+            "n": 132014,
+            "development_MAE": 0.009072826621926574
+          },
+          {
+            "lead_start": 49,
+            "lead_end": 72,
+            "depth_cm": 100,
+            "learned_weight": 0.1,
+            "n": 134245,
+            "development_MAE": 0.007358441494636705
+          }
+        ]
+      }
+    },
+    "LGBMp_V4": {
+      "protocol": "purged_historical_single_seed",
+      "variant": "V4",
+      "predictions": {
+        "val": "soilsens\\results\\forecast\\purged\\pred_lgbm_V4_val.npz",
+        "eval_all": "soilsens\\results\\forecast\\purged\\pred_lgbm_V4_eval_all.npz",
+        "eval_spell": "soilsens\\results\\forecast\\purged\\pred_lgbm_V4_eval_spell.npz"
+      },
+      "moisture_blend": {
+        "weights": [
+          [
+            0.55,
+            0.55,
+            0.45,
+            0.375,
+            0.42500000000000004
+          ],
+          [
+            0.525,
+            0.55,
+            0.45,
+            0.35000000000000003,
+            0.35000000000000003
+          ],
+          [
+            0.525,
+            0.55,
+            0.45,
+            0.375,
+            0.30000000000000004
+          ]
+        ],
+        "fit_period": "purged validation2016-2017 only",
+        "grid": "0:0.025:1; lower weight wins exact ties",
+        "prediction_sha256": "bfc6b4c238b5189521160e75f5540ae0aaf71d7327939b35a0b783027efea3e8",
+        "target_cache_sha256": "a4be95f0a2b09830e1e7703b4331c90e618734d3ec2977fad778bf6539bb066c",
+        "n_parameters": 15,
+        "baseline": "last valid moisture within preceding24hours; no future moisture/rain supplied",
+        "records": [
+          {
+            "lead_start": 1,
+            "lead_end": 24,
+            "depth_cm": 5,
+            "learned_weight": 0.55,
+            "n": 140979,
+            "development_MAE": 0.00923659807598982
+          },
+          {
+            "lead_start": 1,
+            "lead_end": 24,
+            "depth_cm": 10,
+            "learned_weight": 0.55,
+            "n": 145284,
+            "development_MAE": 0.0067051627523501195
+          },
+          {
+            "lead_start": 1,
+            "lead_end": 24,
+            "depth_cm": 20,
+            "learned_weight": 0.45,
+            "n": 143609,
+            "development_MAE": 0.004915962700763423
+          },
+          {
+            "lead_start": 1,
+            "lead_end": 24,
+            "depth_cm": 50,
+            "learned_weight": 0.375,
+            "n": 132551,
+            "development_MAE": 0.00406748832113457
+          },
+          {
+            "lead_start": 1,
+            "lead_end": 24,
+            "depth_cm": 100,
+            "learned_weight": 0.42500000000000004,
+            "n": 134491,
+            "development_MAE": 0.003959752515075356
+          },
+          {
+            "lead_start": 25,
+            "lead_end": 48,
+            "depth_cm": 5,
+            "learned_weight": 0.525,
+            "n": 140456,
+            "development_MAE": 0.018121614016468324
+          },
+          {
+            "lead_start": 25,
+            "lead_end": 48,
+            "depth_cm": 10,
+            "learned_weight": 0.55,
+            "n": 144778,
+            "development_MAE": 0.013048512658800353
+          },
+          {
+            "lead_start": 25,
+            "lead_end": 48,
+            "depth_cm": 20,
+            "learned_weight": 0.45,
+            "n": 143285,
+            "development_MAE": 0.009324385002655833
+          },
+          {
+            "lead_start": 25,
+            "lead_end": 48,
+            "depth_cm": 50,
+            "learned_weight": 0.35000000000000003,
+            "n": 132286,
+            "development_MAE": 0.006970888103207063
+          },
+          {
+            "lead_start": 25,
+            "lead_end": 48,
+            "depth_cm": 100,
+            "learned_weight": 0.35000000000000003,
+            "n": 134420,
+            "development_MAE": 0.005891624488098068
+          },
+          {
+            "lead_start": 49,
+            "lead_end": 72,
+            "depth_cm": 5,
+            "learned_weight": 0.525,
+            "n": 139850,
+            "development_MAE": 0.02403645749338829
+          },
+          {
+            "lead_start": 49,
+            "lead_end": 72,
+            "depth_cm": 10,
+            "learned_weight": 0.55,
+            "n": 144386,
+            "development_MAE": 0.01748433343144483
+          },
+          {
+            "lead_start": 49,
+            "lead_end": 72,
+            "depth_cm": 20,
+            "learned_weight": 0.45,
+            "n": 142958,
+            "development_MAE": 0.012432021646042223
+          },
+          {
+            "lead_start": 49,
+            "lead_end": 72,
+            "depth_cm": 50,
+            "learned_weight": 0.375,
+            "n": 132014,
+            "development_MAE": 0.008996094289599625
+          },
+          {
+            "lead_start": 49,
+            "lead_end": 72,
+            "depth_cm": 100,
+            "learned_weight": 0.30000000000000004,
+            "n": 134245,
+            "development_MAE": 0.007280948355353006
+          }
+        ]
+      }
+    }
+  },
+  "selected_replicated_variant": "GRUr_V4",
+  "selection_scope": "Development only; historical2018-2021 outcomes not used"
+}

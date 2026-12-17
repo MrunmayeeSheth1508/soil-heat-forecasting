@@ -1,0 +1,80 @@
+{
+  "time_utc": "2026-12-17T14:33:50.595443+00:00",
+  "events": [
+    {
+      "pid": 3908,
+      "command": [
+        "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:/Users/jtani/Documents/Codex/2026-12-17/c-users-jtani-gemini-antigravity-scratch/work/run_continuation_batch.py",
+        "--root",
+        "C:/Users/jtani/.codex/worktrees/soilsens-physics/soil-heat-forecasting",
+        "--jobs",
+        "soilsens/results/framework_20261217/physical_surface_v2/jobs.json",
+        "--workers",
+        "2"
+      ],
+      "action": "resumed"
+    },
+    {
+      "pid": 13692,
+      "command": [
+        "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "soilsens/experiments/darmstadt/electrical_correction_screen.py",
+        "--root",
+        "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting",
+        "--out",
+        "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\framework_20261217\\physical_surface_v2\\rain_ra25_y20mm",
+        "--angular",
+        "8",
+        "--h-fine",
+        ".004",
+        "--h-max-y",
+        "0.02",
+        "--dt",
+        ".5",
+        "--warm-mode",
+        "thermal",
+        "--cases",
+        "cass_cond_gain7_integral_rain",
+        "--evap-ra",
+        "25",
+        "--end",
+        "840"
+      ],
+      "action": "resumed"
+    },
+    {
+      "pid": 3576,
+      "command": [
+        "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "soilsens/experiments/darmstadt/electrical_correction_screen.py",
+        "--root",
+        "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting",
+        "--out",
+        "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\framework_20261217\\physical_surface_v2\\rain_ra25_y10mm",
+        "--angular",
+        "8",
+        "--h-fine",
+        ".004",
+        "--h-max-y",
+        "0.01",
+        "--dt",
+        ".5",
+        "--warm-mode",
+        "thermal",
+        "--cases",
+        "cass_cond_gain7_integral_rain",
+        "--evap-ra",
+        "25",
+        "--end",
+        "840"
+      ],
+      "action": "resumed"
+    },
+    {
+      "pid": 7048,
+      "action": "removed_suspended_pause_helper"
+    }
+  ]
+}

@@ -351,6 +351,9 @@ def build_model(cfg, refine=1.0, footprint_correction=None, angular_sectors=None
     mats = cfg["materials"]; inst = cfg["installation"]; ls = cfg["local_state"]
     x0, x1, H = val(cs["x_min_m"]), val(cs["x_max_m"]), val(cs["depth_max_m"])
     hf, hm = cs["h_fine_m"] / refine, cs["h_max_m"]
+    hmy = float(cs.get("h_max_y_m", hm))
+    if not np.isfinite(hmy) or hmy <= 0:
+        raise R.ConfigError("h_max_y_m must be positive and finite")
     # geometry objects
     ducts = {d["duct_id"]: d for d in inst.get("ducts", [])}
     fine_x, fine_y = [], []
@@ -383,7 +386,12 @@ def build_model(cfg, refine=1.0, footprint_correction=None, angular_sectors=None
     for hb in inst.get("heat_bodies", []):
         cx, cy, rr = val(hb["centre_x_m"]), val(hb["centre_depth_m"]), val(hb["radius_m"])
         fine_x.append((cx - rr - 0.01, cx + rr + 0.01)); fine_y.append((cy - rr - 0.01, cy + rr + 0.01))
-    xe = graded_edges(x0, x1, fine_x, hf, hm); ye = graded_edges(0.0, H, fine_y, hf, hm)
+    xe = graded_edges(x0, x1, fine_x, hf, hm); ye = graded_edges(0.0, H, fine_y, hf, hmy)
+    if "h_max_y_m" in cs:
+        # The legacy edge generator merges a short last cell. Respect an
+        # explicitly requested strict vertical cap without changing old grids.
+        ye = np.concatenate([np.linspace(left, right, max(1, int(np.ceil((right-left)/hmy-1e-10)))+1)[:-1]
+                             for left,right in zip(ye[:-1],ye[1:])] + [np.array([ye[-1]])])
     g = Grid(xe, ye)
     # material assignment per ground cell (priority: footprints > duct wall > duct interior > backfill rectangle > native)
     mat = np.empty((g.Ny, g.Nx), dtype=object)

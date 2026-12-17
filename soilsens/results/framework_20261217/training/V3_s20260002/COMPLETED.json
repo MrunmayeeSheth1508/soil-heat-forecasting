@@ -1,0 +1,6 @@
+{
+  "epochs": 44,
+  "best_epoch": 36,
+  "best_val_loss": 0.786831982418594,
+  "model_sha256": "20a0ba1fa626e9109612de364d1d0337517d16d1ad728ed1ae20ba9511fba143"
+}

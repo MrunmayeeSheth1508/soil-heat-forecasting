@@ -6,8 +6,8 @@ not become infiltration without a defined surface model):
                                                                      removed; no ponding, no lateral surface flow)
     evaporation   = beta(theta_top) * E_pot                          beta = clip((theta_top - theta_w)/(theta_fc - theta_w), 0, 1),
                                                                      theta_w, theta_fc at heads -153 m and -3.4 m
-Potential evaporation E_pot is a DECLARED input (default 0): the compact USCRN export holds no radiation/humidity/wind, so atmospheric demand
-is unavailable and must not be invented. Rain comes from the Environment object, which holds zero future rain in every forecast mode.
+Potential evaporation E_pot is a DECLARED input (default 0). Historical solar radiation and humidity are available in the22-column USCRN archive,
+but this assessment has no future atmospheric-demand/weather forecast product. An evaporation forecast must not be invented from future observations. Rain comes from the Environment object, which holds zero future rain in every forecast mode.
 Accepted infiltration and evaporation have separate sensible/vapour enthalpy boundary fluxes in hydro.py. Incoming rain temperature defaults to local soil temperature unless supplied explicitly; no atmospheric energy balance is inferred.
 """
 from __future__ import annotations

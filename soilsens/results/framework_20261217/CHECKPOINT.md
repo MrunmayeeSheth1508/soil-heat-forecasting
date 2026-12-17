@@ -1,0 +1,9 @@
+# Framework continuation checkpoint
+
+The full solver/framework suite passes **204 tests in96.64s**. Twelve purged GPU GRU replications (V1–V4, three declared seeds each) and matched five-depth evaluations are complete. Training has atomic epoch/optimizer/RNG restart. Some V1/V2 fits reached the60epoch cap; no convergence claim is made for capped fits. Models and predictions remain separate from historical checkpoints.
+
+The explicit sand-only angular/integral study profile is implemented and checked; it is not a universal material preset. MFIII silt and loam discrepancies remain. Completed840h angular/spatial/timestep and issue-water initialization controls are preserved under continuation_20261217. New20mm/10mm vertical-cap rainfall/Ra25 controls continue independently with24h accepted checkpoints. The initial cap attempt was stopped and preserved after a regression exposed terminal-cell merging; the strict optional cap is corrected. Legacy grids are unchanged.
+
+New engineering admissibility refuses environmental moisture outside the declared hydraulic proxy support before search, instead of clipping it. Shared bounded Newton-system work across nested retries restores accepted states on exhaustion. Computational refusal is not a thermal bracket or a physical infeasibility claim. The missing persistence fallback no longer borrows scoring-population moisture. Purged inference explicitly loads the matching scaler (existing scaler values are identical), with batch/operational parity checked.
+
+Forecast development selection and moisture blending use2016–2017 only. The familiar2018–2021 period is retrospective evaluation. New registry/integrated multi-case assessment and blocked-fold expansion remain in progress; a completed forecast benchmark is not completed ampacity validation. No merge into main.

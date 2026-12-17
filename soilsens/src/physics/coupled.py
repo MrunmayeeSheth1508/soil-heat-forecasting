@@ -32,6 +32,7 @@ from . import hydro as H                        # noqa: E402
 
 FORMULATION_VERSION = "conservative_phase_enthalpy_v5_owned_materials"
 TRANSACTION_CONTRACT_VERSION = "all_exits_restore_v2"
+NUMERICAL_EXECUTION_VERSION = "bounded_nested_newton_v1"
 T_CAP_REF = X2D.T_CAP_REF
 COUPLED_SCOPE = ("reduced coupled heat-liquid-vapour model on the 2D cross-section; first-order sequential coupling; surface is closed "
                  "unless a surface model is enabled; no shrinkage or moisture-dependent contact resistance; native-soil hydraulic "
@@ -239,11 +240,14 @@ class CoupledModel:
         self._apply_props(self.hy.theta)
 
     # ------------------------------------------------------------------ stepping
-    def step(self, I, dt_h=1.0, _max_split=64):
+    def step(self, I, dt_h=1.0, _max_split=64, max_hydraulic_evaluations=4096):
         """One coupled step. If the water solver does not converge or the explicit liquid-enthalpy coupling makes the temperature field
         unphysical (found with large hydraulic conductivity: T below -200 C at a boundary cell), the step is rolled back and repeated with
         2, 4, ... coupled sub-steps (standard time-step halving of the sequential coupling)."""
+        if max_hydraulic_evaluations is not None and (not isinstance(max_hydraulic_evaluations,int) or max_hydraulic_evaluations<1):
+            raise ValueError("Hydraulic evaluation budget must be a positive integer or None")
         snap = self.snapshot()
+        self.hy._work_remaining=max_hydraulic_evaluations
         n = 1
         while True:
             try:
@@ -265,17 +269,21 @@ class CoupledModel:
                         elif "residual" in key:aggregate[key]=max(abs(aggregate.get(key,0.)),abs(value))
                         else:aggregate[key]=aggregate.get(key,0.)+value
                 self.last_diagnostics=aggregate
+                self.hy._work_remaining=None
                 return self.last_diagnostics
             except (H.HydroError, CoupledInstability, RuntimeError) as e:
                 self.restore(snap)
-                if isinstance(e, DryRangeUnsupported):
+                if isinstance(e, (DryRangeUnsupported,H.HydroWorkLimit)):
+                    self.hy._work_remaining=None
                     raise
                 n *= 2
                 if n > _max_split:
+                    self.hy._work_remaining=None
                     raise CoupledInstability(f"coupled step failed even with {n // 2} sub-steps: {e!r}")
             except BaseException:
                 # Nonretryable guards and cancellation must also leave an accepted state.
                 self.restore(snap)
+                self.hy._work_remaining=None
                 raise
 
     def _check_physical(self):
@@ -495,6 +503,8 @@ def find_current_limit(model: CoupledModel, T_limit_C, prior_A, *, shape_fn=None
             if initial > T_limit_C:
                 return {**out, "status": "infeasible_initial_state_exceeds_limit", "T_conductor_at_issue_C": initial}
         out["T_conductor_at_issue_C"] = warm_rows[verify_dt_h][-1]["T_conductor_max_C"]
+    except H.HydroWorkLimit as e:
+        return {**out,"status":"prior_load_work_budget_exceeded","error":str(e)}
     except DryRangeUnsupported as e:
         return {**out, "status": "dry_range_unsupported_during_prior_load", "error": str(e)}
     except Exception as e:
@@ -510,7 +520,7 @@ def find_current_limit(model: CoupledModel, T_limit_C, prior_A, *, shape_fn=None
                                       stop_above=T_limit_C + 0.5)
             except (RuntimeError, ArithmeticError, ValueError) as e:
                 cache[key] = ("dry" if isinstance(e, DryRangeUnsupported) else "fail", repr(e))
-                out.setdefault("unresolved_candidates", []).append(dict(x=float(x), dt_h=dt, error=repr(e)))
+                out.setdefault("unresolved_candidates", []).append(dict(x=float(x), dt_h=dt, error=repr(e),failure_class="work_budget_exceeded" if isinstance(e,H.HydroWorkLimit) else "numerical_or_physical_refusal"))
         return cache[key]
 
     def solve_bracket(dt, guess):

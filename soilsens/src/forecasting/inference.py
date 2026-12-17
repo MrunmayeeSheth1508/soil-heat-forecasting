@@ -20,10 +20,11 @@ MODELS = Path(__file__).resolve().parents[2] / "models"
 _cache: Dict[str, object] = {}
 
 
-def _scaler() -> D.Scaler:
-    if "sc" not in _cache:
-        _cache["sc"] = pickle.load(open(MODELS / "cache" / "scaler.pkl", "rb"))
-    return _cache["sc"]
+def _scaler(purged=False) -> D.Scaler:
+    key="sc_purged" if purged else "sc"
+    if key not in _cache:
+        _cache[key] = pickle.load(open(MODELS / ("cache_purged" if purged else "cache") / "scaler.pkl", "rb"))
+    return _cache[key]
 
 
 def _gru(variant: str):
@@ -106,7 +107,7 @@ def forecast_issue(station: str, issue, model: str = "GRU_V3") -> dict:
     if len(ii) != 1:
         raise ValueError(f"{station} {issue}: no complete 168 h history + 72 h horizon in the archive")
     i = int(ii[0])
-    sc = _scaler()
+    sc = _scaler(purged=checkpoint_family(model)=="purged_corrected")
     b = D.build(st, ii, sc, "V4")
     T0 = st.ST[i]
     if model == "persistence":

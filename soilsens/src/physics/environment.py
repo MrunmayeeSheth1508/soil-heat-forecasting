@@ -142,9 +142,28 @@ def build_environment(fc: dict, mode: str, fixed_T_C: float = 25.0, horizon_h: i
     return Environment(t_h=t_h, T=T, theta=M, rain_mm_h=rain, mode=mode, provenance=prov, flags=flags)
 
 
-def far_head_function(env: Environment, material: "H.HydraulicMaterial", counter: dict):
+class MaterialEnvironmentIncompatible(ValueError):
+    """Observed/forecast water state is outside the declared proxy support."""
+
+
+def validate_material_environment(env,material):
+    lower=float(material.th_tab[0]);upper=float(material.theta_s)
+    invalid=(~np.isfinite(env.theta)) | (env.theta<lower) | (env.theta>upper)
+    if invalid.any():
+        depth,time_index=np.argwhere(invalid)[0]
+        raise MaterialEnvironmentIncompatible(
+            f"{int(invalid.sum())} environmental water values incompatible with {material.name}: "
+            f"theta={env.theta[depth,time_index]:.8g}, supported [{lower:.8g},{upper:.8g}], "
+            f"depth={DEPTHS_CM[depth]}cm, relative time={env.t_h[time_index]:g}h. "
+            "No observation was clipped; station-specific material/calibration evidence is required.")
+
+
+def far_head_function(env: Environment, material: "H.HydraulicMaterial", counter: dict, policy="strict"):
+
     """psi_b(y, t) for the native soil from the background moisture profile via the material retention curve."""
-    lo, hi = material.theta_r + 3e-4, material.theta_s - 3e-4
+    if policy not in ("strict","legacy_clip_labelled"):raise ValueError("Unknown moisture admissibility policy")
+    if policy=="strict":validate_material_environment(env,material)
+    lo,hi=(float(material.th_tab[0]),material.theta_s) if policy=="strict" else (material.theta_r+3e-4,material.theta_s-3e-4)
 
     def f(y, t):
         th = env.theta_at(y, t)

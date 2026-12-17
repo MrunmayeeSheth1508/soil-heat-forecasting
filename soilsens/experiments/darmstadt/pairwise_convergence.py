@@ -6,6 +6,7 @@ import numpy as np,pandas as pd
 p=argparse.ArgumentParser();p.add_argument('--root',type=Path,required=True);a=p.parse_args();r=a.root.resolve()
 b=r/'soilsens/results/darmstadt/continuation_20261217';old=r/'soilsens/results/darmstadt/correction_20261217'
 paths={
+ '16s_1mm_05h':b/'continued_sand_angular16_h1/cass_cond_gain7_integral.csv',
  '8s_4mm_05h':old/'full_angular8_integral/cass_cond_gain7_integral.csv',
  '16s_4mm_05h':b/'sand_angular16_h4_retry1/cass_cond_gain7_integral.csv',
  '8s_2mm_05h':b/'sand_angular8_h2_retry1/cass_cond_gain7_integral.csv',
@@ -17,7 +18,7 @@ paths={
  '64s_1mm_05h':b/'sand_angular64_h1/cass_cond_gain7_integral.csv',
  '32s_2mm_025h':b/'sand_angular32_h2_dt025/cass_cond_gain7_integral.csv',
 }
-pairs=[('sectors','8s_4mm_05h','16s_4mm_05h'),('sectors','8s_2mm_05h','16s_2mm_05h'),('sectors','16s_2mm_05h','32s_2mm_05h'),('sectors','32s_1mm_05h','64s_1mm_05h'),('mesh','8s_4mm_05h','8s_2mm_05h'),('mesh','16s_4mm_05h','16s_2mm_05h'),('mesh','32s_2mm_05h','32s_1mm_05h'),('timestep','8s_4mm_05h','8s_4mm_025h'),('timestep','8s_4mm_025h','8s_4mm_0125h'),('timestep','32s_2mm_05h','32s_2mm_025h')]
+pairs=[('mesh','16s_2mm_05h','16s_1mm_05h'),('sectors','16s_1mm_05h','32s_1mm_05h'),('sectors','8s_4mm_05h','16s_4mm_05h'),('sectors','8s_2mm_05h','16s_2mm_05h'),('sectors','16s_2mm_05h','32s_2mm_05h'),('sectors','32s_1mm_05h','64s_1mm_05h'),('mesh','8s_4mm_05h','8s_2mm_05h'),('mesh','16s_4mm_05h','16s_2mm_05h'),('mesh','32s_2mm_05h','32s_1mm_05h'),('timestep','8s_4mm_05h','8s_4mm_025h'),('timestep','8s_4mm_025h','8s_4mm_0125h'),('timestep','32s_2mm_05h','32s_2mm_025h')]
 def complete(path):
  if not path.exists() or not path.with_suffix('.json').exists():return False
  data=json.loads(path.with_suffix('.json').read_text(encoding='utf8'))

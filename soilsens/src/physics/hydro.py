@@ -46,6 +46,10 @@ class HydroError(RuntimeError):
     pass
 
 
+class HydroWorkLimit(HydroError):
+    """Finite computational budget exhausted; no physical infeasibility claim."""
+
+
 class HydroConvergenceError(HydroError):
     pass
 
@@ -588,6 +592,10 @@ class HydroGrid:
         return out
 
     def _newton_system(self,u,T,m_n,vap_rhs,t_h,dt,jac=True):
+        remaining=getattr(self,"_work_remaining",None)
+        if remaining is not None:
+            if remaining<=0:raise HydroWorkLimit("Hydraulic Newton-system evaluation budget exhausted across nested retries")
+            self._work_remaining=remaining-1
         theta=self.theta_of_psi(u)
         Kl,Kv,Cm,mass,f,dKl,dKv=self._phase_coefficients(theta,u,T)
         V=self.V.ravel();active=self.active.ravel();ur=u.ravel();ff=f.ravel()

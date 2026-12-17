@@ -68,12 +68,13 @@ def add_bedding(cfg, key):
 
 def build_case(env: E.Environment, *, arrangement="single_ducted", cable_id=None, burial_m=None, backfill_material="backfill_FBF",
                backfill_width_m=0.60, prior_A=250.0, future_A=250.0, h_fine_m=0.010, h_max_m=0.40, T_limit_C=None, native_proxy="sand",
-               x_half_m=None, depth_m=None, circuit_spacing_m=0.30):
+               x_half_m=None, depth_m=None, circuit_spacing_m=0.30, h_max_y_m=None):
     depths, Tp = env.T_profile()
     cfg = INS.build_cfg2d(env.t_h, Tp, depths, prior_A=prior_A, future_A=future_A, arrangement=arrangement, cable_id=cable_id, burial_m=burial_m,
                           backfill_material=backfill_material if backfill_material in ("backfill_FBF", "native_sand") else "backfill_FBF",
                           backfill_width_m=backfill_width_m, h_fine_m=h_fine_m, h_max_m=h_max_m, T_limit_C=T_limit_C,
                           x_half_m=x_half_m, depth_m=depth_m, circuit_spacing_m=circuit_spacing_m, pre_h=-float(env.t_h[0]), horizon_h=float(env.t_h[-1]))
+    if h_max_y_m is not None:cfg["domain"]["cross_section"]["h_max_y_m"]=h_max_y_m
     bf_h = "fbf"
     if backfill_material in BED:
         bf_h = add_bedding(cfg, backfill_material)
@@ -92,7 +93,7 @@ def build_case(env: E.Environment, *, arrangement="single_ducted", cable_id=None
 def make_model(env, cfg, hmap, *, transport=True, vapour=True, vapour_storage=True, thermal_liquid=False, use_surface=False, backfill_init="equilibrium",
                native_proxy="sand", gravity=True, balanced=True, refine=1.0, native_init="background", e_pot_mm_h=0.0, k_scale=1.0, K_scale=1.0, footprint_correction=True,
                vapour_model="constant", clay_fraction=None, conductivity_convention="as_measured", property_reference_C=20.,
-               liquid_viscosity=False, stefan=False, thermal_liquid_gain=None, dry_endpoint_head_m=None, measured_gap_policy="error", liquid_face="harmonic", angular_sectors=None):
+               liquid_viscosity=False, stefan=False, thermal_liquid_gain=None, dry_endpoint_head_m=None, measured_gap_policy="error", liquid_face="harmonic", angular_sectors=None, moisture_policy="strict"):
     names = set(hmap.values())
     mats = {n: hyd(n, K_scale=K_scale, vapour_model=vapour_model,
                    clay_fraction=clay_fraction.get(n) if isinstance(clay_fraction,dict) else clay_fraction,
@@ -110,11 +111,13 @@ def make_model(env, cfg, hmap, *, transport=True, vapour=True, vapour_storage=Tr
                 conductivity["dry_extension"]="constant_to_zero"
                 conductivity["dry_extension_source"]="Explicit unmeasured dry limit at lowest measured matrix conductivity; paired with adsorptive dry retention tail"
     native = mats[native_proxy]
-    flags = {}
-    far = E.far_head_function(env, native, flags) if transport else None
+    flags = {"moisture_admissibility_policy":moisture_policy}
+    if moisture_policy not in ("strict","legacy_clip_labelled"):raise ValueError("Unknown moisture admissibility policy")
+    if moisture_policy=="strict":E.validate_material_environment(env,native)
+    far = E.far_head_function(env, native, flags, policy=moisture_policy) if transport else None
     def _clip_init(Y):
         th = env.theta_at(Y.ravel(), env.t_h[0]).reshape(Y.shape)
-        lo, hi = native.theta_r + 3e-4, native.theta_s - 3e-4
+        lo,hi=(float(native.th_tab[0]),native.theta_s) if moisture_policy=="strict" else (native.theta_r+3e-4,native.theta_s-3e-4)
         flags["initial_native_above_porosity_cells"] = int((th >= hi).sum()); flags["initial_native_below_residual_cells"] = int((th <= lo).sum())
         return np.clip(th, lo, hi)
     th0 = _clip_init if native_init == "background" else None
@@ -131,19 +134,24 @@ def make_model(env, cfg, hmap, *, transport=True, vapour=True, vapour_storage=Tr
 
 
 def assess_coupled(station, issue, mode, model="GRU_V3", *, T_limit_C=90.0, prior_A=250.0, proposed_A=None, search=True, save=True, shape_fn=None,
-                   env_override=None, tag="", search_checkpoint_dir=None, I_guess=500.0, dt_h=1.0, pre_h=PRE_H, horizon_h=HORIZON_H, **kw):
+                   env_override=None, tag="", physics_profile=None, search_checkpoint_dir=None, I_guess=500.0, dt_h=1.0, pre_h=PRE_H, horizon_h=HORIZON_H, **kw):
     t0 = time.time()
+    profile_metadata=None
+    if physics_profile is not None:
+        from .physics_profiles import resolve_physics_profile
+        kw,profile_metadata=resolve_physics_profile(physics_profile,kw)
     case_kw = {k: kw.pop(k) for k in list(kw) if k in ("arrangement", "cable_id", "burial_m", "backfill_material", "backfill_width_m", "h_fine_m", "h_max_m",
-                                                      "native_proxy", "x_half_m", "depth_m", "circuit_spacing_m")}
+                                                      "native_proxy", "x_half_m", "depth_m", "circuit_spacing_m", "h_max_y_m")}
     model_kw = {k: kw.pop(k) for k in list(kw) if k in ("transport", "vapour", "vapour_storage", "thermal_liquid", "use_surface", "backfill_init", "gravity",
                                                       "balanced", "refine", "native_init", "e_pot_mm_h", "k_scale", "K_scale", "footprint_correction",
                                                       "vapour_model", "clay_fraction", "conductivity_convention", "property_reference_C",
-                                                      "liquid_viscosity", "stefan", "thermal_liquid_gain", "dry_endpoint_head_m", "measured_gap_policy", "liquid_face", "angular_sectors")}
+                                                      "liquid_viscosity", "stefan", "thermal_liquid_gain", "dry_endpoint_head_m", "measured_gap_policy", "liquid_face", "angular_sectors", "moisture_policy")}
     scen = kw.pop("scenario", None)
     if kw:
         raise ValueError(f"Unsupported assessment options: {sorted(kw)}")
     out = dict(station=station, issue=str(pd.Timestamp(issue)), mode=mode, model=model if mode == "trained_forecast" else None, T_limit_C=T_limit_C,
                physics_version=C.FORMULATION_VERSION, prior_A=prior_A, pre_h=pre_h, horizon_h=horizon_h, load_shape=getattr(shape_fn,"spec",None), case=case_kw, physics=model_kw, scenario=scen, tag=tag, status="ok", scope=C.COUPLED_SCOPE)
+    if profile_metadata is not None:out["physical_profile"]=profile_metadata
     try:
         if env_override is not None:
             env = env_override
@@ -164,6 +172,10 @@ def assess_coupled(station, issue, mode, model="GRU_V3", *, T_limit_C=90.0, prio
         mdl, flags, sf = make_model(env, cfg, hmap, native_proxy=native_proxy, **model_kw)
         cfg=mdl.cfg
         out["environment"]["hydraulic_boundary_flags"] = flags
+        active_hydraulic_names=sorted(set(mdl.hy.mat_names[mdl.hy.active].tolist()))
+        out["active_hydraulic_materials"]=active_hydraulic_names
+        out["unused_hydraulic_descriptors"]=sorted(set(mdl.hmat)-set(active_hydraulic_names))
+        if profile_metadata is not None and active_hydraulic_names!=["sand"]:raise ValueError("Sand profile has a non-sand active hydraulic material")
         out["hydraulic_assumptions"] = {n: m.assumptions for n, m in mdl.hmat.items()}
         out["active_physical_options"]=mdl.physical_options
         out["limit_observable"]="maximum physical conductor-node temperature" if hasattr(mdl.th,"angular_sectors") else "maximum of per-cable conductor-volume-average temperatures (radial baseline)"
@@ -192,6 +204,10 @@ def assess_coupled(station, issue, mode, model="GRU_V3", *, T_limit_C=90.0, prio
             out["surface"] = dict(infiltrated_m=sf.infiltrated_m, runoff_m=sf.runoff_m, evaporated_m=sf.evaporated_m)
         out["balance_total_m3_per_s"] = mdl.hy.balance_total_m3_per_s()
         out["balance_gross_m3_per_s"] = mdl.hy.balance_gross_m3_per_s()
+    except E.MaterialEnvironmentIncompatible as e:
+        out.update(status="material_environment_incompatible",error=str(e));traj=warm=None
+    except H.HydroWorkLimit as e:
+        out.update(status="work_budget_exceeded",error=str(e));traj=warm=None
     except C.DryRangeUnsupported as e:
         out.update(status="dry_range_unsupported", error=str(e)); traj = warm = None
     except (ValueError, INS.UnsupportedInstallation, H.HydroError) as e:

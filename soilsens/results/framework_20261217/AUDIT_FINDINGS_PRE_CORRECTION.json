@@ -1,0 +1,50 @@
+[
+  {
+    "id": "F01",
+    "finding": "Purged operational inference uses historical scaler path",
+    "evidence": "All nine numerical scaler fields are identical at e89728f; latent provenance defect, not a demonstrated numerical forecast error",
+    "action": "Bind selected family to scaler path; batch/operational parity regression"
+  },
+  {
+    "id": "F02",
+    "finding": "Validation loss is weighted mean of batch ratios, not total masked numerator/count",
+    "evidence": "train.py train_gru validation loop; masks and batch validity vary",
+    "action": "New replicated v2 trainer uses exact count aggregation; historical models/results untouched"
+  },
+  {
+    "id": "F03",
+    "finding": "Service clips native initialization and far-head moisture into proxy bounds",
+    "evidence": "coupled_service._clip_init and environment.far_head_function; SD Pierre recorded theta20=.399 exceeds sand phi=.391",
+    "action": "Strict default material admissibility; explicit incompatible status before hydraulic simulation. Retain legacy labelled policy only for historical diagnostics"
+  },
+  {
+    "id": "F04",
+    "finding": "Nested hydraulic and coupling subdivisions can require thousands of Newton systems",
+    "evidence": "HydroGrid.step max_depth=7 inside CoupledModel.step max_split=64",
+    "action": "Shared finite Newton-system evaluation budget across all retries; atomic rollback; computational refusal is never thermal infeasibility"
+  },
+  {
+    "id": "F05",
+    "finding": "Moisture persistence baseline fills missing issue moisture with mean across scoring population",
+    "evidence": "baselines.persistence uses np.nanmean(b[SM0_persist]); evaluation population values can enter fallback",
+    "action": "Return NaN when causal persistence unavailable; common finite masks must exclude absent predictions"
+  },
+  {
+    "id": "F06",
+    "finding": "Historical moisture predictions use unconstrained linear head; negative output possible",
+    "evidence": "V4 15.3 requires documented nonnegative output treatment; training/inference lacked one",
+    "action": "Preserve raw predictions and report nonnegative delivered alternatives; development-only convex persistence blending evaluated separately"
+  },
+  {
+    "id": "F07",
+    "finding": "Station identity and site properties absent from current GRU inputs",
+    "evidence": "data.feature_names; V4 site coordinate/static descriptor scope not implemented",
+    "action": "Document explicit weather-extended reduced feature scope. Do not claim complete static-feature specification"
+  },
+  {
+    "id": "F08",
+    "finding": "Legacy end-cell merge can exceed new optional vertical cap",
+    "evidence": "New regression: requested20mm, merged terminal cell24.7126mm",
+    "action": "Strict cap splits only oversized vertical terminal intervals in opt-in mesh; old grids unchanged; first control aborted/preserved"
+  }
+]

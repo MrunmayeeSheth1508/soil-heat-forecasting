@@ -1,3 +1,9 @@
+# Current framework continuation
+
+See [framework checkpoint](results/framework_20261217/CHECKPOINT.md).204 tests pass;12 purged GRU replications and new matched forecast evaluation are saved. Material-specific physics, historical results and initialization distinctions remain explicit. Rainfall mesh controls are active; broader engineering and temporal/geographic evaluation continue. Earlier statuses below are historical.
+
+---
+
 # Latest comprehensive checkpoint
 
 See [LATEST_CHECKPOINT.md](results/darmstadt/continuation_20261217/LATEST_CHECKPOINT.md) and CHECKPOINT_ACTIVE_RUNS.json for current completed/partial runs and exact resume points. Installed solver/assessment code passes189 tests, with6 strengthened restart checks. Draft profiles/surface-grid changes are not yet implemented. All historical evidence is preserved; main is unchanged.

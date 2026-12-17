@@ -28,7 +28,7 @@ def summarize(X: np.ndarray) -> np.ndarray:
 def persistence(b):
     dT = np.zeros_like(b["yT"])
     M = np.repeat(b["SM0_persist"][:, None, :], D.HORIZON, 1)
-    M = np.where(np.isfinite(M), M, np.nanmean(b["SM0_persist"]))   # fallback only affects scoring where no recent reading exists
+    # Missing causal persistence stays missing: scoring-population means are not available at issue time.
     return dT, M.astype(np.float32), np.isfinite(b["SM0_persist"])
 
 
