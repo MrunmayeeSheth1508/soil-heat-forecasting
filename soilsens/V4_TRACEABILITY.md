@@ -4,12 +4,6 @@ See [Priority0–5 current status](results/framework_20261217/PRIORITY_STATUS_CU
 
 ---
 
-# Verified engineering follow-up
-
-See [Priority0–5 current status](results/framework_20261217/PRIORITY_STATUS_CURRENT.md) and FOLLOWUP_EXECUTION_CHECKPOINT.json.214full-suite tests plus2new replay-lock tests pass.126fixed assessments processed;45ampacity queue continues with5bounded workers. Historical entries below remain preserved.
-
----
-
 # Current primary engineering execution
 
 See [MAIN_QUEUES_CURRENT.md](results/framework_20261217/MAIN_QUEUES_CURRENT.md).126fixed assessments processed;45rating queue active with3workers. First9ratings verified. Numerical/source and experimental caveats remain explicit. Earlier entries below are historical.

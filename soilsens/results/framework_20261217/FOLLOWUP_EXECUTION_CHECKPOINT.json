@@ -1,5 +1,5 @@
 {
-  "time_utc": "20261217T165342Z",
+  "time_utc": "20261217T165810Z",
   "ratings_completed": 12,
   "ratings_successful": 12,
   "workers": [
@@ -44,6 +44,14 @@
       ]
     },
     {
+      "pid": 8308,
+      "command": [
+        "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:/Users/jtani/.codex/worktrees/soilsens-physics/soil-heat-forecasting/soilsens/scripts/watch_followup_results.py"
+      ]
+    },
+    {
       "pid": 18472,
       "command": [
         "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
@@ -72,21 +80,6 @@
         "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
         "-u",
         "soilsens/experiments/coupled/incremental_rating_replays.py"
-      ]
-    },
-    {
-      "pid": 27032,
-      "command": [
-        "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
-        "-u",
-        "soilsens/experiments/darmstadt/local_surface_diagnostic.py",
-        "--root",
-        ".",
-        "--out",
-        "soilsens/results/framework_20261217/local_surface_10mm_full",
-        "--end",
-        "840",
-        "--issue"
       ]
     },
     {
@@ -196,8 +189,9 @@
   "physical": [
     {
       "name": "local_surface_10mm_full",
-      "hour": 792.0,
-      "state_sha256": "db30523f167a5fbf7ef1327d73feec0865dcb52736bfbeffa435faaf7e99f3c2"
+      "hour": 840.0,
+      "state_sha256": "70c9e512ceb3b13db31d64d9fc752f9db124b3b8bc1ebd2e271c43d977f4a844",
+      "result": "ok"
     },
     {
       "name": "local_surface_20mm_full",
@@ -207,8 +201,8 @@
     },
     {
       "name": "local_surface_20mm_quarter",
-      "hour": 72.0,
-      "state_sha256": "e855a35525c77f4e244101a31ca76c05384f8ece2ff007c1e5ded6f505d8dc93"
+      "hour": 120.0,
+      "state_sha256": "ead84e9b0debb4c59a0f04adeefcd62308f67c369e54d51f3ba5dc07929b86cd"
     }
   ]
 }

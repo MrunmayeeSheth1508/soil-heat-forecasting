@@ -14,7 +14,7 @@ def git(*args):
 def main():
  frozen=[];seen=set();stamp=datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%SZ')
  try:
-  roots=['sustain_framework.py','boost_ampacity_queue.py','finalize_population.py','local_surface_diagnostic.py','additional_engineering_suite.py','incremental_rating_replays.py','early_rating_replays.py','monitor_completed_results.py','engineering_transport_ablations.py']
+  roots=['sustain_framework.py','boost_ampacity_queue.py','finalize_population.py','local_surface_diagnostic.py','additional_engineering_suite.py','incremental_rating_replays.py','early_rating_replays.py','monitor_completed_results.py','watch_followup_results.py','engineering_transport_ablations.py']
   for p in psutil.process_iter(['cmdline']):
    try:
     if any(Path(a).name in roots for a in (p.info['cmdline'] or [])):
@@ -42,7 +42,9 @@ Checkpoint UTC: {stamp}. This supersedes active counts in earlier checkpoints; h
 
 The angular cable/integral hydraulic sand reference remains restricted to declared sand bedding/native proxies. MFIII sand improvement and full840h fine cable mesh/angular controls are preserved, including the1mm64sector5.78C sheath-MAE/76.5% drying result under original initialization. All12MFIV material/loading transfers are preserved; several variable-load non-loam configurations are below4C, while constant-load silt and loam discrepancies remain. No other material is silently assigned sand-specific coefficients.
 
-The10mm rainfall failure was traced to a row-mean evaporation limiter imposing demand on locally dry cells. Smaller timesteps alone did not resolve it. An isolated pointwise version of the existing local moisture-limitation law passes conservation/restart checks and has completed the20mm840h run: primary sheath MAE7.306C and80.02% drying recovery, versus7.339C/79.57% with row-mean limitation. Rewetting moisture MAE is slightly worse0.02426 versus0.02395; this is retained. The full10mm run and matched20mm15-minute timestep control have accepted states recorded in FOLLOWUP_EXECUTION_CHECKPOINT.json. No partial trajectory is scored as a complete experiment.
+The 10 mm rainfall failure was traced to a row-mean evaporation limiter imposing demand on locally dry cells. Smaller timesteps alone did not resolve it. An isolated pointwise version of the existing local moisture-limitation law passes conservation/restart checks and has completed both 20 mm and 10 mm runs over all 840 hours. The 20 mm run gives primary sheath MAE 7.306 C and 80.02% drying recovery, versus 7.339 C / 79.57% with row-mean limitation. Its rewetting moisture MAE is slightly worse: 0.02426 versus 0.02395; this is retained.
+
+The completed 10 mm run gives full 24–840 h sheath MAE 7.189 C, primary MAE 7.029 C, and 75.85% drying recovery. Over all 840 h, 20→10 mm changes sheath temperature by at most 0.657 C and probe moisture by 0.01589 m3/m3. Thus moisture-front sensitivity remains substantial. The matched 20 mm / 15-minute timestep control continues; accepted states are recorded in FOLLOWUP_EXECUTION_CHECKPOINT.json. No partial trajectory is scored as a complete experiment.
 
 Left: complete surface convergence assessment; resolve remaining thermal/material and initialization uncertainties, especially silt and loam. Pointwise surface correction is an isolated experimental variant and has not been silently inserted into active engineering journals.
 
@@ -86,7 +88,10 @@ Resume: read FOLLOWUP_EXECUTION_CHECKPOINT.json and AMPACITY_PROGRESS.json. Reta
 '''
   (B/'PRIORITY_STATUS_CURRENT.md').write_text(status,encoding='utf8')
   for name in ['PROGRESS.md','V4_TRACEABILITY.md']:
-   p=R/'soilsens'/name;p.write_text('# Verified engineering follow-up\n\nSee [Priority0–5 current status](results/framework_20261217/PRIORITY_STATUS_CURRENT.md) and FOLLOWUP_EXECUTION_CHECKPOINT.json.214full-suite tests plus2new replay-lock tests pass.126fixed assessments processed;45ampacity queue continues with5bounded workers. Historical entries below remain preserved.\n\n---\n\n'+p.read_text(encoding='utf8'),encoding='utf8')
+   p=R/'soilsens'/name;old=p.read_text(encoding='utf8')
+   prefix='# Verified engineering follow-up\n\nSee [Priority0–5 current status](results/framework_20261217/PRIORITY_STATUS_CURRENT.md) and FOLLOWUP_EXECUTION_CHECKPOINT.json.214full-suite tests plus2new replay-lock tests pass.126fixed assessments processed;45ampacity queue continues with5bounded workers. Historical entries below remain preserved.\n\n---\n\n'
+   while old.startswith(prefix):old=old[len(prefix):]
+   p.write_text(prefix+old,encoding='utf8')
   for p in W.glob('*.py'):shutil.copy2(p,B/'control_sources'/p.name)
   outputs=W.parents[1]/'outputs/framework_checkpoint';outputs.mkdir(exist_ok=True,parents=True)
   for p in (B/'consolidated').iterdir():
@@ -94,7 +99,7 @@ Resume: read FOLLOWUP_EXECUTION_CHECKPOINT.json and AMPACITY_PROGRESS.json. Reta
   shutil.copy2(B/'PRIORITY_STATUS_CURRENT.md',outputs/'PRIORITY_STATUS_CURRENT.md')
   assert git('branch','--show-current').strip()=='codex/physics-audit-corrections'
   git('add','--all','--','.',':(exclude)**/*.tmp');git('diff','--cached','--check')
-  git('-c','gc.auto=0','-c','maintenance.auto=false','commit','--quiet','-m','Checkpoint214tests, engineering transport and uncertainty results, and five-worker45ampacity queue')
+  git('-c','gc.auto=0','-c','maintenance.auto=false','commit','--quiet','-m','Preserve completed840h fine rainfall run and live five-worker ampacity checkpoints')
   print('COMMITTED',git('rev-parse','HEAD').strip(),flush=True)
  finally:
   for p in frozen:

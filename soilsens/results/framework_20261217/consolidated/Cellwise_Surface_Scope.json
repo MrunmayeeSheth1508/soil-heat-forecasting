@@ -1,7 +1,8 @@
 {
   "complete_cases": [
     "20mm row-mean stress",
-    "20mm cellwise stress"
+    "20mm cellwise stress",
+    "10mm cellwise stress"
   ],
   "source_snapshot_checks": [
     {
@@ -11,7 +12,11 @@
     {
       "case": "10mm cellwise stress",
       "runtime_patch_sha_matches": true
+    },
+    {
+      "case": "20mm cellwise15min",
+      "runtime_patch_sha_matches": true
     }
   ],
-  "scope": "Pointwise version of existing beta law, same parameters/forcing and0.5h timestep; area-integrated diagnostics conserve accepted water/energy. Constitutive/atmospheric adequacy remains uncertain.1cm/2cm convergence is assessed only after both840h runs complete. Unfinished or failed prefixes excluded."
+  "scope": "Pointwise version of existing beta law, same parameters/forcing; timestep named explicitly; area-integrated diagnostics conserve accepted water/energy. Constitutive/atmospheric adequacy remains uncertain.1cm/2cm convergence is assessed only after both840h runs complete. Unfinished or failed prefixes excluded."
 }

@@ -1,12 +1,14 @@
 # Current status against the comprehensive Priority0–5 prompt
 
-Checkpoint UTC: 20261217T165342Z. This supersedes active counts in earlier checkpoints; historical evidence remains preserved. The research stage is not complete.
+Checkpoint UTC: 20261217T165810Z. This supersedes active counts in earlier checkpoints; historical evidence remains preserved. The research stage is not complete.
 
 ## Priority0 — physical solver
 
 The angular cable/integral hydraulic sand reference remains restricted to declared sand bedding/native proxies. MFIII sand improvement and full840h fine cable mesh/angular controls are preserved, including the1mm64sector5.78C sheath-MAE/76.5% drying result under original initialization. All12MFIV material/loading transfers are preserved; several variable-load non-loam configurations are below4C, while constant-load silt and loam discrepancies remain. No other material is silently assigned sand-specific coefficients.
 
-The10mm rainfall failure was traced to a row-mean evaporation limiter imposing demand on locally dry cells. Smaller timesteps alone did not resolve it. An isolated pointwise version of the existing local moisture-limitation law passes conservation/restart checks and has completed the20mm840h run: primary sheath MAE7.306C and80.02% drying recovery, versus7.339C/79.57% with row-mean limitation. Rewetting moisture MAE is slightly worse0.02426 versus0.02395; this is retained. The full10mm run and matched20mm15-minute timestep control have accepted states recorded in FOLLOWUP_EXECUTION_CHECKPOINT.json. No partial trajectory is scored as a complete experiment.
+The 10 mm rainfall failure was traced to a row-mean evaporation limiter imposing demand on locally dry cells. Smaller timesteps alone did not resolve it. An isolated pointwise version of the existing local moisture-limitation law passes conservation/restart checks and has completed both 20 mm and 10 mm runs over all 840 hours. The 20 mm run gives primary sheath MAE 7.306 C and 80.02% drying recovery, versus 7.339 C / 79.57% with row-mean limitation. Its rewetting moisture MAE is slightly worse: 0.02426 versus 0.02395; this is retained.
+
+The completed 10 mm run gives full 24–840 h sheath MAE 7.189 C, primary MAE 7.029 C, and 75.85% drying recovery. Over all 840 h, 20→10 mm changes sheath temperature by at most 0.657 C and probe moisture by 0.01589 m3/m3. Thus moisture-front sensitivity remains substantial. The matched 20 mm / 15-minute timestep control continues; accepted states are recorded in FOLLOWUP_EXECUTION_CHECKPOINT.json. No partial trajectory is scored as a complete experiment.
 
 Left: complete surface convergence assessment; resolve remaining thermal/material and initialization uncertainties, especially silt and loam. Pointwise surface correction is an isolated experimental variant and has not been silently inserted into active engineering journals.
 
