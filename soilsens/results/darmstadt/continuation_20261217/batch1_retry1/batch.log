@@ -1,0 +1,26 @@
+START STARTSTARTSTARTSTARTSTARTSTART engineering_persistence_fixed_retry1
+    STARTsand_angular8_dt025_retry1 mfiv_angular_integral_EVU_retry1mfiv_angular_integral_PV_retry1sand_angular16_h4_retry1sand_angular8_h2_retry1 
+mfiv_angular_integral_CL_retry1
+
+
+
+engineering_angular_modes_retry1
+
+DONE mfiv_angular_integral_PV_retry1 0 502.0
+START sand_angular16_h2_retry1
+DONE mfiv_angular_integral_EVU_retry1 0 505.4
+START sand_angular32_h2_retry1
+DONE sand_angular16_h4_retry1 0 1131.8
+START sand_angular8_dt0125_retry1
+DONE sand_angular8_dt025_retry1 0 1954.2
+START mfiv_angular_harmonic_CL_retry1
+DONE sand_angular8_h2_retry1 0 2103.4
+START mfiv_angular_harmonic_EVU_retry1
+DONE mfiv_angular_harmonic_EVU_retry1 0 215.1
+START mfiv_angular_harmonic_PV_retry1
+DONE sand_angular16_h2_retry1 0 1843.8
+START sand_coupled_prehistory_retry1
+DONE sand_angular32_h2_retry1 0 1856.6
+START sand_coupled_prehistory_336h_retry1
+DONE mfiv_angular_integral_CL_retry1 0 2433.4
+START engineering_angular_ducted_retry1

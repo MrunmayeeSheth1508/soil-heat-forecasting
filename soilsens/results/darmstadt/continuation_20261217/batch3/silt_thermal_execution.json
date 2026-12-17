@@ -1,0 +1,24 @@
+{
+  "id": "silt_thermal",
+  "command": [
+    "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "soilsens/experiments/darmstadt/electrical_correction_screen.py",
+    "--root",
+    "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting",
+    "--out",
+    "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\darmstadt\\continuation_20261217\\mfiii_silt_thermal",
+    "--bed",
+    "silt",
+    "--angular",
+    "8",
+    "--cases",
+    "base_cond_gain1_integral",
+    "--warm-mode",
+    "thermal",
+    "--end",
+    "840"
+  ],
+  "exit_code": 0,
+  "runtime_s": 853.98140001297,
+  "finished_utc": "2026-12-17T10:44:13.048474+00:00"
+}

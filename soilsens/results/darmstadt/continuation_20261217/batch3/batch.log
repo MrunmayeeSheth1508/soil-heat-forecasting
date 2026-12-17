@@ -1,0 +1,9 @@
+START silt_thermal
+START silt_coupled
+DONE silt_thermal 0 854.0
+START loam_thermal
+DONE silt_coupled 0 927.6
+START loam_coupled
+DONE loam_thermal 0 559.8
+START sand_rain_h2
+DONE loam_coupled 0 586.1

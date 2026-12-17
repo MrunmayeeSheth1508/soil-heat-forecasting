@@ -1,0 +1,18 @@
+{
+  "warm_mode": "thermal",
+  "angular": 8,
+  "evap_ra": null,
+  "bed_clay": 0.01,
+  "h_fine": 0.004,
+  "initial_field": null,
+  "initial_sha": null,
+  "initial_offset": 0.0,
+  "root": "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting",
+  "out": "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\darmstadt\\continuation_20261217\\sand_angular8_dt025",
+  "cases": "cass_cond_gain7_integral",
+  "end": 840.0,
+  "dt": 0.25,
+  "bed": "sand",
+  "warm": 96.0,
+  "reference": 20.0
+}

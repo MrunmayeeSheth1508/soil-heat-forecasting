@@ -1,3 +1,9 @@
+# Battery pause checkpoint
+
+All experiment queues/workers stopped at the user request. **182 tests pass.** Resume from [RESUME_AFTER_BATTERY.md](results/darmstadt/continuation_20261217/RESUME_AFTER_BATTERY.md), RESUME_QUEUE.json and BATTERY_PAUSE_MANIFEST.json. Saved physical states have recorded SHA256/time; completed cases must be skipped. Unpersisted in-memory engineering searches may require rebuilding only their unfinished case. Do not restart all experiments. Earlier active-status entries below are historical.
+
+---
+
 # Active continuation — runner corrections and angular transfer
 
 See [CONTINUATION_STATUS.md](results/darmstadt/continuation_20261217/CONTINUATION_STATUS.md) for the current active stage. Persistence-versus-GRU input selection and purged residual propagation are corrected and regression-tested. Earlier persistence comparison rows from corrected_engineering.py are invalidated as labelled: both used GRUp_V3 future fields. Full EVU/PV angular/integral conductor transfers are complete; convergence, prehistory and integrated engineering batches remain active. The complete updated numerical suite passes 182 tests. Earlier statuses below are historical checkpoints.

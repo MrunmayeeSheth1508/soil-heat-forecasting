@@ -1,0 +1,22 @@
+{
+  "id": "mfiv_angular_harmonic_EVU_retry1",
+  "command": [
+    "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "soilsens/experiments/darmstadt/correction_transfer.py",
+    "--root",
+    "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting",
+    "--out",
+    "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\darmstadt\\continuation_20261217\\mfiv_angular_harmonic_EVU_retry1",
+    "--group",
+    "mfiv",
+    "--loads",
+    "EVU",
+    "--variants",
+    "corr",
+    "--angular",
+    "8"
+  ],
+  "exit_code": 0,
+  "runtime_s": 215.0714464187622,
+  "finished_utc": "2026-12-17T10:56:38.124648+00:00"
+}

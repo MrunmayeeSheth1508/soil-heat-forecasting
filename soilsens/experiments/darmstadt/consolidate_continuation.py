@@ -11,7 +11,7 @@ sys.path.insert(0,str(r/'proposal/code/07_local_ground_model'));import reconstru
 T,L,W,M=D.load();rows=[];engine=[];register=[]
 def score(t,y,df,col,lo,hi):
  s=(t>=lo)&(t<=hi)&np.isfinite(y);v=np.interp(t[s],df.t_h,df[col]);e=v-y[s]
- return dict(n=int(s.sum()),MAE=float(abs(e).mean()),RMSE=float(np.sqrt(np.mean(e*e))),bias=float(e.mean()),peak_error=float(v.max()-y[s].max()),transient_delta_error=float((v[-1]-v[0])-(y[s][-1]-y[s][0])))
+ return dict(n=int(s.sum()),MAE=float(abs(e).mean()),RMSE=float(np.sqrt(np.mean(e*e))),bias=float(e.mean()),peak_error=float(v.max()-y[s].max()),peak_time_error_h=float(t[s][np.argmax(v)]-t[s][np.argmax(y[s])]),transient_delta_error=float((v[-1]-v[0])-(y[s][-1]-y[s][0])))
 for path in b.glob('*/*.json'):
  try:d=json.loads(path.read_text())
  except Exception:continue
@@ -36,6 +36,7 @@ table=pd.DataFrame(rows)
 legacy_path=r/'soilsens/results/darmstadt/correction_20261217/matched_evaluation/matched_metrics.csv'
 legacy=pd.read_csv(legacy_path)
 chosen=legacy['case'].str.split('/').str[0].isin(['transaction_verified_default4','transaction_verified_cass4','full_angular8','full_angular8_integral','full_angular8_integral_ra25'])
+chosen |= legacy['case'].isin(['transfer_silt/base','transfer_silt/base_cond_gain1','transfer_loam/base','transfer_loam/base_cond_gain1'])
 historical=legacy[chosen].copy();historical['version']='Preserved cc54921 reference'
 historical=historical.rename(columns={'temperature_delta_change_error':'temperature_transient_delta_error','moisture_delta_change_error':'moisture_transient_delta_error'})
 table['version']='Current continuation'
@@ -48,12 +49,15 @@ for directory in [old/'transfer_mfiv',*b.glob('mfiv_*')]:
   if any(x in path.stem for x in ['config']):continue
   d=json.loads(path.read_text())
   if d.get('status')!='ok' or d.get('completed_end_h',-1)<d.get('requested_end_h',1e10)-1e-6:continue
+  series='MF_IV_'+d['loading']+'_conductor_'+('fluidized_backfill' if d['bed']=='fbf' else d['bed'])
+  ts,ys=D.ser_of(T,series,'temperature_C');frame=pd.read_csv(path.with_suffix('.csv'))
+  d['conductor']=score(ts,ys,frame,'T_conductor_mean_C',24.,d['requested_end_h'])
   trans.append(dict(source=str(path.relative_to(r)),case=directory.name,bed=d['bed'],loading=d['loading'],variant=d['variant'],**{'conductor_'+k:v for k,v in d['conductor'].items()},max_mass_relative=d['max_mass_relative'],max_energy_defect_J_m=d['max_energy_defect_J_m']))
 tf=pd.DataFrame(trans);tf.to_csv(out/'mfiv_matched.csv',index=False)
 if len(tf):
  fig,axs=plt.subplots(1,3,figsize=(13,4))
  for ax,load in zip(axs,['CL','EVU','PV']):
-  group=tf[tf.loading==load].copy();group['label']=group['case']+'/'+group.variant
+  group=tf[tf.loading==load].copy();group['label']=np.where(group['case']=='transfer_mfiv',np.where(group.variant=='base','Original baseline','Previous radial correction'),np.where(group['case'].str.contains('harmonic'),'Angular8 + harmonic','Angular8 + integral'));group=group.drop_duplicates(['bed','loading','label'])
   pivot=group.pivot_table(index='bed',columns='label',values='conductor_MAE',aggfunc='first');pivot.plot.bar(ax=ax);ax.set_title(load+' conductor');ax.set_ylabel('MAE (C)');ax.legend(fontsize=5)
  fig.tight_layout();fig.savefig(out/'MFIV_Transfer.png',dpi=150);plt.close(fig)
 if len(table):

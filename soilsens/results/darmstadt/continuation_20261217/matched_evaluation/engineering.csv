@@ -1,2 +1,5 @@
 source,case,tag,status,mode,model,I_star_A,multiplier,peak_C,initial_conductor_C,plus_1_exceeds,coarse_dt_difference_A,error
+soilsens\results\darmstadt\continuation_20261217\engineering_angular_modes_retry1\fixed_reference_single_direct_corr.json,engineering_angular_modes_retry1,fixed_reference_single_direct_corr,ok,fixed_reference,,845.6344604492188,,89.89981693311115,14.568851247234115,True,-0.77178955078125,
 soilsens\results\darmstadt\continuation_20261217\engineering_persistence_fixed_retry1\persistence_single_direct_base.json,engineering_persistence_fixed_retry1,persistence_single_direct_base,ok,persistence,,869.375,,89.94545735040597,14.464532075399163,True,0.0440216064453125,
+soilsens\results\darmstadt\continuation_20261217\extensions_residual1001\result.json,extensions_residual1001,residual1001,ok,trained_forecast,GRUp_V3,840.9538269042969,,89.9886300143643,14.568851247234115,True,-0.764923095703125,
+soilsens\results\darmstadt\continuation_20261217\extensions_residual1002\result.json,extensions_residual1002,residual1002,ok,trained_forecast,GRUp_V3,841.9461059570312,,89.86719563331613,14.568851247234115,True,-1.17889404296875,

@@ -1,0 +1,66 @@
+{
+  "case": "residual1003",
+  "pre_h": 96,
+  "model": "GRUp_V3",
+  "options": {
+    "arrangement": "single_direct",
+    "backfill_material": "sand_bed",
+    "h_fine_m": 0.004,
+    "balanced": false,
+    "transport": true,
+    "dry_endpoint_head_m": -100000.0,
+    "measured_gap_policy": "interpolate_labelled",
+    "vapour_model": "cass_saito",
+    "clay_fraction": 0.01,
+    "conductivity_convention": "conductive_reference",
+    "thermal_liquid_gain": 7.0,
+    "angular_sectors": 8,
+    "liquid_face": "integral"
+  },
+  "residual": {
+    "protocol": "purged",
+    "model": "GRUp_V3",
+    "development_years": [
+      2016,
+      2017
+    ],
+    "n_target_rows": 6674,
+    "n_complete": 4131,
+    "removed_boundary_rows": 37,
+    "target_source": "Raw original validation targets with the identical strict 72 h end-before-2018 mask; no historical predictions used",
+    "source_sha256": {
+      "soilsens\\models\\cache\\val.npz": "a4be95f0a2b09830e1e7703b4331c90e618734d3ec2977fad778bf6539bb066c",
+      "soilsens\\results\\forecast\\purged\\pred_gru_V3_val.npz": "cf7fe7a83447b5d43fca2b6257e894db8af5ecabb042112352994ce0932f6ac7"
+    },
+    "first_issue": "2016-01-01 08:00:00",
+    "last_issue": "2017-12-25 08:00:00",
+    "draw_scope": "Complete paired observed-minus-predicted temperature and moisture trajectory; empirical scenarios, not a certified safety distribution",
+    "draw_seed": 1003,
+    "pool_index": 1226,
+    "target_row": 2001,
+    "source_station": "CO_Montrose_11_ENE",
+    "source_issue": "2017-08-31T08:00:00.000000"
+  },
+  "source_sha256": {
+    "soilsens\\src\\physics\\adapter.py": "172b22c87a20e474fa361bad88c00c96ad88ddee33f441eb614f991ead0d9448",
+    "soilsens\\src\\physics\\angular_cable.py": "c886da942640b89c33912994f1418cbac7e10e75a9a18e9d65599c25b76b427e",
+    "soilsens\\src\\physics\\coupled.py": "21d9a155d5e66141a8aea6bf39bdbbdf5052a6b31de48c90914a4600798226d6",
+    "soilsens\\src\\physics\\environment.py": "ef7e6c2099b7a28bbd384f07500e97aad0faaa1d6f135ce246ecf0ac3f00b7c4",
+    "soilsens\\src\\physics\\hydro.py": "956c902678892d42ede94eebce5170cad1c74f3bee532f193f58a9ac4ecda0b7",
+    "soilsens\\src\\physics\\initialization.py": "095df2b309eda0c458085b3b5ee64612fe4c3f61ee884e26ea85f26ad26f7375",
+    "soilsens\\src\\physics\\installation.py": "769ee18a6a17acf77b8d396cb006abc84786afbeac6d60dbcad2831cd665bbc5",
+    "soilsens\\src\\physics\\integral_conductivity.py": "e91a36ebe2e2e51e81923eab8f4fc0cf7309aa89d2d904001c6fa2bd7f2fb652",
+    "soilsens\\src\\physics\\surface.py": "42ff6e5bde8f9d01910f2b2a2ead8b1b8c4e046b61e67aceefa6f459699ebe79",
+    "soilsens\\src\\physics\\__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "soilsens\\src\\forecasting\\baselines.py": "07a31fa0a403ca7a891928b2504e8b5a400caceee9fb32f3f3710afafb6608b7",
+    "soilsens\\src\\forecasting\\data.py": "4e567a581f53539245e0b1ab618abb4b32a380ce01a97a9ba6c9b96d677f07c6",
+    "soilsens\\src\\forecasting\\development_residuals.py": "54c16639fa4007baf2ce8d587619facc173abd95a6d033a463456ae95650dba4",
+    "soilsens\\src\\forecasting\\inference.py": "4ac9782792bcd576520673fbba9388d5d2ed8d7fc524f7ca35e934ad7b55b4d5",
+    "soilsens\\src\\forecasting\\train.py": "4421680492b387464191ba1305f815ba73eb56850f625b51b10223b1f42bea5c",
+    "soilsens\\src\\forecasting\\__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "soilsens\\src\\assessment\\coupled_service.py": "32d689d40ed0099702fe8aa8cc0d1ecd815a9ba9a546b6f78d5e5cc124013e2e",
+    "soilsens\\src\\assessment\\service.py": "2617e09f643931f167a089f5cb116e11ee4f9dcf04186a4019eb93ccf70c16dc",
+    "soilsens\\src\\assessment\\__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "soilsens\\experiments\\coupled\\engineering_extensions.py": "6f0f8d30ff50eff76bcc97efb42fc98e242b3c7553cdddc1cffb1cb9b32ce9cf"
+  }
+}

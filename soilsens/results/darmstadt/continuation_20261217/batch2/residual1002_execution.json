@@ -1,0 +1,16 @@
+{
+  "id": "residual1002",
+  "command": [
+    "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "soilsens/experiments/coupled/engineering_extensions.py",
+    "--root",
+    "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting",
+    "--out",
+    "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\darmstadt\\continuation_20261217\\extensions_residual1002",
+    "--case",
+    "residual1002"
+  ],
+  "exit_code": 0,
+  "runtime_s": 2332.540547609329,
+  "finished_utc": "2026-12-17T10:57:38.176875+00:00"
+}

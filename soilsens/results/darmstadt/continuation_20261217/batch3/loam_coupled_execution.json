@@ -1,0 +1,24 @@
+{
+  "id": "loam_coupled",
+  "command": [
+    "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "soilsens/experiments/darmstadt/electrical_correction_screen.py",
+    "--root",
+    "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting",
+    "--out",
+    "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\darmstadt\\continuation_20261217\\mfiii_loam_coupled",
+    "--bed",
+    "loam",
+    "--angular",
+    "8",
+    "--cases",
+    "base_cond_gain1_integral",
+    "--warm-mode",
+    "coupled",
+    "--end",
+    "840"
+  ],
+  "exit_code": 0,
+  "runtime_s": 586.111332654953,
+  "finished_utc": "2026-12-17T10:55:12.826583+00:00"
+}

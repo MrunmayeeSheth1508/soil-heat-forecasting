@@ -1,0 +1,22 @@
+{
+  "id": "sand_angular32_h2_retry1",
+  "command": [
+    "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "soilsens/experiments/darmstadt/electrical_correction_screen.py",
+    "--root",
+    "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting",
+    "--out",
+    "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\darmstadt\\continuation_20261217\\sand_angular32_h2_retry1",
+    "--angular",
+    "32",
+    "--h-fine",
+    "0.002",
+    "--cases",
+    "cass_cond_gain7_integral",
+    "--end",
+    "840"
+  ],
+  "exit_code": 0,
+  "runtime_s": 1856.6096169948578,
+  "finished_utc": "2026-12-17T10:57:21.741392+00:00"
+}
