@@ -90,6 +90,15 @@ def build_cfg2d(t_h, T_prof, depths_m, *, prior_A=250.0, future_A=250.0, arrange
     ctype = cfg["cable_types"]["SW350"]
     if cable_id:
         cfg["cable_types"]["SW350"] = ctype = cable_type_from_catalogue(cable_id, ctype)
+    # Same stated concentric/radiation approximation, regenerated for this OD.
+    diameter = 2*float(R.val(ctype["layers"][-1]["r_outer_m"]))
+    inner = float(R.val(cfg["installation"]["ducts"][0]["inner_diameter_m"]))
+    emissivity, mean_K, sigma = 0.9, 333.0, 5.67e-8
+    eps_eff = 1/(1/emissivity + diameter/inner*(1/emissivity-1))
+    conductance = 2*math.pi*0.026/math.log(inner/diameter) + 4*sigma*eps_eff*mean_K**3*math.pi*diameter
+    k_air = math.log(inner/diameter)*conductance/(2*math.pi)
+    cfg["materials"]["duct_air"]["conductivity"]["k_W_per_mK"] = MX.sn(k_air,"W/mK","derived",
+        "Concentric conduction plus radiation at 333 K, eps 0.9, recomputed for selected cable OD; convection omitted")
     rs = float(R.val(ctype["layers"][-1]["r_outer_m"]))
     duct = cfg["installation"]["ducts"][0]
     d_do = float(R.val(duct["inner_diameter_m"])) / 2 + float(R.val(duct["wall_m"]))
@@ -114,7 +123,9 @@ def build_cfg2d(t_h, T_prof, depths_m, *, prior_A=250.0, future_A=250.0, arrange
     else:
         r = rs
         tri = [(0.0, -2 * r / math.sqrt(3)), (-r, r / math.sqrt(3)), (r, r / math.sqrt(3))]
-        offs = [0.0] if arrangement == "trefoil_direct" else [-(circuit_spacing_m / 2 + r), circuit_spacing_m / 2 + r]
+        if circuit_spacing_m < 0:
+            raise UnsupportedInstallation("Clear circuit spacing cannot be negative")
+        offs = [0.0] if arrangement == "trefoil_direct" else [-(circuit_spacing_m / 2 + 2*r), circuit_spacing_m / 2 + 2*r]
         cables = []
         for ci, ox in enumerate(offs):
             for (dx, dy) in tri:

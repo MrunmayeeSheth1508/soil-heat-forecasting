@@ -55,7 +55,7 @@ def test_singular_jacobian_becomes_substep_halving_not_a_crash(monkeypatch):
             raise RuntimeError("Factor is exactly singular")
         return real(J)
     monkeypatch.setattr(HH, "splu", flaky)
-    m = C.CoupledModel(small_cfg(), HMAP, {"sand": SAND}, transport=True)
+    m = C.CoupledModel(small_cfg(), HMAP, {"sand": SAND}, transport=True, balanced=False)
     m.initialise(-2.0)
     m.step(300.0, 1.0)                                  # must not raise: the failed attempt is retried with smaller sub-steps
     assert calls["n"] > 1

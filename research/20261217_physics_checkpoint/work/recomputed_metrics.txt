@@ -1,0 +1,202 @@
+RECOMPUTED SAVED-PREDICTION METRICS [
+ {
+  "arch": "gru",
+  "variant": "V1",
+  "variable": "temperature",
+  "n_valid": 6264754,
+  "MAE": 0.6450807452201843,
+  "RMSE": 1.0827748775482178
+ },
+ {
+  "arch": "gru",
+  "variant": "V1",
+  "variable": "moisture",
+  "n_valid": 5619314,
+  "MAE": 0.07775965332984924,
+  "RMSE": 0.1076367199420929,
+  "negative_predictions": 2460,
+  "nonpositive_predictions": 2460,
+  "min_prediction": -0.018304917961359024
+ },
+ {
+  "arch": "gru",
+  "variant": "V2",
+  "variable": "temperature",
+  "n_valid": 6264754,
+  "MAE": 0.6338972449302673,
+  "RMSE": 1.0752990245819092
+ },
+ {
+  "arch": "gru",
+  "variant": "V2",
+  "variable": "moisture",
+  "n_valid": 5619314,
+  "MAE": 0.07411375641822815,
+  "RMSE": 0.10229679942131042,
+  "negative_predictions": 1031,
+  "nonpositive_predictions": 1031,
+  "min_prediction": -0.019147051498293877
+ },
+ {
+  "arch": "gru",
+  "variant": "V3",
+  "variable": "temperature",
+  "n_valid": 6264754,
+  "MAE": 0.6330384612083435,
+  "RMSE": 1.0815434455871582
+ },
+ {
+  "arch": "gru",
+  "variant": "V3",
+  "variable": "moisture",
+  "n_valid": 5619314,
+  "MAE": 0.013245013542473316,
+  "RMSE": 0.02620779722929001,
+  "negative_predictions": 1239,
+  "nonpositive_predictions": 1239,
+  "min_prediction": -0.024216054007411003
+ },
+ {
+  "arch": "gru",
+  "variant": "V4",
+  "variable": "temperature",
+  "n_valid": 6264754,
+  "MAE": 0.6442695260047913,
+  "RMSE": 1.116105079650879
+ },
+ {
+  "arch": "gru",
+  "variant": "V4",
+  "variable": "moisture",
+  "n_valid": 5619314,
+  "MAE": 0.012556788511574268,
+  "RMSE": 0.02495492622256279,
+  "negative_predictions": 2091,
+  "nonpositive_predictions": 2091,
+  "min_prediction": -0.026085346937179565
+ },
+ {
+  "arch": "lgbm",
+  "variant": "V1",
+  "variable": "temperature",
+  "n_valid": 6264754,
+  "MAE": 0.7138926982879639,
+  "RMSE": 1.2614690065383911
+ },
+ {
+  "arch": "lgbm",
+  "variant": "V1",
+  "variable": "moisture",
+  "n_valid": 5619314,
+  "MAE": 0.07840152084827423,
+  "RMSE": 0.10142182558774948,
+  "negative_predictions": 719,
+  "nonpositive_predictions": 719,
+  "min_prediction": -0.023919686675071716
+ },
+ {
+  "arch": "lgbm",
+  "variant": "V2",
+  "variable": "temperature",
+  "n_valid": 6264754,
+  "MAE": 0.7106121182441711,
+  "RMSE": 1.2557270526885986
+ },
+ {
+  "arch": "lgbm",
+  "variant": "V2",
+  "variable": "moisture",
+  "n_valid": 5619314,
+  "MAE": 0.07638808339834213,
+  "RMSE": 0.09915205091238022,
+  "negative_predictions": 217,
+  "nonpositive_predictions": 217,
+  "min_prediction": -0.013551061041653156
+ },
+ {
+  "arch": "lgbm",
+  "variant": "V3",
+  "variable": "temperature",
+  "n_valid": 6264754,
+  "MAE": 0.7170170545578003,
+  "RMSE": 1.2745946645736694
+ },
+ {
+  "arch": "lgbm",
+  "variant": "V3",
+  "variable": "moisture",
+  "n_valid": 5619314,
+  "MAE": 0.011969157494604588,
+  "RMSE": 0.024297690019011497,
+  "negative_predictions": 0,
+  "nonpositive_predictions": 0,
+  "min_prediction": 0.0025433222763240337
+ },
+ {
+  "arch": "lgbm",
+  "variant": "V4",
+  "variable": "temperature",
+  "n_valid": 6264754,
+  "MAE": 0.7175278663635254,
+  "RMSE": 1.2761707305908203
+ },
+ {
+  "arch": "lgbm",
+  "variant": "V4",
+  "variable": "moisture",
+  "n_valid": 5619314,
+  "MAE": 0.010994120500981808,
+  "RMSE": 0.022807545959949493,
+  "negative_predictions": 25,
+  "nonpositive_predictions": 25,
+  "min_prediction": -0.004453098867088556
+ }
+]
+ACTUAL CACHE TIME SPANS {
+ "cache": {
+  "train": {
+   "n": 14069,
+   "min_issue": "2012-01-09 08:00:00",
+   "max_issue": "2015-12-31 08:00:00"
+  },
+  "val": {
+   "n": 6711,
+   "min_issue": "2016-01-01 08:00:00",
+   "max_issue": "2017-12-29 08:00:00"
+  },
+  "eval_all": {
+   "n": 17999,
+   "min_issue": "2018-01-01 08:00:00",
+   "max_issue": "2021-12-26 08:00:00"
+  },
+  "eval_spell": {
+   "n": 779,
+   "min_issue": "2018-01-06 08:00:00",
+   "max_issue": "2021-12-28 08:00:00"
+  }
+ },
+ "cache_purged": {
+  "train": {
+   "n": 14030,
+   "min_issue": "2012-01-09 08:00:00",
+   "max_issue": "2015-12-27 08:00:00"
+  },
+  "val": {
+   "n": 6674,
+   "min_issue": "2016-01-01 08:00:00",
+   "max_issue": "2017-12-25 08:00:00"
+  },
+  "eval_all": {
+   "n": 17999,
+   "min_issue": "2018-01-01 08:00:00",
+   "max_issue": "2021-12-26 08:00:00"
+  },
+  "eval_spell": {
+   "n": 779,
+   "min_issue": "2018-01-06 08:00:00",
+   "max_issue": "2021-12-28 08:00:00"
+  }
+ }
+}
+SCALER DIFFERENCES {'st_mu': 0.0, 'st_sd': 0.0, 'sm_mu': 0.0, 'sm_sd': 0.0, 'ctx_mu': 0.0, 'ctx_sd': 0.0, 'p_sd': 0.0, 'dT_sd': 0.0, 'sm_t_sd': 0.0}
+NEGATIVE SAND TARGET ROWS IN SCORE WINDOW 1

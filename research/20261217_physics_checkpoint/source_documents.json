@@ -1,0 +1,110 @@
+{
+  "external_inputs": [
+    {
+      "path": "C:\\Users\\jtani\\Downloads\\SoilSens_Project_Synthesis_V4_Updated.pdf",
+      "kind": "governing V4 specification",
+      "sha256": "6c940628ea6a8774fa07fe88f9deaa02ee57c99e41c66d066a17cea5787c288f",
+      "redistribution": "Workbook retained under CC BY-NC 4.0; V4 PDF remains at original supplied path."
+    },
+    {
+      "path": "C:\\Users\\jtani\\.gemini\\antigravity\\scratch\\soil-heat-forecasting\\proposal\\data\\Data_CableTestSite_VerschaffelDrefkeetal2021.xlsx",
+      "kind": "Darmstadt source workbook",
+      "sha256": "8f438fee62e0895836a65414a6cc5766ed24b6977e4827fa7f75cbc1f9ce657e",
+      "redistribution": "Workbook retained under CC BY-NC 4.0; V4 PDF remains at original supplied path."
+    }
+  ],
+  "excluded_full_text": [
+    {
+      "path": "work/darmstadt-paper-page-18.png",
+      "sha256": "2b85666802ecd287931b7ee4f3466fecd5c03a6742e52514c35eca8827d39fe4",
+      "reason": "Third-party full text/page extraction retained in original local workspace; source and hash recorded, not redistributed."
+    },
+    {
+      "path": "work/darmstadt-paper-page-6.png",
+      "sha256": "951eee6921f55fea95809c619beda9f2269f329c0c02d6a6f71b32aba09fd601",
+      "reason": "Third-party full text/page extraction retained in original local workspace; source and hash recorded, not redistributed."
+    },
+    {
+      "path": "work/darmstadt-paper-page-7.png",
+      "sha256": "9743ab19877cb4bc04a292abc1e68a752f548c06867cfde17ad91f19ea3b1c41",
+      "reason": "Third-party full text/page extraction retained in original local workspace; source and hash recorded, not redistributed."
+    },
+    {
+      "path": "work/darmstadt-primary.txt",
+      "sha256": "678bd039181e5756b5d94ec6478fb4a0cbe6f84a5a0b053cfd157891ddb978fe",
+      "reason": "Third-party full text/page extraction retained in original local workspace; source and hash recorded, not redistributed."
+    },
+    {
+      "path": "work/v4-full.txt",
+      "sha256": "42b7cbde67a722e183168e49013f9c555e92fab6215be5003651a55e6ec622d9",
+      "reason": "Third-party full text/page extraction retained in original local workspace; source and hash recorded, not redistributed."
+    },
+    {
+      "path": "work/v4-page-1.png",
+      "sha256": "a16a75a2c104109cae7c8e0fce37620b97c83be3671a918826e9dc6bd56e5075",
+      "reason": "Third-party full text/page extraction retained in original local workspace; source and hash recorded, not redistributed."
+    },
+    {
+      "path": "work/v4-page-12.png",
+      "sha256": "e206610908cf40fdb783911569be0730749c460cf74de4298650c5ff803eb380",
+      "reason": "Third-party full text/page extraction retained in original local workspace; source and hash recorded, not redistributed."
+    },
+    {
+      "path": "work/v4-page-13.png",
+      "sha256": "dd570798930fbad085397a8ada6bba9406760c09b7db98c990a47f5135d13492",
+      "reason": "Third-party full text/page extraction retained in original local workspace; source and hash recorded, not redistributed."
+    },
+    {
+      "path": "work/v4-page-21.png",
+      "sha256": "edf64b0d8da4549eb2563af3d0c083cd18b3ca59ffb94b8feabefc44d58a6542",
+      "reason": "Third-party full text/page extraction retained in original local workspace; source and hash recorded, not redistributed."
+    },
+    {
+      "path": "work/v4-page-41.png",
+      "sha256": "b6802fe0e8b08ac4c77800bc546b25e32f230cf19df264050daaa2cd799a5bc9",
+      "reason": "Third-party full text/page extraction retained in original local workspace; source and hash recorded, not redistributed."
+    },
+    {
+      "path": "work/v4-page-54.png",
+      "sha256": "744ccb27760cc8794f5e7549d7cc554bd698e04607f3ae307c0d06e69a28cb7b",
+      "reason": "Third-party full text/page extraction retained in original local workspace; source and hash recorded, not redistributed."
+    },
+    {
+      "path": "work/v4-page-55.png",
+      "sha256": "5b2cb5d92d866e3bc3952c88eb5cab9d309a14b790752b41bae3e845c86df7cb",
+      "reason": "Third-party full text/page extraction retained in original local workspace; source and hash recorded, not redistributed."
+    },
+    {
+      "path": "work/v4-page-56.png",
+      "sha256": "a1dca3b252c0bfb765ea4071d11111fac6b64cd5974fa9f74fcdca9d5f05c2e8",
+      "reason": "Third-party full text/page extraction retained in original local workspace; source and hash recorded, not redistributed."
+    },
+    {
+      "path": "work/v4-page-57.png",
+      "sha256": "aca239cf9437596beaa3bc3c02c85e03edc7ee82769e6268898ea9e5dc287836",
+      "reason": "Third-party full text/page extraction retained in original local workspace; source and hash recorded, not redistributed."
+    },
+    {
+      "path": "work/v4-page-6.png",
+      "sha256": "e02e420cfb1e4c7d5b6be3124e984783eaf76c607bac0a13ea423e5c3fc6be67",
+      "reason": "Third-party full text/page extraction retained in original local workspace; source and hash recorded, not redistributed."
+    },
+    {
+      "path": "work/v4-page-61.png",
+      "sha256": "721453d3c3aa1c2248de7626a7e08510773835dd5b54e72e356917fc54da7a18",
+      "reason": "Third-party full text/page extraction retained in original local workspace; source and hash recorded, not redistributed."
+    },
+    {
+      "path": "work/v4-page-81.png",
+      "sha256": "6d23f7ae1c8d33116d3fb5eddd5cb9ce33d5c0e3e663156944425358998e0e71",
+      "reason": "Third-party full text/page extraction retained in original local workspace; source and hash recorded, not redistributed."
+    },
+    {
+      "path": "work/v4-page-98.png",
+      "sha256": "25bf3b18c0e9042de88306edfc416b980ecde618702a6c4ed5b87cf244dfae87",
+      "reason": "Third-party full text/page extraction retained in original local workspace; source and hash recorded, not redistributed."
+    }
+  ],
+  "paper_doi": "10.3390/en14217189",
+  "dataset_doi": "10.48328/tudatalib-665"
+}

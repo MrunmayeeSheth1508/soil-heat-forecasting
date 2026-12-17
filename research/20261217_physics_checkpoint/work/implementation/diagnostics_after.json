@@ -1,0 +1,11 @@
+{
+  "closed_energy_defect_J_per_m": 0.0,
+  "sealed_heating_total_water_error_m3_per_m": 0.0,
+  "failure_frontier_search": {
+    "status": "unresolved_thermal_bracket",
+    "I_star_A": null,
+    "highest_feasible_tested": 99.90234375
+  },
+  "radial_constant_capacity_max_enthalpy_fraction_error": 0.0,
+  "vapour_jacobian_relative_error": 4.2184161159911294e-11
+}

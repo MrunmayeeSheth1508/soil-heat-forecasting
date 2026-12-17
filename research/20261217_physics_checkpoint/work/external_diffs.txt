@@ -1,0 +1,641 @@
+--- C:\Users\jtani\.gemini\antigravity\scratch\ampacity\audit_workbook.py
+
++++ C:\Users\jtani\.gemini\antigravity\scratch\soil-heat-forecasting\proposal\code\00_data_audit\audit_workbook.py
+
+@@ -1,45 +1,120 @@
+
+-import pandas as pd, numpy as np, os, openpyxl
+-os.chdir(r'C:\Users\jtani\.gemini\antigravity\scratch\ampacity')
+-F = 'data/Data_CableTestSite_VerschaffelDrefkeetal2021.xlsx'
+-xl = pd.ExcelFile(F)
+-L = ['# Darmstadt workbook audit (computed from the file)', f'File: `{F}`', f'Sheets: {xl.sheet_names}', '']
+-for sh in xl.sheet_names:
+-    df = pd.read_excel(F, sheet_name=sh, header=None)
+-    L.append(f'\n## {sh}  (raw shape {df.shape})')
+-    if df.empty: L.append('(empty sheet)'); continue
+-    if sh in ('Basic Bedding Properties',):
+-        L.append('```'); L.append(df.dropna(how='all').dropna(axis=1, how='all').to_string(max_colwidth=26)); L.append('```'); continue
+-    if sh == 'Load Profils':
+-        L.append('```'); L.append(df.dropna(how='all').head(12).to_string(max_colwidth=26)); L.append('```')
+-    hdr_rows = df.iloc[:4]
+-    # find first row index where the first numeric data appears in most columns
+-    data_start = 4 if sh != 'Weather - Data - Temp' else 2
+-    labels = []
+-    for c in df.columns:
+-        parts = [str(hdr_rows.iloc[i, c]).strip() for i in range(min(data_start, 4)) if pd.notna(hdr_rows.iloc[i, c])]
+-        labels.append(' / '.join(parts))
+-    L.append('| col | header (rows 1-%d) | n | min | max | mean | n_missing(in span) |' % data_start); L.append('|---|---|---|---|---|---|---|')
+-    body = df.iloc[data_start:]
+-    for c in df.columns:
+-        s = pd.to_numeric(body[c], errors='coerce') if sh != 'Weather - Data - Temp' or c != 1 else None
+-        if sh == 'Weather - Data - Temp' and c == 1:
+-            s = pd.to_datetime(body[c], errors='coerce'); n = int(s.notna().sum())
+-            if n: L.append(f'| {c} | {labels[c]} | {n} | {s.min()} | {s.max()} | | |')
++"""
++Darmstadt workbook audit — 00_data_audit/audit_workbook.py
++Reads Data_CableTestSite_VerschaffelDrefkeetal2021.xlsx and writes a full
++column-level audit to notes/darmstadt_workbook_audit.md.
++
++Source: Verschaffel-Drefke et al. (2021), Energies 14, 7189.
++Dataset: TUdatalib-665, CC BY-NC 4.0.
++Verified: all numbers in the audit output traced to actual workbook cells [V].
++
++Run from the proposal/ root:
++    python code/00_data_audit/audit_workbook.py
++"""
++import pandas as pd
++import numpy as np
++import os
++from pathlib import Path
++
++ROOT = Path(__file__).resolve().parents[2]   # proposal/
++DATA_FILE = ROOT / "data" / "Data_CableTestSite_VerschaffelDrefkeetal2021.xlsx"
++OUT_FILE  = ROOT / "notes" / "darmstadt_workbook_audit.md"
++
++def audit():
++    xl = pd.ExcelFile(DATA_FILE)
++    L = [
++        "# Darmstadt workbook audit (computed from the file)",
++        f"File: `{DATA_FILE.name}`",
++        f"Sheets: {xl.sheet_names}",
++        "",
++    ]
++
++    for sh in xl.sheet_names:
++        df = pd.read_excel(DATA_FILE, sheet_name=sh, header=None)
++        L.append(f"\n## {sh}  (raw shape {df.shape})")
++
++        if df.empty:
++            L.append("(empty sheet)")
+             continue
+-        n = int(s.notna().sum())
+-        if n == 0: continue
+-        last = s.last_valid_index(); first = s.first_valid_index()
+-        miss = int(s.loc[first:last].isna().sum())
+-        L.append(f'| {c} | {labels[c]} | {n} | {s.min():.4g} | {s.max():.4g} | {s.mean():.4g} | {miss} |')
+-    # time axis checks
+-    for c in df.columns:
+-        if 'Time' in labels[c] and sh != 'Weather - Data - Temp':
+-            s = pd.to_numeric(body[c], errors='coerce').dropna()
+-            if len(s) > 5:
+-                d = np.diff(s.values); L.append(f'\n- time column {c}: {len(s)} points, span {s.iloc[0]:.4g} to {s.iloc[-1]:.4g} d ({(s.iloc[-1]-s.iloc[0]):.2f} days), median step {np.median(d)*24*60:.2f} min, max step {d.max()*24*60:.1f} min, non-monotonic steps {(d<=0).sum()}')
+-    if sh == 'Weather - Data - Temp':
+-        t = pd.to_datetime(body[1], errors='coerce').dropna()
+-        d = t.diff().dropna(); L.append(f'\n- weather: {len(t)} stamps from {t.min()} to {t.max()}, median step {d.median()}, gaps > 1 h: {(d > pd.Timedelta(hours=1)).sum()}, largest gap {d.max()}')
+-        for yr, g in t.groupby(t.dt.year): L.append(f'  - {yr}: {len(g)} records')
+-open('notes/darmstadt_workbook_audit.md', 'w', encoding='utf-8').write('\n'.join(L))
+-print('\n'.join(L))
++
++        if sh == "Basic Bedding Properties":
++            L.append("```")
++            L.append(df.dropna(how="all").dropna(axis=1, how="all").to_string(max_colwidth=26))
++            L.append("```")
++            continue
++
++        if sh == "Load Profils":
++            L.append("```")
++            L.append(df.dropna(how="all").head(12).to_string(max_colwidth=26))
++            L.append("```")
++
++        data_start = 2 if sh == "Weather - Data - Temp" else 4
++        hdr_rows = df.iloc[:data_start]
++        labels = []
++        for c in df.columns:
++            parts = [
++                str(hdr_rows.iloc[i, c]).strip()
++                for i in range(min(data_start, 4))
++                if pd.notna(hdr_rows.iloc[i, c])
++            ]
++            labels.append(" / ".join(parts))
++
++        L.append(
++            "| col | header | n | min | max | mean | n_missing(in span) |"
++        )
++        L.append("|---|---|---|---|---|---|---|")
++        body = df.iloc[data_start:]
++
++        for c in df.columns:
++            if sh == "Weather - Data - Temp" and c == 1:
++                s = pd.to_datetime(body[c], errors="coerce")
++                n = int(s.notna().sum())
++                if n:
++                    L.append(f"| {c} | {labels[c]} | {n} | {s.min()} | {s.max()} | | |")
++                continue
++
++            s = pd.to_numeric(body[c], errors="coerce")
++            n = int(s.notna().sum())
++            if n == 0:
++                continue
++            first, last = s.first_valid_index(), s.last_valid_index()
++            miss = int(s.loc[first:last].isna().sum())
++            L.append(
++                f"| {c} | {labels[c]} | {n} | {s.min():.4g} | {s.max():.4g}"
++                f" | {s.mean():.4g} | {miss} |"
++            )
++
++        # time axis diagnostics
++        for c in df.columns:
++            if "Time" in labels[c] and sh != "Weather - Data - Temp":
++                s = pd.to_numeric(body[c], errors="coerce").dropna()
++                if len(s) > 5:
++                    d = np.diff(s.values)
++                    L.append(
++                        f"\n- time column {c}: {len(s)} points, span "
++                        f"{s.iloc[0]:.4g} to {s.iloc[-1]:.4g} d "
++                        f"({s.iloc[-1]-s.iloc[0]:.2f} days), "
++                        f"median step {np.median(d)*24*60:.2f} min, "
++                        f"max step {d.max()*24*60:.1f} min, "
++                        f"non-monotonic steps {(d<=0).sum()}"
++                    )
++
++        if sh == "Weather - Data - Temp":
++            t = pd.to_datetime(body[1], errors="coerce").dropna()
++            d = t.diff().dropna()
++            L.append(
++                f"\n- weather: {len(t)} stamps from {t.min()} to {t.max()}, "
++                f"median step {d.median()}, "
++                f"gaps > 1 h: {(d > pd.Timedelta(hours=1)).sum()}, "
++                f"largest gap {d.max()}"
++            )
++            for yr, g in t.groupby(t.dt.year):
++                L.append(f"  - {yr}: {len(g)} records")
++
++    text = "\n".join(L)
++    OUT_FILE.write_text(text, encoding="utf-8")
++    print(f"Audit written to {OUT_FILE}")
++    print(text[:3000])
++
++
++if __name__ == "__main__":
++    audit()
+--- C:\Users\jtani\.gemini\antigravity\scratch\ampacity\inspect_workbook.py
+
++++ C:\Users\jtani\.gemini\antigravity\scratch\soil-heat-forecasting\proposal\code\00_data_audit\inspect_workbook.py
+
+@@ -1,13 +1,39 @@
+
+-import openpyxl, os, json
+-os.chdir(r'C:\Users\jtani\.gemini\antigravity\scratch\ampacity')
+-wb = openpyxl.load_workbook('data/Data_CableTestSite_VerschaffelDrefkeetal2021.xlsx', data_only=True, read_only=True)
+-out = []
+-for ws in wb.worksheets:
+-    rows = list(ws.iter_rows(values_only=True))
+-    nonempty = [r for r in rows if any(c is not None for c in r)]
+-    ncols = max((len(r) for r in nonempty), default=0)
+-    out.append(f'\n===== SHEET {ws.title!r}: {len(rows)} rows (dims {ws.max_row}x{ws.max_column}), {len(nonempty)} non-empty')
+-    for r in nonempty[:14]:
+-        out.append(' | '.join('' if c is None else str(c)[:38] for c in r[:14]))
+-open('notes/darmstadt_workbook_head.txt', 'w', encoding='utf-8').write('\n'.join(out))
+-print('\n'.join(out)[:14000])
++"""
++Darmstadt workbook quick inspector — 00_data_audit/inspect_workbook.py
++Prints the first 14 rows of every sheet to stdout and writes a head-dump to
++notes/darmstadt_workbook_head.txt.  Useful for a fast orientation before the
++full audit.
++
++Run from the proposal/ root:
++    python code/00_data_audit/inspect_workbook.py
++"""
++import openpyxl
++from pathlib import Path
++
++ROOT = Path(__file__).resolve().parents[2]
++DATA_FILE = ROOT / "data" / "Data_CableTestSite_VerschaffelDrefkeetal2021.xlsx"
++OUT_FILE  = ROOT / "notes" / "darmstadt_workbook_head.txt"
++
++
++def inspect():
++    wb = openpyxl.load_workbook(DATA_FILE, data_only=True, read_only=True)
++    out = []
++    for ws in wb.worksheets:
++        rows = list(ws.iter_rows(values_only=True))
++        nonempty = [r for r in rows if any(c is not None for c in r)]
++        ncols = max((len(r) for r in nonempty), default=0)
++        out.append(
++            f"\n===== SHEET {ws.title!r}: {len(rows)} rows "
++            f"(dims {ws.max_row}x{ws.max_column}), {len(nonempty)} non-empty"
++        )
++        for r in nonempty[:14]:
++            out.append(" | ".join("" if c is None else str(c)[:38] for c in r[:14]))
++
++    text = "\n".join(out)
++    OUT_FILE.write_text(text, encoding="utf-8")
++    print(f"Head dump written to {OUT_FILE}")
++    print(text[:14000])
++
++
++if __name__ == "__main__":
++    inspect()
+--- C:\Users\jtani\.gemini\antigravity\scratch\ampacity\notes\darmstadt_workbook_audit.md
+
++++ C:\Users\jtani\.gemini\antigravity\scratch\soil-heat-forecasting\proposal\notes\darmstadt_workbook_audit.md
+
+@@ -1,3 +1,3 @@
+
+ # Darmstadt workbook audit (computed from the file)
+-File: `data/Data_CableTestSite_VerschaffelDrefkeetal2021.xlsx`
++File: `Data_CableTestSite_VerschaffelDrefkeetal2021.xlsx`
+ Sheets: ['Info', 'Basic Bedding Properties', 'TH Bedding Characteristic', 'Load Profils', 'Experiment - Data - MF_IV_CL', 'Experiment - Data - MF_IV_EVU', 'Experiment - Data - MF_IV_PV', 'Experiment - Data - SF_V+VI', 'Experiment - Data - MF_III_CL', 'Weather - Data - Temp']
+@@ -32,3 +32,3 @@
+
+ ## TH Bedding Characteristic  (raw shape (1065, 25))
+-| col | header (rows 1-4) | n | min | max | mean | n_missing(in span) |
++| col | header | n | min | max | mean | n_missing(in span) |
+ |---|---|---|---|---|---|---|
+@@ -75,3 +75,3 @@
+
+ ```
+-| col | header (rows 1-4) | n | min | max | mean | n_missing(in span) |
++| col | header | n | min | max | mean | n_missing(in span) |
+ |---|---|---|---|---|---|---|
+@@ -84,3 +84,3 @@
+
+ ## Experiment - Data - MF_IV_CL  (raw shape (5602, 14))
+-| col | header (rows 1-4) | n | min | max | mean | n_missing(in span) |
++| col | header | n | min | max | mean | n_missing(in span) |
+ |---|---|---|---|---|---|---|
+@@ -105,3 +105,3 @@
+
+ ## Experiment - Data - MF_IV_EVU  (raw shape (722, 14))
+-| col | header (rows 1-4) | n | min | max | mean | n_missing(in span) |
++| col | header | n | min | max | mean | n_missing(in span) |
+ |---|---|---|---|---|---|---|
+@@ -126,3 +126,3 @@
+
+ ## Experiment - Data - MF_IV_PV  (raw shape (722, 14))
+-| col | header (rows 1-4) | n | min | max | mean | n_missing(in span) |
++| col | header | n | min | max | mean | n_missing(in span) |
+ |---|---|---|---|---|---|---|
+@@ -147,3 +147,3 @@
+
+ ## Experiment - Data - SF_V+VI  (raw shape (12283, 15))
+-| col | header (rows 1-4) | n | min | max | mean | n_missing(in span) |
++| col | header | n | min | max | mean | n_missing(in span) |
+ |---|---|---|---|---|---|---|
+@@ -169,3 +169,3 @@
+
+ ## Experiment - Data - MF_III_CL  (raw shape (5013, 23))
+-| col | header (rows 1-4) | n | min | max | mean | n_missing(in span) |
++| col | header | n | min | max | mean | n_missing(in span) |
+ |---|---|---|---|---|---|---|
+@@ -199,3 +199,3 @@
+
+ ## Weather - Data - Temp  (raw shape (17067, 5))
+-| col | header (rows 1-2) | n | min | max | mean | n_missing(in span) |
++| col | header | n | min | max | mean | n_missing(in span) |
+ |---|---|---|---|---|---|---|
+--- C:\Users\jtani\.gemini\antigravity\scratch\soil_review_package\tier1_forecast_core\54_forecast_inventory.py
+
++++ C:\Users\jtani\.gemini\antigravity\scratch\soil-heat-forecasting\scripts\08_forecast_benchmark\54_forecast_inventory.py
+
+@@ -1 +1,6 @@
+
++import os as _o, sys as _s
++_p = _o.path.dirname(_o.path.abspath(__file__))
++while not _o.path.exists(_o.path.join(_p, 'src', 'config.py')): _p = _o.path.dirname(_p)
++_s.path.insert(0, _o.path.join(_p, 'src'))
++from config import WS_ROOT  # PATH-PATCH: was an absolute path to the original working directory
+ """Issue-time inventory (spec: phase3/forecast/forecast_spec_frozen.md). NO scores are computed here. Outputs: phase3/forecast/issue_inventory.csv, inventory_summary.txt"""
+@@ -3,3 +8,3 @@
+
+ sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace'); warnings.filterwarnings('ignore')
+-sys.path.insert(0, r'C:\Users\jtani\.gemini\antigravity\scratch\soil')
++sys.path.insert(0, WS_ROOT)
+ import numpy as np, pandas as pd
+--- C:\Users\jtani\.gemini\antigravity\scratch\soil_review_package\tier1_forecast_core\55_forecast_verification.py
+
++++ C:\Users\jtani\.gemini\antigravity\scratch\soil-heat-forecasting\scripts\08_forecast_benchmark\55_forecast_verification.py
+
+@@ -1 +1,6 @@
+
++import os as _o, sys as _s
++_p = _o.path.dirname(_o.path.abspath(__file__))
++while not _o.path.exists(_o.path.join(_p, 'src', 'config.py')): _p = _o.path.dirname(_p)
++_s.path.insert(0, _o.path.join(_p, 'src'))
++from config import WS_ROOT  # PATH-PATCH: was an absolute path to the original working directory
+ """Forecast verification (spec section 'Verification'; run BEFORE any score is read). Output: phase3/forecast/forecast_verification_out.txt"""
+@@ -3,3 +8,3 @@
+
+ sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace'); warnings.filterwarnings('ignore')
+-sys.path.insert(0, r'C:\Users\jtani\.gemini\antigravity\scratch\soil')
++sys.path.insert(0, WS_ROOT)
+ import numpy as np, pandas as pd
+--- C:\Users\jtani\.gemini\antigravity\scratch\soil_review_package\tier1_forecast_core\56b_forecast_tail.py
+
++++ C:\Users\jtani\.gemini\antigravity\scratch\soil-heat-forecasting\scripts\08_forecast_benchmark\56b_forecast_tail.py
+
+@@ -1 +1,6 @@
+
++import os as _o, sys as _s
++_p = _o.path.dirname(_o.path.abspath(__file__))
++while not _o.path.exists(_o.path.join(_p, 'src', 'config.py')): _p = _o.path.dirname(_p)
++_s.path.insert(0, _o.path.join(_p, 'src'))
++from config import WS_ROOT  # PATH-PATCH: was an absolute path to the original working directory
+ """56b_forecast_tail.py — lead profile + decision rule from already-saved forecast_scores.csv"""
+@@ -4,6 +9,6 @@
+
+ warnings.filterwarnings('ignore')
+-sys.path.insert(0, r'C:\Users\jtani\.gemini\antigravity\scratch\soil')
++sys.path.insert(0, WS_ROOT)
+ import numpy as np, pandas as pd
+ 
+-FD = r'C:\Users\jtani\.gemini\antigravity\scratch\soil\phase3\forecast'
++FD = (WS_ROOT + r'\phase3\forecast')
+ df = pd.read_csv(os.path.join(FD, 'forecast_scores.csv'), parse_dates=['issue'])
+--- C:\Users\jtani\.gemini\antigravity\scratch\soil_review_package\tier1_forecast_core\56_forecast_scores.py
+
++++ C:\Users\jtani\.gemini\antigravity\scratch\soil-heat-forecasting\scripts\08_forecast_benchmark\56_forecast_scores.py
+
+@@ -1 +1,6 @@
+
++import os as _o, sys as _s
++_p = _o.path.dirname(_o.path.abspath(__file__))
++while not _o.path.exists(_o.path.join(_p, 'src', 'config.py')): _p = _o.path.dirname(_p)
++_s.path.insert(0, _o.path.join(_p, 'src'))
++from config import WS_ROOT  # PATH-PATCH: was an absolute path to the original working directory
+ """56_forecast_scores.py — score all common-set issues; apply frozen decision rule.
+@@ -7,3 +12,3 @@
+
+ warnings.filterwarnings('ignore')
+-sys.path.insert(0, r'C:\Users\jtani\.gemini\antigravity\scratch\soil')
++sys.path.insert(0, WS_ROOT)
+ 
+--- C:\Users\jtani\.gemini\antigravity\scratch\soil_review_package\tier1_forecast_core\57_forecast_figure.py
+
++++ C:\Users\jtani\.gemini\antigravity\scratch\soil-heat-forecasting\scripts\08_forecast_benchmark\57_forecast_figure.py
+
+@@ -1 +1,6 @@
+
++import os as _o, sys as _s
++_p = _o.path.dirname(_o.path.abspath(__file__))
++while not _o.path.exists(_o.path.join(_p, 'src', 'config.py')): _p = _o.path.dirname(_p)
++_s.path.insert(0, _o.path.join(_p, 'src'))
++from config import WS_ROOT  # PATH-PATCH: was an absolute path to the original working directory
+ """57_forecast_figure.py — one forecast-vs-observation figure.
+@@ -8,3 +13,3 @@
+
+ warnings.filterwarnings('ignore')
+-sys.path.insert(0, r'C:\Users\jtani\.gemini\antigravity\scratch\soil')
++sys.path.insert(0, WS_ROOT)
+ 
+--- C:\Users\jtani\.gemini\antigravity\scratch\soil_review_package\tier1_forecast_core\forecastlib.py
+
++++ C:\Users\jtani\.gemini\antigravity\scratch\soil-heat-forecasting\src\forecastlib.py
+
+@@ -1 +1,6 @@
+
++import os as _o, sys as _s
++_p = _o.path.dirname(_o.path.abspath(__file__))
++while not _o.path.exists(_o.path.join(_p, 'src', 'config.py')): _p = _o.path.dirname(_p)
++_s.path.insert(0, _o.path.join(_p, 'src'))
++from config import WS_ROOT  # PATH-PATCH: was an absolute path to the original working directory
+ """Forecast-feasibility library (spec: phase3/forecast/forecast_spec_frozen.md). Every forecaster receives ONLY the past (hourly frame truncated at the issue hour)."""
+@@ -3,3 +8,3 @@
+
+ import numpy as np, pandas as pd
+-ROOT = r'C:\Users\jtani\.gemini\antigravity\scratch\soil'; sys.path.insert(0, ROOT)
++ROOT = WS_ROOT; sys.path.insert(0, ROOT)
+ from heatsolver import simulate, make_grid, init_profile, sample
+--- C:\Users\jtani\.gemini\antigravity\scratch\soil_review_package\tier3_pilots_layered_ident\09_amplitude_check.py
+
++++ C:\Users\jtani\.gemini\antigravity\scratch\soil-heat-forecasting\scripts\02_amplitude_alpha_rerun\09_amplitude_check.py
+
+@@ -1 +1,6 @@
+
++import os as _o, sys as _s
++_p = _o.path.dirname(_o.path.abspath(__file__))
++while not _o.path.exists(_o.path.join(_p, 'src', 'config.py')): _p = _o.path.dirname(_p)
++_s.path.insert(0, _o.path.join(_p, 'src'))
++from config import WS_ROOT  # PATH-PATCH: was an absolute path to the original working directory
+ """
+@@ -15,3 +20,3 @@
+
+ 
+-raw_dir = r'C:\Users\jtani\.gemini\antigravity\scratch\soil\raw'
++raw_dir = (WS_ROOT + r'\raw')
+ MISS_T = -9999.0; MISS_SM = -99.0
+--- C:\Users\jtani\.gemini\antigravity\scratch\soil_review_package\tier3_pilots_layered_ident\10_windowed_alpha.py
+
++++ C:\Users\jtani\.gemini\antigravity\scratch\soil-heat-forecasting\scripts\02_amplitude_alpha_rerun\10_windowed_alpha.py
+
+@@ -1 +1,6 @@
+
++import os as _o, sys as _s
++_p = _o.path.dirname(_o.path.abspath(__file__))
++while not _o.path.exists(_o.path.join(_p, 'src', 'config.py')): _p = _o.path.dirname(_p)
++_s.path.insert(0, _o.path.join(_p, 'src'))
++from config import WS_ROOT  # PATH-PATCH: was an absolute path to the original working directory
+ """
+@@ -12,3 +17,3 @@
+
+ 
+-raw_dir = r'C:\Users\jtani\.gemini\antigravity\scratch\soil\raw'
++raw_dir = (WS_ROOT + r'\raw')
+ NZ = 7; OBS = 2; dz = 0.025
+@@ -63,3 +68,3 @@
+
+ print('                temperature+moisture validity, >=96 h:', len(episodes(vS, 96)), ' >=144 h:', len(episodes(vS, 144)))
+-pl = open(r'C:\Users\jtani\.gemini\antigravity\scratch\soil\pilot_out2.txt', encoding='utf-8', errors='replace').read().splitlines()
++pl = open((WS_ROOT + r'\pilot_out2.txt'), encoding='utf-8', errors='replace').read().splitlines()
+ screen = [l for l in pl if l.strip()[:3].strip().isdigit() and 'e-' in l]
+--- C:\Users\jtani\.gemini\antigravity\scratch\soil_review_package\tier3_pilots_layered_ident\12_four_model_rerun.py
+
++++ C:\Users\jtani\.gemini\antigravity\scratch\soil-heat-forecasting\scripts\02_amplitude_alpha_rerun\12_four_model_rerun.py
+
+@@ -1 +1,6 @@
+
++import os as _o, sys as _s
++_p = _o.path.dirname(_o.path.abspath(__file__))
++while not _o.path.exists(_o.path.join(_p, 'src', 'config.py')): _p = _o.path.dirname(_p)
++_s.path.insert(0, _o.path.join(_p, 'src'))
++from config import WS_ROOT  # PATH-PATCH: was an absolute path to the original working directory
+ """
+@@ -28,3 +33,3 @@
+
+ 
+-D = np.load(r'C:\Users\jtani\.gemini\antigravity\scratch\soil\episodes14.npz', allow_pickle=True)
++D = np.load((WS_ROOT + r'\episodes14.npz'), allow_pickle=True)
+ NEP = int(D['n'])
+--- C:\Users\jtani\.gemini\antigravity\scratch\soil_review_package\tier3_pilots_layered_ident\14_contrast_audit.py
+
++++ C:\Users\jtani\.gemini\antigravity\scratch\soil-heat-forecasting\scripts\03_multistation_audit\14_contrast_audit.py
+
+@@ -1 +1,6 @@
+
++import os as _o, sys as _s
++_p = _o.path.dirname(_o.path.abspath(__file__))
++while not _o.path.exists(_o.path.join(_p, 'src', 'config.py')): _p = _o.path.dirname(_p)
++_s.path.insert(0, _o.path.join(_p, 'src'))
++from config import WS_ROOT  # PATH-PATCH: was an absolute path to the original working directory
+ """
+@@ -28,3 +33,3 @@
+
+ 
+-IN = r'C:\Users\jtani\.gemini\antigravity\scratch\soil\multi'
++IN = (WS_ROOT + r'\multi')
+ files = sorted(glob.glob(os.path.join(IN, '*.npz')))
+--- C:\Users\jtani\.gemini\antigravity\scratch\soil_review_package\tier3_pilots_layered_ident\17_multistation_pilot.py
+
++++ C:\Users\jtani\.gemini\antigravity\scratch\soil-heat-forecasting\scripts\03_multistation_audit\17_multistation_pilot.py
+
+@@ -1 +1,6 @@
+
++import os as _o, sys as _s
++_p = _o.path.dirname(_o.path.abspath(__file__))
++while not _o.path.exists(_o.path.join(_p, 'src', 'config.py')): _p = _o.path.dirname(_p)
++_s.path.insert(0, _o.path.join(_p, 'src'))
++from config import WS_ROOT  # PATH-PATCH: was an absolute path to the original working directory
+ """
+@@ -38,3 +43,3 @@
+
+ 
+-SO = r'C:\Users\jtani\.gemini\antigravity\scratch\soil'; IN = os.path.join(SO, 'multi')
++SO = WS_ROOT; IN = os.path.join(SO, 'multi')
+ STN = [s.strip() for s in open(os.path.join(SO, 'pilot_stations.txt')) if s.strip()]
+--- C:\Users\jtani\.gemini\antigravity\scratch\soil_review_package\tier3_pilots_layered_ident\45_frozen_columns.py
+
++++ C:\Users\jtani\.gemini\antigravity\scratch\soil-heat-forecasting\scripts\07_layered_and_identifiability\45_frozen_columns.py
+
+@@ -1 +1,6 @@
+
++import os as _o, sys as _s
++_p = _o.path.dirname(_o.path.abspath(__file__))
++while not _o.path.exists(_o.path.join(_p, 'src', 'config.py')): _p = _o.path.dirname(_p)
++_s.path.insert(0, _o.path.join(_p, 'src'))
++from config import WS_ROOT  # PATH-PATCH: was an absolute path to the original working directory
+ """Compute the FROZEN column family (rules in phase3/layered_spec_frozen.md). Uses only Wilson probe-site cores and development-years (2012-2018) moisture.
+@@ -5,3 +10,3 @@
+
+ import numpy as np, pandas as pd
+-ROOT = r'C:\Users\jtani\.gemini\antigravity\scratch\soil'; P3 = os.path.join(ROOT, 'phase3'); D = os.path.join(P3, 'data')
++ROOT = WS_ROOT; P3 = os.path.join(ROOT, 'phase3'); D = os.path.join(P3, 'data')
+ EV = pd.read_csv(os.path.join(P3, 'archive_pre_diag', 'event_inventory.csv')); EV = EV[(EV.variant == 'primary') & EV.complete_sequence].copy()
+--- C:\Users\jtani\.gemini\antigravity\scratch\soil_review_package\tier3_pilots_layered_ident\46_layered_diagnostic.py
+
++++ C:\Users\jtani\.gemini\antigravity\scratch\soil-heat-forecasting\scripts\07_layered_and_identifiability\46_layered_diagnostic.py
+
+@@ -1 +1,6 @@
+
++import os as _o, sys as _s
++_p = _o.path.dirname(_o.path.abspath(__file__))
++while not _o.path.exists(_o.path.join(_p, 'src', 'config.py')): _p = _o.path.dirname(_p)
++_s.path.insert(0, _o.path.join(_p, 'src'))
++from config import WS_ROOT  # PATH-PATCH: was an absolute path to the original working directory
+ """
+@@ -7,3 +12,3 @@
+
+ import numpy as np, pandas as pd
+-ROOT = r'C:\Users\jtani\.gemini\antigravity\scratch\soil'; sys.path.insert(0, ROOT)
++ROOT = WS_ROOT; sys.path.insert(0, ROOT)
+ from heatsolver import make_grid, init_profile, sample
+--- C:\Users\jtani\.gemini\antigravity\scratch\soil_review_package\tier3_pilots_layered_ident\48_layered_verification.py
+
++++ C:\Users\jtani\.gemini\antigravity\scratch\soil-heat-forecasting\scripts\07_layered_and_identifiability\48_layered_verification.py
+
+@@ -1 +1,6 @@
+
++import os as _o, sys as _s
++_p = _o.path.dirname(_o.path.abspath(__file__))
++while not _o.path.exists(_o.path.join(_p, 'src', 'config.py')): _p = _o.path.dirname(_p)
++_s.path.insert(0, _o.path.join(_p, 'src'))
++from config import WS_ROOT  # PATH-PATCH: was an absolute path to the original working directory
+ """Layered-solver verification against the criteria frozen in phase3/layered_spec_frozen.md (written before this ran).
+@@ -6,3 +11,3 @@
+
+ sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace')
+-sys.path.insert(0, r'C:\Users\jtani\.gemini\antigravity\scratch\soil')
++sys.path.insert(0, WS_ROOT)
+ from heatsolver import simulate, make_grid, sample
+@@ -110,2 +115,2 @@
+
+ say(f'GENERATOR RESOLUTION SELECTED BY VERIFICATION: {gen}' + ('  -> task must STOP' if gen == 'NONE' else ''))
+-open(r'C:\Users\jtani\.gemini\antigravity\scratch\soil\phase3\layered_verification_out.txt', 'w', encoding='utf-8').write('\n'.join(OUT))
++open((WS_ROOT + r'\phase3\layered_verification_out.txt'), 'w', encoding='utf-8').write('\n'.join(OUT))
+--- C:\Users\jtani\.gemini\antigravity\scratch\soil_review_package\tier3_pilots_layered_ident\49_layered_analysis.py
+
++++ C:\Users\jtani\.gemini\antigravity\scratch\soil-heat-forecasting\scripts\07_layered_and_identifiability\49_layered_analysis.py
+
+@@ -1 +1,6 @@
+
++import os as _o, sys as _s
++_p = _o.path.dirname(_o.path.abspath(__file__))
++while not _o.path.exists(_o.path.join(_p, 'src', 'config.py')): _p = _o.path.dirname(_p)
++_s.path.insert(0, _o.path.join(_p, 'src'))
++from config import WS_ROOT  # PATH-PATCH: was an absolute path to the original working directory
+ """Analysis of the layered-column null diagnostic: contrasts by column / run / selection / split, with cluster bootstrap (same method and seed policy as the pilot),
+@@ -7,3 +12,3 @@
+
+ import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
+-ROOT = r'C:\Users\jtani\.gemini\antigravity\scratch\soil'; P3 = os.path.join(ROOT, 'phase3')
++ROOT = WS_ROOT; P3 = os.path.join(ROOT, 'phase3')
+ modes = [m for m in ('dev', 'test') if os.path.exists(os.path.join(P3, f'layered_events_{m}.csv'))]
+--- C:\Users\jtani\.gemini\antigravity\scratch\soil_review_package\tier3_pilots_layered_ident\50_observed_selection_checks.py
+
++++ C:\Users\jtani\.gemini\antigravity\scratch\soil-heat-forecasting\scripts\07_layered_and_identifiability\50_observed_selection_checks.py
+
+@@ -1 +1,6 @@
+
++import os as _o, sys as _s
++_p = _o.path.dirname(_o.path.abspath(__file__))
++while not _o.path.exists(_o.path.join(_p, 'src', 'config.py')): _p = _o.path.dirname(_p)
++_s.path.insert(0, _o.path.join(_p, 'src'))
++from config import WS_ROOT  # PATH-PATCH: was an absolute path to the original working directory
+ """EXPLORATORY post-hoc descriptive checks on the ARCHIVED OBSERVED pilot outputs (no new fits, no simulation): how the observed rain-linked contrast depends on selection.
+@@ -4,3 +9,3 @@
+
+ sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace')
+-P3 = r'C:\Users\jtani\.gemini\antigravity\scratch\soil\phase3'; AR = os.path.join(P3, 'archive_pre_diag')
++P3 = (WS_ROOT + r'\phase3'); AR = os.path.join(P3, 'archive_pre_diag')
+ rng = np.random.default_rng(20261014)
+--- C:\Users\jtani\.gemini\antigravity\scratch\soil_review_package\tier3_pilots_layered_ident\51_layered_extra_stats.py
+
++++ C:\Users\jtani\.gemini\antigravity\scratch\soil-heat-forecasting\scripts\07_layered_and_identifiability\51_layered_extra_stats.py
+
+@@ -1,4 +1,9 @@
+
++import os as _o, sys as _s
++_p = _o.path.dirname(_o.path.abspath(__file__))
++while not _o.path.exists(_o.path.join(_p, 'src', 'config.py')): _p = _o.path.dirname(_p)
++_s.path.insert(0, _o.path.join(_p, 'src'))
++from config import WS_ROOT  # PATH-PATCH: was an absolute path to the original working directory
+ import sys, io, os, numpy as np, pandas as pd
+ sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace')
+-P3 = r'C:\Users\jtani\.gemini\antigravity\scratch\soil\phase3'; AR = os.path.join(P3, 'archive_pre_diag'); L = []
++P3 = (WS_ROOT + r'\phase3'); AR = os.path.join(P3, 'archive_pre_diag'); L = []
+ EV = pd.read_csv(os.path.join(AR, 'event_inventory.csv')); EV = EV[(EV.variant == 'primary') & EV.complete_sequence].copy(); EV['start'] = pd.to_datetime(EV.start); EV['year'] = EV.start.dt.year
+--- C:\Users\jtani\.gemini\antigravity\scratch\soil_review_package\tier3_pilots_layered_ident\52_ident_diagnostic.py
+
++++ C:\Users\jtani\.gemini\antigravity\scratch\soil-heat-forecasting\scripts\07_layered_and_identifiability\52_ident_diagnostic.py
+
+@@ -1 +1,6 @@
+
++import os as _o, sys as _s
++_p = _o.path.dirname(_o.path.abspath(__file__))
++while not _o.path.exists(_o.path.join(_p, 'src', 'config.py')): _p = _o.path.dirname(_p)
++_s.path.insert(0, _o.path.join(_p, 'src'))
++from config import WS_ROOT  # PATH-PATCH: was an absolute path to the original working directory
+ """Identification-screen sensitivity diagnostic (frozen list: phase3/ident_diag_spec_frozen.md). Exploratory. No refitting, no downloads, no new model family.
+@@ -7,3 +12,3 @@
+
+ import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
+-ROOT = r'C:\Users\jtani\.gemini\antigravity\scratch\soil'; P3 = os.path.join(ROOT, 'phase3'); AR = os.path.join(P3, 'archive_pre_diag'); D = os.path.join(P3, 'data')
++ROOT = WS_ROOT; P3 = os.path.join(ROOT, 'phase3'); AR = os.path.join(P3, 'archive_pre_diag'); D = os.path.join(P3, 'data')
+ rng = np.random.default_rng(20261015)
+--- C:\Users\jtani\.gemini\antigravity\scratch\soil_review_package\tier3_pilots_layered_ident\53_ident_diag_extra.py
+
++++ C:\Users\jtani\.gemini\antigravity\scratch\soil-heat-forecasting\scripts\07_layered_and_identifiability\53_ident_diag_extra.py
+
+@@ -1 +1,6 @@
+
++import os as _o, sys as _s
++_p = _o.path.dirname(_o.path.abspath(__file__))
++while not _o.path.exists(_o.path.join(_p, 'src', 'config.py')): _p = _o.path.dirname(_p)
++_s.path.insert(0, _o.path.join(_p, 'src'))
++from config import WS_ROOT  # PATH-PATCH: was an absolute path to the original working directory
+ """POST-HOC extra (not in the frozen list; flagged): do OBSERVED event-level changes in ln alpha track the change in forcing character, and does the wet-minus-control contrast survive adjusting for it?
+@@ -6,3 +11,3 @@
+
+ from scipy.stats import spearmanr
+-P3 = r'C:\Users\jtani\.gemini\antigravity\scratch\soil\phase3'; T = pd.read_csv(os.path.join(P3, 'ident_diag_pairs.csv')); L = []
++P3 = (WS_ROOT + r'\phase3'); T = pd.read_csv(os.path.join(P3, 'ident_diag_pairs.csv')); L = []
+ T['wet'] = T.wet.astype(int); T['dgrad'] = np.log(T.grad2 / T.grad1); T['ddiur'] = np.log(T.diurnal2 / T.diurnal1); T['dsd5'] = np.log(T.sd5_2 / T.sd5_1)

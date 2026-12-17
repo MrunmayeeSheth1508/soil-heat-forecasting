@@ -1,0 +1,20 @@
+.............................................F
+================================== FAILURES ===================================
+________________ test_drying_updates_the_footprint_resistance _________________
+
+    def test_drying_updates_the_footprint_resistance():
+        m=model(transport=False)
+        before=m.th.chains[0]['R_footprint_corr']
+        theta=m.hy.theta.copy();theta[m.ground]*=.8
+        m._apply_props(theta)
+        after=m.th.chains[0]['R_footprint_corr']
+>       assert after!=pytest.approx(before,abs=1e-10)
+E       assert -0.0005810356139152485 != -0.0005810356139152485 ± 1.0e-10
+E        +  where -0.0005810356139152485 ± 1.0e-10 = <function approx at 0x000001FFFA2167A0>(-0.0005810356139152485, abs=1e-10)
+E        +    where <function approx at 0x000001FFFA2167A0> = pytest.approx
+
+..\..\..\..\.codex\worktrees\soilsens-physics\soil-heat-forecasting\soilsens\tests\test_physics_audit_regressions.py:149: AssertionError
+=========================== short test summary info ===========================
+FAILED ..\..\..\..\.codex\worktrees\soilsens-physics\soil-heat-forecasting\soilsens\tests\test_physics_audit_regressions.py::test_drying_updates_the_footprint_resistance
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 45 passed in 28.14s

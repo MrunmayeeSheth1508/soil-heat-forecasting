@@ -62,7 +62,7 @@ def build_case(env: E.Environment, *, arrangement="single_ducted", cable_id=None
     cfg = INS.build_cfg2d(env.t_h, Tp, depths, prior_A=prior_A, future_A=future_A, arrangement=arrangement, cable_id=cable_id, burial_m=burial_m,
                           backfill_material=backfill_material if backfill_material in ("backfill_FBF", "native_sand") else "backfill_FBF",
                           backfill_width_m=backfill_width_m, h_fine_m=h_fine_m, h_max_m=h_max_m, T_limit_C=T_limit_C,
-                          x_half_m=x_half_m, depth_m=depth_m, circuit_spacing_m=circuit_spacing_m)
+                          x_half_m=x_half_m, depth_m=depth_m, circuit_spacing_m=circuit_spacing_m, pre_h=-float(env.t_h[0]), horizon_h=float(env.t_h[-1]))
     bf_h = "fbf"
     if backfill_material in BED:
         bf_h = add_bedding(cfg, backfill_material)
@@ -103,32 +103,39 @@ def make_model(env, cfg, hmap, *, transport=True, vapour=True, vapour_storage=Tr
 
 
 def assess_coupled(station, issue, mode, model="GRU_V3", *, T_limit_C=90.0, prior_A=250.0, proposed_A=None, search=True, save=True, shape_fn=None,
-                   env_override=None, tag="", I_guess=500.0, dt_h=1.0, **kw):
+                   env_override=None, tag="", I_guess=500.0, dt_h=1.0, pre_h=PRE_H, horizon_h=HORIZON_H, **kw):
     t0 = time.time()
     case_kw = {k: kw.pop(k) for k in list(kw) if k in ("arrangement", "cable_id", "burial_m", "backfill_material", "backfill_width_m", "h_fine_m", "h_max_m",
                                                       "native_proxy", "x_half_m", "depth_m", "circuit_spacing_m")}
     model_kw = {k: kw.pop(k) for k in list(kw) if k in ("transport", "vapour", "vapour_storage", "thermal_liquid", "use_surface", "backfill_init", "gravity",
                                                       "balanced", "refine", "native_init", "e_pot_mm_h", "k_scale", "K_scale", "footprint_correction")}
     scen = kw.pop("scenario", None)
+    if kw:
+        raise ValueError(f"Unsupported assessment options: {sorted(kw)}")
     out = dict(station=station, issue=str(pd.Timestamp(issue)), mode=mode, model=model if mode == "trained_forecast" else None, T_limit_C=T_limit_C,
-               prior_A=prior_A, case=case_kw, physics=model_kw, scenario=scen, tag=tag, status="ok", scope=C.COUPLED_SCOPE)
+               physics_version=C.FORMULATION_VERSION, prior_A=prior_A, pre_h=pre_h, horizon_h=horizon_h, load_shape=getattr(shape_fn,"spec",None), case=case_kw, physics=model_kw, scenario=scen, tag=tag, status="ok", scope=C.COUPLED_SCOPE)
     try:
         if env_override is not None:
             env = env_override
         else:
             fc = forecast_issue(station, issue, model if mode == "trained_forecast" else "persistence")
-            env = E.build_environment(fc, mode)
+            env = E.build_environment(fc, mode, pre_h=pre_h, horizon_h=horizon_h)
+        if env.t_h[0] > -pre_h or env.t_h[-1] < horizon_h:
+            raise ValueError("Environment does not cover declared prior-load and assessment windows")
         if scen:
             env = E.apply_scenario(env, **scen)
         out["environment"] = dict(provenance=env.provenance, flags=env.flags)
+        out["environment_sha256"]=hashlib.sha256(b"".join(np.asarray(v,dtype=np.float64).tobytes() for v in (env.t_h,env.T,env.theta,env.rain_mm_h))).hexdigest()
+        out["physics_source_sha256"]={Path(p).name:hashlib.sha256(Path(p).read_bytes()).hexdigest() for p in
+            (C.__file__,H.__file__,E.__file__,INS.__file__,SF.__file__,C.X2D.__file__,C.R.__file__)}
         native_proxy = case_kw.get("native_proxy", "sand")
-        cfg, hmap = build_case(env, prior_A=prior_A, future_A=proposed_A or prior_A, T_limit_C=T_limit_C, **case_kw)
+        cfg, hmap = build_case(env, prior_A=prior_A, future_A=prior_A if proposed_A is None else proposed_A, T_limit_C=T_limit_C, **case_kw)
         mdl, flags, sf = make_model(env, cfg, hmap, native_proxy=native_proxy, **model_kw)
         out["environment"]["hydraulic_boundary_flags"] = flags
         out["hydraulic_assumptions"] = {n: m.assumptions for n, m in {k: hyd(k) for k in set(hmap.values())}.items()}
         out["grid"] = dict(Nx=mdl.g.Nx, Ny=mdl.g.Ny, cells=mdl.g.N)
         if search:
-            res = C.find_current_limit(mdl, T_limit_C, prior_A, shape_fn=shape_fn, I_guess=I_guess, dt_h=dt_h)
+            res = C.find_current_limit(mdl, T_limit_C, prior_A, shape_fn=shape_fn, I_guess=I_guess, dt_h=dt_h, pre_h=pre_h, horizon_h=horizon_h)
             traj = res.pop("trajectory", None); warm = res.pop("warm_up_rows", None)
             out["search"] = res
             for k in ("I_star_A", "multiplier", "peak_C", "t_peak_h", "min_margin_C"):
@@ -137,18 +144,19 @@ def assess_coupled(station, issue, mode, model="GRU_V3", *, T_limit_C=90.0, prio
             if res["status"] != "ok":
                 out["status"] = res["status"]
         else:
-            snap, warm = C.warm_up(mdl, prior_A, dt_h=dt_h); traj = None
-            pk, traj = C.peak_for(mdl, snap, lambda t: proposed_A or prior_A, HORIZON_H, dt_h, record=True)
+            snap, warm = C.warm_up(mdl, prior_A, t0=-pre_h, dt_h=dt_h); traj = None
+            pk, traj = C.peak_for(mdl, snap, lambda t: prior_A if proposed_A is None else proposed_A, horizon_h, dt_h, record=True)
             out["peak_C_at_proposed"] = pk
         if sf is not None:
             out["surface"] = dict(infiltrated_m=sf.infiltrated_m, runoff_m=sf.runoff_m, evaporated_m=sf.evaporated_m)
         out["balance_total_m3_per_s"] = mdl.hy.balance_total_m3_per_s()
+        out["balance_gross_m3_per_s"] = mdl.hy.balance_gross_m3_per_s()
     except C.DryRangeUnsupported as e:
         out.update(status="dry_range_unsupported", error=str(e)); traj = warm = None
     except (ValueError, INS.UnsupportedInstallation, H.HydroError) as e:
         out.update(status="unsupported_or_failed", error=f"{type(e).__name__}: {e}"); traj = warm = None
     out["runtime_s"] = round(time.time() - t0, 1)
-    out["config_hash"] = hashlib.sha1(json.dumps([out["station"], out["issue"], mode, model, case_kw, model_kw, scen, T_limit_C, prior_A, proposed_A, tag],
+    out["config_hash"] = hashlib.sha1(json.dumps([out["station"], out["issue"], mode, model, case_kw, model_kw, scen, T_limit_C, prior_A, proposed_A, pre_h, horizon_h, out["load_shape"], dt_h, C.FORMULATION_VERSION, out.get("physics_source_sha256"), out.get("environment_sha256"), tag],
                                                  sort_keys=True, default=str).encode()).hexdigest()[:12]
     if save:
         _save(out, locals().get("cfg"), traj, warm)

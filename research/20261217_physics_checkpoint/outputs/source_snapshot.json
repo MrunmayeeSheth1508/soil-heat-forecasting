@@ -1,0 +1,105 @@
+{
+  "repository": "https://github.com/Tanishi1/soil-heat-forecasting",
+  "commit": "b6e31bc7dfba6a46e7b47704497cd4ce39f650f2",
+  "tracked_files": 1651,
+  "inventory_counts": {
+    "ampacity": 108,
+    "soil_review_package": 113,
+    "soil-heat-forecasting": 3031
+  },
+  "external_reconciliation": {
+    "ampacity": {
+      "unique_name": 20,
+      "same_name_different": 3,
+      "identical_in_repo": 84,
+      "identical_under_other_name": 1
+    },
+    "soil_review_package": {
+      "identical_in_repo": 93,
+      "same_name_different": 19,
+      "identical_under_other_name": 1
+    }
+  },
+  "v4_sha256": "6c940628ea6a8774fa07fe88f9deaa02ee57c99e41c66d066a17cea5787c288f",
+  "run_counts": {
+    "expanded.jsonl": {
+      "rows": 203,
+      "statuses": {
+        "ok": 191,
+        "solver_failure": 10,
+        "unsupported_or_failed": 2
+      }
+    },
+    "expanded2.jsonl": {
+      "rows": 181,
+      "statuses": {
+        "ok": 173,
+        "solver_failure": 8
+      }
+    },
+    "mesh.jsonl": {
+      "rows": 24,
+      "statuses": {
+        "ok": 24
+      }
+    },
+    "meshfp.jsonl": {
+      "rows": 27,
+      "statuses": {
+        "ok": 27
+      }
+    },
+    "phase45.jsonl": {
+      "rows": 332,
+      "statuses": {
+        "ok": 314,
+        "no_upper_bracket": 6,
+        "dry_range_unsupported": 3,
+        "infeasible_prior_load_diverged": 9
+      }
+    },
+    "pilot.jsonl": {
+      "rows": 24,
+      "statuses": {
+        "ok": 24
+      }
+    },
+    "pilot_failed_history.jsonl": {
+      "rows": 6,
+      "statuses": {
+        "solver_failure": 6
+      }
+    },
+    "pilot_v0_piecewise_tables.jsonl": {
+      "rows": 24,
+      "statuses": {
+        "ok": 16,
+        "solver_failure": 8
+      }
+    },
+    "pilot_v1_pchip_before_isotonic.jsonl": {
+      "rows": 24,
+      "statuses": {
+        "ok": 24
+      }
+    },
+    "sens.jsonl": {
+      "rows": 108,
+      "statuses": {
+        "ok": 108
+      }
+    },
+    "sens_failed_history.jsonl": {
+      "rows": 2,
+      "statuses": {
+        "solver_failure": 2
+      }
+    }
+  },
+  "tests": {
+    "passed": 104,
+    "warnings": 3,
+    "duration_seconds": 45.47
+  },
+  "source_modifications": false
+}

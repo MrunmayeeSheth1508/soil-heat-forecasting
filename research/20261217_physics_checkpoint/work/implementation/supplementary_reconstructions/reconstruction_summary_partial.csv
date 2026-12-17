@@ -1,0 +1,29 @@
+run,subset,n,n_loaded,signed_bias_C,MAE_C,RMSE_C,P90_abs_C,mean_meas_C,mean_model_C
+stage1_internal | SF V | bundle bottom | air k_eff=0.21,all loaded rows (I>50 A),12194,12194,-20.888,20.888,21.243,24.005,75.005,54.117
+stage1_internal | SF V | bundle bottom | air k_eff=0.21,quasi-steady rows,53,12194,-20.533,20.533,20.534,20.683,73.086,52.552
+stage2_external | SF V | undisturbed sand theta=0.122,all loaded rows (I>50 A),12194,12194,-14.691,14.691,16.952,25.558,25.250,10.559
+stage2_external | SF V | undisturbed sand theta=0.122,quasi-steady rows,2985,12194,-18.574,18.574,19.983,27.541,29.535,10.961
+stage3_complete | SF V | bundle bottom | undisturbed sand theta=0.122 | CONDUCTOR,all loaded rows (I>50 A),12194,12194,-39.846,39.846,43.854,66.156,75.005,35.158
+stage3_complete | SF V | bundle bottom | undisturbed sand theta=0.122 | CONDUCTOR,quasi-steady rows,53,12194,-56.654,56.654,57.146,69.138,73.086,16.432
+stage3_complete | SF V | bundle bottom | undisturbed sand theta=0.122 | PIPE,all loaded rows (I>50 A),12194,12194,-16.615,16.615,18.868,28.086,25.250,8.635
+stage3_complete | SF V | bundle bottom | undisturbed sand theta=0.122 | PIPE,quasi-steady rows,2985,12194,-21.000,21.000,22.411,30.998,29.535,8.536
+stage2_external | SF V | near-cable sand theta=0.049,all loaded rows (I>50 A),12194,12194,-12.431,12.628,15.831,24.788,25.250,12.819
+stage2_external | SF V | near-cable sand theta=0.049,quasi-steady rows,2985,12194,-16.225,16.225,18.644,26.861,29.535,13.310
+stage3_complete | SF V | bundle bottom | near-cable sand theta=0.049 | CONDUCTOR,all loaded rows (I>50 A),12194,12194,-36.469,36.469,42.009,66.063,75.005,38.535
+stage3_complete | SF V | bundle bottom | near-cable sand theta=0.049 | CONDUCTOR,quasi-steady rows,53,12194,-56.406,56.406,56.925,69.128,73.086,16.680
+stage3_complete | SF V | bundle bottom | near-cable sand theta=0.049 | PIPE,all loaded rows (I>50 A),12194,12194,-14.560,14.576,17.938,27.724,25.250,10.690
+stage3_complete | SF V | bundle bottom | near-cable sand theta=0.049 | PIPE,quasi-steady rows,2985,12194,-18.916,18.916,21.358,30.852,29.535,10.619
+stage1_internal | SF VI | bundle bottom,all loaded rows (I>50 A),12194,12194,-7.153,7.153,7.833,10.864,62.719,55.566
+stage1_internal | SF VI | bundle bottom,quasi-steady rows,869,12194,-3.766,3.766,3.768,3.937,41.900,38.134
+stage2_external | SF VI | undisturbed sand theta=0.122,all loaded rows (I>50 A),12194,12194,-15.067,15.067,19.218,33.489,29.948,14.881
+stage2_external | SF VI | undisturbed sand theta=0.122,quasi-steady rows,2090,12194,-21.849,21.849,24.699,36.521,30.342,8.492
+stage3_complete | SF VI | bundle bottom | undisturbed sand theta=0.122 | CONDUCTOR,all loaded rows (I>50 A),12194,12194,-30.675,30.675,36.574,62.578,62.719,32.044
+stage3_complete | SF VI | bundle bottom | undisturbed sand theta=0.122 | CONDUCTOR,quasi-steady rows,869,12194,-30.910,30.910,31.232,36.780,41.900,10.990
+stage3_complete | SF VI | bundle bottom | undisturbed sand theta=0.122 | PIPE,all loaded rows (I>50 A),12194,12194,-17.974,17.974,22.233,38.919,29.948,11.974
+stage3_complete | SF VI | bundle bottom | undisturbed sand theta=0.122 | PIPE,quasi-steady rows,2090,12194,-25.291,25.291,28.506,42.426,30.342,5.051
+stage2_external | SF VI | near-cable sand theta=0.049,all loaded rows (I>50 A),12194,12194,-11.874,12.686,18.235,32.262,29.948,18.074
+stage2_external | SF VI | near-cable sand theta=0.049,quasi-steady rows,2090,12194,-20.228,20.609,23.800,35.530,30.342,10.114
+stage3_complete | SF VI | bundle bottom | near-cable sand theta=0.049 | CONDUCTOR,all loaded rows (I>50 A),12194,12194,-27.465,27.465,35.137,62.370,62.719,35.254
+stage3_complete | SF VI | bundle bottom | near-cable sand theta=0.049 | CONDUCTOR,quasi-steady rows,869,12194,-30.821,30.821,31.159,36.771,41.900,11.079
+stage3_complete | SF VI | bundle bottom | near-cable sand theta=0.049 | PIPE,all loaded rows (I>50 A),12194,12194,-15.141,15.201,21.493,38.614,29.948,14.807
+stage3_complete | SF VI | bundle bottom | near-cable sand theta=0.049 | PIPE,quasi-steady rows,2090,12194,-24.248,24.397,28.245,42.342,30.342,6.094

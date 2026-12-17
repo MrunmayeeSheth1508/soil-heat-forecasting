@@ -1,0 +1,30 @@
+...............F
+================================== FAILURES ===================================
+_ test_closed_domain_conserves_water_to_round_off_even_with_vapour_and_thermal_gradient _
+
+    def test_closed_domain_conserves_water_to_round_off_even_with_vapour_and_thermal_gradient():
+        names = np.full((16, 6), "sand", dtype=object); names[:8, :] = "fbf"
+        th = np.where(names == "fbf", 0.25, 0.08)
+        g = grid(nx=6, ny=16, names=names, theta=th, vapour=True, vapour_storage=True, thermal_liquid=True)
+        T = np.tile(np.linspace(60.0, 20.0, 16)[:, None], (1, 6))
+>       w0 = g.total_water_m3_per_m()
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+
+..\..\..\..\.codex\worktrees\soilsens-physics\soil-heat-forecasting\soilsens\tests\test_hydro.py:79: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <soilsens.src.physics.hydro.HydroGrid object at 0x000001952ADF8110>
+T_field = None
+
+    def total_water_m3_per_m(self,T_field=None):
+        T=self.temperature if T_field is None else np.asarray(T_field,float)
+        if T is None:
+            if self.vapour and self.vapour_storage:
+>               raise ValueError("Temperature is required for total liquid-plus-vapour water")
+E               ValueError: Temperature is required for total liquid-plus-vapour water
+
+..\..\..\..\.codex\worktrees\soilsens-physics\soil-heat-forecasting\soilsens\src\physics\hydro.py:622: ValueError
+=========================== short test summary info ===========================
+FAILED ..\..\..\..\.codex\worktrees\soilsens-physics\soil-heat-forecasting\soilsens\tests\test_hydro.py::test_closed_domain_conserves_water_to_round_off_even_with_vapour_and_thermal_gradient
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 15 passed in 4.40s

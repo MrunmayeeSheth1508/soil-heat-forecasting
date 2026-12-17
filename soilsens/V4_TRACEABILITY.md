@@ -1,5 +1,16 @@
 # V4 to implementation traceability matrix
 
+## Current checkpoint status — 17 December 2026
+
+The conservative physical correction campaign is preserved in [the reproducible checkpoint](../research/20261217_physics_checkpoint/README.md). The current source passes 129 tests. The checkpoint contains all audit reports, diagnostic scripts, source snapshots, 89 MF_III settings (87 completed; two footprint-resistance refusals), final SF V/VI and MF_IV thermal results, and their numerical/provenance records. Historical results remain unchanged and separately indexed; an inherited Git tree does not establish an unrecorded executed solver version.
+
+Current issue-state MF_III sheath MAE is 20.74 C sand, 11.21 C silt and 29.69 C loam. Severe sand drying is not reproduced. Prescribed measured moisture improves sand thermal MAE to 9.34–9.36 C at admissible 4/2 mm resolution but leaves significant error; it is a conditional diagnostic using future observations. Numerical verification is not experimental validation. Supplementary SF V/VI conductor and pipe targets sometimes favour conflicting soil scenarios; MF_IV silt remains underpredicted.
+
+The sections below include historical findings and earlier statuses. They retain their original result/formulation provenance and are superseded by this current status where inconsistent. Historical engineering current estimates have not been rerun with the corrected solver and are not newly verified by this checkpoint. The warm-up, explicit-waveform and result-acceptance code contracts are corrected; historical invalid warm-up/shape results remain invalid pending reruns. The ML residual-pool protocol defect remains open and outside this physics campaign.
+
+The next investigation separates the residual thermal discrepancy (electrical/cable/contact/local dry-layer/initial/boundary hypotheses) from temperature-constrained hydraulic drying. Any physical extension requires primary literature, conservation-preserving verification, a controlled hypothesis register and separately declared calibration/evaluation data. There is no validated engineering current gain, dry-out-time prediction or physical-runaway claim. Commit locally on the correction branch only; do not push or merge main.
+
+
 Governing spec: `C:\Users\jtani\Downloads\SoilSens_Project_Synthesis_V4_Updated.pdf` (V4, 4 Nov 2026). Implementation record: this repository (`soilsens/`, `proposal/code/07_local_ground_model/`).
 Status as of 2026-12-17 01:22 IST (checkpoint after `c4ac6e7`). Legend for **Level**: **I** implemented, **NV** numerically verified, **EV** experimentally validated, **C** demonstrated scientific contribution. Nothing here reaches level C. Level EV is claimed for nothing: the Darmstadt agreement is poor.
 
@@ -42,3 +53,7 @@ Status as of 2026-12-17 01:22 IST (checkpoint after `c4ac6e7`). Legend for **Lev
 - **Forecasting:** temperature GRU beats persistence and LightGBM on the common mask (`eval_all` pooled MAE `0.633` purged / `0.629` 3-seed ens vs `1.076` persistence vs `0.711–0.718 °C` LGBM) and on the 716-event benchmark (`GRUp_V3` 20 cm `0.579` vs `C2` `0.941 °C`), and transfers to 6 excluded stations (`0.838` vs `1.435 °C` persistence). On moisture (`eval_all`), **persistence (`0.01039 m³/m³` MAE) beats all learned models on MAE**, while `LGBMp_V4` edges persistence slightly on pooled **RMSE (`0.02281` vs `0.02337`)**.
 - **Engineering effect sizes:** `GRUp_V3` vs `GRUp_V3+PM` differs by `0.000 A` (joint moisture adds no ampacity benefit over persistence moisture); local moisture coupling changes $I^*$ by `+1.34 to -11.28 A` across 5 strata; `+4 °C` warming lowers mean $I^*$ by `-16.02 A` across 5 reference cases. `warmup_{48h,144h}`, `shape_*`, and purged `uncertainty_residuals` require runner fixes before their findings are valid.
 - **Contribution:** not demonstrated.
+
+## Post-audit numerical contracts — 17 December 2026
+
+The physical corrections and new regression/evaluation records are described in [PHYSICS_CORRECTIONS.md](docs/PHYSICS_CORRECTIONS.md) and [the new MF_III result register](results/darmstadt/post_audit_20261217/experiment_summary.csv). V4 16.6-16.8 now have explicit material/mixture enthalpy, liquid-plus-vapour mass history, phase-face fluxes, nonlinear/local-budget acceptance, transactional state and resolved thermal brackets. Their level is I/NV for the stated reduced equations. V4 experimental reconstruction remains **not EV**: nominal source-based cases still substantially underpredict temperatures/drying. Source/initial/sensor limitations and optional surface/constitutive assumptions remain. The unavailable exact V4 continuation is not claimed as reproduced.

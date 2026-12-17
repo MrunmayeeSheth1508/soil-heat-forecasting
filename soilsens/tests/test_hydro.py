@@ -76,12 +76,14 @@ def test_closed_domain_conserves_water_to_round_off_even_with_vapour_and_thermal
     th = np.where(names == "fbf", 0.25, 0.08)
     g = grid(nx=6, ny=16, names=names, theta=th, vapour=True, vapour_storage=True, thermal_liquid=True)
     T = np.tile(np.linspace(60.0, 20.0, 16)[:, None], (1, 6))
+    g.temperature = T.copy()
+    g.temperature = T.copy()
     w0 = g.total_water_m3_per_m()
     for k in range(48):
         r = g.step(3600.0, T, k + 1.0)
         assert r.mass_residual_rel < 1e-6
     rel = abs(g.total_water_m3_per_m() - w0) / w0
-    assert rel < 5e-4        # theta-volume only; vapour storage is a separate small reservoir
+    assert rel < 1e-8        # full liquid-plus-vapour storage, at the actual temperature
 
 
 def test_head_boundary_inflow_equals_stored_change():

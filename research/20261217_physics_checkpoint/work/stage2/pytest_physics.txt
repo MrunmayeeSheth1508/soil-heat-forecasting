@@ -1,0 +1,11 @@
+........................................................................ [ 81%]
+................                                                         [100%]
+============================== warnings summary ===============================
+.gemini/antigravity/scratch/soil-heat-forecasting/soilsens/tests/test_hydro_tables.py::test_capacity_is_bounded_and_positive[loam]
+.gemini/antigravity/scratch/soil-heat-forecasting/soilsens/tests/test_hydro_tables.py::test_psi_of_is_the_exact_inverse_of_theta_of[loam]
+.gemini/antigravity/scratch/soil-heat-forecasting/soilsens/tests/test_hydro_tables.py::test_dK_matches_finite_difference[loam]
+  C:\Users\jtani\.gemini\antigravity\scratch\soil-heat-forecasting\soilsens\src\physics\hydro.py:156: RuntimeWarning: divide by zero encountered in log10
+    logK = np.where(th < lo, np.log10(K_vg(th)) + anchor_lo, np.where(th > hi, np.log10(K_vg(th)) + anchor_hi, inside))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+88 passed, 3 warnings in 16.86s

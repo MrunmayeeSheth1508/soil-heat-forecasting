@@ -1,0 +1,163 @@
+   1: """physics/installation.py - supported installation configurations for the 2D cross-section model.
+   2: 
+   3: One authoritative builder (the Streamlit page used its own private copy before). Supported and tested arrangements:
+   4:   single_ducted     one cable in a 4 in Sch 40 PVC duct inside a rectangular fluidized-backfill trench (PG&E reference)
+   5:   single_direct     one cable directly in the backfill
+   6:   trefoil_direct    three touching cables (one circuit) directly in the backfill; each carries the circuit current
+   7:   two_circuits      two trefoils side by side with a declared clear spacing (mutual heating emerges from the shared field)
+   8: Anything else raises UnsupportedInstallation (no silent substitution).
+   9: 
+  10: Provenance rule: every number is a sourced number {value, unit, basis, source}. Values taken from the Southwire catalogue are
+  11: 'sourced'; the skin/proximity factor, copper temperature coefficient and insulation/jacket constants are carried from the
+  12: 350 kcmil reference example and labelled 'assumed' for other sizes.
+  13: """
+  14: from __future__ import annotations
+  15: 
+  16: import copy
+  17: import math
+  18: import sys
+  19: from pathlib import Path
+  20: 
+  21: import numpy as np
+  22: import pandas as pd
+  23: 
+  24: PHYS = Path(__file__).resolve().parents[3] / "proposal" / "code" / "07_local_ground_model"
+  25: if str(PHYS) not in sys.path:
+  26:     sys.path.insert(0, str(PHYS))
+  27: import make_examples as MX            # noqa: E402
+  28: import radial_thermal_solver as R     # noqa: E402
+  29: 
+  30: DATASET = Path(__file__).resolve().parents[3] / "SoilSens_Ampacity_Dataset"
+  31: IN = 0.0254
+  32: ARRANGEMENTS = ("single_ducted", "single_direct", "trefoil_direct", "two_circuits")
+  33: _AWG_MM2 = {"2": 33.6, "1": 42.4, "1/0": 53.5, "2/0": 67.4, "3/0": 85.0, "4/0": 107.2}
+  34: 
+  35: 
+  36: class UnsupportedInstallation(ValueError):
+  37:     pass
+  38: 
+  39: 
+  40: def catalogue() -> pd.DataFrame:
+  41:     return pd.read_csv(DATASET / "02_Electricity_and_Cables" / "Cable_Catalogue.csv")
+  42: 
+  43: 
+  44: def supported_cables() -> list:
+  45:     c = catalogue()
+  46:     c = c[c.cable_id.str.startswith("SW_") & c.conductor_material.str.startswith("Cu")]
+  47:     return list(c.cable_id)
+  48: 
+  49: 
+  50: def _area_m2(size: str) -> float:
+  51:     s = str(size).strip()
+  52:     mm2 = float(s) * 0.5067 if s.replace(".", "").isdigit() and float(s) >= 250 else _AWG_MM2.get(s)
+  53:     if mm2 is None:
+  54:         raise UnsupportedInstallation(f"conductor size {size!r} has no area in the table")
+  55:     return mm2 * 1e-6
+  56: 
+  57: 
+  58: def cable_type_from_catalogue(cable_id: str, base_type: dict) -> dict:
+  59:     """Replace the dimensions and resistance of the reference cable type by catalogue values (single-core Cu EPR PVC)."""
+  60:     cat = catalogue()
+  61:     row = cat[cat.cable_id == cable_id]
+  62:     if row.empty or cable_id not in supported_cables():
+  63:         raise UnsupportedInstallation(f"cable {cable_id!r} is not a supported single-core Cu construction")
+  64:     r = row.iloc[0]
+  65:     ct = copy.deepcopy(base_type)
+  66:     src = f"{r.source_reference} ({cable_id})"
+  67:     r_c, r_i, r_s, r_j = (float(r.conductor_od_mm) / 2000, float(r.od_over_insulation_mm) / 2000,
+  68:                           float(r.od_over_insulation_shield_mm) / 2000, float(r.overall_od_mm) / 2000)
+  69:     ct["conductor"]["area_m2"] = MX.sn(_area_m2(r.conductor_size_awg_kcmil), "m2", "derived", f"{r.conductor_size_awg_kcmil} size to area")
+  70:     ct["conductor"]["R_dc_ref_ohm_per_m"] = MX.sn(float(r.dc_resistance_ohm_per_km) / 1000.0, "ohm/m", "sourced", src)
+  71:     ct["conductor"]["T_ref_C"] = MX.sn(float(r.dc_resistance_ref_temp_C), "C", "sourced", src)
+  72:     for L, (a, b) in zip(ct["layers"], ((r_c, r_i), (r_i, r_s), (r_s, r_j))):
+  73:         L["r_inner_m"] = MX.sn(a, "m", "sourced", src); L["r_outer_m"] = MX.sn(b, "m", "sourced", src)
+  74:     ct["T_max_C"] = MX.sn(float(r.max_conductor_temp_normal_C), "C", "sourced", src + " normal operation")
+  75:     return ct
+  76: 
+  77: 
+  78: def build_cfg2d(t_h, T_prof, depths_m, *, prior_A=250.0, future_A=250.0, arrangement="single_ducted", cable_id=None,
+  79:                 burial_m=None, backfill_width_m=0.60, backfill_height_m=None, theta_backfill=None, theta_native=None,
+  80:                 circuit_spacing_m=0.30, pre_h=96, horizon_h=72, h_fine_m=0.008, h_max_m=0.35, x_half_m=None, depth_m=None,
+  81:                 backfill_material="backfill_FBF", T_limit_C=None):
+  82:     """Build a validated 2D case. T_prof: (n_depths, n_times) background temperature (total, not excess)."""
+  83:     if arrangement not in ARRANGEMENTS:
+  84:         raise UnsupportedInstallation(f"arrangement {arrangement!r} not supported; choose from {ARRANGEMENTS}")
+  85:     base = R.load_config(MX.pge_example())
+  86:     cfg = copy.deepcopy(base)
+  87:     cfg["case_id"] = f"{arrangement}_2d"
+  88:     cfg["solver_support"] = ["cross_section_2d"]
+  89:     cfg["status"] = "runnable"
+  90:     ctype = cfg["cable_types"]["SW350"]
+  91:     if cable_id:
+  92:         cfg["cable_types"]["SW350"] = ctype = cable_type_from_catalogue(cable_id, ctype)
+  93:     rs = float(R.val(ctype["layers"][-1]["r_outer_m"]))
+  94:     duct = cfg["installation"]["ducts"][0]
+  95:     d_do = float(R.val(duct["inner_diameter_m"])) / 2 + float(R.val(duct["wall_m"]))
+  96:     default_burial = 0.762 + d_do
+  97:     L = float(burial_m) if burial_m is not None else default_burial
+  98:     if not (0.15 <= L <= 1.50):
+  99:         raise UnsupportedInstallation(f"burial depth {L:.3f} m outside the supported 0.15-1.50 m")
+ 100:     # --- cables
+ 101:     def cab(i, x, y, circuit, duct_ref=None):
+ 102:         return {"cable_id": f"C{i}", "cable_type": "SW350", "circuit": circuit, "phase": "x", "duct_ref": duct_ref, "load_scale": 1.0,
+ 103:                 "position": {"x_m": MX.sn(x, "m", "assumed", "arrangement geometry"), "depth_m": MX.sn(y, "m", "derived", "cable axis below grade"),
+ 104:                              "depth_reference": "cable_axis_below_grade"}}
+ 105:     gap = 0.0
+ 106:     if arrangement == "single_ducted":
+ 107:         cables = [cab(1, 0.0, L, "A", "D1")]
+ 108:         if L < d_do + 0.05:
+ 109:             raise UnsupportedInstallation("burial depth leaves less than 5 cm cover over the duct")
+ 110:         duct["centre_x_m"] = MX.sn(0.0, "m", "assumed", "duct on the cable axis (concentric assumption)")
+ 111:         duct["centre_depth_m"] = MX.sn(L, "m", "derived", "duct centre = cable axis (concentric assumption)")
+ 112:     elif arrangement == "single_direct":
+ 113:         cables = [cab(1, 0.0, L, "A")]; cfg["installation"]["ducts"] = []
+ 114:     else:
+ 115:         r = rs
+ 116:         tri = [(0.0, -2 * r / math.sqrt(3)), (-r, r / math.sqrt(3)), (r, r / math.sqrt(3))]
+ 117:         offs = [0.0] if arrangement == "trefoil_direct" else [-(circuit_spacing_m / 2 + r), circuit_spacing_m / 2 + r]
+ 118:         cables = []
+ 119:         for ci, ox in enumerate(offs):
+ 120:             for (dx, dy) in tri:
+ 121:                 cables.append(cab(len(cables) + 1, ox + dx, L + dy, "AB"[ci]))
+ 122:         cfg["installation"]["ducts"] = []
+ 123:     cfg["cables"] = cables
+ 124:     cfg["installation"]["burial"]["depth_m"] = MX.sn(L, "m", "derived", "cable-group axis below grade")
+ 125:     # --- loading and background
+ 126:     t_h = [float(x) for x in t_h]
+ 127:     cfg["loading"]["previous"]["current_A"] = MX.ser([-float(pre_h), 0.0], [prior_A, prior_A], "A", "scenario", "declared prior loading")
+ 128:     cfg["loading"]["future"]["current_A"] = MX.ser([0.0, float(horizon_h)], [future_A, future_A], "A", "scenario", "proposed constant loading")
+ 129:     cfg["background"].pop("temperature", None)
+ 130:     cfg["background"]["temperature_profile"] = {"depths_m": [float(d) for d in depths_m], "t_h": t_h,
+ 131:                                                 "values": [[float(v) for v in row] for row in T_prof], "unit": "C", "basis": "scenario",
+ 132:                                                 "source": "forecast adapter: measured/forecast USCRN profile; held constant below the deepest sensor"}
+ 133:     T0 = float(np.interp(L, depths_m, [row[0] for row in T_prof]))
+ 134:     # --- domain
+ 135:     H = float(depth_m) if depth_m else round(max(2.0, 2.5 * L), 2)
+ 136:     X = float(x_half_m) if x_half_m else round(max(1.8, 3.0 * L) + (circuit_spacing_m if arrangement == "two_circuits" else 0.0), 2)
+ 137:     cfg["domain"] = {"far_boundary": "cross_section_boundaries",
+ 138:                      "rationale": "2D Cartesian cross-section; sides and bottom carry the undisturbed profile, the top carries the 5 cm temperature (surface temperature is an assumption)",
+ 139:                      "cross_section": {"x_min_m": MX.sn(-X, "m", "assumed", "half width"), "x_max_m": MX.sn(X, "m", "assumed", "half width"),
+ 140:                                        "depth_max_m": MX.sn(H, "m", "assumed", "domain depth"), "h_fine_m": float(h_fine_m), "h_max_m": float(h_max_m),
+ 141:                                        "top": "dirichlet_profile", "bottom": "dirichlet_profile", "left": "dirichlet_profile", "right": "dirichlet_profile",
+ 142:                                        "boundary_rationale": "undisturbed profile on all sides; far enough that the domain does not change the result (checked in the domain-sensitivity test)"}}
+ 143:     # --- backfill (rectangle) and local state
+ 144:     bw = float(backfill_width_m)
+ 145:     group_w = bw if arrangement != "two_circuits" else bw + 2 * (circuit_spacing_m / 2 + 3 * rs)
+ 146:     bh = float(backfill_height_m) if backfill_height_m else bw
+ 147:     top = max(0.01, L - bh / 2)
+ 148:     cfg["installation"]["backfill"] = {"shape": "rectangle", "material_ref": backfill_material,
+ 149:                                        "centre_offset_m": MX.sn(0.0, "m", "assumed", "trench centred on the cable group"),
+ 150:                                        "width_m": MX.sn(group_w, "m", "assumed", "trench width (scenario)"),
+ 151:                                        "height_m": MX.sn(bh, "m", "assumed", "trench height (scenario)"),
+ 152:                                        "top_depth_m": MX.sn(top, "m", "derived", "burial minus half trench height")}
+ 153:     for key in ("backfill", "native_near"):
+ 154:         cfg["local_state"][key]["T_initial_C"] = MX.sn(T0, "C", "scenario", "background at the start of the previous-load history")
+ 155:     if theta_backfill is not None:
+ 156:         cfg["local_state"]["backfill"]["theta"] = MX.sn(float(theta_backfill), "m3/m3", "scenario", "declared local backfill moisture")
+ 157:     if theta_native is not None:
+ 158:         cfg["local_state"]["native_near"]["theta"] = MX.sn(float(theta_native), "m3/m3", "scenario", "declared local native moisture")
+ 159:     cfg["background"].pop("moisture", None)
+ 160:     if T_limit_C is not None:
+ 161:         cfg["cable_types"]["SW350"]["T_max_C"] = MX.sn(float(T_limit_C), "C", "scenario", "declared limit")
+ 162:     R.validate_config(cfg)
+ 163:     return cfg

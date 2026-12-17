@@ -1,0 +1,4 @@
+{
+  "use_in_summary": false,
+  "reason": "Replaced after profiling identified overly strict refinement termination below floating-point cancellation limits; no physical acceptance tolerance was relaxed."
+}

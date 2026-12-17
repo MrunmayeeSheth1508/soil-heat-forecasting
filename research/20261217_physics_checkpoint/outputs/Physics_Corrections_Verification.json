@@ -1,0 +1,254 @@
+{
+  "original_commit": "b6e31bc7dfba6a46e7b47704497cd4ce39f650f2",
+  "original_git_clean": true,
+  "original_source_files_unchanged": [
+    {
+      "path": "proposal/code/07_local_ground_model/radial_thermal_solver.py",
+      "sha256": "162cf2854bb94bc3c0b92c12a4f12976b4fc3da8cc083e46f3c3c869a04a3172",
+      "lines": 497,
+      "sha256_after_implementation": "162cf2854bb94bc3c0b92c12a4f12976b4fc3da8cc083e46f3c3c869a04a3172"
+    },
+    {
+      "path": "proposal/code/07_local_ground_model/cross_section_thermal_solver.py",
+      "sha256": "b50f5a5a957bdd76f790acb24aea99b2ced20c1a9277e08dfda5ae775aadf082",
+      "lines": 709,
+      "sha256_after_implementation": "b50f5a5a957bdd76f790acb24aea99b2ced20c1a9277e08dfda5ae775aadf082"
+    },
+    {
+      "path": "proposal/code/07_local_ground_model/local_moisture_transport.py",
+      "sha256": "f5b9e6038f1e7b08bfa1910e75e75ccd87f6b419ba600276a3d427804f228e63",
+      "lines": 486,
+      "sha256_after_implementation": "f5b9e6038f1e7b08bfa1910e75e75ccd87f6b419ba600276a3d427804f228e63"
+    },
+    {
+      "path": "proposal/code/07_local_ground_model/make_examples.py",
+      "sha256": "cb3f64e740ac9f5026fadce56ff80193e9d94844ba8cfe8db5c1bdb3e954c9c6",
+      "lines": 184,
+      "sha256_after_implementation": "cb3f64e740ac9f5026fadce56ff80193e9d94844ba8cfe8db5c1bdb3e954c9c6"
+    },
+    {
+      "path": "proposal/code/07_local_ground_model/reconstruct_darmstadt.py",
+      "sha256": "9eed71550f53df11f67895ee5ed97f1c65246ae57b1d2d68383ce42293e6f44d",
+      "lines": 401,
+      "sha256_after_implementation": "9eed71550f53df11f67895ee5ed97f1c65246ae57b1d2d68383ce42293e6f44d"
+    },
+    {
+      "path": "soilsens/src/physics/hydro.py",
+      "sha256": "0ceb2654729ed46644331ff7d6d36ee5833ff40be67ed6a762c0c591aa682903",
+      "lines": 606,
+      "sha256_after_implementation": "0ceb2654729ed46644331ff7d6d36ee5833ff40be67ed6a762c0c591aa682903"
+    },
+    {
+      "path": "soilsens/src/physics/coupled.py",
+      "sha256": "fb6e4cb8953f94a1f22867fe9fc9626c0fe1ca6a71fe299732aff7203296d9b1",
+      "lines": 416,
+      "sha256_after_implementation": "fb6e4cb8953f94a1f22867fe9fc9626c0fe1ca6a71fe299732aff7203296d9b1"
+    },
+    {
+      "path": "soilsens/src/physics/environment.py",
+      "sha256": "0b1330d0d7d76bda15f81f681ffd1d1a02d887c6d01a3a044f06140bfb111d9c",
+      "lines": 174,
+      "sha256_after_implementation": "0b1330d0d7d76bda15f81f681ffd1d1a02d887c6d01a3a044f06140bfb111d9c"
+    },
+    {
+      "path": "soilsens/src/physics/installation.py",
+      "sha256": "a68abd22f4d375d30afcb23c66b0e0663239ecaa0bff2d6452da0486dfd1ad16",
+      "lines": 163,
+      "sha256_after_implementation": "a68abd22f4d375d30afcb23c66b0e0663239ecaa0bff2d6452da0486dfd1ad16"
+    },
+    {
+      "path": "soilsens/src/physics/surface.py",
+      "sha256": "64aa0677e0df3f3cdf8022e19079d7b802175fa05fe38712e02ba9ed784ef24c",
+      "lines": 46,
+      "sha256_after_implementation": "64aa0677e0df3f3cdf8022e19079d7b802175fa05fe38712e02ba9ed784ef24c"
+    },
+    {
+      "path": "soilsens/src/assessment/coupled_service.py",
+      "sha256": "316340d2342e244545c7763eb93314d70c0e0a760b32f52f7ccbda06fd746c9f",
+      "lines": 175,
+      "sha256_after_implementation": "316340d2342e244545c7763eb93314d70c0e0a760b32f52f7ccbda06fd746c9f"
+    },
+    {
+      "path": "soilsens/experiments/coupled/run_matched.py",
+      "sha256": "20101666217990a48c88617a60aa248712c7dc6082407769859a975650674073",
+      "lines": 112,
+      "sha256_after_implementation": "20101666217990a48c88617a60aa248712c7dc6082407769859a975650674073"
+    },
+    {
+      "path": "soilsens/experiments/darmstadt/mf_iii_coupled.py",
+      "sha256": "3329dae14c5453075150628d7e6a9c503eac24c7acefe9403da8f96306d1ba68",
+      "lines": 204,
+      "sha256_after_implementation": "3329dae14c5453075150628d7e6a9c503eac24c7acefe9403da8f96306d1ba68"
+    }
+  ],
+  "input_sha256": [
+    {
+      "path": "SoilSens_Ampacity_Dataset/01_Soil_and_Climate/Darmstadt_Experiment_Weather.csv",
+      "sha256": "7632b4d2be0f03e74c7eb64b9fe21bd4224390bf6eabdc3ce943f97669823eb2"
+    },
+    {
+      "path": "SoilSens_Ampacity_Dataset/01_Soil_and_Climate/Darmstadt_Site_Weather.csv",
+      "sha256": "50e158f56f7548cf025b96599c3f954c035c44ab052e8ef9e5f6ecfc175a421a"
+    },
+    {
+      "path": "SoilSens_Ampacity_Dataset/01_Soil_and_Climate/Darmstadt_Soil_Moisture.csv",
+      "sha256": "c294a9b61255e32bd4bed15946b6bf8ca93fecf7411053dc1493d91d31a8584b"
+    },
+    {
+      "path": "SoilSens_Ampacity_Dataset/01_Soil_and_Climate/Soil_Properties.csv",
+      "sha256": "0031151b28e1aa660d9fec598c0b894cb895e5ed29e96e5eecd97412e166e85d"
+    },
+    {
+      "path": "SoilSens_Ampacity_Dataset/01_Soil_and_Climate/Stations.csv",
+      "sha256": "c56ed2c9f1eb7c2af6c7daa4fd7fdd4d80c4d03be74dc08aa3bc44395433b653"
+    },
+    {
+      "path": "SoilSens_Ampacity_Dataset/02_Electricity_and_Cables/Cable_Catalogue.csv",
+      "sha256": "dc0e394c6781571d5a866467fdf958adccf31c3691cdb306f3862157a082f2d6"
+    },
+    {
+      "path": "SoilSens_Ampacity_Dataset/02_Electricity_and_Cables/Experimental_Loading.csv",
+      "sha256": "76b62ef92fa2648bf9647d223d7ba50b94b5f9d3eafa287734b14d7b810a882d"
+    },
+    {
+      "path": "SoilSens_Ampacity_Dataset/02_Electricity_and_Cables/Experimental_Temperatures.csv",
+      "sha256": "1d8937a127b32d9411634425e9dc9c692684584d74fa79efd119ccbb0dde459c"
+    },
+    {
+      "path": "SoilSens_Ampacity_Dataset/02_Electricity_and_Cables/Load_Profile_Catalogue.csv",
+      "sha256": "0be6a47269a1181153946b1f0c768d1d254e6332321b576320d9b6dfdf73d3dc"
+    },
+    {
+      "path": "SoilSens_Ampacity_Dataset/02_Electricity_and_Cables/Load_Profiles.csv",
+      "sha256": "abeeba1bf96d16adc14e14f73f7d810b28ec7d25d89bbf9a0568363884c37061"
+    },
+    {
+      "path": "SoilSens_Ampacity_Dataset/03_Installation_and_Materials/Backfill_Specifications.csv",
+      "sha256": "8299d0cd5369a89ceaf2ec5d318d26f2d05046ec2ba71e4fc8a405b0f8abc91a"
+    },
+    {
+      "path": "SoilSens_Ampacity_Dataset/03_Installation_and_Materials/Experimental_Installations.csv",
+      "sha256": "866b2f0cd61c5320d77c146a7867357356a27333ca59b4213f13f516fe3d3649"
+    },
+    {
+      "path": "SoilSens_Ampacity_Dataset/03_Installation_and_Materials/Material_Curves.csv",
+      "sha256": "6af4c054fba2ff546c3e766d4f472a256d3b9dfcdec9fa3da8bf66cd66f2b326"
+    },
+    {
+      "path": "SoilSens_Ampacity_Dataset/03_Installation_and_Materials/Material_Properties.csv",
+      "sha256": "e86e50c40c6b22df037cfbb831f2ce4b04c46706ea20552b322d3f94b2bff9d8"
+    },
+    {
+      "path": "SoilSens_Ampacity_Dataset/03_Installation_and_Materials/Reference_Installations.csv",
+      "sha256": "e88b6755b08e6bba7bf89acf3cf8ce3b24b294ef32013629647fe64178d4013f"
+    },
+    {
+      "path": "SoilSens_Ampacity_Dataset/03_Installation_and_Materials/Sensor_Metadata.csv",
+      "sha256": "e4367c5aa43b2c09a8329de550b07056f3148316a0fab4db1556747056f0f5dd"
+    }
+  ],
+  "correction_worktree": "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting",
+  "branch": "codex/physics-audit-corrections",
+  "pushed": false,
+  "python": "3.12.10",
+  "packages": {
+    "numpy": "2.2.6",
+    "scipy": "1.17.1",
+    "pandas": "3.0.2",
+    "scikit-learn": "1.8.0",
+    "pytest": "9.0.3",
+    "matplotlib": "3.10.9"
+  },
+  "changed_files": [
+    {
+      "path": "proposal/code/07_local_ground_model/cross_section_thermal_solver.py",
+      "sha256": "9e96921ab7456bb450fafe248dbac75056c28e5c5e0b9bc2a09c483e652e7366"
+    },
+    {
+      "path": "proposal/code/07_local_ground_model/radial_thermal_solver.py",
+      "sha256": "b55097d663bd5bcf912454b74eb60b7471db543513e1df2473c1f180b8bc1916"
+    },
+    {
+      "path": "soilsens/PROGRESS.md",
+      "sha256": "513ee21eaa79f11995c2a6973a8266d49356acb358d675a9785e63f81d4588f2"
+    },
+    {
+      "path": "soilsens/V4_TRACEABILITY.md",
+      "sha256": "116fd36599716b68229c1d9d176604d8e6be0b77406d3f9bebd9a4a39dfde3fb"
+    },
+    {
+      "path": "soilsens/docs/PHYSICS_CORRECTIONS.md",
+      "sha256": "b854690b6ade24e1a4c22f96d88e45334c37d071dcf3e6d4898b86b8d18e4121"
+    },
+    {
+      "path": "soilsens/experiments/coupled/run_matched.py",
+      "sha256": "3ee519424934da0573305d255a3bc7378b2f06b169b12977bc1e1f32e1032a57"
+    },
+    {
+      "path": "soilsens/experiments/darmstadt/audit_reconstruction.py",
+      "sha256": "4fcb5dfd099ef157d7fb861e400fb7d118670a0ddfc9583a5296f815db0de72d"
+    },
+    {
+      "path": "soilsens/results/darmstadt/post_audit_20261217/README.md",
+      "sha256": "8ffe567d0d99dde950a1ceb6c75217c96a4e85fd036b46a9181fd49a13015600"
+    },
+    {
+      "path": "soilsens/results/darmstadt/post_audit_20261217/experiment_summary.csv",
+      "sha256": "49255fc5b1992f62d07b5c6b24f974499ccdf2b88d1d54e4e1393c9c0f6e25ef"
+    },
+    {
+      "path": "soilsens/results/darmstadt/post_audit_20261217/parameter_provenance.csv",
+      "sha256": "95222673b8b4d37b14a1cc238426f7203347948d7b8ab189a3ae5480c3f1cd33"
+    },
+    {
+      "path": "soilsens/src/assessment/coupled_service.py",
+      "sha256": "0616f029f565e5d05bf41134dd21d28e49e7ffc13c38c742696d1d82d80b81f4"
+    },
+    {
+      "path": "soilsens/src/physics/coupled.py",
+      "sha256": "7594f8c760ab7962a62c1d0b96ed4b7e9a54e52c469aacb77087679a56235a0c"
+    },
+    {
+      "path": "soilsens/src/physics/environment.py",
+      "sha256": "ef7e6c2099b7a28bbd384f07500e97aad0faaa1d6f135ce246ecf0ac3f00b7c4"
+    },
+    {
+      "path": "soilsens/src/physics/hydro.py",
+      "sha256": "7f4501f98352dbedb11a09a03592a2866a324864cd9f20ac832e38c08219ecd0"
+    },
+    {
+      "path": "soilsens/src/physics/installation.py",
+      "sha256": "769ee18a6a17acf77b8d396cb006abc84786afbeac6d60dbcad2831cd665bbc5"
+    },
+    {
+      "path": "soilsens/src/physics/surface.py",
+      "sha256": "5ef9dc14796f658f9ffc5d155eabc19890e064734c47d095c8d84f38b0e1605f"
+    },
+    {
+      "path": "soilsens/tests/test_coupled.py",
+      "sha256": "4a2e520aca043b7bb3a3a019ac084d434f0a86faa10d306f8ddbaaabe1a0d8a1"
+    },
+    {
+      "path": "soilsens/tests/test_hydro.py",
+      "sha256": "162260119be23e946175da654966efc4e1710961cc02e32a2fdea4cebae04450"
+    },
+    {
+      "path": "soilsens/tests/test_numerics_fixes.py",
+      "sha256": "11f5d865cebfd39b82e1633249ddeaf696d226fedc7b3a46dddf73b07b1f7c66"
+    },
+    {
+      "path": "soilsens/tests/test_physics_audit_regressions.py",
+      "sha256": "427816a5fc67cc849d46f3a442e93f80080f13399d154d7013c4b2fcc8555281"
+    }
+  ],
+  "MFIII_run_settings": 89,
+  "MFIII_statuses": {
+    "ok": 87,
+    "failed": 2
+  },
+  "dispositions": {
+    "corrected": 16,
+    "bounded": 8,
+    "open": 2
+  }
+}

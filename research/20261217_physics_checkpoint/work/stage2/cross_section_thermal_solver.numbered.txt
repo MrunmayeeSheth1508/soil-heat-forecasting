@@ -1,0 +1,709 @@
+   1: """
+   2: cross_section_thermal_solver.py - transient two-dimensional cross-section cable-ground model.
+   3: 
+   4:     C_v dT/dt = div( k grad T ) + q            (per metre of cable, Cartesian x (lateral), y (depth below grade, downward))
+   5: 
+   6: What it represents (and the radial foundation could not):
+   7:   * the ground SURFACE (y = 0) as a boundary with a prescribed temperature series
+   8:   * finite rectangular backfill/bedding and native soil, each with its own material and its own LOCAL moisture state
+   9:   * the real position of EVERY cable (trefoils, neighbouring circuits) so mutual heating emerges from the field, not from a formula
+  10:   * circular ducts: wall ring and interior (air-effective or grout) resolved on the grid
+  11:   * fixed-temperature regions (used to isolate the cable/duct interior by imposing a MEASURED pipe temperature) and heat bodies
+  12:     (used to isolate the external ground by imposing a heat flow)
+  13: Cable layers (conductor, insulation, shield, jacket) are a 1-D radial chain per cable (same finite-volume discretisation as
+  14: radial_thermal_solver.py) coupled to the ground cells that fall inside the cable's outer circle ("footprint cells", treated as an
+  15: isothermal, almost massless surface so the cable's mass is counted once, in the chain).
+  16: 
+  17: Background rule (unchanged): the BACKGROUND (undisturbed) environment enters ONLY through the domain boundaries and the initial
+  18: profile. It is never applied at the cable surface and never overwrites a local cell. Backfill and native cells keep their own
+  19: temperature; moisture is a local scenario/measurement per region. NO moisture transport; no dry-out output.
+  20: 
+  21: Numerics: finite volume on a graded Cartesian grid, harmonic-mean interface conductances (temperature and heat-flow continuity
+  22: at material interfaces), Backward Euler, sparse LU factorised once (constant matrix), Picard iteration only on the temperature-
+  23: dependent conductor loss. Heat capacity of porous materials = rho_dry*c_s + theta*rho_w*c_w evaluated at a fixed reference
+  24: temperature (c_s temperature dependence neglected; stated limitation). The discrete energy balance (stored + heat leaving through
+  25: boundaries and fixed cells = generated) is exact by construction and reported as a residual.
+  26: 
+  27: Limitations kept explicit: the cable footprint is the set of grid cells whose centres lie inside the outer circle (area approximates
+  28: the circle); surface coupling to air is a prescribed surface temperature, not a heat-transfer coefficient; no convection in air
+  29: ducts (effective conductivity is an assumed parameter); one native-soil moisture value, not a profile; no moisture transport.
+  30: """
+  31: import math
+  32: from pathlib import Path
+  33: 
+  34: import numpy as np
+  35: import pandas as pd
+  36: import scipy.sparse as sp
+  37: from scipy.sparse.linalg import splu
+  38: 
+  39: import radial_thermal_solver as R
+  40: 
+  41: val = R.val
+  42: RHO_W, C_W = R.RHO_W, R.C_W
+  43: T_CAP_REF = 30.0     # degC at which solid specific heat of porous materials is evaluated (fixed so the matrix is constant)
+  44: 
+  45: 
+  46: # ----------------------------------------------------------------------------------------------- grid
+  47: def graded_edges(lo, hi, fine_intervals, h_fine, h_max, slope=0.25):
+  48:     """edges with spacing h_fine inside/at 'fine_intervals' growing by 'slope' x distance, capped at h_max."""
+  49:     edges = [lo]
+  50:     x = lo
+  51:     while x < hi - 1e-12:
+  52:         if fine_intervals:
+  53:             d = min(0.0 if a <= x <= b else min(abs(x - a), abs(x - b)) for a, b in fine_intervals)
+  54:         else:
+  55:             d = 1e9
+  56:         h = min(h_max, h_fine + slope * d)
+  57:         x = min(x + h, hi)
+  58:         edges.append(x)
+  59:     if len(edges) > 3 and edges[-1] - edges[-2] < 0.3 * (edges[-2] - edges[-3]):
+  60:         edges.pop(-2)
+  61:     return np.array(edges)
+  62: 
+  63: 
+  64: class Grid:
+  65:     def __init__(self, xe, ye):
+  66:         self.xe, self.ye = xe, ye
+  67:         self.xc, self.yc = 0.5 * (xe[:-1] + xe[1:]), 0.5 * (ye[:-1] + ye[1:])
+  68:         self.dx, self.dy = np.diff(xe), np.diff(ye)
+  69:         self.Nx, self.Ny = len(self.dx), len(self.dy)
+  70:         self.X, self.Y = np.meshgrid(self.xc, self.yc)          # (Ny, Nx)
+  71:         self.DX, self.DY = np.meshgrid(self.dx, self.dy)
+  72:         self.N = self.Nx * self.Ny
+  73: 
+  74:     def idx(self):
+  75:         return np.arange(self.N).reshape(self.Ny, self.Nx)
+  76: 
+  77: 
+  78: # ----------------------------------------------------------------------------------------------- model assembly
+  79: class Model:
+  80:     """Container for the assembled 2D cross-section model.
+  81: 
+  82:     Attributes are set by build_model() via __dict__.update().
+  83:     The step-by-step interface below exposes a clean, stable API so that external
+  84:     scripts (evaluate_mf_iii_coupled.py, matched_comparison.py) do not reach into
+  85:     private attributes.
+  86: 
+  87:     Public attributes (read-only after build_model()):
+  88:         grid                  -- Grid object (xc, yc, Nx, Ny, ...)
+  89:         region_array          -- (Ny, Nx) str array of region labels
+  90:         cable_footprint_mask  -- (Ny, Nx) bool: True where any cable footprint lies
+  91: 
+  92:     State attributes (mutable during stepping):
+  93:         T         -- (Ntot,) current temperature vector; set by initialise() or thermal_step()
+  94:         T_initial -- (Ntot,) temperature at t0; set by initialise()
+  95:     """
+  96: 
+  97:     # ------------------------------------------------------------------ convenience properties
+  98:     @property
+  99:     def grid(self):
+ 100:         """Grid object -- xc/yc cell-centres, dx/dy spacings, Nx/Ny dimensions."""
+ 101:         return self.g
+ 102: 
+ 103:     @property
+ 104:     def region_array(self):
+ 105:         """(Ny, Nx) string array of region labels (native, backfill, cable:id, ...)."""
+ 106:         return self.region
+ 107: 
+ 108:     @property
+ 109:     def cable_footprint_mask(self):
+ 110:         """(Ny, Nx) bool mask: True for cells inside any cable's outer circle."""
+ 111:         if not hasattr(self, "_allfoot"):
+ 112:             af = np.zeros((self.g.Ny, self.g.Nx), bool)
+ 113:             for m in self.foot:
+ 114:                 af |= m
+ 115:             self._allfoot = af
+ 116:         return self._allfoot
+ 117: 
+ 118:     # ------------------------------------------------------------------ state initialisation
+ 119:     def initialise(self, t0: float) -> "np.ndarray":
+ 120:         """Set T and T_initial from the background profile at time t0 (hours).
+ 121: 
+ 122:         Returns the initial temperature vector (Ntot,).
+ 123:         """
+ 124:         T = initial_state(self, t0)
+ 125:         self.T = T.copy()
+ 126:         self.T_initial = T.copy()
+ 127:         return self.T
+ 128: 
+ 129:     # ------------------------------------------------------------------ conductivity update
+ 130:     def update_properties(self, theta_field: "np.ndarray", dry_policy: str = "error") -> None:
+ 131:         """Recompute conductivity k AND bulk heat capacity Cv of every ground cell from a new LOCAL moisture field,
+ 132:         then RE-ASSEMBLE the conductance matrix and capacity vector (the previous implementation changed self.k only,
+ 133:         so the stored matrix, and hence the temperature solve, never saw the change).
+ 134: 
+ 135:         theta_field : (Ny, Nx) volumetric moisture (m3/m3). Only backfill/native cells use it; cable footprints keep
+ 136:                       their isothermal surface treatment; duct cells keep their constant properties.
+ 137:         dry_policy  : "error" (default) -> a theta outside the measured conductivity curve or inside an unsampled gap
+ 138:                       raises ValueError (never interpolated silently); other values are passed through unchanged
+ 139:                       because the curve guard is a property of the material configuration.
+ 140:         Background rule: pass only locally measured/evolved moisture, never the background profile.
+ 141:         """
+ 142:         g = self.g
+ 143:         mats = self.cfg["materials"]
+ 144:         new_k = self.k.copy()
+ 145:         new_Cv = self.Cv.copy()
+ 146:         cache = {}
+ 147:         for i in range(g.Ny):
+ 148:             for j in range(g.Nx):
+ 149:                 kind = str(self.region[i, j]).split(":")[0]
+ 150:                 if kind not in ("backfill", "native"):
+ 151:                     continue
+ 152:                 m_ref = self.mat[i, j]
+ 153:                 th = round(float(theta_field[i, j]), 6)
+ 154:                 key = (m_ref, th)
+ 155:                 if key not in cache:
+ 156:                     M = mats[m_ref]
+ 157:                     need = (M.get("conductivity", {}).get("type") != "constant"
+ 158:                             or M.get("heat_capacity", {}).get("type") != "constant_volumetric")
+ 159:                     cache[key] = (R.conductivity(M, th), R.heat_capacity(M, th, T_CAP_REF)) if need else (new_k[i, j], new_Cv[i, j])
+ 160:                 new_k[i, j], new_Cv[i, j] = cache[key]
+ 161:         new_k[self.cable_footprint_mask] = 1.0e3
+ 162:         new_Cv[self.cable_footprint_mask] = 1.0
+ 163:         self.k, self.Cv = new_k, new_Cv
+ 164:         T_keep = self.T.copy() if hasattr(self, "T") else None
+ 165:         T0_keep = self.T_initial.copy() if hasattr(self, "T_initial") else None
+ 166:         _assemble(self)                      # rebuilds K, C, factorisation cache
+ 167:         if T_keep is not None:
+ 168:             self.T = T_keep
+ 169:             self.T_initial = T0_keep
+ 170: 
+ 171:     def update_k_from_theta(self, theta_field: "np.ndarray") -> None:
+ 172:         """Backward-compatible name. Now a real update (k and Cv, matrix re-assembled)."""
+ 173:         self.update_properties(theta_field)
+ 174: 
+ 175:     # ------------------------------------------------------------------ single time step
+ 176:     def thermal_step(
+ 177:         self,
+ 178:         I: float,
+ 179:         t_old: float,
+ 180:         t_new: float,
+ 181:         dt_s: "float | None" = None,
+ 182:         picard: int = 4,
+ 183:         C_prev: "np.ndarray | None" = None,
+ 184:         S_extra: "np.ndarray | None" = None,
+ 185:     ) -> "np.ndarray":
+ 186:         """Advance the temperature field from t_old to t_new for a constant current I.
+ 187: 
+ 188:         Parameters
+ 189:         ----------
+ 190:         I      : cable current (A).  Scaled per cable by cable load_scale.
+ 191:         t_old  : start of step (hours).
+ 192:         t_new  : end of step (hours).
+ 193:         dt_s   : time step (seconds).  Defaults to (t_new - t_old) * 3600.
+ 194:         picard : Picard iterations for temperature-dependent conductor loss.
+ 195:         C_prev : capacity vector that belongs to the OLD temperature (enthalpy form: (C_new T_new - C_prev T_old)/dt).
+ 196:                  Defaults to the current capacity (valid only when moisture did not change during the step).
+ 197:         S_extra: extra heat source per node (W per metre of cable route), e.g. liquid-borne enthalpy and latent heat
+ 198:                  supplied by the moisture solver. Must be zero at fixed nodes.
+ 199: 
+ 200:         Returns
+ 201:         -------
+ 202:         T_new : (Ntot,) updated temperature vector (also stored in self.T).
+ 203: 
+ 204:         Background rule: Dirichlet-profile boundary values are evaluated from
+ 205:         cfg["background"] at t_new -- this is the ONLY path by which background
+ 206:         conditions enter the domain.  self.T interior cells are never overwritten
+ 207:         by background values.
+ 208: 
+ 209:         Raises
+ 210:         ------
+ 211:         RuntimeError if self.T has not been set (call initialise() first).
+ 212:         RuntimeError if Picard iteration does not converge.
+ 213:         """
+ 214:         if not hasattr(self, "T"):
+ 215:             raise RuntimeError("Call model.initialise(t0) before thermal_step().")
+ 216:         g = self.g
+ 217:         if dt_s is None:
+ 218:             dt_s = (t_new - t_old) * 3600.0
+ 219: 
+ 220:         lu = _lu(self, dt_s)
+ 221:         free = self.free
+ 222:         scales = [float(c.get("load_scale", 1.0)) for c in self.cfg["cables"]]
+ 223:         Ic = [I * s for s in scales]
+ 224:         cond_w = [
+ 225:             ch["area"][ch["is_cond"]] / ch["area"][ch["is_cond"]].sum()
+ 226:             for ch in self.chains
+ 227:         ]
+ 228:         TD_new = _fixed_values(self, t_new) if len(self.fixed_idx) else np.zeros(0)
+ 229:         bnd = _bnd_rhs(self, t_new)
+ 230:         fixed_rhs = (-(self.K_FD @ TD_new)) if self.K_FD is not None else 0.0
+ 231: 
+ 232:         Tn = self.T.copy()
+ 233:         Tf = Tn[free].copy()
+ 234:         converged = False
+ 235:         for _ in range(picard):
+ 236:             Tc = [
+ 237:                 float((Tn[ch["idx"][ch["is_cond"]]] * w).sum())
+ 238:                 for ch, w in zip(self.chains, cond_w)
+ 239:             ]
+ 240:             S, _gen = _sources(self, Ic, Tc, 0.5 * (t_old + t_new))
+ 241:             if S_extra is not None:
+ 242:                 S = S + S_extra
+ 243:             Cold = self.C if C_prev is None else C_prev
+ 244:             rhs = (Cold[free] / dt_s) * self.T[free] + S[free] + bnd[free] + fixed_rhs
+ 245:             Tf = lu.solve(rhs)
+ 246:             last_res = float(np.max(np.abs(Tf - Tn[free])))
+ 247:             if last_res < 1e-8:
+ 248:                 converged = True
+ 249:                 Tn[free] = Tf
+ 250:                 if len(self.fixed_idx):
+ 251:                     Tn[self.fixed_idx] = TD_new
+ 252:                 break
+ 253:             Tn[free] = Tf
+ 254:             if len(self.fixed_idx):
+ 255:                 Tn[self.fixed_idx] = TD_new
+ 256: 
+ 257:         if not converged:
+ 258:             residual = last_res
+ 259:             raise RuntimeError(
+ 260:                 f"thermal_step: Picard iteration did not converge at t={t_new:.3f} h "
+ 261:                 f"(I={I:.1f} A, max_residual={residual:.2e}). "
+ 262:                 "Reduce dt_s or increase picard."
+ 263:             )
+ 264: 
+ 265:         self.T = Tn
+ 266:         return self.T
+ 267: 
+ 268:     # ------------------------------------------------------------------ conductor temperature
+ 269:     def conductor_temperatures(self) -> dict:
+ 270:         """Return {cable_id: T_conductor_C} from the current self.T.
+ 271: 
+ 272:         Uses conductivity-weighted average of conductor-layer nodes.
+ 273:         """
+ 274:         if not hasattr(self, "T"):
+ 275:             raise RuntimeError("Call initialise() before conductor_temperatures().")
+ 276:         out = {}
+ 277:         for ch in self.chains:
+ 278:             w = ch["area"][ch["is_cond"]] / ch["area"][ch["is_cond"]].sum()
+ 279:             out[ch["cable"]["cable_id"]] = float(
+ 280:                 (self.T[ch["idx"][ch["is_cond"]]] * w).sum()
+ 281:             )
+ 282:         return out
+ 283: 
+ 284:     # ------------------------------------------------------------------ temperature field on grid
+ 285:     def T_field(self) -> "np.ndarray":
+ 286:         """Return the ground temperature as a (Ny, Nx) array from self.T."""
+ 287:         if not hasattr(self, "T"):
+ 288:             raise RuntimeError("Call initialise() before T_field().")
+ 289:         return self.T[: self.g.N].reshape(self.g.Ny, self.g.Nx)
+ 290: 
+ 291: 
+ 292: 
+ 293: def _series_at(s, t):
+ 294:     return R._series_lin(t, s)
+ 295: 
+ 296: 
+ 297: # Cable footprints are painted on a Cartesian grid, so their area (and hence the radius at which the ground starts) is snapped to the
+ 298: # cell size: r_eff = sqrt(A_cells / pi) differs from the true outer radius r_s (large at coarse cells, and non-monotone in the mesh).
+ 299: # With FOOTPRINT_AREA_CORRECTION the missing/extra radial conduction resistance ln(r_eff/r_s)/(2 pi k_ring) between the cable surface and
+ 300: # the isothermal footprint is added to G_surf (series), so the ground sees the cable at its true radius to first order.  Default OFF
+ 301: # (historical behaviour, kept for reproducibility); the CoupledModel switches it on explicitly.
+ 302: FOOTPRINT_AREA_CORRECTION = False
+ 303: 
+ 304: 
+ 305: def build_model(cfg, refine=1.0):
+ 306:     R.validate_config(cfg)
+ 307:     if "cross_section_2d" not in cfg["solver_support"]:
+ 308:         raise NotImplementedError(f"case {cfg['case_id']}: cross_section_2d not in solver_support {cfg['solver_support']}")
+ 309:     if cfg.get("status") == "schema_example_only":
+ 310:         raise NotImplementedError("schema_example_only configuration must not be run")
+ 311:     cs = cfg["domain"].get("cross_section")
+ 312:     if cs is None:
+ 313:         raise R.ConfigError("domain.cross_section required for the 2D solver")
+ 314:     mats = cfg["materials"]; inst = cfg["installation"]; ls = cfg["local_state"]
+ 315:     x0, x1, H = val(cs["x_min_m"]), val(cs["x_max_m"]), val(cs["depth_max_m"])
+ 316:     hf, hm = cs["h_fine_m"] / refine, cs["h_max_m"]
+ 317:     # geometry objects
+ 318:     ducts = {d["duct_id"]: d for d in inst.get("ducts", [])}
+ 319:     fine_x, fine_y = [], []
+ 320:     cable_pos = []
+ 321:     for cab in cfg["cables"]:
+ 322:         pos = cab["position"]
+ 323:         if pos["depth_reference"] != "cable_axis_below_grade":
+ 324:             raise R.ConfigError("2D solver needs depth_reference = cable_axis_below_grade for every cable")
+ 325:         cable_pos.append((val(pos["x_m"]), val(pos["depth_m"])))
+ 326:     for did, d in ducts.items():
+ 327:         cx, cy = val(d["centre_x_m"]), val(d["centre_depth_m"]); ro = val(d["inner_diameter_m"]) / 2 + val(d["wall_m"])
+ 328:         fine_x.append((cx - ro - 0.01, cx + ro + 0.01)); fine_y.append((cy - ro - 0.01, cy + ro + 0.01))
+ 329:     for (cx, cy), cab in zip(cable_pos, cfg["cables"]):
+ 330:         rs = val(cfg["cable_types"][cab["cable_type"]]["layers"][-1]["r_outer_m"])
+ 331:         fine_x.append((cx - rs - 0.01, cx + rs + 0.01)); fine_y.append((cy - rs - 0.01, cy + rs + 0.01))
+ 332:     for hb in inst.get("heat_bodies", []):
+ 333:         cx, cy, rr = val(hb["centre_x_m"]), val(hb["centre_depth_m"]), val(hb["radius_m"])
+ 334:         fine_x.append((cx - rr - 0.01, cx + rr + 0.01)); fine_y.append((cy - rr - 0.01, cy + rr + 0.01))
+ 335:     xe = graded_edges(x0, x1, fine_x, hf, hm); ye = graded_edges(0.0, H, fine_y, hf, hm)
+ 336:     g = Grid(xe, ye)
+ 337:     # material assignment per ground cell (priority: footprints > duct wall > duct interior > backfill rectangle > native)
+ 338:     mat = np.empty((g.Ny, g.Nx), dtype=object)
+ 339:     region = np.empty((g.Ny, g.Nx), dtype=object)
+ 340:     mat[:] = inst["native_soil"]["material_ref"]; region[:] = "native"
+ 341:     bf = inst["backfill"]
+ 342:     if bf["shape"] == "rectangle":
+ 343:         bx, bw = val(bf.get("centre_offset_m", {"value": 0.0})), val(bf["width_m"])
+ 344:         top = val(bf["top_depth_m"]) if "top_depth_m" in bf else 0.0
+ 345:         inb = (g.X >= bx - bw / 2) & (g.X <= bx + bw / 2) & (g.Y >= top) & (g.Y <= top + val(bf["height_m"]))
+ 346:         mat[inb] = bf["material_ref"]; region[inb] = "backfill"
+ 347:     elif bf["shape"] == "circle_equivalent":
+ 348:         raise NotImplementedError("circle_equivalent backfill is a radial approximation; give a rectangle for the 2D solver")
+ 349:     wall_cells = {}
+ 350:     for did, d in ducts.items():
+ 351:         cx, cy = val(d["centre_x_m"]), val(d["centre_depth_m"]); ri = val(d["inner_diameter_m"]) / 2; ro = ri + val(d["wall_m"])
+ 352:         dist = np.hypot(g.X - cx, g.Y - cy)
+ 353:         inside = dist < ri; wall = (dist >= ri) & (dist <= ro)
+ 354:         mat[inside] = d["interior_material_ref"]; region[inside] = f"duct_interior:{did}"
+ 355:         mat[wall] = d["wall_material_ref"]; region[wall] = f"duct_wall:{did}"
+ 356:         wall_cells[did] = (wall, dist, ro, ri)
+ 357:     # fixed-temperature regions and heat bodies
+ 358:     fixed = np.zeros((g.Ny, g.Nx), bool); fixed_T = {}
+ 359:     for fr in inst.get("fixed_temperature_regions", []):
+ 360:         dist = np.hypot(g.X - val(fr["centre_x_m"]), g.Y - val(fr["centre_depth_m"]))
+ 361:         m = dist > val(fr["radius_m"])
+ 362:         fixed |= m; fixed_T[fr["name"]] = (m, fr["temperature_C"])
+ 363:     bodies = []
+ 364:     for hb in inst.get("heat_bodies", []):
+ 365:         dist = np.hypot(g.X - val(hb["centre_x_m"]), g.Y - val(hb["centre_depth_m"]))
+ 366:         m = dist <= val(hb["radius_m"])
+ 367:         mat[m] = hb["material_ref"]; region[m] = f"heat_body:{hb['name']}"
+ 368:         bodies.append((hb["name"], m, hb["power_W_per_m"]))
+ 369:     # cable footprints (the region map before footprints are painted is kept: a cable starts in the local state of what surrounds it)
+ 370:     region_base = region.copy()
+ 371:     foot = []
+ 372:     for ci, (cab, (cx, cy)) in enumerate(zip(cfg["cables"], cable_pos)):
+ 373:         ct = cfg["cable_types"][cab["cable_type"]]
+ 374:         rs = val(ct["layers"][-1]["r_outer_m"])
+ 375:         m = (np.hypot(g.X - cx, g.Y - cy) <= rs) & ~fixed
+ 376:         if m.sum() < 3:
+ 377:             raise R.ConfigError(f"cable {cab['cable_id']}: footprint has {m.sum()} cells; refine the grid")
+ 378:         foot.append(m); region[m] = f"cable:{cab['cable_id']}"
+ 379:     # cell properties
+ 380:     th = {"backfill": float(val(ls["backfill"]["theta"])), "native": float(val(ls["native_near"]["theta"]))}
+ 381:     k = np.empty((g.Ny, g.Nx)); Cv = np.empty((g.Ny, g.Nx))
+ 382:     cache = {}
+ 383:     for key in set(map(tuple, np.stack([mat.ravel(), region.ravel()], 1))):
+ 384:         m_ref, reg = key
+ 385:         reg_kind = reg.split(":")[0]
+ 386:         if reg_kind == "cable":
+ 387:             sel_m = (mat == m_ref) & (region == reg)
+ 388:             base_kinds = [r.split(":")[0] for r in np.unique(region_base[sel_m])]
+ 389:             theta = next((th[bk] for bk in base_kinds if bk in th), th.get("backfill"))
+ 390:         elif reg_kind in th:
+ 391:             theta = th[reg_kind]
+ 392:         else:
+ 393:             theta = th.get("backfill") if mats[m_ref].get("conductivity", {}).get("type") == "measured_curve" else None
+ 394:         M = mats[m_ref]
+ 395:         ck = (m_ref, theta)
+ 396:         if ck not in cache:
+ 397:             cache[ck] = (R.conductivity(M, theta), R.heat_capacity(M, theta, T_CAP_REF))
+ 398:         sel = (mat == m_ref) & (region == reg)
+ 399:         k[sel], Cv[sel] = cache[ck]
+ 400:     allfoot = np.zeros((g.Ny, g.Nx), bool)
+ 401:     for m in foot:
+ 402:         allfoot |= m
+ 403:     k[allfoot] = 1.0e3; Cv[allfoot] = 1.0          # isothermal, almost massless surface; the cable mass is in the chain
+ 404:     # chains
+ 405:     chains = []
+ 406:     off = g.N
+ 407:     for ci, cab in enumerate(cfg["cables"]):
+ 408:         ct = cfg["cable_types"][cab["cable_type"]]
+ 409:         mats_c = cfg["materials"]
+ 410:         rin = [0.0]; rout = [val(ct["layers"][0]["r_inner_m"])]; mref = [ct["conductor"]["material_ref"]]; nn = [3]
+ 411:         for L in ct["layers"]:
+ 412:             rin.append(val(L["r_inner_m"])); rout.append(val(L["r_outer_m"])); mref.append(L["material_ref"]); nn.append(3)
+ 413:         nodes_r, areas, ks, Cs, isc = [], [], [], [], []
+ 414:         edges_all = []
+ 415:         for a, b, mr, n in zip(rin, rout, mref, nn):
+ 416:             e = np.linspace(a, b, n + 1) if a == 0.0 else np.geomspace(a, b, n + 1)
+ 417:             for u, v in zip(e[:-1], e[1:]):
+ 418:                 nodes_r.append(v / math.sqrt(2) if u == 0.0 else math.sqrt(u * v)); edges_all.append((u, v))
+ 419:                 areas.append(math.pi * (v * v - u * u)); ks.append(R.conductivity(mats_c[mr], None)); Cs.append(R.heat_capacity(mats_c[mr], None) * areas[-1])
+ 420:                 isc.append(a == 0.0)
+ 421:         nodes_r, areas, ks, Cs, isc = map(np.array, (nodes_r, areas, ks, Cs, isc))
+ 422:         n_c = len(nodes_r)
+ 423:         Gc = np.zeros(n_c - 1)
+ 424:         for i in range(n_c - 1):
+ 425:             rf = edges_all[i][1]
+ 426:             Gc[i] = 2 * math.pi / (math.log(rf / nodes_r[i]) / ks[i] + math.log(nodes_r[i + 1] / rf) / ks[i + 1])
+ 427:         r_s = edges_all[-1][1]
+ 428:         G_surf = 2 * math.pi * ks[-1] / math.log(r_s / nodes_r[-1])
+ 429:         G_surf_raw = G_surf; r_eff = math.sqrt(float((g.DX * g.DY)[foot[ci]].sum()) / math.pi); R_corr = 0.0
+ 430:         if FOOTPRINT_AREA_CORRECTION:
+ 431:             from scipy.ndimage import binary_dilation
+ 432:             ring = binary_dilation(foot[ci], iterations=1) & ~allfoot & ~fixed
+ 433:             k_ring = float(k[ring].mean()) if ring.any() else float(k[~allfoot].mean())
+ 434:             R_corr = math.log(r_eff / r_s) / (2 * math.pi * k_ring)
+ 435:             if 1.0 / G_surf + R_corr > 0:
+ 436:                 G_surf = 1.0 / (1.0 / G_surf + R_corr)
+ 437:             else:
+ 438:                 R_corr = 0.0
+ 439:         chains.append(dict(cable=cab, ct=ct, idx=np.arange(off, off + n_c), G=Gc, G_surf=G_surf, C=Cs, area=areas, is_cond=isc, foot=foot[ci], n=n_c,
+ 440:                            G_surf_raw=G_surf_raw, r_eff_m=r_eff, r_s_m=r_s, R_footprint_corr=R_corr))
+ 441:         off += n_c
+ 442:     Ntot = off
+ 443:     mdl = Model()
+ 444:     mdl.__dict__.update(dict(cfg=cfg, g=g, mat=mat, region=region, k=k, Cv=Cv, fixed=fixed, fixed_T=fixed_T, bodies=bodies, foot=foot,
+ 445:                              chains=chains, Ntot=Ntot, theta=th, region_base=region_base, ducts=ducts, wall_cells=wall_cells, cs=cs))
+ 446:     _assemble(mdl)
+ 447:     return mdl
+ 448: 
+ 449: 
+ 450: def _assemble(m):
+ 451:     g = m.g; k = m.k
+ 452:     ID = g.idx()
+ 453:     rows, cols, vals = [], [], []
+ 454:     # horizontal links
+ 455:     GxL = g.DY[:, :-1] / (g.DX[:, :-1] / (2 * k[:, :-1]) + g.DX[:, 1:] / (2 * k[:, 1:]))
+ 456:     a, b = ID[:, :-1].ravel(), ID[:, 1:].ravel(); gv = GxL.ravel()
+ 457:     rows += [a, b, a, b]; cols += [a, b, b, a]; vals += [gv, gv, -gv, -gv]
+ 458:     GyL = g.DX[:-1, :] / (g.DY[:-1, :] / (2 * k[:-1, :]) + g.DY[1:, :] / (2 * k[1:, :]))
+ 459:     a, b = ID[:-1, :].ravel(), ID[1:, :].ravel(); gv = GyL.ravel()
+ 460:     rows += [a, b, a, b]; cols += [a, b, b, a]; vals += [gv, gv, -gv, -gv]
+ 461:     # boundary conductances to Dirichlet-profile boundaries
+ 462:     bnd = {}
+ 463:     cs = m.cs
+ 464:     side_G = {"top": 2 * k[0, :] * g.dx / g.dy[0], "bottom": 2 * k[-1, :] * g.dx / g.dy[-1],
+ 465:               "left": 2 * k[:, 0] * g.dy / g.dx[0], "right": 2 * k[:, -1] * g.dy / g.dx[-1]}
+ 466:     side_cells = {"top": ID[0, :], "bottom": ID[-1, :], "left": ID[:, 0], "right": ID[:, -1]}
+ 467:     side_xy = {"top": (g.xc, np.zeros(g.Nx)), "bottom": (g.xc, np.full(g.Nx, g.ye[-1])), "left": (np.full(g.Ny, g.xe[0]), g.yc), "right": (np.full(g.Ny, g.xe[-1]), g.yc)}
+ 468:     bdiag = np.zeros(g.N)
+ 469:     m.bnd = []
+ 470:     for side in ("top", "bottom", "left", "right"):
+ 471:         if cs[side] == "dirichlet_profile":
+ 472:             cells = side_cells[side]; Gv = side_G[side]
+ 473:             ok = ~m.fixed.ravel()[cells]
+ 474:             np.add.at(bdiag, cells[ok], Gv[ok])
+ 475:             m.bnd.append((side, cells[ok], Gv[ok], side_xy[side][0][ok], side_xy[side][1][ok]))
+ 476:     rows.append(np.arange(g.N)); cols.append(np.arange(g.N)); vals.append(bdiag)
+ 477:     # cable chains
+ 478:     for ch in m.chains:
+ 479:         ii = ch["idx"]
+ 480:         for i in range(ch["n"] - 1):
+ 481:             G = ch["G"][i]; a_, b_ = ii[i], ii[i + 1]
+ 482:             rows += [np.array([a_]), np.array([b_]), np.array([a_]), np.array([b_])]; cols += [np.array([a_]), np.array([b_]), np.array([b_]), np.array([a_])]
+ 483:             vals += [np.array([G]), np.array([G]), np.array([-G]), np.array([-G])]
+ 484:         fc = ID[ch["foot"]].ravel(); gs = ch["G_surf"] / len(fc); last = ii[-1]
+ 485:         rows += [np.full(len(fc), last), fc, np.full(len(fc), last), fc]; cols += [np.full(len(fc), last), fc, fc, np.full(len(fc), last)]
+ 486:         vals += [np.full(len(fc), gs), np.full(len(fc), gs), np.full(len(fc), -gs), np.full(len(fc), -gs)]
+ 487:     r_, c_, v_ = np.concatenate(rows), np.concatenate(cols), np.concatenate(vals)
+ 488:     K = sp.coo_matrix((v_, (r_, c_)), shape=(m.Ntot, m.Ntot)).tocsr()
+ 489:     Cvec = np.zeros(m.Ntot)
+ 490:     Cvec[:g.N] = (m.Cv * g.DX * g.DY).ravel()
+ 491:     for ch in m.chains:
+ 492:         Cvec[ch["idx"]] = ch["C"]
+ 493:     fixed_idx = np.where(np.r_[m.fixed.ravel(), np.zeros(m.Ntot - g.N, bool)])[0]
+ 494:     free_idx = np.setdiff1d(np.arange(m.Ntot), fixed_idx)
+ 495:     m.K, m.C, m.free, m.fixed_idx = K, Cvec, free_idx, fixed_idx
+ 496:     m.K_FF = K[free_idx][:, free_idx].tocsc()
+ 497:     m.K_FD = K[free_idx][:, fixed_idx].tocsc() if len(fixed_idx) else None
+ 498:     m.Gsum_FD = -np.asarray(m.K_FD.sum(axis=1)).ravel() if m.K_FD is not None else np.zeros(len(free_idx))
+ 499:     m.pos_in_free = -np.ones(m.Ntot, int); m.pos_in_free[free_idx] = np.arange(len(free_idx))
+ 500:     m._lu = {}
+ 501: 
+ 502: 
+ 503: # ----------------------------------------------------------------------------------------------- background and sources
+ 504: def background_T(cfg, y, t):
+ 505:     """undisturbed background temperature at depth y (scalar or array) and time t, linear in depth between profile depths."""
+ 506:     bg = cfg["background"]
+ 507:     if "temperature_profile" in bg:
+ 508:         p = bg["temperature_profile"]
+ 509:         d = np.asarray(p["depths_m"], float); tt = np.asarray(p["t_h"], float); V = np.asarray(p["values"], float)
+ 510:         vals = np.array([np.interp(t, tt, V[i]) for i in range(len(d))])
+ 511:         return np.interp(y, d, vals)
+ 512:     return np.full_like(np.asarray(y, float), float(R._series_lin(t, bg["temperature"])))
+ 513: 
+ 514: 
+ 515: def _bnd_rhs(m, t):
+ 516:     b = np.zeros(m.Ntot)
+ 517:     for side, cells, Gv, xs, ys in m.bnd:
+ 518:         b[cells] += Gv * background_T(m.cfg, ys, t)
+ 519:     return b
+ 520: 
+ 521: 
+ 522: def _fixed_values(m, t):
+ 523:     T = np.zeros(m.Ntot)
+ 524:     g = m.g
+ 525:     for name, (mask, ser) in m.fixed_T.items():
+ 526:         T[np.where(mask.ravel())[0]] = float(R._series_lin(t, ser))
+ 527:     return T[m.fixed_idx]
+ 528: 
+ 529: 
+ 530: def _sources(m, I_by_cable, Tc_by_cable, t):
+ 531:     S = np.zeros(m.Ntot); gen = 0.0
+ 532:     g = m.g
+ 533:     for ch, I, Tc in zip(m.chains, I_by_cable, Tc_by_cable):
+ 534:         S_c = _chain_source(ch, I, Tc)
+ 535:         S[ch["idx"]] += S_c; gen += S_c.sum()
+ 536:     for name, mask, ser in m.bodies:
+ 537:         P = float(R._series_lin(t, ser))
+ 538:         cells = np.where(mask.ravel())[0]
+ 539:         w = (g.DX * g.DY).ravel()[cells]; S[cells] += P * w / w.sum(); gen += P
+ 540:     return S, gen
+ 541: 
+ 542: 
+ 543: def _chain_source(ch, I, Tc):
+ 544:     ct = ch["ct"]
+ 545:     qc = R.conductor_loss_per_m(ct, I, Tc)
+ 546:     lam1 = float(val(ct["losses"].get("screen_loss_factor_lambda1", {"value": 0.0})))
+ 547:     qd = float(val(ct["losses"]["dielectric_W_per_m"]))
+ 548:     if lam1 != 0.0 or qd != 0.0:
+ 549:         raise NotImplementedError("2D solver: screen and dielectric losses need a layer assignment; keep them zero until specified")
+ 550:     S = np.zeros(ch["n"])
+ 551:     isc = ch["is_cond"]
+ 552:     S[isc] = qc * ch["area"][isc] / ch["area"][isc].sum()
+ 553:     return S
+ 554: 
+ 555: 
+ 556: # ----------------------------------------------------------------------------------------------- simulation
+ 557: def _lu(m, dt_s):
+ 558:     key = round(dt_s, 6)
+ 559:     if key not in m._lu:
+ 560:         A = (sp.diags(m.C[m.free] / dt_s) + m.K_FF).tocsc()
+ 561:         m._lu[key] = splu(A)
+ 562:     return m._lu[key]
+ 563: 
+ 564: 
+ 565: def initial_state(m, t0):
+ 566:     g = m.g
+ 567:     T = np.zeros(m.Ntot)
+ 568:     T[:g.N] = background_T(m.cfg, g.Y, t0).ravel()
+ 569:     ls = m.cfg["local_state"]
+ 570:     ref_depth = float(val(m.cfg["installation"]["burial"]["depth_m"]))
+ 571:     bg_ref = float(background_T(m.cfg, ref_depth, t0))
+ 572:     for reg, key in (("backfill", "backfill"), ("native", "native_near")):
+ 573:         off = float(val(ls[key]["T_initial_C"])) - bg_ref
+ 574:         sel = (m.region_base == reg).ravel()
+ 575:         T[:g.N][sel] += off
+ 576:     for ch in m.chains:
+ 577:         T[ch["idx"]] = T[:g.N][np.where(ch["foot"].ravel())[0]].mean()
+ 578:     for ii in range(len(m.fixed_idx)):
+ 579:         pass
+ 580:     T[m.fixed_idx] = _fixed_values(m, t0) if len(m.fixed_idx) else T[m.fixed_idx]
+ 581:     return T
+ 582: 
+ 583: 
+ 584: def region_masks(m):
+ 585:     g = m.g
+ 586:     out = {}
+ 587:     for rname in sorted(set(m.region.ravel())):
+ 588:         out[rname] = np.where((m.region == rname).ravel())[0]
+ 589:     return out
+ 590: 
+ 591: 
+ 592: def probe_value(m, p, T):
+ 593:     g = m.g
+ 594:     if p["kind"] == "point":
+ 595:         i = int(np.argmin(np.abs(g.xc - p["x_m"]))); j = int(np.argmin(np.abs(g.yc - p["depth_m"])))
+ 596:         return float(T[j * g.Nx + i])
+ 597:     if p["kind"] == "column_x":
+ 598:         i = int(np.argmin(np.abs(g.xc - p["x_m"]))); j = int(np.argmin(np.abs(g.yc - p["depth_m"])))
+ 599:         return float(T[j * g.Nx + i])
+ 600:     wall, dist, ro, ri = m.wall_cells[p["duct_id"]]
+ 601:     if p["kind"] == "duct_wall_mean":
+ 602:         sel = wall.ravel()
+ 603:     else:  # outer ring: wall cells within one fine cell of the outer radius
+ 604:         sel = (wall & (dist >= ro - 1.5 * m.cs["h_fine_m"])).ravel()
+ 605:         if sel.sum() == 0:
+ 606:             sel = wall.ravel()
+ 607:     return float(T[:g.N][sel].mean())
+ 608: 
+ 609: 
+ 610: def simulate(cfg, dt_s=600.0, refine=1.0, future_current_A=None, include_history=False, picard=4, model=None):
+ 611:     m = model or build_model(cfg, refine)
+ 612:     g = m.g
+ 613:     hist = cfg["loading"]["previous"]["current_A"]; fut = cfg["loading"]["future"]["current_A"]
+ 614:     t_hist0, t0, t_end = float(hist["t_h"][0]), float(fut["t_h"][0]), float(fut["t_h"][-1])
+ 615:     if t_hist0 >= t0:
+ 616:         raise R.ConfigError("previous loading must start before the assessment window")
+ 617:     warnings = []
+ 618:     if len(m.chains) and (t0 - t_hist0) < 72.0:
+ 619:         warnings.append(f"previous-load history is only {t0 - t_hist0:.0f} h")
+ 620:     T = initial_state(m, t_hist0)
+ 621:     lu = _lu(m, dt_s)
+ 622:     free = m.free; Gsum = m.Gsum_FD
+ 623:     t_grid = np.arange(t_hist0, t_end + 1e-9, dt_s / 3600.0)
+ 624:     probes = cfg.get("probes", [])
+ 625:     rows = []
+ 626:     gen_cum = out_cum = stored_cum = 0.0
+ 627:     gen_a0 = out_a0 = stored_a0 = None
+ 628:     scales = [float(c.get("load_scale", 1.0)) for c in cfg["cables"]]
+ 629:     foot_flat = [np.where(ch["foot"].ravel())[0] for ch in m.chains]
+ 630:     cond_w = [ch["area"][ch["is_cond"]] / ch["area"][ch["is_cond"]].sum() for ch in m.chains]
+ 631:     for n in range(1, len(t_grid)):
+ 632:         t_old, t_new = t_grid[n - 1], t_grid[n]; tm = 0.5 * (t_old + t_new)
+ 633:         if tm < t0:
+ 634:             Ibase = float(R._series_hold(tm, hist))
+ 635:         else:
+ 636:             Ibase = float(R._series_hold(tm, fut)) if future_current_A is None else float(future_current_A)
+ 637:         Ic = [Ibase * s for s in scales]
+ 638:         TD_new = _fixed_values(m, t_new) if len(m.fixed_idx) else np.zeros(0)
+ 639:         bnd = _bnd_rhs(m, t_new)
+ 640:         fixed_rhs = (-(m.K_FD @ TD_new)) if m.K_FD is not None else 0.0
+ 641:         Tn = T.copy()
+ 642:         for _ in range(picard):
+ 643:             Tc = [float((Tn[ch["idx"][ch["is_cond"]]] * w).sum()) for ch, w in zip(m.chains, cond_w)]
+ 644:             S, gen = _sources(m, Ic, Tc, tm)
+ 645:             rhs = (m.C[free] / dt_s) * T[free] + S[free] + bnd[free] + fixed_rhs
+ 646:             Tf = lu.solve(rhs)
+ 647:             done = np.max(np.abs(Tf - Tn[free])) < 1e-8
+ 648:             Tn[free] = Tf
+ 649:             if len(m.fixed_idx):
+ 650:                 Tn[m.fixed_idx] = TD_new
+ 651:             if done:
+ 652:                 break
+ 653:         Tc = [float((Tn[ch["idx"][ch["is_cond"]]] * w).sum()) for ch, w in zip(m.chains, cond_w)]
+ 654:         S, gen = _sources(m, Ic, Tc, tm)
+ 655:         # heat leaving: Dirichlet-profile boundaries + fixed cells
+ 656:         out_b = 0.0
+ 657:         for side, cells, Gv, xs, ys in m.bnd:
+ 658:             out_b += float((Gv * (Tn[cells] - background_T(cfg, ys, t_new))).sum())
+ 659:         out_f = float(Gsum @ Tn[free] - (-(m.K_FD @ TD_new)).sum()) if m.K_FD is not None else 0.0
+ 660:         out = out_b + out_f
+ 661:         dE = float((m.C * (Tn - T))[free].sum())
+ 662:         gen_cum += gen * dt_s; out_cum += out * dt_s; stored_cum += dE
+ 663:         in_window = t_new >= t0 - 1e-9
+ 664:         if in_window and gen_a0 is None:
+ 665:             gen_a0, out_a0, stored_a0 = gen_cum - gen * dt_s, out_cum - out * dt_s, stored_cum - dE
+ 666:         T = Tn
+ 667:         if in_window or include_history:
+ 668:             rec = dict(t_h=t_new, I_A=Ibase, heat_generated_W_per_m=gen, heat_out_boundaries_W_per_m=out_b, heat_out_fixed_cells_W_per_m=out_f)
+ 669:             for ch, tc in zip(m.chains, Tc):
+ 670:                 rec[f"T_conductor_{ch['cable']['cable_id']}_C"] = tc
+ 671:                 rec[f"T_surface_{ch['cable']['cable_id']}_C"] = float(T[:g.N][np.where(ch['foot'].ravel())[0]].mean())
+ 672:             for p in probes:
+ 673:                 rec[f"probe_{p['name']}_C"] = probe_value(m, p, T)
+ 674:             rec["T_background_at_burial_C"] = float(background_T(cfg, float(val(cfg["installation"]["burial"]["depth_m"])), t_new))
+ 675:             if gen_a0 is not None:
+ 676:                 rec["energy_balance_residual_J_per_m"] = (gen_cum - gen_a0) - (stored_cum - stored_a0) - (out_cum - out_a0)
+ 677:                 rec["stored_dE_total_J_per_m"] = stored_cum - stored_a0
+ 678:             rows.append(rec)
+ 679:     df = pd.DataFrame(rows)
+ 680:     df.attrs.update(dict(case_id=cfg["case_id"], warnings=warnings, solver="cross_section_2d (thermal only)",
+ 681:                          moisture="scenario/measured local states; moisture transport NOT implemented; no dry-out time is computed",
+ 682:                          grid=dict(Nx=g.Nx, Ny=g.Ny, cells=g.N, nodes=m.Ntot), total_generated_J_per_m=gen_cum, total_stored_J_per_m=stored_cum,
+ 683:                          total_out_J_per_m=out_cum, theta=m.theta))
+ 684:     return df
+ 685: 
+ 686: 
+ 687: def steady_state(cfg, currents_A, refine=1.0, picard=60, model=None, t_ref=0.0):
+ 688:     """steady solution at constant currents (one per cable) with boundaries evaluated at t_ref."""
+ 689:     m = model or build_model(cfg, refine)
+ 690:     g = m.g
+ 691:     free = m.free
+ 692:     A = m.K_FF.tocsc()
+ 693:     lu = splu(A)
+ 694:     TD = _fixed_values(m, t_ref) if len(m.fixed_idx) else np.zeros(0)
+ 695:     bnd = _bnd_rhs(m, t_ref)
+ 696:     fixed_rhs = (-(m.K_FD @ TD)) if m.K_FD is not None else 0.0
+ 697:     T = initial_state(m, t_ref)
+ 698:     cond_w = [ch["area"][ch["is_cond"]] / ch["area"][ch["is_cond"]].sum() for ch in m.chains]
+ 699:     for _ in range(picard):
+ 700:         Tc = [float((T[ch["idx"][ch["is_cond"]]] * w).sum()) for ch, w in zip(m.chains, cond_w)]
+ 701:         S, gen = _sources(m, currents_A, Tc, t_ref)
+ 702:         Tf = lu.solve(S[free] + bnd[free] + fixed_rhs)
+ 703:         done = np.max(np.abs(Tf - T[free])) < 1e-9
+ 704:         T[free] = Tf
+ 705:         if len(m.fixed_idx):
+ 706:             T[m.fixed_idx] = TD
+ 707:         if done:
+ 708:             break
+ 709:     return T, m

@@ -1,0 +1,42 @@
+﻿parameter,value,unit,basis,source,limitation
+experiment,MF_III_CL / configuration II,identifier,measured/source mapping,Workbook MF_III_CL and MF_III_CL_LOAD_II; primary Figure 11,Not MF_IV or SF_V_VI
+energised MV cables,6,cables,source interpretation,Primary paper configuration II; V4 20.11,Passive LV inclusions omitted
+field transverse width,6,m,sourced,"Primary Figure 2, Section A-B",Symmetric placement of model domain around group is an approximation
+longitudinal section length,3.5,m,sourced,Primary section 2.1.1 and Figure 2,Not transverse bedding width
+replaced bedding depth,2.5,m,sourced,Primary section 2.1.1,Native sand below
+clear trefoil gap,0.07,m,figure-derived,Primary Figure 2 lower configuration-II dimension,Exact survey coordinates unavailable
+upper cable underside,0.65,m,figure interpretation,Primary Figure 2 depth arrow,Reference point is not defined as surveyed centre depth
+configuration-II lower row offset,0.2,m,figure-derived,Primary Figure 2 vertical dimension,Taken between bundle depth levels
+nominal MV centroid depth,0.823,m,derived scenario,Approximate lower underside .85 m minus trefoil centroid-to-underside distance,Depth sensitivity +/- .03 m executed; exact coordinates unavailable
+MV outer diameter,0.034,m,sourced,Primary Table 1 and Figure 2,Approximate quoted diameter
+MV conductor area,0.00015,m2,sourced,Primary Table 1,Aluminium
+MV DC resistance at 20 C,0.000206,ohm/m,sourced,Primary Table 1; existing MV150 source configuration,No heat multiplier applied
+MV resistance temperature coefficient,0.00403,1/K,assumed,Existing aluminium reference assumption,Not independently measured for the test cable
+MV skin/proximity factor,0.0034,dimensionless,derived,"Primary Table 3, (0.22+0.11)/97.02","Constant reduced factor, not an electromagnetic solution"
+MV screen and dielectric heating,0,W/m or factor,sourced experimental omission,"Primary section 2.1.3: below 20 V, open screens",Do not transfer this to normal-voltage utility cases
+MV conductor radius,0.0069,m,derived approximation,"sqrt(150 mm2/pi), rounded",Stranding geometry not resolved
+MV insulation outer radius,0.0145,m,derived approximation,"34 mm OD less jacket thickness, existing reconstruction",Semiconductor/screen construction simplified
+polymer thermal resistivity,3.5,K m/W,assumed,Existing reconstruction material values,No measured cable-layer conductivity provided
+2D solid heat-capacity reference,30,C,reduced approximation,V4 16.6-16.7,Not full temperature-dependent solid enthalpy
+sand initial local moisture,0.11228528,m3/m3,measured point / assumed field,First valid same-run near-cable sensor at hour 0,Uniform bedding extension is not a measured spatial field
+silt initial local moisture,0.31599938,m3/m3,measured point / assumed field,First valid same-run near-cable sensor at hour 0,Uniform bedding extension is not a measured spatial field
+loam initial local moisture,0.28412118,m3/m3,measured point / assumed field,First valid same-run near-cable sensor at hour 0,Uniform bedding extension is not a measured spatial field
+native initial moisture,0.1305333,m3/m3,measured point / assumed field,First valid same-run undisturbed sand sensor,Not undisturbed silt/loam; uniform extension below bedding assumed
+sand porosity,0.391,m3/m3,sourced,V4 16.7 / Darmstadt basic bedding properties,
+silt porosity,0.356,m3/m3,sourced,V4 16.7 / Darmstadt basic bedding properties,
+loam porosity,0.364,m3/m3,sourced,V4 16.7 / Darmstadt basic bedding properties,
+fbf porosity,0.404,m3/m3,sourced,V4 16.7 / Darmstadt basic bedding properties,
+retention and K,same-material measured curves,table,measured with processing,Material_Curves.csv; monotone smoothing and anchored continuation,Dry/wet continuation and minimum slope are assumptions; exposure now recorded
+residual moisture,0.001,m3/m3,assumed,Declared HydraulicMaterial default,Not identified from the thermal experiment
+vapour tortuosity,0.66,dimensionless,assumed,Declared reduced model / V4,Not fitted
+thermal vapour enhancement,4.0,dimensionless,assumed,Declared reduced model / V4,Not fitted
+vapour specific heat,1850,J/(kg K),assumed constant,Reduced conservative energy formulation,Liquid-at-0-C enthalpy reference; L20=2.45e6 J/kg
+warm-up,96.0,h,scenario,"First recorded current held, initial background extrapolated",Months of actual prehistory unavailable; 720 h thermal sensitivity executed
+warm-up water state,"fixed or evolved, explicitly labelled",policy,scenario,Issue-consistent final cases use fixed liquid moisture during thermal warm-up,Evolved-water studies back-extrapolate the hour-0 observation and are labelled separately
+thermal surface,recorded air temperature,C,measured proxy / assumption,MF_III weather block,No atmospheric energy balance
+deep temperature boundary,mean recorded 0.8 m soil temperature,C,assumption using same-run data,MF_III weather block,Not a measured 3 m series
+hydraulic boundaries,closed,policy,reduced baseline,V4 continuation contract,Rain and evaporation omitted in this reconstruction
+nominal moisture probe,x=0; y=centroid-0.10 m; mean within 0.03 m,geometry,assumed,Paper: about 10 cm from/between trefoils; V4 offset diagnostic,Exact coordinates/support unpublished; +/-3 cm vertical probes retained
+sheath observable,"outer cable surface; mean over 6, individual range retained",C,source-consistent approximation,Primary Pt100 on sheath; V4 exterior observable,Which particular cable/angle was measured is unavailable
+evaluation interval,24 through 648,h,frozen evaluation window,V4 20.11-20.12,3716 serial temperature observations per full-window case; not independent experiments
+prescribed-moisture intervention,same-run near-cable theta within 10 cm of each cable surface,field,diagnostic scenario,Measured FDR series; prescribed radial zone,Future target information; external mass/enthalpy exchange; not a moisture forecast or validation

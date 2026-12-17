@@ -1,0 +1,4 @@
+{
+  "use_in_scientific_summary": false,
+  "reason": "Superseded incomplete run: exact-duration solves were correct but unnecessarily refactorised near-identical ordinary timesteps; replaced by exact-system residual refinement."
+}

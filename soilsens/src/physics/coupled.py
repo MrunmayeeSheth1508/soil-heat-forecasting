@@ -29,6 +29,7 @@ import radial_thermal_solver as R               # noqa: E402
 
 from . import hydro as H                        # noqa: E402
 
+FORMULATION_VERSION = "conservative_phase_enthalpy_v2"
 T_CAP_REF = X2D.T_CAP_REF
 COUPLED_SCOPE = ("reduced coupled heat-liquid-vapour model on the 2D cross-section; first-order sequential coupling; surface is closed "
                  "unless a surface model is enabled; no shrinkage or moisture-dependent contact resistance; native-soil hydraulic "
@@ -78,6 +79,8 @@ class Snapshot:
     u: np.ndarray
     t_h: float
     water_in: float
+    surface_state: dict | None = None
+    diagnostics: dict = None
 
 
 class CoupledModel:
@@ -91,9 +94,8 @@ class CoupledModel:
         if surface is not None:
             top_flux = surface.flux
         self.cfg = cfg
-        X2D.FOOTPRINT_AREA_CORRECTION = bool(footprint_correction)
         self.footprint_correction = bool(footprint_correction)
-        self.th = X2D.build_model(cfg, refine)
+        self.th = X2D.build_model(cfg, refine, footprint_correction=footprint_correction)
         self.k_scale = float(k_scale)          # sensitivity: uniform multiplier on ground thermal conductivity (1.0 = as configured)
         self._k_base = self.th.k.copy()
         self.transport = transport
@@ -159,6 +161,7 @@ class CoupledModel:
             if bad.any():
                 raise DryRangeUnsupported(f"material {nm}: theta in [{th_eval[bad].min():.4f}, {th_eval[bad].max():.4f}] is outside "
                                           f"the measured conductivity curve or inside an unsampled gap (not interpolated)")
+            cc += H.RHO_W*H.C_W*np.maximum(theta[sel]-self.hy.phi[sel],0.)
             k[sel], Cv[sel] = kk, cc
         k[self.ground] = k[self.ground] * self.k_scale
         if getattr(self, "k_field_mult", None) is not None:      # diagnostic hypothesis tests: spatially varying conductivity multiplier (e.g. a dry crust)
@@ -188,16 +191,24 @@ class CoupledModel:
         self.hy.total_boundary_inflow = 0.0
         self.hy.balance = np.zeros(self.hy.N); self.hy.balanced = False
         self._apply_props(self.theta0)
+        self.hy.temperature=self.th.T_field().copy()
+        if self.surface is not None:
+            self.surface.reset()
         if self.transport and self.balanced:
             self.hy.set_balance(self.th.T_field(), float(t0_h))
 
     def snapshot(self) -> Snapshot:
-        return Snapshot(self.th.T.copy(), self.hy.theta.copy(), self.hy.u.copy(), self.t_h, self.hy.total_boundary_inflow)
+        return Snapshot(self.th.T.copy(), self.hy.theta.copy(), self.hy.u.copy(), self.t_h, self.hy.total_boundary_inflow,
+                        self.surface.snapshot() if self.surface else None, copy.deepcopy(getattr(self, "last_diagnostics", {})))
 
     def restore(self, s: Snapshot):
         self.hy.theta, self.hy.u = s.theta.copy(), s.u.copy()
         self.hy.total_boundary_inflow = s.water_in
+        if self.surface is not None and s.surface_state is not None:
+            self.surface.restore(s.surface_state)
+        self.last_diagnostics = copy.deepcopy(s.diagnostics or {})
         self.th.T = s.T.copy()
+        self.hy.temperature=self.th.T_field().copy()
         self.t_h = s.t_h
         self._apply_props(self.hy.theta)
 
@@ -211,41 +222,131 @@ class CoupledModel:
         while True:
             try:
                 d = None
+                accepted = []
+                diagnostics = []
                 for _ in range(n):
                     d = self._step_once(I, dt_h / n)
                     self._check_physical()
-                return d
+                    self.last_diagnostics = d
+                    accepted.append(self.record())
+                    diagnostics.append(d)
+                self.accepted_records = accepted
+                aggregate={"coupled_substeps":n}
+                for item in diagnostics:
+                    for key,value in item.items():
+                        if isinstance(value,bool):aggregate[key]=aggregate.get(key,False) or value
+                        elif key in ("total_water_m3_per_m","balance_gross_m3_per_s"):aggregate[key]=value
+                        elif "residual" in key:aggregate[key]=max(abs(aggregate.get(key,0.)),abs(value))
+                        else:aggregate[key]=aggregate.get(key,0.)+value
+                self.last_diagnostics=aggregate
+                return self.last_diagnostics
             except (H.HydroError, CoupledInstability, RuntimeError) as e:
+                self.restore(snap)
                 if isinstance(e, DryRangeUnsupported):
                     raise
-                self.restore(snap)
                 n *= 2
                 if n > _max_split:
                     raise CoupledInstability(f"coupled step failed even with {n // 2} sub-steps: {e!r}")
 
     def _check_physical(self):
         T = self.th.T
+        if self.transport and (self.th.T_field()[self.hy.active].min()<0. or self.th.T_field()[self.hy.active].max()>95.):
+            raise CoupledInstability("Unfrozen, sub-boiling soil model supports active ground temperatures from 0 to 95 C")
         if not np.all(np.isfinite(T)) or T.min() < -60.0 or T.max() > 500.0:
             raise CoupledInstability(f"non-physical temperature field (min {np.nanmin(T):.1f}, max {np.nanmax(T):.1f} C)")
 
-    def _step_once(self, I, dt_h=1.0):
-        t_old, t_new = self.t_h, self.t_h + dt_h
-        dt_s = dt_h * 3600.0
-        th = self.th
+    def _capacity_field(self,theta):
+        C=self.th.Cv.copy()
+        for name in self.tables.ok:
+            sel=self.ground & (self.th.mat==name)
+            if not sel.any():continue
+            value=np.minimum(theta[sel],self.hy.phi[sel])
+            _,cc,bad=self.tables.evaluate(name,value)
+            if bad.any():raise DryRangeUnsupported(f"material {name}: phase state outside thermal property support")
+            # theta above phi represents compressible water mass, not negative air.
+            cc+=H.RHO_W*H.C_W*np.maximum(theta[sel]-self.hy.phi[sel],0.)
+            C[sel]=cc
+        return C
+
+    def _equilibrate_phase(self,mass,energy):
+        """Local conservative reaction split after spatial heat/water transport.
+
+        Solve m(theta,T)=target and Cv(theta)*T+Hv(theta,T)=target per
+        active cell. No face flux occurs in this phase-equilibrium update.
+        """
+        hy=self.hy;T=self.th.T_field().copy();theta=hy.theta.copy()
+        for _ in range(32):
+            theta=hy.theta_at_mass(mass,T,theta)
+            C=self._capacity_field(theta)
+            update=(energy-hy.vapour_enthalpy(theta,T))/C
+            new=np.where(hy.active,update,T)
+            if np.max(np.abs(new[hy.active]-T[hy.active]))<1e-10:
+                T=new
+                theta=hy.theta_at_mass(mass,T,theta)
+                break
+            T=new
+        else:raise CoupledInstability("Local mass/enthalpy phase equilibrium did not converge")
+        hy.theta=theta;hy.u=hy.psi_of_theta(theta);hy.temperature=T.copy()
+        self.th.T[:self.g.N]=T.ravel()
+        self._apply_props(theta)
+        error=(self.th.Cv*T+hy.vapour_enthalpy(theta,T))-energy
+        return float(np.max(np.abs(error[hy.active])))
+
+    def _step_once(self,I,dt_h=1.0):
+        t_old,t_new=self.t_h,self.t_h+dt_h;dt_s=dt_h*3600.;th=self.th
+        T_before=th.T.copy();C_before=th.C.copy();T_old=th.T_field().copy()
+        Hv_before=self.hy.vapour_enthalpy(self.hy.theta,T_old) if self.transport else np.zeros_like(T_old)
+        E_before=float((C_before*T_before)[th.free].sum())+float((Hv_before*self.hy.V)[self.hy.active].sum())
+        water_before=self.hy.total_water_m3_per_m(T_old)
+        extra=np.zeros(th.Ntot);r=None
         if self.transport:
-            T_old = th.T_field().copy()
-            C_old = th.C.copy()
-            r = self.hy.step(dt_s, T_old, t_new)
-            if self.surface is not None:
-                self.surface.account(t_new, dt_s)
+            r=self.hy.step(dt_s,T_old,t_new)
             self._apply_props(self.hy.theta)
-            S = np.zeros(th.Ntot); S[: self.g.N] = r.heat_source_W_per_m.ravel()
-            th.thermal_step(I, t_old, t_new, dt_s, picard=14, C_prev=C_old, S_extra=S)
-            diag = dict(mass_residual=r.mass_residual_rel, iters=r.iterations, substeps=r.substeps)
-        else:
-            th.thermal_step(I, t_old, t_new, dt_s, picard=14)
-            diag = {}
-        self.t_h = t_new
+            extra[:self.g.N]=r.heat_source_W_per_m.ravel()
+            if self.surface is not None:self.surface.account_accepted(r.diag)
+        th.thermal_step(I,t_old,t_new,dt_s,picard=40,C_prev=C_before,S_extra=extra)
+        # Independently account heat entering free cells through prescribed thermal boundaries.
+        scales=[float(c.get("load_scale",1.)) for c in self.cfg["cables"]]
+        Tc=list(th.conductor_temperatures().values())
+        source,_=X2D._sources(th,[I*s for s in scales],Tc,.5*(t_old+t_new))
+        boundary_rate=-th.K@th.T+X2D._bnd_rhs(th,t_new)
+        expected_vector=dt_s*(source+boundary_rate+extra)
+        before_vector=C_before*T_before
+        before_vector[:self.g.N]+=(Hv_before*self.hy.V).ravel()
+        if self.transport:
+            Hv_transport=self.hy.vapour_enthalpy(self.hy.theta,T_old)
+            expected_vector[:self.g.N]+=((Hv_transport-Hv_before)*self.hy.V).ravel()
+        expected=dt_s*float((source+boundary_rate)[th.free].sum())
+        projection=0.
+        if self.transport:
+            expected+=r.diag["boundary_heat_J_per_m"]+r.diag["balance_heat_J_per_m"]
+            mass=self.hy.water_content(self.hy.theta,T_old)
+            energy=th.Cv*th.T_field()+self.hy.vapour_enthalpy(self.hy.theta,T_old)
+            if self.hy.vapour and self.hy.vapour_storage:
+                projection=self._equilibrate_phase(mass,energy)
+            self.hy.temperature=th.T_field().copy()
+        Hv_after=self.hy.vapour_enthalpy(self.hy.theta,th.T_field()) if self.transport else np.zeros_like(T_old)
+        E_after=float((th.C*th.T)[th.free].sum())+float((Hv_after*self.hy.V)[self.hy.active].sum())
+        after_vector=th.C*th.T
+        after_vector[:self.g.N]+=(Hv_after*self.hy.V).ravel()
+        residual_vector=after_vector-before_vector-expected_vector
+        local_scale=np.maximum.reduce([np.abs(before_vector),np.abs(expected_vector),np.ones(th.Ntot)])
+        if np.any(np.abs(residual_vector[th.free])>np.maximum(1e-5,1e-9*local_scale[th.free])):
+            raise CoupledInstability("Local coupled energy residual exceeds acceptance tolerance")
+        defect=E_after-E_before-expected
+        scale=max(abs(E_before),abs(expected),1.)
+        if abs(defect)>max(1e-5,1e-9*scale):
+            raise CoupledInstability(f"Coupled energy residual {defect:g} J/m exceeds acceptance tolerance")
+        diag=dict(mass_residual=0. if r is None else r.mass_residual_rel,
+                  iters=0 if r is None else r.iterations,substeps=0 if r is None else r.substeps,
+                  energy_residual_J_per_m=defect,energy_residual_rel=abs(defect)/scale,
+                  local_energy_residual_max_J_per_m=float(np.abs(residual_vector[th.free]).max()),
+                  phase_energy_residual_max_J_per_m3=projection,
+                  total_water_m3_per_m=self.hy.total_water_m3_per_m(th.T_field()),
+                  total_water_change_m3_per_m=self.hy.total_water_m3_per_m(th.T_field())-water_before,
+                  balance_gross_m3_per_s=self.hy.balance_gross_m3_per_s())
+        if r is not None:diag.update(r.diag)
+        self.t_h=t_new
         return diag
 
     def record(self):
@@ -259,6 +360,7 @@ class CoupledModel:
         near = self.near_cable_mask()
         row["theta_near_cable_mean"] = float((hy.theta * hy.V)[near].sum() / hy.V[near].sum()) if near.any() else np.nan
         row["theta_native_mean"] = hy.mean_theta_mask(self.kinds == "native")
+        row.update(getattr(self,"last_diagnostics",{}))
         return row
 
     def near_cable_mask(self, radius_m=0.12):
@@ -266,25 +368,34 @@ class CoupledModel:
         foot = self.th.cable_footprint_mask
         if not foot.any():
             return np.zeros_like(foot)
-        yy, xx = np.where(foot)
-        cx, cy = g.xc[xx].mean(), g.yc[yy].mean()
-        return self.ground & (np.hypot(g.X - cx, g.Y - cy) <= radius_m)
+        near = np.zeros_like(foot)
+        for cable in self.cfg["cables"]:
+            cx, cy = R.val(cable["position"]["x_m"]), R.val(cable["position"]["depth_m"])
+            near |= np.hypot(g.X-cx, g.Y-cy) <= radius_m
+        return self.ground & near
 
     def run(self, I_fn, t_start, t_end, dt_h=1.0, record=True, fields_every_h=None, stop_above=None):
         """Advance from the current state. I_fn(t_mid_h) -> A. Returns list of records (and 2D field snapshots)."""
         rows, fields = [], []
-        n = int(round((t_end - t_start) / dt_h))
-        assert abs(self.t_h - t_start) < 1e-9, "state time does not match t_start"
+        if dt_h <= 0 or t_end < t_start:
+            raise ValueError("Positive dt_h and ordered times are required")
+        assert abs(self.t_h-t_start)<1e-9, "state time does not match t_start"
         if record:
             rows.append(self.record())
-        for k in range(n):
-            self.step(I_fn(self.t_h + 0.5 * dt_h), dt_h)
+        next_field = t_start + fields_every_h if fields_every_h else float("inf")
+        events = sorted(t for t in getattr(I_fn, "events_h", ()) if t_start < t < t_end)
+        while self.t_h < t_end-1e-10:
+            boundary = next((t for t in events if t > self.t_h+1e-10), t_end)
+            end = min(self.t_h+dt_h, t_end, boundary)
+            start = self.t_h
+            self.step(I_fn(0.5*(start+end)), end-start)
             if record:
-                rows.append(self.record())
-                if stop_above is not None and rows[-1]["T_conductor_max_C"] > stop_above:
-                    break          # the limit is already violated: the exact peak is not needed to classify this candidate
-            if fields_every_h and (k + 1) % int(round(fields_every_h / dt_h)) == 0:
+                rows.extend(self.accepted_records)
+                if stop_above is not None and max(r["T_conductor_max_C"] for r in self.accepted_records)>stop_above:
+                    break
+            if self.t_h >= next_field-1e-10:
                 fields.append((self.t_h, self.th.T_field().copy(), self.hy.theta.copy()))
+                next_field += fields_every_h
         return rows, fields
 
 
@@ -302,115 +413,129 @@ def peak_for(model: CoupledModel, snap: Snapshot, I_fn, horizon_h=72.0, dt_h=1.0
     return (pk, rows) if record else pk
 
 
-def find_current_limit(model: CoupledModel, T_limit_C, prior_A, *, shape_fn=None, I_guess=400.0, tol_A=0.5, horizon_h=72.0,
-                       dt_h=1.0, verify_dt_h=0.25, max_expand=8, n_bisect=14):
-    """Whole-horizon limit for the COUPLED model.
-    shape_fn(t_h) -> relative load shape (None = constant); the result is I* (constant) or the multiplier gamma on that shape.
-    Returns a dict with explicit status; never a number from a failed or unbracketed search."""
-    t0 = time.time()
-    out = dict(T_limit_C=T_limit_C, mode="multiplier" if shape_fn else "constant_current", status="ok", evaluations=0)
-    scale = (lambda g_: (lambda t: g_ * shape_fn(t))) if shape_fn else (lambda g_: (lambda t: g_))
+def find_current_limit(model: CoupledModel, T_limit_C, prior_A, *, shape_fn=None, I_guess=400.0, tol_A=0.5,
+                       tol_multiplier=0.001, horizon_h=72.0, pre_h=96.0, dt_h=1.0, verify_dt_h=0.25,
+                       max_expand=8, n_bisect=24):
+    """Resolve feasible AND thermally exceeded brackets at both timesteps.
+
+    Numerical failures never establish a thermal upper bound. Values marked
+    highest_feasible_tested are lower bounds, not successful maximum ratings.
+    """
+    started = time.time()
+    out = dict(T_limit_C=T_limit_C, mode="multiplier" if shape_fn else "constant_current",
+               status="solver_failure", evaluations=0, scope=COUPLED_SCOPE)
+    if min(dt_h, verify_dt_h, pre_h, horizon_h, I_guess, tol_A, tol_multiplier) <= 0:
+        raise ValueError("Search durations, increments, initial guess and tolerances must be positive")
+    tolerance = tol_multiplier if shape_fn else tol_A
+    def scale(x):
+        def current(t):
+            value = x * (shape_fn(t) if shape_fn else 1.0)
+            if not np.isfinite(value) or value < 0:
+                raise ValueError("Load shape must be finite and nonnegative")
+            return value
+        current.events_h = getattr(shape_fn, "events_h", ())
+        return current
+    cache, snapshots, warm_rows = {}, {}, {}
     try:
-        snap, warm = warm_up(model, prior_A, dt_h=dt_h)
+        for dt in dict.fromkeys([dt_h, verify_dt_h]):
+            snapshots[dt], warm_rows[dt] = warm_up(model, prior_A, t0=-float(pre_h), dt_h=dt)
+            initial = warm_rows[dt][-1]["T_conductor_max_C"]
+            if initial > T_limit_C:
+                return {**out, "status": "infeasible_initial_state_exceeds_limit", "T_conductor_at_issue_C": initial}
+        out["T_conductor_at_issue_C"] = warm_rows[verify_dt_h][-1]["T_conductor_max_C"]
     except DryRangeUnsupported as e:
         return {**out, "status": "dry_range_unsupported_during_prior_load", "error": str(e)}
-    except CoupledInstability as e:
-        # the prior-load warm-up diverged: if the last accepted state already exceeds the limit the initial state is infeasible by
-        # construction (not a numerical failure); otherwise report a genuine solver failure
-        try:
-            t_last = max(model.th.conductor_temperatures().values())
-        except Exception:
-            t_last = float("nan")
-        if t_last > T_limit_C:
-            return {**out, "status": "infeasible_initial_state_exceeds_limit", "T_conductor_last_accepted_C": float(t_last),
-                    "error": f"prior-load warm-up diverged above the limit ({e})"}
-        return {**out, "status": "infeasible_prior_load_diverged", "error": repr(e),
-                "note": "no converged thermal state exists under the declared prior load (thermal runaway of the temperature-dependent loss); not a rating"}
     except Exception as e:
-        return {**out, "status": "solver_failure", "error": repr(e)}
-    T_cond0 = warm[-1]["T_conductor_max_C"]
-    out["T_conductor_at_issue_C"] = T_cond0
-    if T_cond0 > T_limit_C:
-        return {**out, "status": "infeasible_initial_state_exceeds_limit"}
+        return {**out, "status": "prior_load_solver_failure", "error": repr(e),
+                "note": "Numerical failure does not establish physical runaway or infeasibility."}
 
-    cache = {}
+    def peak(x, dt):
+        key = (float(x), float(dt))
+        if key not in cache:
+            out["evaluations"] += 1
+            try:
+                cache[key] = peak_for(model, snapshots[dt], scale(x), horizon_h, dt,
+                                      stop_above=T_limit_C + 0.5)
+            except (RuntimeError, ArithmeticError, ValueError) as e:
+                cache[key] = ("dry" if isinstance(e, DryRangeUnsupported) else "fail", repr(e))
+                out.setdefault("unresolved_candidates", []).append(dict(x=float(x), dt_h=dt, error=repr(e)))
+        return cache[key]
 
-    def peak(x, dt=dt_h):
-        key = (round(x, 6), dt)
-        if key in cache:
-            return cache[key]
-        out["evaluations"] += 1
-        try:
-            p = peak_for(model, snap, scale(x), horizon_h, dt, stop_above=T_limit_C + 0.5)
-        except DryRangeUnsupported as e:
-            cache[key] = ("dry", str(e)); return cache[key]
-        except (RuntimeError, ArithmeticError, ValueError) as e:
-            # no convergence at this candidate: conservatively treated as NOT feasible, and reported
-            out.setdefault("unresolved_candidates", []).append(dict(x=float(x), dt_h=dt, error=repr(e)))
-            cache[key] = ("fail", repr(e)); return cache[key]
-        cache[key] = p
-        return p
-    try:
-        p0 = peak(0.0)
-        if isinstance(p0, tuple) and p0[0] == "fail":
-            return {**out, "status": "solver_failure", "error": p0[1]}
+    def solve_bracket(dt, guess):
+        p0 = peak(0.0, dt)
         if isinstance(p0, tuple):
-            return {**out, "status": "dry_range_unsupported", "error": p0[1]}
+            return None, "dry_range_unsupported" if p0[0] == "dry" else "solver_failure"
         if p0 > T_limit_C:
-            return {**out, "status": "infeasible_even_without_loading", "peak_at_zero_C": p0}
-        lo, hi = 0.0, float(I_guess)
+            return None, "infeasible_even_without_loading"
+        lo, upper, hot = 0.0, float(guess), None
         for _ in range(max_expand):
-            ph = peak(hi)
-            if isinstance(ph, tuple) and ph[0] == "fail":
+            p = peak(upper, dt)
+            if isinstance(p, tuple):
                 break
-            if isinstance(ph, tuple):
-                out.update(status="dry_range_unsupported_at_candidate", error=ph[1], candidate=hi); break
-            if ph > T_limit_C:
+            if p > T_limit_C:
+                hot = upper
                 break
-            lo, hi = hi, hi * 1.6
+            lo, upper = upper, upper * 1.6
         else:
-            return {**out, "status": "no_upper_bracket", "highest_feasible_tested": lo}
-        if out["status"] != "ok":
-            return out
+            out["highest_feasible_tested"] = lo
+            return None, "no_upper_bracket"
+        # An unresolved ceiling can be searched below, but is never a hot bound.
         for _ in range(n_bisect):
-            if hi - lo <= tol_A:
+            if upper - lo <= tolerance:
                 break
-            mid = 0.5 * (lo + hi)
-            pm = peak(mid)
-            if isinstance(pm, tuple) or pm > T_limit_C:
-                hi = mid
+            mid = 0.5 * (lo + upper)
+            p = peak(mid, dt)
+            if isinstance(p, tuple):
+                upper = mid
+            elif p > T_limit_C:
+                upper = hot = mid
             else:
                 lo = mid
-        # monotonicity probe (response must not decrease with load over the searched interval)
-        xs = np.linspace(0.0, hi, 6)
-        ps = [peak(float(x)) for x in xs]
-        feas = [p for p in ps if not isinstance(p, tuple) and p <= T_limit_C]          # only exact (non-truncated) peaks are comparable
-        if len(feas) > 1 and np.any(np.diff(feas) < -0.05):
-            out["status"] = "nonmonotone_response"
-        x_star = lo
-        # refine in time: the dt used in the search may miss between-step peaks; re-run the candidate at verify_dt_h
-        pk_ref = peak(x_star, verify_dt_h)
-        shrink = 0
-        while not isinstance(pk_ref, tuple) and pk_ref > T_limit_C + 1e-6 and shrink < 6:
-            x_star *= max(0.5, (T_limit_C - T_cond0) / max(pk_ref - T_cond0, 1e-6)) * 0.999
-            pk_ref = peak(x_star, verify_dt_h); shrink += 1
-        plus = peak(x_star + 1.0)
-        if isinstance(pk_ref, tuple) and out["status"] == "ok":
-            out["status"] = "ok_refined_dt_unresolved"   # limit holds at dt=1 h; the 0.25 h check did not converge
-        pk_c, rows = peak_for(model, snap, scale(x_star), horizon_h, dt_h, record=True)
-        i_pk = int(np.argmax([r["T_conductor_max_C"] for r in rows]))
-        out.update(
-            I_star_A=x_star if not shape_fn else None, multiplier=x_star if shape_fn else None,
-            peak_C=pk_c, peak_refined_C=None if isinstance(pk_ref, tuple) else pk_ref,
-            t_peak_h=rows[i_pk]["t_h"], min_margin_C=T_limit_C - pk_c,
-            verification=dict(plus_1_exceeds=bool(not isinstance(plus, tuple) and plus > T_limit_C),
-                              peak_plus_1_C=None if isinstance(plus, tuple) else plus, refinement_shrinks=shrink,
-                              satisfies_limit_refined=bool(not isinstance(pk_ref, tuple) and pk_ref <= T_limit_C + 1e-6)),
-            trajectory=rows, warm_up_rows=warm)
+        if hot is None or hot - lo > tolerance:
+            out.update(highest_feasible_tested=lo, unresolved_ceiling=upper)
+            return None, "unresolved_thermal_bracket"
+        points = sorted((x, v) for (x, d), v in cache.items() if d == dt and not isinstance(v, tuple) and v <= T_limit_C)
+        if len(points) > 1 and np.any(np.diff([v for x, v in points]) < -0.05):
+            return None, "nonmonotone_response"
+        return (lo, hot), "ok"
+
+    try:
+        coarse, status = solve_bracket(dt_h, I_guess)
+        if status != "ok":
+            return {**out, "status": status}
+        refined, status = solve_bracket(verify_dt_h, coarse[1])
+        if status != "ok":
+            return {**out, "status": "refined_" + status}
+        candidate = min(refined[0],coarse[0])
+        max_shape = max(float(shape_fn(t)) for t in np.unique(np.r_[np.linspace(0,horizon_h,289),[t for t in getattr(shape_fn,"events_h",()) if 0<=t<=horizon_h]])) if shape_fn else 1.
+        plus = peak(candidate+1./max(max_shape,1e-12),verify_dt_h)
+        refined_peak=peak(candidate,verify_dt_h)
+        coarse_peak=peak(candidate,dt_h)
+        if isinstance(coarse_peak,tuple) or coarse_peak>T_limit_C+1e-6:
+            return {**out,"status":"coarse_candidate_unresolved_or_infeasible"}
+        plus_coarse=peak(candidate+1./max(max_shape,1e-12),dt_h)
+        # Replay the accepted trajectory LAST so counters/state belong to it, not a probe.
+        pk, rows = peak_for(model, snapshots[verify_dt_h], scale(candidate), horizon_h, verify_dt_h, record=True)
+        if not np.isfinite(pk) or pk > T_limit_C + 1e-6:
+            return {**out, "status": "refined_limit_violation", "peak_refined_C": pk}
+        max_shape = max(float(shape_fn(t)) for t in np.unique(np.r_[np.linspace(0,horizon_h,289),[t for t in getattr(shape_fn,"events_h",()) if 0<=t<=horizon_h]])) if shape_fn else 1.0
+        if coarse_peak>pk and dt_h!=verify_dt_h:
+            pk,rows=peak_for(model,snapshots[dt_h],scale(candidate),horizon_h,dt_h,record=True)
+            accepted_dt=dt_h
+        else:accepted_dt=verify_dt_h
+        index = int(np.argmax([r["T_conductor_max_C"] for r in rows]))
+        out.update(status="ok", I_star_A=None if shape_fn else candidate,
+                   multiplier=candidate if shape_fn else None, peak_C=pk, peak_refined_C=refined_peak,
+                   peak_coarse_C=coarse_peak, min_margin_C=T_limit_C-pk,
+                   t_peak_h=rows[index]["t_h"], trajectory=rows, warm_up_rows=warm_rows[verify_dt_h],
+                   thermal_bracket=[candidate,min(coarse[1],refined[1])], refined_thermal_bracket=list(refined), coarse_thermal_bracket=list(coarse),
+                   current_timestep_difference=refined[0]-coarse[0], verified_dt_h=verify_dt_h, accepted_trajectory_dt_h=accepted_dt,
+                   verification=dict(satisfies_limit_refined=True, resolved_thermal_upper_bracket=True,
+                       plus_1_exceeds=bool((not isinstance(plus, tuple) and plus>T_limit_C) or (not isinstance(plus_coarse,tuple) and plus_coarse>T_limit_C)),
+                       peak_plus_1_C=None if isinstance(plus, tuple) else plus, refinement_shrinks=0))
     except DryRangeUnsupported as e:
         out.update(status="dry_range_unsupported", error=str(e))
     except Exception as e:
         out.update(status="solver_failure", error=repr(e))
-    out["runtime_s"] = round(time.time() - t0, 1)
-    out["scope"] = COUPLED_SCOPE
+    out["runtime_s"] = round(time.time()-started, 1)
     return out

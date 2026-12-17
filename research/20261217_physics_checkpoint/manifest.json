@@ -1,0 +1,2250 @@
+[
+  {
+    "path": "proposal/code/07_local_ground_model/cross_section_thermal_solver.py",
+    "sha256": "9e96921ab7456bb450fafe248dbac75056c28e5c5e0b9bc2a09c483e652e7366",
+    "canonical_lf_sha256": "159c9cb12a587418e29f81eb96868877d2ed03a10784ff60ef05e82614f61926"
+  },
+  {
+    "path": "proposal/code/07_local_ground_model/radial_thermal_solver.py",
+    "sha256": "b55097d663bd5bcf912454b74eb60b7471db543513e1df2473c1f180b8bc1916",
+    "canonical_lf_sha256": "103fbd9a907eca6c3908658ce41393403a0d26492a979299f01f3835697651a2"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/environment.json",
+    "sha256": "e87da0e5fda7da11611a1e970fd1c7d6e38b9cb9ff2fa318ce39699f9576f60f"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/historical_result_provenance.json",
+    "sha256": "86c90d3faabe3877658a68255643932c14a417e240d4edc542b6e9111f9ca22d"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/inputs/Data_CableTestSite_VerschaffelDrefkeetal2021.xlsx",
+    "sha256": "8f438fee62e0895836a65414a6cc5766ed24b6977e4827fa7f75cbc1f9ce657e"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/outputs/file_inventory.csv",
+    "sha256": "53e842658ccf34bb1c23d4eeac83e38d7f4f32591c6ac61e65438430dac6ad3b"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/outputs/Hydraulic_Constitutive_Support.csv",
+    "sha256": "01923d3266c7d7eca22b051ff102006441927b2958bf9789279c3c4492dc0a62"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/outputs/Physics_Audit_Issue_Disposition.csv",
+    "sha256": "a2459a257cddc167194f1546afdd1a315e7e809ac9dc065adb046d743f110895"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/outputs/Physics_Corrections_Evidence.zip",
+    "sha256": "569bc27682597e923f1ef8cf43ed631c79e21a1af4dbe219b13ffcd34f8a8e7b"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/outputs/Physics_Corrections_Final_Checks.json",
+    "sha256": "f62f32ba51fd224599755f8077ffc012fbbc51a8c06adc092bf05c4f4530cb0b"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/outputs/Physics_Corrections_Implementation_Report.md",
+    "sha256": "53c7eb6fcffedbcd4bbdec70045b31ee1ff1ce9338c001f56518933a03d5915c"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/outputs/Physics_Corrections_Tests.txt",
+    "sha256": "c41c2dc498a8b3e2617476a35032ead1695ec4d6a90611a53fd7df831e83eeb6"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/outputs/Physics_Corrections_Verification.json",
+    "sha256": "93a9e8205937573c379b7869c78a08bf58f1f6c9655c5b5f272fdd682e82b0f3"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/outputs/SoilSens_Physics_Changed_Files.zip",
+    "sha256": "c52b94ff1d2735f1715d26bb55ff318a9f6c3cd5660663f65d044e179fabcde5"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/outputs/SoilSens_Physics_Corrections.patch",
+    "sha256": "215786b3cb810b904958f7cbd3065b26b47c6880463bf584d30acdb47ec4feaa"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/outputs/source_reconciliation.csv",
+    "sha256": "d019b8d1d7b5e130e5c62dfa8b11acd140fe0a8384f25350bfa93ef5d8c887f5"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/outputs/source_snapshot.json",
+    "sha256": "a934a79af8c88ccafa6aac35a3106846b09414be167309bd9db9bc63f3bf4bae"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/outputs/stage1_verification.json",
+    "sha256": "7a8f522948656cee8b19c7e3061bada92ea5ee513cbbb9bb9a8633d3fbe4a376"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/outputs/Stage_1_Initial_Audit.md",
+    "sha256": "c0dfcf69cb6a0852464193d828b463df4531e595ff4da9f8a93f06f34edbf5eb"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/outputs/Stage_1_Project_Understanding.md",
+    "sha256": "f9cc18eed9eff6aa7e2c9fcc61943e006021f94055b61a13fb5918c07e0207d8"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/outputs/Stage_1_Verification.md",
+    "sha256": "0de09048c03590b1628f8ba21e70240e0ac19eb7b79c8cf9c301aa4f57840daa"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/outputs/Stage_2_Diagnostic_Results.json",
+    "sha256": "a606ccb0f79baee19b8885942877fe53daa0491c4b374f2ff7feb3e9e142ba4b"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/outputs/Stage_2_Diagnostics.zip",
+    "sha256": "634a2790365b9261e43cd7075e15dec7f908805e59ccf87d72d82b339413611f"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/outputs/Stage_2_Existing_Physics_Tests.txt",
+    "sha256": "97c3ad037de4d27b5556f0ade3a8fb9860a685a472fce7f358441cebf7549ec0"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/outputs/Stage_2_Issue_Register.csv",
+    "sha256": "fdc87a076c93baba30db54c5f44c4b80aae75b63c93ef5651e91e9c3f8068562"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/outputs/Stage_2_Physics_Numerics_Audit.md",
+    "sha256": "31888d7bbb159bf5961cda4827df78b026a337e488933fe65ad2c13b93e4db5d"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/outputs/Stage_2_Source_Verification.json",
+    "sha256": "31b422712e8a9dd8614b7533fb94127799a06f322fd8e7e0e55b7e93539abd15"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/outputs/Stage_2_Verification.md",
+    "sha256": "9b200a153e0f38d00cdb70ea538190e97475c7082c73dc1a8d5ff258790d0689"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/outputs/Stage_3_Experiment_Results.json",
+    "sha256": "05105177527fdea9ebb3284823a76f26d5e97820ebe49604294181da028a059e"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/outputs/Stage_3_Experiment_Summary.csv",
+    "sha256": "49255fc5b1992f62d07b5c6b24f974499ccdf2b88d1d54e4e1393c9c0f6e25ef"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/outputs/Stage_3_MFIII_Comparison.png",
+    "sha256": "7d055c766527c03835555e5b657fcb1eceb45267f69f549e2d3948064bf3d640"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/outputs/Stage_3_Parameter_Provenance.csv",
+    "sha256": "95222673b8b4d37b14a1cc238426f7203347948d7b8ab189a3ae5480c3f1cd33"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/outputs/Stage_3_Reconstruction_Findings.md",
+    "sha256": "ee5edb8f0004c32f78b4583081afc4843a96cdd15a1cda04fa00ca5f06936751"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/outputs/Supplementary_Reconstruction_Scores.csv",
+    "sha256": "24520cdabc6d5845abea65048c1ec1594bb6957a75ec0ca1f7e057c2ca1e642d"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/README.md",
+    "sha256": "8279044e364e1e8a9df3af17536f4d4ab69fddb266770c44037f3c83245a6f51"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/requirements-numerics.txt",
+    "sha256": "9dfb2a75f4b650278b44c850a53c4901f67790dda4b5c039740c3d54209404e3"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/source_documents.json",
+    "sha256": "a8d6b02a037a430a05b2226e4f0f8c6828ab05d0488ca44840c911904d00d599"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/verify_checkpoint.py",
+    "sha256": "948f9553dddd55becf1c7cf101f9081253c9c86d38ff554188e1496c8b8376e0"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/ampacity-files.txt",
+    "sha256": "d06ef14349d8249e8ef753e83353ca141c202cb8629558e365f3c62a819e6da2"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/baseline_verification_console.txt",
+    "sha256": "98a9141db6fa4a64ed45d9176c886118c217abaebc3b05f4dda3ef0e2027bcc9"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/check_consolidation.py",
+    "sha256": "b626331a44c61b0c24bb8611a13ddedb181245bd515bc9313f9756175fc138bd"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/evidence_tables.txt",
+    "sha256": "093b9d4b5a545cb8134009ee3ec4db4dbc494492ff741788b95a54d0565024ad"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/external_diffs.txt",
+    "sha256": "dec5413731920b1177cd29ce7cfc761b342750bab0db175554082b39df2a4058"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/extract_v4.py",
+    "sha256": "0d90f895708c27bccb9f2e7c35baeb242c5ae62d99d6191153df158e6219a2ed"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/final_inventory.py",
+    "sha256": "6a5a9c59268c9b15b2431d0dc598ad3855fe2741a080a220a268209b9c227dc4"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/final_metrics.py",
+    "sha256": "8d634289e06947fbaf14a3caf11186fe8f89a642d2df0ee5dca9d7baa4b0a2df"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/fresh_forecast_verification.txt",
+    "sha256": "0b3188a91c1f21eb89aee1e82fc34ce3a30a57a3121ab8fe5861241b0ca6b7a6"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/acceptance_tests.txt",
+    "sha256": "c41c2dc498a8b3e2617476a35032ead1695ec4d6a90611a53fd7df831e83eeb6"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/apply_adapters.py",
+    "sha256": "52681731789ef541f215fea90310aed0c3d4245053d0d7983ffb13f0abdc14f4"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/apply_coupling.py",
+    "sha256": "3f1098e1dd365da047cd3a3bd7ba08e23c50d4a426644ccfbd5870b48f78ba46"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/apply_first.py",
+    "sha256": "377791f58c3d79fff32b01b48b584eb1ad745f6f27cc2211299b4ec2f779b106"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/apply_hydro.py",
+    "sha256": "d4f66849f0e27898ef97c8afa617b502ea0258364b1b589a73beb741d3e3c213"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/apply_time_storage.py",
+    "sha256": "bebda975243112f5b7b9ee20e7b4605567cc6a46ad0977d3c92db011fc85ba51"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/audit_reconstruction.py",
+    "sha256": "a37065ec935534a0a8d3fc1339d55df2a86c104a96d59e6919186bd87c4485d9"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/collect_evidence.py",
+    "sha256": "57c724aca94c251d41adefc0231cd78bb6fea609b5929e70bf06e627f13eef8c"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/comparison_diagnostics.py",
+    "sha256": "e49f2b2dc9b4464e3b6b7cfec612a8688d31c6dc6ecef079aa2538c0b9c73e23"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/coupled_methods.py",
+    "sha256": "11b81c2d4bf84ae2aa13faaec3a6d77cf06dd4320ffdc1306db503b76be15abb"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/coupled_sensitivity/mesh_0p006/sand_reconciled_liquid_vapour.csv",
+    "sha256": "183ecddf7681551f1d5a69e40e85f4c8e4c179fa99e17980ceefd1df50fd280e"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/coupled_sensitivity/mesh_0p006/sand_reconciled_liquid_vapour.json",
+    "sha256": "981144e6bdcaaa7a8d49d9f82ae5d9b4d021a2eeee5344fc715cf02f347374d5"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/coupled_sensitivity/mesh_0p006/sand_reconciled_liquid_vapour_config.json",
+    "sha256": "e6c6aff9e8ed33b248a2bae6de3fd305e01472da360bbff0bd2748de44c442ce"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/coupled_sensitivity/mesh_0p006/summary.csv",
+    "sha256": "7e102e4a4223457d61b730e9ee798377eee2d461a9c544a015e193ccc86c4c48"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/coupled_sensitivity/time_0p25/sand_reconciled_liquid_vapour.csv",
+    "sha256": "aa83cabf5446260ef9445282ccbdc986dc3339871c5c7a62e4e1b590fc9850a5"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/coupled_sensitivity/time_0p25/sand_reconciled_liquid_vapour.json",
+    "sha256": "4c6cb6f328ec3bfb7430bd07dddc3ca95798d8a21f9157c84ada78b262342a29"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/coupled_sensitivity/time_0p25/sand_reconciled_liquid_vapour_config.json",
+    "sha256": "277a7ce1a9d899f11e4940068f287523dac5a75189e915f0da1f02626fc3de75"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/coupled_sensitivity/time_0p25/summary.csv",
+    "sha256": "32d3ca8069d2b84c753621283d213d1779386c154e6515c994eaadf761578dd5"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/coupled_sensitivity/time_0p5/sand_reconciled_liquid_vapour.csv",
+    "sha256": "1dbcc882b7aadc3a4caeed141db5035ae7d81e794e551e3ef4f2eaf9cfd0fab0"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/coupled_sensitivity/time_0p5/sand_reconciled_liquid_vapour.json",
+    "sha256": "7ecba11ee4cc504946cc39cdef187908ceb3e83009f32a56e9e506f7d3291845"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/coupled_sensitivity/time_0p5/sand_reconciled_liquid_vapour_config.json",
+    "sha256": "e7be25c08ac52103a66bd1fdf70df9befd9f0f0d11ec1ad3186113d63c3c157c"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/coupled_sensitivity/time_0p5/summary.csv",
+    "sha256": "635caed2a0f69f3a56e5aed957555d1907c4cf64fd4299db498fe792f29c1778"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/coupled_sensitivity.log",
+    "sha256": "2eadee45cb0e465436c0f6befa0c583891c603d7618c9b9c1cc61971e7cf81ae"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/coupled_sensitivity.py",
+    "sha256": "ec63ff83c35f88120b6039227cd26f8dc8a67b05f0b2bb370977ceec7d16f942"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_coupled_648/loam_legacy_liquid.csv",
+    "sha256": "6600a1f2c8bb47d82f5aaef3d46b39205b9c9f3b0a937aa7144e230b3c8a6373"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_coupled_648/loam_legacy_liquid.json",
+    "sha256": "aeafa8a30917e73db4da2e0bafb66ceb6c0e8e33d89b5bfb8e0dac100b516fa6"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_coupled_648/loam_legacy_liquid_config.json",
+    "sha256": "3a0e81dd9289f4d9117d4283705706e54bcc45651ba0f917a274c4b7ad8b460e"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_coupled_648/loam_legacy_liquid_vapour.csv",
+    "sha256": "318adad82e4d94f7b75fc808b8bcafb8323b1bb5d720e0b2ff30c2ca0cce2c35"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_coupled_648/loam_legacy_liquid_vapour.json",
+    "sha256": "6aa62cf8bdd287e6fc9bcbe3a3a5da20ea5c79af9707d3acabfbbb3277a17ff1"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_coupled_648/loam_legacy_liquid_vapour_config.json",
+    "sha256": "3a0e81dd9289f4d9117d4283705706e54bcc45651ba0f917a274c4b7ad8b460e"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_coupled_648/loam_reconciled_liquid.csv",
+    "sha256": "5acb69f131d3905c71ac9542119eed51f7f4b9a05917ef632ff4a10ab0c11af6"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_coupled_648/loam_reconciled_liquid.json",
+    "sha256": "c9919e64fc186470090d0f4663c47f5bc07e4d01b72b6a0dd69a18977b3ccca8"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_coupled_648/loam_reconciled_liquid_config.json",
+    "sha256": "5b51ad0574c5348cd14e98816af9da283562a595e180284124889eb90d1d1861"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_coupled_648/loam_reconciled_liquid_vapour.csv",
+    "sha256": "a98dd62142a7e26e21bef21fc40c67ffb79437dcca7abe2c6ef1e745e1fe7f2c"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_coupled_648/loam_reconciled_liquid_vapour.json",
+    "sha256": "2b73f96a7ec64bf6635433e54901f9a13f2bfb1464b0fb3d4db107122fb8cc68"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_coupled_648/loam_reconciled_liquid_vapour_config.json",
+    "sha256": "5b51ad0574c5348cd14e98816af9da283562a595e180284124889eb90d1d1861"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_coupled_648/sand_legacy_liquid.csv",
+    "sha256": "40b5e540f98f1c8b203f1fb4aa13bcdfa72eebbec2d8beeea208efff611406f1"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_coupled_648/sand_legacy_liquid.json",
+    "sha256": "aeb74dd7b56ec669c2524c35b4a11d50345b80d7b6d2185863fe6348d9c331aa"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_coupled_648/sand_legacy_liquid_config.json",
+    "sha256": "705adb0abe7460f818a7a1c8601549cbf3f159f3213b6e74ff1577714c70c63b"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_coupled_648/sand_legacy_liquid_vapour.csv",
+    "sha256": "81c505afdad0ae01331a73c994bdae001dc7febe07a21ab384eee5963be0c74f"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_coupled_648/sand_legacy_liquid_vapour.json",
+    "sha256": "689262bf69d6fd59258087231192fe393badb72b86f1f10b73c2b803cbf9bcd2"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_coupled_648/sand_legacy_liquid_vapour_config.json",
+    "sha256": "705adb0abe7460f818a7a1c8601549cbf3f159f3213b6e74ff1577714c70c63b"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_coupled_648/sand_reconciled_liquid.csv",
+    "sha256": "802ea0fb6af75da26eadd9383a826b2e68c70756cfbd576424baa5078a36d19f"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_coupled_648/sand_reconciled_liquid.json",
+    "sha256": "cc8e36001086d17b07fbef3441f1c58898cd02bb9b14ef066e06e767df7b35af"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_coupled_648/sand_reconciled_liquid_config.json",
+    "sha256": "d5d308f2705ce843f9de9a4e739a150edb580d1f1e12040023c01e15284b8e2f"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_coupled_648/sand_reconciled_liquid_vapour.csv",
+    "sha256": "ad92747afef57ee3a0b4b5708c4e9d644bc1b89a01577708b3e7a92ef9b67e2d"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_coupled_648/sand_reconciled_liquid_vapour.json",
+    "sha256": "bc326313906bbffd54d05a219f3675b1bba9febcea36cb3faeb0b22fd19235cc"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_coupled_648/sand_reconciled_liquid_vapour_config.json",
+    "sha256": "d5d308f2705ce843f9de9a4e739a150edb580d1f1e12040023c01e15284b8e2f"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_coupled_648/silt_legacy_liquid.csv",
+    "sha256": "aa227af245a9eeae593f15d025473221d3e7e2796363ee0276fdb98af92b000c"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_coupled_648/silt_legacy_liquid.json",
+    "sha256": "6f9376aaae0d1c209df4fa369e718a9198e05ba43b4486364625f320326afe7b"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_coupled_648/silt_legacy_liquid_config.json",
+    "sha256": "f4101a9ac9681e5274c0c533968b77980b9c31fe454986ce843832c38ca6f563"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_coupled_648/silt_legacy_liquid_vapour.csv",
+    "sha256": "d58713c89f0a7b77eb4a42ba06e3b10ad2aabced22c78330044a2c8b70ab91a5"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_coupled_648/silt_legacy_liquid_vapour.json",
+    "sha256": "fac6feb768dca65cccdaa99ce1b21c59c7c0d2ccc4cbcd7f7f13819ecbd1dbc4"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_coupled_648/silt_legacy_liquid_vapour_config.json",
+    "sha256": "f4101a9ac9681e5274c0c533968b77980b9c31fe454986ce843832c38ca6f563"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_coupled_648/silt_reconciled_liquid.csv",
+    "sha256": "002b125668b510a528c2e5563e5f9825a803d7d2635a7eb24cc631f1bb0a8533"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_coupled_648/silt_reconciled_liquid.json",
+    "sha256": "ce708bac6341eb846d0bce94d996f53ca3e92b32f114ef92e4e1a919fca7066b"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_coupled_648/silt_reconciled_liquid_config.json",
+    "sha256": "3e2add7fa01a095faa3dae2a52f87513dd8c00dc7059c5a2a1ad61c2a39ab8c2"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_coupled_648/silt_reconciled_liquid_vapour.csv",
+    "sha256": "88620af813736f6d8defd1a05907bc14b3b36b1eaa896fbb9b9d33d753cdc22a"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_coupled_648/silt_reconciled_liquid_vapour.json",
+    "sha256": "7edd647e8eab9d51d07d80e75e13184f6746b4e83d24852e49b051f712c14cc8"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_coupled_648/silt_reconciled_liquid_vapour_config.json",
+    "sha256": "3e2add7fa01a095faa3dae2a52f87513dd8c00dc7059c5a2a1ad61c2a39ab8c2"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_coupled_648/summary.csv",
+    "sha256": "9921dc807758e62536f470aaad0e69a9013fc92cb7ba89f3893cef5e6b2d6569"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_coupled_648.log",
+    "sha256": "7f014a47dfad0c09ca5fd81bb4b24c7603e2e2afd55e32821897c5715cf431b0"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_coupled_72/loam_reconciled_liquid.csv",
+    "sha256": "e736f3b559dfa4f502fc4d4fb6d24bad3700649f47b9a012cb2a04f8c282d8bc"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_coupled_72/loam_reconciled_liquid.json",
+    "sha256": "76fe4ecc3a0fb38dabafc49500c2f82f9f94b5b1527c9ab5dfded281e2864b3b"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_coupled_72/loam_reconciled_liquid_config.json",
+    "sha256": "97778a4e279a61e6d47e1c93143694983a0f9899448efd509ab8e236e3a26eb8"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_coupled_72/loam_reconciled_liquid_vapour.csv",
+    "sha256": "3ac6f703f02232431f0468764eeeadcb0f2520dfd91877d7c491f13d329abb2c"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_coupled_72/loam_reconciled_liquid_vapour.json",
+    "sha256": "b4a7c92382f15191c5d824b9fd0624309d95ac562c985a0300f9fd6211fa5b4c"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_coupled_72/loam_reconciled_liquid_vapour_config.json",
+    "sha256": "97778a4e279a61e6d47e1c93143694983a0f9899448efd509ab8e236e3a26eb8"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_coupled_72/sand_reconciled_liquid.csv",
+    "sha256": "33db230f6a63c17df58b3ea5453e4de1ef106b7fe1edf93d548f5bddfc8ecf1d"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_coupled_72/sand_reconciled_liquid.json",
+    "sha256": "aa61113837b0f31ad23d38555c4ff7710d821122d85b74e5ea002b59a27c069b"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_coupled_72/sand_reconciled_liquid_config.json",
+    "sha256": "8cb81f313585e78f6b66389eb7ed593edfb4b1fef403ee68a31fc94c38754e05"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_coupled_72/sand_reconciled_liquid_vapour.csv",
+    "sha256": "159e789852ebf6a64d2949003061644cfcf95d0165a8029996eb67bcd7581560"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_coupled_72/sand_reconciled_liquid_vapour.json",
+    "sha256": "f3fe1ce67de2e677cb4d20852fec069ddbe2a41de253292adff1a5839b9b4479"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_coupled_72/sand_reconciled_liquid_vapour_config.json",
+    "sha256": "8cb81f313585e78f6b66389eb7ed593edfb4b1fef403ee68a31fc94c38754e05"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_coupled_72/silt_reconciled_liquid.csv",
+    "sha256": "b75aeb29f6a101d061bd3f6812fea3054831875028cb31e9f82dc846d5cf857d"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_coupled_72/silt_reconciled_liquid.json",
+    "sha256": "d4a2f4c465aa17605a81279ffe37b7b0d31057467fb76f878e8257154189c722"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_coupled_72/silt_reconciled_liquid_config.json",
+    "sha256": "0acd87b63045605a67aad52d474c1131f7f2374cad4d5c2fe77fa2c9c79a4ba8"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_coupled_72/silt_reconciled_liquid_vapour.csv",
+    "sha256": "d689d219193c0643fff0d9ceecb885a2f131d32147cb87a1b8a1987d41a3e99f"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_coupled_72/silt_reconciled_liquid_vapour.json",
+    "sha256": "63f16f78a8aa6563fedffcec98caa84a583226b81ffeee558564ce91699ae415"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_coupled_72/silt_reconciled_liquid_vapour_config.json",
+    "sha256": "0acd87b63045605a67aad52d474c1131f7f2374cad4d5c2fe77fa2c9c79a4ba8"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_coupled_72/summary.csv",
+    "sha256": "b9589f41a2d114977b6a3f55c2e6643fa7bf5eaea14a1233e3135ca86c1862e4"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_coupled_72.log",
+    "sha256": "ca0771ce58f86caaf500e57d485340c24a6f63f4f71147dc08bb3d5c6fd003cd"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_thermal/loam_depth_thermal_only.csv",
+    "sha256": "4d3464e6b341238a2abf034e399c348fc4c8219d1f4b04a74f9bd1718393b62b"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_thermal/loam_depth_thermal_only.json",
+    "sha256": "ca4f35c3bf78a27fb95e25cf9c30d9a2c16820d603dfa1453d0e1980f60e5160"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_thermal/loam_depth_thermal_only_config.json",
+    "sha256": "1b0936e58f4c7faadd55677c2953f426a6465d856a95c7d83c3c3a18931ec203"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_thermal/loam_exterior_thermal_only.csv",
+    "sha256": "43ca88f57ad43ff06beff4bd24d4a8f2c393aa553fd096d7acf8ca7b7309b270"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_thermal/loam_exterior_thermal_only.json",
+    "sha256": "767c4a8ed8fe82cd6968606adb7a5fb078d7b1e09131dbd965b79eacc6362da9"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_thermal/loam_exterior_thermal_only_config.json",
+    "sha256": "3a0e81dd9289f4d9117d4283705706e54bcc45651ba0f917a274c4b7ad8b460e"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_thermal/loam_initial_thermal_only.csv",
+    "sha256": "6d30d25933ddd94af1f5534180c022765eec0b84d78742910400e71e847df34c"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_thermal/loam_initial_thermal_only.json",
+    "sha256": "946c81b1b28463402c59e9462d16f3ef7bda02f7ba674e35c459344611818eb7"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_thermal/loam_initial_thermal_only_config.json",
+    "sha256": "49332659ab1413d538c6592137aacf98edf3abea9fb430996e4101e5dc1df446"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_thermal/loam_legacy_thermal_only.csv",
+    "sha256": "28548e0821d7f907f41a12c3a8b2c4276d6ac9aea1f3c8e625bdb4c350824a24"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_thermal/loam_legacy_thermal_only.json",
+    "sha256": "eadfcbbac97a79e3219c99c9b00fc7293feb031376aa055034dba7fed756851c"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_thermal/loam_legacy_thermal_only_config.json",
+    "sha256": "3a0e81dd9289f4d9117d4283705706e54bcc45651ba0f917a274c4b7ad8b460e"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_thermal/loam_loading_thermal_only.csv",
+    "sha256": "ecb4bde05b9237b0da41d6b8361a417bff370c62f2499f8612527084eec3de55"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_thermal/loam_loading_thermal_only.json",
+    "sha256": "8929680d70703dd7b8e0145746a801e99abdad578cb5f5fd73c9c9268bc2495e"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_thermal/loam_loading_thermal_only_config.json",
+    "sha256": "3a0e81dd9289f4d9117d4283705706e54bcc45651ba0f917a274c4b7ad8b460e"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_thermal/loam_reconciled_thermal_only.csv",
+    "sha256": "02ab74cd66b020b18f075bf3ef639c4ec288ef7237510755d56ead0d5ac34390"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_thermal/loam_reconciled_thermal_only.json",
+    "sha256": "e133fbc39c6117a9a6c10573d59fbbda36e1a209d3e6b9748a7e82168a000b67"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_thermal/loam_reconciled_thermal_only_config.json",
+    "sha256": "1acebf1aff3cb01192398395ad08a4bbb27b2ca625324e4c2a87bacab4485e2d"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_thermal/loam_width_thermal_only.csv",
+    "sha256": "1855935b0d7afaf2760c98a3d7445da8b6c954816c1c164641a244b987215e31"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_thermal/loam_width_thermal_only.json",
+    "sha256": "564b0ce5e726f0b774d69b957d853e7b90294e60eae4cfe8c6a872e942fc7e65"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_thermal/loam_width_thermal_only_config.json",
+    "sha256": "6c7e5123b165cc34432705f0ab5640ec32638bcfc7d592b305d5f4dfe0ad779b"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_thermal/sand_depth_thermal_only.csv",
+    "sha256": "023bbde82595569e0e75b95c789201f5429d3ce61b6c4b3bd49bfb0a623ac854"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_thermal/sand_depth_thermal_only.json",
+    "sha256": "d40b5c7c511009ebffd83eca50877a87af8b8ea2ab6789a0e4428e3bea4618d2"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_thermal/sand_depth_thermal_only_config.json",
+    "sha256": "029958b84e08dd620523cb059215352219a2ddde4440a4bbd28f97d64998b15a"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_thermal/sand_exterior_thermal_only.csv",
+    "sha256": "a4542803b2b19d6357221a5bf618654f39ecae7a7692d8e43757ea8e90f2aa07"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_thermal/sand_exterior_thermal_only.json",
+    "sha256": "dfc8403ea70428c568c61d4fc2b44906ae039c98ca270c038f11a4ad2269bf1d"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_thermal/sand_exterior_thermal_only_config.json",
+    "sha256": "705adb0abe7460f818a7a1c8601549cbf3f159f3213b6e74ff1577714c70c63b"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_thermal/sand_initial_thermal_only.csv",
+    "sha256": "0209f495656893ec62d411c37f78d7746274f9d97044807853317b581a6b0d87"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_thermal/sand_initial_thermal_only.json",
+    "sha256": "503539ad868edcb7574b239b43b8f608e0a231d5b404e76603d0750cbbe4ee47"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_thermal/sand_initial_thermal_only_config.json",
+    "sha256": "3734110e6a6ff28edc0b5460e53d699c2368d94730c1acc523a60de1675a0fe7"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_thermal/sand_legacy_thermal_only.csv",
+    "sha256": "ce6cd2fd2977d016cbf4ab38a89f7923b28b85d1127bddc482f1ac440ef3ee9d"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_thermal/sand_legacy_thermal_only.json",
+    "sha256": "279a93e5a61e7d6f07e5a966ba167db2b3a165dbf9283dfb93d0f245480a5aff"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_thermal/sand_legacy_thermal_only_config.json",
+    "sha256": "705adb0abe7460f818a7a1c8601549cbf3f159f3213b6e74ff1577714c70c63b"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_thermal/sand_loading_thermal_only.csv",
+    "sha256": "42fccb3f4a4ca68d01e19efda053c48daa3966b0bfd52a65ad8b90eb89584cc6"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_thermal/sand_loading_thermal_only.json",
+    "sha256": "db062aea342603529eb3bf577733ee882a7006dd925033de207311ff8694142a"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_thermal/sand_loading_thermal_only_config.json",
+    "sha256": "705adb0abe7460f818a7a1c8601549cbf3f159f3213b6e74ff1577714c70c63b"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_thermal/sand_reconciled_thermal_only.csv",
+    "sha256": "b52ad0af3b69ab29521c1e822143ac044581c45dde152bcbcc3f2f058c81c4cb"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_thermal/sand_reconciled_thermal_only.json",
+    "sha256": "2d338bdaaceeea9321878b3bbc5fc4eb7d50804d2e4d7ec932ae69231d8ec503"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_thermal/sand_reconciled_thermal_only_config.json",
+    "sha256": "702cedc15842bcf9645e76d69a7d8e7301298f067f4270879bc6d4920b9d0093"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_thermal/sand_width_thermal_only.csv",
+    "sha256": "a26a9e6b4bf26b1bbb8879316221ac902a6817e7470b4ecd00636820a7b219ba"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_thermal/sand_width_thermal_only.json",
+    "sha256": "18dc3643012cf49359eb54e7865c7dfcf3776fa6b80a67303b6596ce0d7f7009"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_thermal/sand_width_thermal_only_config.json",
+    "sha256": "a253d38ac4eb1428f0d22a53a7e3032c0b925b64068d5576f00d3627695fdfa3"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_thermal/silt_depth_thermal_only.csv",
+    "sha256": "206e547b47930ef0719fc97913b0784096a64f110af725b00cd4e3ed76868474"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_thermal/silt_depth_thermal_only.json",
+    "sha256": "1abded06d6fc4d2a071ab3d941273023523fbd63345b78735d288870a2d1060a"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_thermal/silt_depth_thermal_only_config.json",
+    "sha256": "7d479069c24003d6038573e5489f4ed4dc9ad92c021177c22a4aa3359fe166cd"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_thermal/silt_exterior_thermal_only.csv",
+    "sha256": "6ee5647d31bbd51b88510620469bc47c4c5363798cbf512918f069c1f28a8dff"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_thermal/silt_exterior_thermal_only.json",
+    "sha256": "c40ebfb62796ac077a9df821f5cd0e14f4293d4bec90b10a97a45282f458f009"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_thermal/silt_exterior_thermal_only_config.json",
+    "sha256": "f4101a9ac9681e5274c0c533968b77980b9c31fe454986ce843832c38ca6f563"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_thermal/silt_initial_thermal_only.csv",
+    "sha256": "ed9c74e6376372d8b9a7c0bbdd269323c46c16d5f3928683f9ce834403fec594"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_thermal/silt_initial_thermal_only.json",
+    "sha256": "c8ce2de8d3fe19421f25a01e30f22caf07b20e5dd02703af59c7a8d9d0a83041"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_thermal/silt_initial_thermal_only_config.json",
+    "sha256": "f2147f5f843bbf29677d129eec208ed01a86d27a2d94fd7343865fcdb2178fcb"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_thermal/silt_legacy_thermal_only.csv",
+    "sha256": "1b99eafd2368a4ce3ce36b4ac52781fac309246505f8f25f53fffd3ddc1e2493"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_thermal/silt_legacy_thermal_only.json",
+    "sha256": "8b471b6993823f2cdc2ad9ab8fde9e7d647a4a077abbfe5bbd13340ed0161091"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_thermal/silt_legacy_thermal_only_config.json",
+    "sha256": "f4101a9ac9681e5274c0c533968b77980b9c31fe454986ce843832c38ca6f563"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_thermal/silt_loading_thermal_only.csv",
+    "sha256": "0b7a14e41c39b7a8ddea83aa911d25ca39b36613061869ed961237ff6d5f6af6"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_thermal/silt_loading_thermal_only.json",
+    "sha256": "1440b04ff6e1ca412c82a852d3a6767c78a6645272b6bbf984c7328e2014c650"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_thermal/silt_loading_thermal_only_config.json",
+    "sha256": "f4101a9ac9681e5274c0c533968b77980b9c31fe454986ce843832c38ca6f563"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_thermal/silt_reconciled_thermal_only.csv",
+    "sha256": "7f3d1646ff69ef20d20be6da9b1c235ae3ccafcee48655ec628c73d34b0a6215"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_thermal/silt_reconciled_thermal_only.json",
+    "sha256": "810968deab743bd6fd1531c2609cf1cdea330fcb4e5d98dab63a20bc19f52f60"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_thermal/silt_reconciled_thermal_only_config.json",
+    "sha256": "55c9e6c4b6f3981c564c11eaa5d28f9ad7c111f73d3acdcdd2a8a5fcde941f0d"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_thermal/silt_width_thermal_only.csv",
+    "sha256": "5dca619cc56cc468fd2132a542c84f45738357af48b21b54fc50ec1b578c1738"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_thermal/silt_width_thermal_only.json",
+    "sha256": "903ad2da3e3eb63a62f8766a642580ddbf0f8da4ddc879c080a872cc31f8bd9f"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_thermal/silt_width_thermal_only_config.json",
+    "sha256": "6ed6a3be57602b87301e4b357b6ca8fb9d6b6c5b87eb9ace1430e28a2ecf5ae3"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_thermal/summary.csv",
+    "sha256": "a638b4d1fbeee7765c7e10858607dc466173606d72397e1d949cfdde71c5acaa"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_corrected_thermal.log",
+    "sha256": "1d3654dae01e9267c5dcac6fe253106d548e8932c373570144ca476c060feb77"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_frozen_coupled_648/loam_legacy_liquid.csv",
+    "sha256": "4836423594004b0c4c120180fce997a8db0e6672c16f9b0dc8eed2b484567be7"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_frozen_coupled_648/loam_legacy_liquid.json",
+    "sha256": "e10e8aafcd2fc02661c25836c06b5ac52cd677e260528c33233deff9bb846909"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_frozen_coupled_648/loam_legacy_liquid_config.json",
+    "sha256": "3a0e81dd9289f4d9117d4283705706e54bcc45651ba0f917a274c4b7ad8b460e"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_frozen_coupled_648/loam_legacy_liquid_vapour.csv",
+    "sha256": "0e998171894249f7716683871d5f00e256c2b55a9bcff577b6ad9964dbe4449e"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_frozen_coupled_648/loam_legacy_liquid_vapour.json",
+    "sha256": "865bbc5c449385b01f0b5bef4c8112a132e4dab27b1aec60b377dc0c1e931dbe"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_frozen_coupled_648/loam_legacy_liquid_vapour_config.json",
+    "sha256": "3a0e81dd9289f4d9117d4283705706e54bcc45651ba0f917a274c4b7ad8b460e"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_frozen_coupled_648/sand_legacy_liquid.csv",
+    "sha256": "2466611b62c522ac9fc5fe72d7b44954c8f91cd4c6c06e702ec346014d96f1fd"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_frozen_coupled_648/sand_legacy_liquid.json",
+    "sha256": "4f5364df86b14dfdaf8eb9cec3e938f311a3bd27b0aeaffea5f7303ce9536a3b"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_frozen_coupled_648/sand_legacy_liquid_config.json",
+    "sha256": "705adb0abe7460f818a7a1c8601549cbf3f159f3213b6e74ff1577714c70c63b"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_frozen_coupled_648/sand_legacy_liquid_vapour.csv",
+    "sha256": "abbcbeacf9e43e0d85283e49f6962a09d73f88c923577398188c1f93255410ab"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_frozen_coupled_648/sand_legacy_liquid_vapour.json",
+    "sha256": "0e3616ad2fcc180f12568a3ddfbee433adf7860fb0bc9b287be416dccb6650b2"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_frozen_coupled_648/sand_legacy_liquid_vapour_config.json",
+    "sha256": "705adb0abe7460f818a7a1c8601549cbf3f159f3213b6e74ff1577714c70c63b"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_frozen_coupled_648/silt_legacy_liquid.csv",
+    "sha256": "2ba2ded93dae9f180b93366165526b39bd3fada6d3e5bb72e271a9da97f1b2d3"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_frozen_coupled_648/silt_legacy_liquid.json",
+    "sha256": "8b61bf294620f2abb7c7c6df5eabff2d293f2483479515e6a699adb7834da916"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_frozen_coupled_648/silt_legacy_liquid_config.json",
+    "sha256": "f4101a9ac9681e5274c0c533968b77980b9c31fe454986ce843832c38ca6f563"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_frozen_coupled_648/silt_legacy_liquid_vapour.csv",
+    "sha256": "f87e6cf6fb661a5657b54554c46c863bc020e7fc13471ef7322e8d7c2a72964f"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_frozen_coupled_648/silt_legacy_liquid_vapour.json",
+    "sha256": "191c5c5847740afdd05ea2654f6e7e24a69072adc76e188ebcc11631a65e5e6c"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_frozen_coupled_648/silt_legacy_liquid_vapour_config.json",
+    "sha256": "f4101a9ac9681e5274c0c533968b77980b9c31fe454986ce843832c38ca6f563"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_frozen_coupled_648/summary.csv",
+    "sha256": "0f80503c8a8b4a23d161a18719c4b5a9d72788702fc7fbb9ca133fd9677a9cca"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_frozen_coupled_648.log",
+    "sha256": "15b82aed27c69dd55d0bb5d15ed7bcb9fc1544f95761ae80b68b4742e0eb70ff"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_frozen_thermal/loam_legacy_thermal_only.csv",
+    "sha256": "28548e0821d7f907f41a12c3a8b2c4276d6ac9aea1f3c8e625bdb4c350824a24"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_frozen_thermal/loam_legacy_thermal_only.json",
+    "sha256": "20c7f76064f01c0137088f494057507a18047984e9ecf0c7819a4592b4507960"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_frozen_thermal/loam_legacy_thermal_only_config.json",
+    "sha256": "3a0e81dd9289f4d9117d4283705706e54bcc45651ba0f917a274c4b7ad8b460e"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_frozen_thermal/sand_legacy_thermal_only.csv",
+    "sha256": "dc944e5baee736dcb913b2e631e963ab7656714e119e04137de0327e9302ba00"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_frozen_thermal/sand_legacy_thermal_only.json",
+    "sha256": "67a29735488b1335970ec95d4c1d3efacacd9af08f171552da6e7f3d58b53235"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_frozen_thermal/sand_legacy_thermal_only_config.json",
+    "sha256": "705adb0abe7460f818a7a1c8601549cbf3f159f3213b6e74ff1577714c70c63b"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_frozen_thermal/silt_legacy_thermal_only.csv",
+    "sha256": "1b99eafd2368a4ce3ce36b4ac52781fac309246505f8f25f53fffd3ddc1e2493"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_frozen_thermal/silt_legacy_thermal_only.json",
+    "sha256": "9e8b3fe751a852116ac20c87c619accf8303449988a6df511041336ef98ed051"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_frozen_thermal/silt_legacy_thermal_only_config.json",
+    "sha256": "f4101a9ac9681e5274c0c533968b77980b9c31fe454986ce843832c38ca6f563"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_frozen_thermal/summary.csv",
+    "sha256": "f3bca92da5d25e132dc4b234c17b88156fc1665280b82b8ab497ee9eb20cf5ca"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/darmstadt_frozen_thermal.log",
+    "sha256": "af1838e3bbfe87db77b8ca0f57cea5980a9c977d4fb5a4a483233b4c3cc3e2e2"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/diagnostics_after.json",
+    "sha256": "e7f5e38058538dd37347a09fbe953e29e6970c32080d19e0e05ccd4a08fdd289"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/diagnostics_before.json",
+    "sha256": "b964b65a5101d40765116daa39854ed7d681e5dc36d4f82f384d50b62dcf2dac"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/figure2_detail.png",
+    "sha256": "282eecb1d14fb16758abc82c47961d99ce75bac1cdcabaf3395043d64563462f"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/final_suite.txt",
+    "sha256": "7f9a1e2706a59c7d72eb20805f68627b005be8ed6d3733cc0f978fe015677700"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/final_tests.txt",
+    "sha256": "c6ba40ede4bec4700e108a0054c88d571d951ab77c2371277951420618da0887"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/final_verified_tests.txt",
+    "sha256": "f670c090fb56555aefa98a76ef627103706a7a10ea25710967598ab7114df794"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/finalize_deliverables.py",
+    "sha256": "f056f562c3d31e979606a47ea548ed769fa03bf0ed96afc053b73553404bd5fb"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/finish_conservation.py",
+    "sha256": "f21753878d464b2aaf647abef5ce527a61d2bfa9e9f049e11c92137c75649465"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/first_tests.txt",
+    "sha256": "cc80b58360537b63a6762431952c2f1d328e3dfa308c8354d3021acd73e71ed6"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/fix_event_precision.py",
+    "sha256": "7ba4dbd06636c5a7ee36ec104e00c141535fac2f00cefaaf273311f4982bf29f"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/full_tests.txt",
+    "sha256": "cb3b998f4bedf20573b7b10ef4e9c5236abba2305afcea5ec413e6bb9554dfc3"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/full_tests_2.txt",
+    "sha256": "f360479790988c629792217e57a7b3cc8395b98b55191059efa4a38705dc351f"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/history_720h/loam_reconciled_thermal_only.csv",
+    "sha256": "d3001b5581d9e2015b75c8c8e46d4e6e77c69004324fd7ea26b49644cd8f3644"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/history_720h/loam_reconciled_thermal_only.json",
+    "sha256": "c998ba173e3c613c513af2a652a53d1a00a95aaa32cf35e3124450028f0a4447"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/history_720h/loam_reconciled_thermal_only_config.json",
+    "sha256": "c57930b9afea6d60db29f67b34d7e8750e7ae7171cd610de4291afa6f34e2c60"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/history_720h/sand_reconciled_thermal_only.csv",
+    "sha256": "03840e2bc2ce1744bfb7082a1f16ff4e63f15a5873def084d6381416a566361d"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/history_720h/sand_reconciled_thermal_only.json",
+    "sha256": "513f394ce5d5c69caff4f76a724087a8f741e311a4c9af23d0d19fc758653aeb"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/history_720h/sand_reconciled_thermal_only_config.json",
+    "sha256": "ca26147e6e7b22c2d51f64e6b1690414828acbae1a2cbc38e724a1309d893339"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/history_720h/silt_reconciled_thermal_only.csv",
+    "sha256": "5b5802778f3e1ecfd1f6842c23a1dbc1e8fc17461bb4764dd9c545dd56d6519f"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/history_720h/silt_reconciled_thermal_only.json",
+    "sha256": "5105e262028bd5c53c60fad42f5908c7269d97be3e81d2130d364fca53ded589"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/history_720h/silt_reconciled_thermal_only_config.json",
+    "sha256": "91c23195b6cfe230a631f6fe7e22060e85b5dbf450813fefb469eea4a2975458"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/history_720h/summary.csv",
+    "sha256": "f7a123477be289d4e152a243e35f50bc22e4285884e6c12609f8e2052ffca5bb"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/history_720h.log",
+    "sha256": "81cf4defbdad86f9dbff537099bb0d2942d2f9dd1d69339309ebae443be77012"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/hydro_methods.py",
+    "sha256": "b1e75df67e2bd0f869d6dec8c5487c6c19236c3b762ea6d45252157ff971c163"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/hydro_tests.txt",
+    "sha256": "c6c132c3e0d5fcdb3cf89f462bc84d2a77f59766e0d53d609fc528e3c42adaf2"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/install_regressions.py",
+    "sha256": "8079dd0000cda4dc0cbdf48ce6b88fa55ddd31c67e4b2c57e3f522f8f4b44954"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/issue_state_coupled/loam_reconciled_liquid_vapour.csv",
+    "sha256": "7bfe569752811360575e94a0f1858f55deee6915e3b630b45799da9b389d0fd1"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/issue_state_coupled/loam_reconciled_liquid_vapour.json",
+    "sha256": "e1ab9957f57928466bec8edcd1b95f0929884251a8099d38a67f167ad11236cd"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/issue_state_coupled/loam_reconciled_liquid_vapour_config.json",
+    "sha256": "60e6c03ba57ccb85d695dbaa931c0f764c2827f5b2bcabcf41ffbc6db4d2b73a"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/issue_state_coupled/sand_reconciled_liquid_vapour.csv",
+    "sha256": "89a1304b2fdb688d3818facd690dd68f8136613987e2dc352589187c0e86dc65"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/issue_state_coupled/sand_reconciled_liquid_vapour.json",
+    "sha256": "b928d683af2e91cb8f93aa6b0dca8cfa1a75dcf3266a54f6db920b616b32a65c"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/issue_state_coupled/sand_reconciled_liquid_vapour_config.json",
+    "sha256": "09d11231303febd02b6e6e921a0f9a96e28db1dd915eb01bfa70d9b558c8d4b6"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/issue_state_coupled/silt_reconciled_liquid_vapour.csv",
+    "sha256": "acb8ba217badd7c04712b8b1543b36fce19d46b3f91ff5cf856403101bdf62e4"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/issue_state_coupled/silt_reconciled_liquid_vapour.json",
+    "sha256": "5fb670df5d11a5be1971d15d80039bd0e82f6060ac7c950139d7f207ce2b265c"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/issue_state_coupled/silt_reconciled_liquid_vapour_config.json",
+    "sha256": "b6f2eff386864faeb2b4cf469ab921ff8c09670079c370ea2190c9e101fba695"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/issue_state_coupled/summary.csv",
+    "sha256": "ccb51a449d7dbbb8540f6adcb66f901e8ba19d5bd3a6b7e4a5cd534e2b912649"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/issue_state_coupled.log",
+    "sha256": "82686a52cff5abe4da82bf9f19fa0246046ec06e0755a73b35002bd8a8affe30"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/mplcache/fontlist-v390.json",
+    "sha256": "456e83946cb3f73e17b9324a16030fce177d2a49479d2df0ffab8e87f4b9edb5"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/package_corrections.py",
+    "sha256": "956d08f95e312952367c7052e32026cd3ccc54cd1e0a66a29b879eb2021b1368"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/PHYSICS_CORRECTIONS.md",
+    "sha256": "2507527684fe2daafd02bc30e6b10a487925ce4bafe041061260823b1ae4f498"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/prescribed_clip/loam_reconciled_prescribed.csv",
+    "sha256": "eac090a0f38a9e9eec1e2be9b5889462d381b7e92ee1b561cf5aa5b253df4cd7"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/prescribed_clip/loam_reconciled_prescribed.json",
+    "sha256": "9380ed7911c8108111b25e82b599627e5368cafc3f88fb281205441ce4ad742c"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/prescribed_clip/loam_reconciled_prescribed_config.json",
+    "sha256": "b427fd42f7f713f40c72d66fb5bfce1e9884b5e95a6e539ec255bca91af02913"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/prescribed_clip/sand_reconciled_prescribed.csv",
+    "sha256": "ab7ce0420b37091ef8a4121a60bbba3fb96e888fb9fd8c753c37ebdf737b8e76"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/prescribed_clip/sand_reconciled_prescribed.json",
+    "sha256": "b8c3d1d2f035d13047b741c654b257aa4a2dcf70dc2d02d09a62ce26af95afc2"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/prescribed_clip/sand_reconciled_prescribed_config.json",
+    "sha256": "e6c6aff9e8ed33b248a2bae6de3fd305e01472da360bbff0bd2748de44c442ce"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/prescribed_clip/silt_reconciled_prescribed.csv",
+    "sha256": "c126d0d7d15fd0a8ef2c1494049e639072838af8bf58a5505214367d1783551e"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/prescribed_clip/silt_reconciled_prescribed.json",
+    "sha256": "e2afd86f1a77a1a45d30501f90f5edeeda05d7c472b72730dc54b2d051e2694e"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/prescribed_clip/silt_reconciled_prescribed_config.json",
+    "sha256": "88d12643b4653dbe64839c20b2246d0d5f8ac21dd15c1bcaa62c270e5e812fe4"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/prescribed_clip/summary.csv",
+    "sha256": "a9b99cfe5f4d0af8c41b5f5bc9aa838977a1d458120d42c8919b0a32c99ecde0"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/prescribed_clip.log",
+    "sha256": "27604b9f2edd8f0c88f1bee4d848f88ad9b98c26b78a139d74bd1d40a2309710"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/prescribed_refuse/loam_reconciled_prescribed.csv",
+    "sha256": "eac090a0f38a9e9eec1e2be9b5889462d381b7e92ee1b561cf5aa5b253df4cd7"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/prescribed_refuse/loam_reconciled_prescribed.json",
+    "sha256": "f79f78de4a7050c66d6b399589958d97c03074d6abdb179d5e08d22480a90358"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/prescribed_refuse/loam_reconciled_prescribed_config.json",
+    "sha256": "b427fd42f7f713f40c72d66fb5bfce1e9884b5e95a6e539ec255bca91af02913"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/prescribed_refuse/sand_reconciled_prescribed.csv",
+    "sha256": "ab7ce0420b37091ef8a4121a60bbba3fb96e888fb9fd8c753c37ebdf737b8e76"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/prescribed_refuse/sand_reconciled_prescribed.json",
+    "sha256": "61d761d2310bca95441b313fdc5a26f2068ee185a46cffccb8dd1ec7526ec556"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/prescribed_refuse/sand_reconciled_prescribed_config.json",
+    "sha256": "e6c6aff9e8ed33b248a2bae6de3fd305e01472da360bbff0bd2748de44c442ce"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/prescribed_refuse/silt_reconciled_prescribed.csv",
+    "sha256": "c126d0d7d15fd0a8ef2c1494049e639072838af8bf58a5505214367d1783551e"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/prescribed_refuse/silt_reconciled_prescribed.json",
+    "sha256": "6ff9e8d26adfc452a0d0d2dc8b24c9069455441eca8b86d2f9efdec326450535"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/prescribed_refuse/silt_reconciled_prescribed_config.json",
+    "sha256": "88d12643b4653dbe64839c20b2246d0d5f8ac21dd15c1bcaa62c270e5e812fe4"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/prescribed_refuse/summary.csv",
+    "sha256": "12dad32dba13e3b1bd6f45444ad2794a1120d80b9fb050073b8212bd84e1f4ff"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/prescribed_refuse.log",
+    "sha256": "102a8e035ea9b3f4d5494ea0212788b2c7c4a358ea194c18946778d925630d30"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/prescribed_sand_2mm/sand_reconciled_prescribed.csv",
+    "sha256": "00fe89013ca6518311ff39cf6f4538dae18d8d379b8bfb3b8a379d9588beddef"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/prescribed_sand_2mm/sand_reconciled_prescribed.json",
+    "sha256": "2f5f819489c3146e225e4ce96e803b7602cfad2e6d294c1df2ce61d8b1542d81"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/prescribed_sand_2mm/sand_reconciled_prescribed_config.json",
+    "sha256": "bd4190d6cfdff5ffd18c6e8f4a671173fa424252fc18c397c7d9beeddbe6f0fa"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/prescribed_sand_2mm/summary.csv",
+    "sha256": "5f43159ba77cdd1bb1685366dc2c82c8da161fa7c3c361eac0f2062bb7fe35f1"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/prescribed_sand_2mm.log",
+    "sha256": "bbeca4069b16bf5f6633c6a1a1a5968c27d5b30a879827ebe3d2a1586aab5491"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/prescribed_sand_4mm/sand_reconciled_prescribed.csv",
+    "sha256": "1b3efb44b57527308bea0b6d2e61e150a2bc6c401931af0105d7fc411612fda1"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/prescribed_sand_4mm/sand_reconciled_prescribed.json",
+    "sha256": "bbc899c7a8f4cf724662683b20952a04b3f06d9dcf63d5e6cdc427e8bbb249a6"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/prescribed_sand_4mm/sand_reconciled_prescribed_config.json",
+    "sha256": "c9be8fc08970afaf26d5bac134c7a69a17f258a7af9ef226962047b4a01b6bd1"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/prescribed_sand_4mm/summary.csv",
+    "sha256": "c5fe9578d2686a8db9ae4c23c4147df1bbcd3dbdbff00b1e6f52e057f4e55863"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/prescribed_sand_4mm.log",
+    "sha256": "bf4742e933d5b8e3f2cc7650476ca9d8196e162dd8d35f55566488657dcf342c"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/profile_supplementary/loaded_48h_check.json",
+    "sha256": "0bae006f107bc84179ce0d9f9196f05e34a1b1fc9128472a299141e6efef6390"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/profile_supplementary/short_sf_profile.csv",
+    "sha256": "05e428523d6c93390bfb3c309562488283cfa3100826d73baa838c3f599b02f7"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/refine_corrections.py",
+    "sha256": "ebdf11196addd472b42bfcce226168f77ac66595d4494408550150596fa7922c"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/refine_factor_cache.py",
+    "sha256": "3804448f2f2c9c9e650ac523328e624bf6c05c1a3e93790db6cde88597a98e88"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/release_tests.txt",
+    "sha256": "7d289f107e030c47561546e606bb781102978131a5fbf89ab41b68706825e010"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/search_function.py",
+    "sha256": "3d3939c9f48d2a12e7fc8b27308090ba1942a30890b20787675a14737d35400d"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/second_tests.txt",
+    "sha256": "52830f25cef3b8d156133fa487b18ebf63a9389c0179d49d540e1142b2b943fd"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/sensitivity/depth_minus3cm/loam_reconciled_thermal_only.csv",
+    "sha256": "cb0576a68283818516597d718074e5855df1a38834baa20494e8074a0963e305"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/sensitivity/depth_minus3cm/loam_reconciled_thermal_only.json",
+    "sha256": "a0f9d8f22d610576bda4f9832d51b38e687520b9d8b89b79968304a7781138dd"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/sensitivity/depth_minus3cm/loam_reconciled_thermal_only_config.json",
+    "sha256": "5fa99f24dfac2c9829fd3623ef7d16db4101bc685c16886369b3e50e474a8904"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/sensitivity/depth_minus3cm/sand_reconciled_thermal_only.csv",
+    "sha256": "6aed7f80036377069635400c9230c5de01b9840fb691c9698691b42efef766ab"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/sensitivity/depth_minus3cm/sand_reconciled_thermal_only.json",
+    "sha256": "f986eee8745de33a40685e7aaada8db1ec8b18474f841a3dbc9ee5376769f3e6"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/sensitivity/depth_minus3cm/sand_reconciled_thermal_only_config.json",
+    "sha256": "ce514c8546d79daf0f75e6584c764d506c3a8dfae9ce7e8dc728a049cc6a4d00"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/sensitivity/depth_minus3cm/silt_reconciled_thermal_only.csv",
+    "sha256": "465f0d5c3cc9f00770258c7d7643214eb361ca15d9faf7859db92e7d7ff210e5"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/sensitivity/depth_minus3cm/silt_reconciled_thermal_only.json",
+    "sha256": "ca65255417ef09ae7f87e607b914485e92c91d4bec61b826fb6962a491a66431"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/sensitivity/depth_minus3cm/silt_reconciled_thermal_only_config.json",
+    "sha256": "00dd7b4d6f8911784d96fcd2aa0826ebbcfac8cd324209ec419b44e6a6a6077d"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/sensitivity/depth_minus3cm/summary.csv",
+    "sha256": "c0cbc31a7db5e70451e42c697b914fb4f46fe7e77a0be636af96001fc095e71e"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/sensitivity/depth_plus3cm/loam_reconciled_thermal_only.csv",
+    "sha256": "17592d05c8e77c15b9c3b0c5bac1550537c9756386032dc249afaa3981a621fe"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/sensitivity/depth_plus3cm/loam_reconciled_thermal_only.json",
+    "sha256": "3e8d3926c6bb30f6add567c80c3e8fed6a265a4726e62ff88ae42d6c21f4aaab"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/sensitivity/depth_plus3cm/loam_reconciled_thermal_only_config.json",
+    "sha256": "63012b09465cd397dfba03197ac8e2f1fd7f3dc79df49ca7c2668ea882fc90da"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/sensitivity/depth_plus3cm/sand_reconciled_thermal_only.csv",
+    "sha256": "02895231be585ad2de034caccd9d1b22c1aab3ad03b0fcef30b3ecbbe8a36144"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/sensitivity/depth_plus3cm/sand_reconciled_thermal_only.json",
+    "sha256": "4e466af9096263be0874369e400e359a4a6da2181a9e214e5ccfd443688aaec8"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/sensitivity/depth_plus3cm/sand_reconciled_thermal_only_config.json",
+    "sha256": "c5f29ae210ac23f9f0f8f9a8c465618fec33314c642c23ccb0c69e8c0ce29ca0"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/sensitivity/depth_plus3cm/silt_reconciled_thermal_only.csv",
+    "sha256": "93397471173c5afd9d5255ce0085709afc6feed3e49fa2d9874ee4506861a45e"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/sensitivity/depth_plus3cm/silt_reconciled_thermal_only.json",
+    "sha256": "3c50048f3f648d38ad5dcaa9f39c2f61121b1e17c2b204cdb348979d69f3bbbe"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/sensitivity/depth_plus3cm/silt_reconciled_thermal_only_config.json",
+    "sha256": "660a665be6c8da11eb20ab154931fafaf9c1b0f0024149faa6121d433a58f02c"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/sensitivity/depth_plus3cm/summary.csv",
+    "sha256": "b9d4426c7a9c0ff8071cee9c70a222cdef96aed4a57cb83ce4cb411b0bf99257"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/sensitivity/domain_4p5/loam_reconciled_thermal_only.csv",
+    "sha256": "ce749fb2f0b5c534b0e3789a996cb043508d514a9eb160354da2ee91f0c49b96"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/sensitivity/domain_4p5/loam_reconciled_thermal_only.json",
+    "sha256": "f4c7af67b3209d34b47580607db90d01b17ab67cd4d695d76f72a9ae91916cad"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/sensitivity/domain_4p5/loam_reconciled_thermal_only_config.json",
+    "sha256": "a740f7cab1bc2ad06b7617c5365aefe934b40b243aec1d4158be6ca9d98317a1"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/sensitivity/domain_4p5/sand_reconciled_thermal_only.csv",
+    "sha256": "1d42daf283f67624c9592723c124f88dac127f90d718b11512d3393e780919cd"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/sensitivity/domain_4p5/sand_reconciled_thermal_only.json",
+    "sha256": "0c3a60a7ff1efc9f1e2331dc94d36bd11a371576f2da0f1c6f39c31b3fe4743c"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/sensitivity/domain_4p5/sand_reconciled_thermal_only_config.json",
+    "sha256": "80f6ea03290432f41a900caac25289ff68b76aef45df24c38ebf9ed4389af172"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/sensitivity/domain_4p5/silt_reconciled_thermal_only.csv",
+    "sha256": "9322e6b7bf9fc0be68833830c2d6586d167957e020a1323038bb2dcc30a71a6c"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/sensitivity/domain_4p5/silt_reconciled_thermal_only.json",
+    "sha256": "dad23c0e22ef10723fb87fd05bc1dac44df17b84a8bd8c0adc742f834d4695d5"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/sensitivity/domain_4p5/silt_reconciled_thermal_only_config.json",
+    "sha256": "1bfe4e18e351ba3ab4d5599c4b7363ff603a52c33b6736feded277c82d8f1ba4"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/sensitivity/domain_4p5/summary.csv",
+    "sha256": "3830f8816102a9d62cf93a3b3bdaf6644b9c6a743e35a7e175b0a6bea2a60705"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/sensitivity/mesh_0p004/loam_reconciled_thermal_only.csv",
+    "sha256": "6de176ff546fe28eb9334f8597ec25d308122bc09d554920d55b54776ce11b60"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/sensitivity/mesh_0p004/loam_reconciled_thermal_only.json",
+    "sha256": "982bbda2b48a7a25ddc17210be5ef3f87bc91c5a7b8eac46d76d297765ca280b"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/sensitivity/mesh_0p004/loam_reconciled_thermal_only_config.json",
+    "sha256": "9599958b45bca2a339af6d5f8988ae92e592cb6aa6bc95820dee28701a88a555"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/sensitivity/mesh_0p004/sand_reconciled_thermal_only.csv",
+    "sha256": "3f0167ec4c414e8d119911523a614e1bd844ab6f1576f100619806b46e79f594"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/sensitivity/mesh_0p004/sand_reconciled_thermal_only.json",
+    "sha256": "f0f43261b0803e886ee11b3e8fba752ef81c62646068cf9ba0144a13d9e49672"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/sensitivity/mesh_0p004/sand_reconciled_thermal_only_config.json",
+    "sha256": "c9be8fc08970afaf26d5bac134c7a69a17f258a7af9ef226962047b4a01b6bd1"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/sensitivity/mesh_0p004/silt_reconciled_thermal_only.csv",
+    "sha256": "6d41db630c51a09925689491f3d19e3ace50ffa9dccbe9ea26a0f9cb71ca1d33"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/sensitivity/mesh_0p004/silt_reconciled_thermal_only.json",
+    "sha256": "694256a7e8e0f119971a18e8a5944c748c58e0c020e06e482fafe3071501d193"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/sensitivity/mesh_0p004/silt_reconciled_thermal_only_config.json",
+    "sha256": "338fc6bdf4cd1b87a5d5d792b1c6adb077476784a759320d751b46442621a0dd"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/sensitivity/mesh_0p004/summary.csv",
+    "sha256": "647bfdb734c2eb12d06d031cdeccfc02a38645c8a9bef90bda25a4d7d5f62dd4"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/sensitivity/mesh_0p006/loam_reconciled_thermal_only.csv",
+    "sha256": "6899592b6555cf190ac0450a0f48b0109a5c98cc614676a61826c87f65664d89"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/sensitivity/mesh_0p006/loam_reconciled_thermal_only.json",
+    "sha256": "0391a42415743e06ee39f9deb5f18d3e43880dbb2c0753c44e5dfefe6e152968"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/sensitivity/mesh_0p006/loam_reconciled_thermal_only_config.json",
+    "sha256": "b427fd42f7f713f40c72d66fb5bfce1e9884b5e95a6e539ec255bca91af02913"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/sensitivity/mesh_0p006/sand_reconciled_thermal_only.csv",
+    "sha256": "ab05d9426ad3eb9b4620367d65941e63f0909cbf087898c46b762d8ae565d235"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/sensitivity/mesh_0p006/sand_reconciled_thermal_only.json",
+    "sha256": "4afdf7b5caf8879139d45787edb56b568bf6799836b0fb31d06acfdbbc890ffa"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/sensitivity/mesh_0p006/sand_reconciled_thermal_only_config.json",
+    "sha256": "e6c6aff9e8ed33b248a2bae6de3fd305e01472da360bbff0bd2748de44c442ce"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/sensitivity/mesh_0p006/silt_reconciled_thermal_only.csv",
+    "sha256": "8df21cb810ec755afaddd34054d835cebf34274e6c8ac5041dadf7ecd89c5f77"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/sensitivity/mesh_0p006/silt_reconciled_thermal_only.json",
+    "sha256": "734ad08cfd74a95e61a59debb0b9208fa1b0b202dc0ff5f94ac0edaf507f1c0b"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/sensitivity/mesh_0p006/silt_reconciled_thermal_only_config.json",
+    "sha256": "88d12643b4653dbe64839c20b2246d0d5f8ac21dd15c1bcaa62c270e5e812fe4"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/sensitivity/mesh_0p006/summary.csv",
+    "sha256": "8b2697de08495b6f6ca39adc57ce1ce3f9acd1538d11f31e6cb2883b37fee307"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/sensitivity/time_0p25/loam_reconciled_thermal_only.csv",
+    "sha256": "c322fb6f4b3db2e64b3501d1879486bdaf19466faf3a90a1946bcbab5965bc3c"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/sensitivity/time_0p25/loam_reconciled_thermal_only.json",
+    "sha256": "b8479a62bec4034dc7e9c24758cc51b1dbe3b33e6884ac042f10131098a43d7d"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/sensitivity/time_0p25/loam_reconciled_thermal_only_config.json",
+    "sha256": "f54b90330293e9a2b11327339bd7d66461fec2f76b25e1c9b9c5babbc1adf1a8"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/sensitivity/time_0p25/sand_reconciled_thermal_only.csv",
+    "sha256": "16316d62061b11619c4a7bca79432d086ed9d8f303c846e203f614a01bcdc7b7"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/sensitivity/time_0p25/sand_reconciled_thermal_only.json",
+    "sha256": "a5cf8ad6ac76aaefc6f5d9df9952a754dcb73650c974ed56a47e7590255344f1"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/sensitivity/time_0p25/sand_reconciled_thermal_only_config.json",
+    "sha256": "277a7ce1a9d899f11e4940068f287523dac5a75189e915f0da1f02626fc3de75"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/sensitivity/time_0p25/silt_reconciled_thermal_only.csv",
+    "sha256": "048af784d45b3acdf67c96dd0532a0604f5e5392d78b77924a81f225ef97677a"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/sensitivity/time_0p25/silt_reconciled_thermal_only.json",
+    "sha256": "4dbd7fa758d0aaaa6055e63be9773246e1d7cf67c1e1225f3cf75983ae1f7ff3"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/sensitivity/time_0p25/silt_reconciled_thermal_only_config.json",
+    "sha256": "1196e90b5c22f475f4e38439c102f97fd2550353d4fc46a4bad9fbdad3c9b94a"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/sensitivity/time_0p25/summary.csv",
+    "sha256": "a9fc2e321146aa6275a92a7a7588f3434ef5a05ebf2e0e102076f681acc8255e"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/sensitivity/time_0p5/loam_reconciled_thermal_only.csv",
+    "sha256": "091517ec2e01f48601b98fc819db038c365b71218d94dc522a52c85b3d6dc944"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/sensitivity/time_0p5/loam_reconciled_thermal_only.json",
+    "sha256": "232f130fe1e8101119e332fa9b1f93ebbf4e6d1210a33b099e510d2d2c67dac6"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/sensitivity/time_0p5/loam_reconciled_thermal_only_config.json",
+    "sha256": "90deefd7aa80f2bc6bb92b1e4e220fb91d41426ffc97d028aa45a64acd23b885"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/sensitivity/time_0p5/sand_reconciled_thermal_only.csv",
+    "sha256": "f85c4795a315a1be409026db9cf855cb0aef9eafa8e74e3a0851bf256c16fa2e"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/sensitivity/time_0p5/sand_reconciled_thermal_only.json",
+    "sha256": "aa868cf5e26d3d699b9a77145e31e11dace25b1db7c6f6fd31318b14e680f290"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/sensitivity/time_0p5/sand_reconciled_thermal_only_config.json",
+    "sha256": "e7be25c08ac52103a66bd1fdf70df9befd9f0f0d11ec1ad3186113d63c3c157c"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/sensitivity/time_0p5/silt_reconciled_thermal_only.csv",
+    "sha256": "10e96793cc048eee51077540f0c690d97456a46881fa81a1829f1d10eb6efccb"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/sensitivity/time_0p5/silt_reconciled_thermal_only.json",
+    "sha256": "45d39dcfc4d43bfdf2e5414d5aceeb538a95fd12de3965c9b282100397eb6c93"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/sensitivity/time_0p5/silt_reconciled_thermal_only_config.json",
+    "sha256": "f197aa52e2e44455946003b0b2280243bd29f0f38881754c6b3320ab2162dc98"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/sensitivity/time_0p5/summary.csv",
+    "sha256": "0572d6fde3a0a485aced717a431be6bcb745e1174321cd44e3d0e6936a758898"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/sensitivity.log",
+    "sha256": "5018a380d2491eda912eeffd287380625b91421c2f7914d37e3f8ddb672ed130"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/sensitivity_study.py",
+    "sha256": "3c1d4e8081a3ef4a8d85ab5cdc31b9fd10546d1825f25204f4658b1c033426cf"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/study_source/manifest.json",
+    "sha256": "08e0c5b3849941eb81ccc62b36de768ca4f48b696f758e2b758ae493af27618a"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/study_source/proposal/code/07_local_ground_model/check_enum.py",
+    "sha256": "c5fee0956ee4cc30a70c8740d92407c2b8b6c6237403731c282552137a8fdb1c"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/study_source/proposal/code/07_local_ground_model/cross_section_thermal_solver.py",
+    "sha256": "c7f683337d2ddc6d117d4632f05bdc5d189775917c4674976e8cc4bb121adebf"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/study_source/proposal/code/07_local_ground_model/evaluate_mf_iii_coupled.py",
+    "sha256": "1e6c14fe0e639688f17e9de8be386023d8c881adbda65a1a62eb3e9b61900493"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/study_source/proposal/code/07_local_ground_model/fix_gap_policy.py",
+    "sha256": "dc1ba74d69a8c9cb4622a15d52d4a23c0aae252a9c12577ce7e4e5089ea8ca56"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/study_source/proposal/code/07_local_ground_model/local_moisture_transport.py",
+    "sha256": "f1fd7793f1aa604d7af0b3f079932b57301f7661888ba69736321dee110520f5"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/study_source/proposal/code/07_local_ground_model/make_examples.py",
+    "sha256": "2a87c4718872ab049b5f83547ed6301e55e24972eb32d80d83c0cbb8e20522f5"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/study_source/proposal/code/07_local_ground_model/patch2_radial_solver.py",
+    "sha256": "1d89676bf07d47c9bc699f01f905dfb96909194e0d0778d1ecb477f94a5ab559"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/study_source/proposal/code/07_local_ground_model/patch_radial_solver.py",
+    "sha256": "df0e5e1c92685e602a9c1d3fe404b030f4334bb4847ff18b24ca1b98ec1fb7ce"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/study_source/proposal/code/07_local_ground_model/radial_thermal_solver.py",
+    "sha256": "21ac542d79b0885cb0ff511fc6e93cb9171c69253781f5bc59d077671b328ab7"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/study_source/proposal/code/07_local_ground_model/reconstruct_darmstadt.py",
+    "sha256": "9eed71550f53df11f67895ee5ed97f1c65246ae57b1d2d68383ce42293e6f44d"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/study_source/proposal/code/07_local_ground_model/test_cross_section_solver.py",
+    "sha256": "c308ba7cd07a05c6b288f24cdace426a3ae6e0b1108592af1132d50a9863fd05"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/study_source/proposal/code/07_local_ground_model/test_local_moisture_transport.py",
+    "sha256": "a47b59cc73cfc1fcce85c673a527d7a18b880a523d221d7bf84b5270d44d35b6"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/study_source/proposal/code/07_local_ground_model/test_model_step_interface.py",
+    "sha256": "bdc9798f3f2f80ea34b75f881bccb682bdfed5aa62237ddf7e6f73ffec18ec3f"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/study_source/proposal/code/07_local_ground_model/test_radial_thermal_solver.py",
+    "sha256": "c242db826b32b18561cf1b5b7c90c5df3e559ee296d852d87bf2470fcb5a517b"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/study_source/soilsens/src/assessment/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/study_source/soilsens/src/assessment/coupled_service.py",
+    "sha256": "f243402527c8b79d69a950be54a817e84ffa0899420dc4946835fbb553ea1e96"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/study_source/soilsens/src/assessment/service.py",
+    "sha256": "2617e09f643931f167a089f5cb116e11ee4f9dcf04186a4019eb93ccf70c16dc"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/study_source/soilsens/src/physics/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/study_source/soilsens/src/physics/adapter.py",
+    "sha256": "172b22c87a20e474fa361bad88c00c96ad88ddee33f441eb614f991ead0d9448"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/study_source/soilsens/src/physics/coupled.py",
+    "sha256": "1b56c3e19ae74b09fc44f0725a39e0f618264c90f5ca3d0c4d496c7658fd651a"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/study_source/soilsens/src/physics/environment.py",
+    "sha256": "ef7e6c2099b7a28bbd384f07500e97aad0faaa1d6f135ce246ecf0ac3f00b7c4"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/study_source/soilsens/src/physics/hydro.py",
+    "sha256": "2f39bf6d32099dbfe9ba22bb7ae325f778eb19cc441e4943d747d0753b88c1d3"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/study_source/soilsens/src/physics/installation.py",
+    "sha256": "769ee18a6a17acf77b8d396cb006abc84786afbeac6d60dbcad2831cd665bbc5"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/study_source/soilsens/src/physics/surface.py",
+    "sha256": "4662a9d9305dd726b8cfc2a6753b8b4b8a473b063abc3cb36571819af03d163b"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/study_source_v2/proposal/code/07_local_ground_model/check_enum.py",
+    "sha256": "c5fee0956ee4cc30a70c8740d92407c2b8b6c6237403731c282552137a8fdb1c"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/study_source_v2/proposal/code/07_local_ground_model/cross_section_thermal_solver.py",
+    "sha256": "c7f683337d2ddc6d117d4632f05bdc5d189775917c4674976e8cc4bb121adebf"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/study_source_v2/proposal/code/07_local_ground_model/evaluate_mf_iii_coupled.py",
+    "sha256": "1e6c14fe0e639688f17e9de8be386023d8c881adbda65a1a62eb3e9b61900493"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/study_source_v2/proposal/code/07_local_ground_model/fix_gap_policy.py",
+    "sha256": "dc1ba74d69a8c9cb4622a15d52d4a23c0aae252a9c12577ce7e4e5089ea8ca56"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/study_source_v2/proposal/code/07_local_ground_model/local_moisture_transport.py",
+    "sha256": "f1fd7793f1aa604d7af0b3f079932b57301f7661888ba69736321dee110520f5"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/study_source_v2/proposal/code/07_local_ground_model/make_examples.py",
+    "sha256": "2a87c4718872ab049b5f83547ed6301e55e24972eb32d80d83c0cbb8e20522f5"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/study_source_v2/proposal/code/07_local_ground_model/patch2_radial_solver.py",
+    "sha256": "1d89676bf07d47c9bc699f01f905dfb96909194e0d0778d1ecb477f94a5ab559"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/study_source_v2/proposal/code/07_local_ground_model/patch_radial_solver.py",
+    "sha256": "df0e5e1c92685e602a9c1d3fe404b030f4334bb4847ff18b24ca1b98ec1fb7ce"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/study_source_v2/proposal/code/07_local_ground_model/radial_thermal_solver.py",
+    "sha256": "21ac542d79b0885cb0ff511fc6e93cb9171c69253781f5bc59d077671b328ab7"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/study_source_v2/proposal/code/07_local_ground_model/reconstruct_darmstadt.py",
+    "sha256": "9eed71550f53df11f67895ee5ed97f1c65246ae57b1d2d68383ce42293e6f44d"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/study_source_v2/proposal/code/07_local_ground_model/test_cross_section_solver.py",
+    "sha256": "c308ba7cd07a05c6b288f24cdace426a3ae6e0b1108592af1132d50a9863fd05"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/study_source_v2/proposal/code/07_local_ground_model/test_local_moisture_transport.py",
+    "sha256": "a47b59cc73cfc1fcce85c673a527d7a18b880a523d221d7bf84b5270d44d35b6"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/study_source_v2/proposal/code/07_local_ground_model/test_model_step_interface.py",
+    "sha256": "bdc9798f3f2f80ea34b75f881bccb682bdfed5aa62237ddf7e6f73ffec18ec3f"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/study_source_v2/proposal/code/07_local_ground_model/test_radial_thermal_solver.py",
+    "sha256": "c242db826b32b18561cf1b5b7c90c5df3e559ee296d852d87bf2470fcb5a517b"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/study_source_v2/soilsens/src/assessment/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/study_source_v2/soilsens/src/assessment/coupled_service.py",
+    "sha256": "f243402527c8b79d69a950be54a817e84ffa0899420dc4946835fbb553ea1e96"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/study_source_v2/soilsens/src/assessment/service.py",
+    "sha256": "2617e09f643931f167a089f5cb116e11ee4f9dcf04186a4019eb93ccf70c16dc"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/study_source_v2/soilsens/src/physics/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/study_source_v2/soilsens/src/physics/adapter.py",
+    "sha256": "172b22c87a20e474fa361bad88c00c96ad88ddee33f441eb614f991ead0d9448"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/study_source_v2/soilsens/src/physics/coupled.py",
+    "sha256": "4c8e534475f2e9bac8c46aaddcf2fba3f5418a3c94caedd60672b20d358a39d3"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/study_source_v2/soilsens/src/physics/environment.py",
+    "sha256": "ef7e6c2099b7a28bbd384f07500e97aad0faaa1d6f135ce246ecf0ac3f00b7c4"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/study_source_v2/soilsens/src/physics/hydro.py",
+    "sha256": "7f4501f98352dbedb11a09a03592a2866a324864cd9f20ac832e38c08219ecd0"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/study_source_v2/soilsens/src/physics/installation.py",
+    "sha256": "769ee18a6a17acf77b8d396cb006abc84786afbeac6d60dbcad2831cd665bbc5"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/study_source_v2/soilsens/src/physics/surface.py",
+    "sha256": "5ef9dc14796f658f9ffc5d155eabc19890e064734c47d095c8d84f38b0e1605f"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/study_source_v3/proposal/code/07_local_ground_model/check_enum.py",
+    "sha256": "c5fee0956ee4cc30a70c8740d92407c2b8b6c6237403731c282552137a8fdb1c"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/study_source_v3/proposal/code/07_local_ground_model/cross_section_thermal_solver.py",
+    "sha256": "c7f683337d2ddc6d117d4632f05bdc5d189775917c4674976e8cc4bb121adebf"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/study_source_v3/proposal/code/07_local_ground_model/evaluate_mf_iii_coupled.py",
+    "sha256": "1e6c14fe0e639688f17e9de8be386023d8c881adbda65a1a62eb3e9b61900493"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/study_source_v3/proposal/code/07_local_ground_model/fix_gap_policy.py",
+    "sha256": "dc1ba74d69a8c9cb4622a15d52d4a23c0aae252a9c12577ce7e4e5089ea8ca56"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/study_source_v3/proposal/code/07_local_ground_model/local_moisture_transport.py",
+    "sha256": "f1fd7793f1aa604d7af0b3f079932b57301f7661888ba69736321dee110520f5"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/study_source_v3/proposal/code/07_local_ground_model/make_examples.py",
+    "sha256": "2a87c4718872ab049b5f83547ed6301e55e24972eb32d80d83c0cbb8e20522f5"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/study_source_v3/proposal/code/07_local_ground_model/patch2_radial_solver.py",
+    "sha256": "1d89676bf07d47c9bc699f01f905dfb96909194e0d0778d1ecb477f94a5ab559"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/study_source_v3/proposal/code/07_local_ground_model/patch_radial_solver.py",
+    "sha256": "df0e5e1c92685e602a9c1d3fe404b030f4334bb4847ff18b24ca1b98ec1fb7ce"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/study_source_v3/proposal/code/07_local_ground_model/radial_thermal_solver.py",
+    "sha256": "21ac542d79b0885cb0ff511fc6e93cb9171c69253781f5bc59d077671b328ab7"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/study_source_v3/proposal/code/07_local_ground_model/reconstruct_darmstadt.py",
+    "sha256": "9eed71550f53df11f67895ee5ed97f1c65246ae57b1d2d68383ce42293e6f44d"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/study_source_v3/proposal/code/07_local_ground_model/test_cross_section_solver.py",
+    "sha256": "c308ba7cd07a05c6b288f24cdace426a3ae6e0b1108592af1132d50a9863fd05"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/study_source_v3/proposal/code/07_local_ground_model/test_local_moisture_transport.py",
+    "sha256": "a47b59cc73cfc1fcce85c673a527d7a18b880a523d221d7bf84b5270d44d35b6"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/study_source_v3/proposal/code/07_local_ground_model/test_model_step_interface.py",
+    "sha256": "bdc9798f3f2f80ea34b75f881bccb682bdfed5aa62237ddf7e6f73ffec18ec3f"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/study_source_v3/proposal/code/07_local_ground_model/test_radial_thermal_solver.py",
+    "sha256": "c242db826b32b18561cf1b5b7c90c5df3e559ee296d852d87bf2470fcb5a517b"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/study_source_v3/soilsens/src/assessment/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/study_source_v3/soilsens/src/assessment/coupled_service.py",
+    "sha256": "f243402527c8b79d69a950be54a817e84ffa0899420dc4946835fbb553ea1e96"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/study_source_v3/soilsens/src/assessment/service.py",
+    "sha256": "2617e09f643931f167a089f5cb116e11ee4f9dcf04186a4019eb93ccf70c16dc"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/study_source_v3/soilsens/src/physics/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/study_source_v3/soilsens/src/physics/adapter.py",
+    "sha256": "172b22c87a20e474fa361bad88c00c96ad88ddee33f441eb614f991ead0d9448"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/study_source_v3/soilsens/src/physics/coupled.py",
+    "sha256": "d8fc876f761e3da6072eda2ca792e3a7279e58cc8ee0286968f9012e60d28e8a"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/study_source_v3/soilsens/src/physics/environment.py",
+    "sha256": "ef7e6c2099b7a28bbd384f07500e97aad0faaa1d6f135ce246ecf0ac3f00b7c4"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/study_source_v3/soilsens/src/physics/hydro.py",
+    "sha256": "7f4501f98352dbedb11a09a03592a2866a324864cd9f20ac832e38c08219ecd0"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/study_source_v3/soilsens/src/physics/installation.py",
+    "sha256": "769ee18a6a17acf77b8d396cb006abc84786afbeac6d60dbcad2831cd665bbc5"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/study_source_v3/soilsens/src/physics/surface.py",
+    "sha256": "5ef9dc14796f658f9ffc5d155eabc19890e064734c47d095c8d84f38b0e1605f"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/supplementary_final/INCOMPLETE_SUPERSEDED.json",
+    "sha256": "5227f767000b96f383f036eb38c8df7bebfbb7652c15c2d03a162d991a7a0c68"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/supplementary_final/reconstruction_summary_partial.csv",
+    "sha256": "d96a9fffef7088ed476800f64f6832f24af1f34a9906d02112e9f7399bef3ece"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/supplementary_final/sf_V_stage3_timeseries.png",
+    "sha256": "0174f22a30c2b430607f0c4f3647df2ea6c52b7ba4a7a07df08d2bb46b828289"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/supplementary_final.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/supplementary_final_verified/ASSUMPTIONS.txt",
+    "sha256": "cfe7776e4d800a713c15e0b259470f7f61a55cf81ea2c0fbd3ec5eef1876bc82"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/supplementary_final_verified/executed_wrapper_template.py",
+    "sha256": "dfe7d4fe88837038a9a8b4135b292d82c22cdf0aa6bde98a379569df81df96e2"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/supplementary_final_verified/final_source_hashes.json",
+    "sha256": "7e02d82513fc3357a44897493ac317ee5bddb73b858a2fbcee7c89530c266330"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/supplementary_final_verified/MF_IV_silt.csv",
+    "sha256": "99bb1222c7992b0649a4eaa5cbd233f690130ee1d40d3f2ee6477920835239d0"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/supplementary_final_verified/mf_iv_stage3_timeseries.png",
+    "sha256": "9839ab37e026cfd0c8c74c884924456acee47721c145e0c0a269790bc47f839d"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/supplementary_final_verified/reconstruction_summary_partial.csv",
+    "sha256": "e10507243565268f5d1371695c6baa94061c6f3577a86c2792c3efc1da127ab9"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/supplementary_final_verified/reconstruction_summary_partial_mf_iv.csv",
+    "sha256": "4ad2f72311a2c4d485ce9ff049824e46e49419c4382f0b0d71a631ebb9d7e6a6"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/supplementary_final_verified/sf_V_stage3_timeseries.png",
+    "sha256": "0174f22a30c2b430607f0c4f3647df2ea6c52b7ba4a7a07df08d2bb46b828289"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/supplementary_final_verified/SF_V_VI.csv",
+    "sha256": "6a87fe9c8dbf340bddaf563077459454cf3d0822a8db04af77b64bc46404b249"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/supplementary_final_verified/sf_VI_stage3_timeseries.png",
+    "sha256": "77c6719bb821c222074c60a16d8d34a2845982366a9311953d82a61173eb9b09"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/supplementary_final_verified/status.json",
+    "sha256": "8a167a1d26b9a0d27cde57d559b5a35fa78856ffc6330cf34b88c26bc6cb0d3f"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/supplementary_final_verified/summary.csv",
+    "sha256": "24520cdabc6d5845abea65048c1ec1594bb6957a75ec0ca1f7e057c2ca1e642d"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/supplementary_final_verified.log",
+    "sha256": "7b7e1a1308f1515a127c4043a9eb6fdd8a9d1ea4083ce9ddab883c447d014e94"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/supplementary_instrumented/case_00.json",
+    "sha256": "89d84f4e9878a6b520b687d1b29c48ab6c1b2ef88561f9b25423607e6aa65167"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/supplementary_instrumented/case_00.pkl",
+    "sha256": "65419a83a1e03d2b222f117bf35cf9bf971b7c92d4f29ef61ea3351f41208f9d"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/supplementary_instrumented/case_01.json",
+    "sha256": "43a94cb67f0bc728d1cf43ca78fb10495e48ed9d155a209241b3bb117bfd904f"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/supplementary_instrumented/case_01.pkl",
+    "sha256": "f025208d6a857fb1b6fe362c2c1ec6849b8b198b7e1ea66f1f6d3a9ba818d04c"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/supplementary_instrumented/case_02.json",
+    "sha256": "071f3d2601ca990626e538d708cde92f16d8bda7e0f7d004af4802877e143105"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/supplementary_instrumented/case_02.pkl",
+    "sha256": "1e44d89a02615d8a8b05b8418ed74368276f9cd62815837c8ec9d4fe372f16c3"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/supplementary_instrumented/CHECKPOINTED_PARTIAL.json",
+    "sha256": "f1b83ae63911f1bc0617e9bf342853d49fb62c6ed05c3131021187c2e7cbe0fb"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/supplementary_instrumented.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/supplementary_instrumented.py",
+    "sha256": "f0200b564f39b2f3b2d84feda02098bc583ac4abf4ab8ee27e6f57d064129da6"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/supplementary_reconstructions/ASSUMPTIONS.txt",
+    "sha256": "cfe7776e4d800a713c15e0b259470f7f61a55cf81ea2c0fbd3ec5eef1876bc82"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/supplementary_reconstructions/INVALIDATED.json",
+    "sha256": "7e17dce514928bb1594444ffc6f62da65ea6c18d661277d7acf7708839c6730d"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/supplementary_reconstructions/MF_IV_silt.csv",
+    "sha256": "0e250070b6531e0d38bb24281c028b4b515aa26959f4c377f4a7a12c4fc0a84a"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/supplementary_reconstructions/mf_iv_stage3_timeseries.png",
+    "sha256": "23de1326f753266d70d732dc186e51c90b2719fb58ebcc35cc190d44fc833325"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/supplementary_reconstructions/reconstruction_summary_partial.csv",
+    "sha256": "eadcf48cab917d453c680ff9fe2e71d64e86706fe7af5d2652ae878e3b90ffb8"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/supplementary_reconstructions/reconstruction_summary_partial_mf_iv.csv",
+    "sha256": "41bc30c754b4b8c7e76355f972caec24096dfdbaaba86c127e4e01f4795a16e3"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/supplementary_reconstructions/sf_V_stage3_timeseries.png",
+    "sha256": "68d98904a262b6626c560db8b91daed4cf5bda2eb7aab93c956c70b4721a40e0"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/supplementary_reconstructions/SF_V_VI.csv",
+    "sha256": "343dc63eb59242236c3ab12a96fa0436cd8dbb1141eb0447f3509618132c93b6"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/supplementary_reconstructions/sf_VI_stage3_timeseries.png",
+    "sha256": "758e41b77626e1df09744a89be3c45af149a8b8fba98073da390757fb6b70b15"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/supplementary_reconstructions/status.json",
+    "sha256": "8a167a1d26b9a0d27cde57d559b5a35fa78856ffc6330cf34b88c26bc6cb0d3f"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/supplementary_reconstructions/summary.csv",
+    "sha256": "9d3ecead27b41e18d76196c7e2dcb53d192b52c2468f02493b84fcaf0b309472"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/supplementary_reconstructions.log",
+    "sha256": "faa9724b7d226bc2fcf671b20d931c6b1701a3b1f173b2b7c18e8275e8063145"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/supplementary_reconstructions.py",
+    "sha256": "2243a5a0201fc3e7e537a22b41f5f1848c5ee3f9d4fa6d2bbd2313652bb849cb"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/supplementary_verified/INVALIDATED.json",
+    "sha256": "d086f9b46f9062c483e593914e64ef101df2f2cacf0a6ff5df42d8b87c4a8b7a"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/supplementary_verified.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/test_physics_audit_regressions.py",
+    "sha256": "8c528657343739cb54d5ac232bfb82fa0ca3273cbbdf29fbe28028b828746928"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/thermal_regression_tests.txt",
+    "sha256": "a9935566b5842543e94e6363ab8bcb03762d0faed9435960ca94e7d4cf69be89"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/top_zero_flux/loam_reconciled_thermal_only.csv",
+    "sha256": "1957cff5c0638e3133b526a5b15dd010b7c5440c3d87842b09ce8360d33fab7c"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/top_zero_flux/loam_reconciled_thermal_only.json",
+    "sha256": "da2c35e4169efafa13fa98e27b374eed602cd454dbe2f904ebd789a3b3ec108e"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/top_zero_flux/loam_reconciled_thermal_only_config.json",
+    "sha256": "e442cfd4c9f0c8c234bfb6afee614a90f134cb08a9750fb6287f81846c55bfab"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/top_zero_flux/sand_reconciled_thermal_only.csv",
+    "sha256": "15d37e4ad92355b9a3bf847c29d7c472bd97d21242c93484f572602af4a1929a"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/top_zero_flux/sand_reconciled_thermal_only.json",
+    "sha256": "a3dc14b63f29fe39acbaf18c701df143f43e8c1efb91db639ed1e9aeddd2bdb0"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/top_zero_flux/sand_reconciled_thermal_only_config.json",
+    "sha256": "202ee7b69460811b371fcfed50fca441a79536cd6f2aa855c8c0431abf9abdba"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/top_zero_flux/silt_reconciled_thermal_only.csv",
+    "sha256": "1aeb7cfed476cedb2da905de4037842d8a80157501e256bd2036e5d0ad4817bc"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/top_zero_flux/silt_reconciled_thermal_only.json",
+    "sha256": "297e9a658d245f66cb7c1294ace5864ad9af9f6f542c5f388fd2ac9b7027cb00"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/top_zero_flux/silt_reconciled_thermal_only_config.json",
+    "sha256": "d7bd080161c057111d8e60e685010ddf5cbe36ff8eed479f24924d423623feb7"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/top_zero_flux/summary.csv",
+    "sha256": "f9d9577f6b3b3005c62a86d400378b64c1a6dfec45ec36222096121700546e60"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/top_zero_flux.log",
+    "sha256": "b8992d743af473cb131b5330931aa3a94f93fc06e32e4abc4f7f292f8b668aac"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/verified_tests.txt",
+    "sha256": "f4ba4de1b909258863f80cdb61b9edc8fbaa393a37da2c70e1a4c906b57c382b"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/implementation/version_results.py",
+    "sha256": "ce0676ed28b0543591cd58a0585a578f173fe25e3bd5c6d277968ef6bc552879"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/inspect_evidence.py",
+    "sha256": "d0c6e4543bc54f0f197eaf2d3ad94c788b240f064b394ebc99b2ac8d685ba230"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/map_sources.py",
+    "sha256": "fd75f673d2e2395928bf1b022159a15c10077e15f93d708427ddacb17418f4fc"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/prepare_physics_checkpoint.py",
+    "sha256": "f329b3f3d64d2a908a37f278e21075fce4e9a4adf5e2a7862745b0db506525d3"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/recomputed_metrics.txt",
+    "sha256": "3387840072513f6a2aca2a131ccce09b75d95c043c113988d1e3b83792fa5012"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/soil-heat-forecasting-files.txt",
+    "sha256": "6545b76cd4d21cf55e4977296a78ec5d7b1dddc5b780a2425ea12c9c7ab847f8"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/soil_review_package-files.txt",
+    "sha256": "3e034e458e2cb585f9437b76c97d15ae2b16ab20a24981b6521397f8e17cd399"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/source_map_log.txt",
+    "sha256": "c7c6989efd897fedb9ce0fa85e251883f1b08388b7819b7a8130edd7e9799603"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/stage2/coupled.numbered.txt",
+    "sha256": "d8253a0330e900b3b4fd81134e2294fcd7110e512370ac4fb19b66afc17f526e"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/stage2/coupled_service.numbered.txt",
+    "sha256": "34a32880ef1fb2dbdbc1680c053bf8bfea02ce2575ee8592cabdeeff030f5f3c"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/stage2/cross_section_thermal_solver.numbered.txt",
+    "sha256": "eef0d78e5fd7fae26fb61bc781e06da3e3fe7250118bdc39abaf920e891d52a2"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/stage2/diagnostic_results.json",
+    "sha256": "0ca3e4f56cec6c781aface66ad9160192c51c17a0933eb789d848987eef67867"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/stage2/diagnostics.py",
+    "sha256": "f5d49ff6ecf82eb31f144e69e99a324ead911e0cf8dcd5c40bec960e830e9241"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/stage2/diagnostics_console.txt",
+    "sha256": "7417c2566a8bc79c47bad1c77a5cab3db403b92c1a6c57b4c10fbac6196a604b"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/stage2/environment.numbered.txt",
+    "sha256": "1ccb65e58e086df1f1ae37c4be2ff8bec238073da9524f6c9af0b408564c8619"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/stage2/extra_console.txt",
+    "sha256": "16602cace4d3e52ac298c8c0c8cae2418891ae10ad8041329d9da37006904498"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/stage2/extra_diagnostics.py",
+    "sha256": "7fad268e0b1434536de3d08eaf29ee0a1ab921c41176a4d8075e73d7116a27cd"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/stage2/extra_results.json",
+    "sha256": "cc1cbf04f1e838919494b343a3b2aa8718001335d226eaeed666c7d8a9f257a8"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/stage2/hydro.numbered.txt",
+    "sha256": "92847fee9f9ee1bf59405052eed506348ab974444890dba406f50a921de0860b"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/stage2/installation.numbered.txt",
+    "sha256": "433d9d25a129cc6d9f83ca8610291cd274138094c281cb7280b8b99153a128ad"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/stage2/local_moisture_transport.numbered.txt",
+    "sha256": "d91c8f123a76e73d838c2e979688128569b720951e5efeae7512122b033a7b5b"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/stage2/make_examples.numbered.txt",
+    "sha256": "2f5c3af80020fcdba8159ffd800b820d1f28dbb5ba26b0f4e216365c19deb6f8"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/stage2/mf_iii_coupled.numbered.txt",
+    "sha256": "1102f526fb87b164046dad4449484ae0e4cc138fff070e2931088a87afc2c05d"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/stage2/package_audit.py",
+    "sha256": "4cdb0eb3190ece9d3cac49a22b7ec794535aa79a55d198ddd069e29a6f24ddac"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/stage2/pytest_physics.txt",
+    "sha256": "97c3ad037de4d27b5556f0ade3a8fb9860a685a472fce7f358441cebf7549ec0"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/stage2/radial_thermal_solver.numbered.txt",
+    "sha256": "0530bbc86f13f658f0a5c071d256702e8713ac5556a86628b0708652711d8943"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/stage2/reconstruct_darmstadt.numbered.txt",
+    "sha256": "ef8506a3b18a188564736a3d65b95a5401a376510df7b1bd9abf6ac417d6a6d1"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/stage2/run_matched.numbered.txt",
+    "sha256": "7ea9275f1e5cb6803e62b063fff3abc5a0b4986894ee349b7a34dd7a5455e3eb"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/stage2/source_hashes.json",
+    "sha256": "4fb33bafa365e217db22a8deec500194b12a4b4370b6930b59fe467aae6824d5"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/stage2/surface.numbered.txt",
+    "sha256": "9a3e52c3d3247cff2affd026b7b5ac62b33f2835ac413da6fcbdc12d8dfdbc61"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/stage2_setup.py",
+    "sha256": "ee22035c17dfc7f91ee08f48fffbfd9415c012cde5cefee4cf88ef01b3e29016"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/validate_deliverables.py",
+    "sha256": "6e51adc7c81cd2be85bf6fe7bc42e1579c0b47300d0b2c3093eb5233e43a1611"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/work/verify_stage1.py",
+    "sha256": "05eb1c3f8f91a0bc5b27cfbf432ee8e6545f150871595060e2a9ff7d09747bb5"
+  },
+  {
+    "path": "soilsens/docs/PHYSICS_CORRECTIONS.md",
+    "sha256": "b854690b6ade24e1a4c22f96d88e45334c37d071dcf3e6d4898b86b8d18e4121",
+    "canonical_lf_sha256": "a6e1dc47e038aeaed51ac61dceaeec10f13c68a6e0ea1612a1785685531f39de"
+  },
+  {
+    "path": "soilsens/experiments/coupled/run_matched.py",
+    "sha256": "3ee519424934da0573305d255a3bc7378b2f06b169b12977bc1e1f32e1032a57",
+    "canonical_lf_sha256": "3fa6a40ce4c0905b656a594e1121e13dbd5f4436fc30d162b27e743dbd910b71"
+  },
+  {
+    "path": "soilsens/experiments/darmstadt/audit_reconstruction.py",
+    "sha256": "4fcb5dfd099ef157d7fb861e400fb7d118670a0ddfc9583a5296f815db0de72d",
+    "canonical_lf_sha256": "a37065ec935534a0a8d3fc1339d55df2a86c104a96d59e6919186bd87c4485d9"
+  },
+  {
+    "path": "soilsens/PROGRESS.md",
+    "sha256": "c006851302cf8287c5f748cf90820cbf7504c5c690e18d483dfc3d75b93d1af2",
+    "canonical_lf_sha256": "786ff11f0aa4dd46347032445752d1ce124dc12affbd842e4c91a0f2d4356f6f"
+  },
+  {
+    "path": "soilsens/results/darmstadt/post_audit_20261217/experiment_summary.csv",
+    "sha256": "49255fc5b1992f62d07b5c6b24f974499ccdf2b88d1d54e4e1393c9c0f6e25ef",
+    "canonical_lf_sha256": "a13621d39cee01c31d5523440ce009c544f3071fad7ba9bbce9c143f48d273d2"
+  },
+  {
+    "path": "soilsens/results/darmstadt/post_audit_20261217/parameter_provenance.csv",
+    "sha256": "95222673b8b4d37b14a1cc238426f7203347948d7b8ab189a3ae5480c3f1cd33",
+    "canonical_lf_sha256": "023afd14bddec337fab8bfb1dad3b49536fbf308b3b80efc41f44505da553e51"
+  },
+  {
+    "path": "soilsens/results/darmstadt/post_audit_20261217/README.md",
+    "sha256": "8ffe567d0d99dde950a1ceb6c75217c96a4e85fd036b46a9181fd49a13015600",
+    "canonical_lf_sha256": "562455e32b0a02570f925e44ef6d875a99e7c9116ba4196be1f6e327547cd5f5"
+  },
+  {
+    "path": "soilsens/src/assessment/coupled_service.py",
+    "sha256": "0616f029f565e5d05bf41134dd21d28e49e7ffc13c38c742696d1d82d80b81f4",
+    "canonical_lf_sha256": "3e73b9ceb691a9b9f2abfda416ec009f385ed7ee66b7d045908636f9f609156e"
+  },
+  {
+    "path": "soilsens/src/physics/coupled.py",
+    "sha256": "7594f8c760ab7962a62c1d0b96ed4b7e9a54e52c469aacb77087679a56235a0c",
+    "canonical_lf_sha256": "5fa2331ee3e364098d68e8594429e083e17b19f6d09adf4adaffefb20ed305ac"
+  },
+  {
+    "path": "soilsens/src/physics/environment.py",
+    "sha256": "ef7e6c2099b7a28bbd384f07500e97aad0faaa1d6f135ce246ecf0ac3f00b7c4",
+    "canonical_lf_sha256": "4b740a26c5f85391d05e5b3b024d305df332a2b019f68dc5ed809117204ba7aa"
+  },
+  {
+    "path": "soilsens/src/physics/hydro.py",
+    "sha256": "7f4501f98352dbedb11a09a03592a2866a324864cd9f20ac832e38c08219ecd0",
+    "canonical_lf_sha256": "62a65701c2c18ea0aed7f4efea7c984b57b595ea7196cbf613193a9ba47e6242"
+  },
+  {
+    "path": "soilsens/src/physics/installation.py",
+    "sha256": "769ee18a6a17acf77b8d396cb006abc84786afbeac6d60dbcad2831cd665bbc5",
+    "canonical_lf_sha256": "33159276cddd4af1e7a5e887787e639487ea446be439a0ee486a1dfa890b8499"
+  },
+  {
+    "path": "soilsens/src/physics/surface.py",
+    "sha256": "5ef9dc14796f658f9ffc5d155eabc19890e064734c47d095c8d84f38b0e1605f",
+    "canonical_lf_sha256": "1a6a6780df7d09cf2c1f4ca0a0f143495216981d5aa3590390dec73cbefe3237"
+  },
+  {
+    "path": "soilsens/tests/test_coupled.py",
+    "sha256": "4a2e520aca043b7bb3a3a019ac084d434f0a86faa10d306f8ddbaaabe1a0d8a1",
+    "canonical_lf_sha256": "e8d7d49324259485c60e0601eb5d5dd3a2a761a5498f70a56455c19877cf9d40"
+  },
+  {
+    "path": "soilsens/tests/test_hydro.py",
+    "sha256": "162260119be23e946175da654966efc4e1710961cc02e32a2fdea4cebae04450",
+    "canonical_lf_sha256": "8c52ea0764b53557b22b9977923df07bac564d7972cb3240fa686502937c0cb0"
+  },
+  {
+    "path": "soilsens/tests/test_numerics_fixes.py",
+    "sha256": "11f5d865cebfd39b82e1633249ddeaf696d226fedc7b3a46dddf73b07b1f7c66",
+    "canonical_lf_sha256": "fbff3e34101f0f7f22e82acd7b61194c1acd93c7c8877457e87d654b7fc9833f"
+  },
+  {
+    "path": "soilsens/tests/test_physics_audit_regressions.py",
+    "sha256": "427816a5fc67cc849d46f3a442e93f80080f13399d154d7013c4b2fcc8555281",
+    "canonical_lf_sha256": "8c528657343739cb54d5ac232bfb82fa0ca3273cbbdf29fbe28028b828746928"
+  },
+  {
+    "path": "soilsens/V4_TRACEABILITY.md",
+    "sha256": "06a58b2559ea768e565e160a3021864887ba5cd5d47330438ed8cf49077b3e04",
+    "canonical_lf_sha256": "8734c76495e2d6a7d7fdf59a8e5451984ba641255e71aef15be217c6bb2d7ad3"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/.gitattributes",
+    "sha256": "f28134967740c8f2afc82247977120613a2c4879cf74052768a9f561bf8816e9"
+  },
+  {
+    "path": "research/20261217_physics_checkpoint/checkpoint_tests.txt",
+    "sha256": "c61956be9a44f35f89ec37a8f0dfee0fde880cf77b59186f2c1f56b965d46c22"
+  }
+]

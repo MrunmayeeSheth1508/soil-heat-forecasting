@@ -1,5 +1,16 @@
 # SoilSens progress and handoff (`soilsens/PROGRESS.md`)
 
+## Current checkpoint status — 17 December 2026
+
+The conservative physical correction campaign is preserved in [the reproducible checkpoint](../research/20261217_physics_checkpoint/README.md). The current source passes 129 tests. The checkpoint contains all audit reports, diagnostic scripts, source snapshots, 89 MF_III settings (87 completed; two footprint-resistance refusals), final SF V/VI and MF_IV thermal results, and their numerical/provenance records. Historical results remain unchanged and separately indexed; an inherited Git tree does not establish an unrecorded executed solver version.
+
+Current issue-state MF_III sheath MAE is 20.74 C sand, 11.21 C silt and 29.69 C loam. Severe sand drying is not reproduced. Prescribed measured moisture improves sand thermal MAE to 9.34–9.36 C at admissible 4/2 mm resolution but leaves significant error; it is a conditional diagnostic using future observations. Numerical verification is not experimental validation. Supplementary SF V/VI conductor and pipe targets sometimes favour conflicting soil scenarios; MF_IV silt remains underpredicted.
+
+The sections below include historical findings and earlier statuses. They retain their original result/formulation provenance and are superseded by this current status where inconsistent. Historical engineering current estimates have not been rerun with the corrected solver and are not newly verified by this checkpoint. The warm-up, explicit-waveform and result-acceptance code contracts are corrected; historical invalid warm-up/shape results remain invalid pending reruns. The ML residual-pool protocol defect remains open and outside this physics campaign.
+
+The next investigation separates the residual thermal discrepancy (electrical/cable/contact/local dry-layer/initial/boundary hypotheses) from temperature-constrained hydraulic drying. Any physical extension requires primary literature, conservation-preserving verification, a controlled hypothesis register and separately declared calibration/evaluation data. There is no validated engineering current gain, dry-out-time prediction or physical-runaway claim. Commit locally on the correction branch only; do not push or merge main.
+
+
 Last updated 2026-12-17 02:44 IST. Repo: `C:\Users\jtani\.gemini\antigravity\scratch\soil-heat-forecasting`, branch `main` (at `3a2e136` / `origin/main`). **Never push from an agent; the user pushes manually.**
 Governing spec: `C:\Users\jtani\Downloads\SoilSens_Project_Synthesis_V4_Updated.pdf`. Requirement-by-requirement status: [V4_TRACEABILITY.md](V4_TRACEABILITY.md). This file is written so another agent can resume without the chat.
 
@@ -74,3 +85,15 @@ Governing spec: `C:\Users\jtani\Downloads\SoilSens_Project_Synthesis_V4_Updated.
 5. **Analytical Kennelly steady-state reference:** `iec_steady_reference_comparison.csv` is an analytical benchmark reference only, **NOT** certified IEC 60287/60853 compliance or operational rating.
 6. **Domain-size independence scope:** Checked across 3 USCRN reference installations (`domain_independence.csv`), showing `±1.88 A` outer grid-step variation; full domain-size sensitivity across deeper/longer durations or different soil proxies remains limited.
 7. **Other maintained boundaries:** V4 continuation bundle (`55` tests) is not in repo; native USCRN hydraulics are a Darmstadt proxy; closed surface unless `use_surface=True`; no experimental validation claimed (`MF_III` sand drying not reproduced without prescribed moisture); observed-future runs are model references, not measured ampacities; ~26% candidate heat-spell attrition due to missing moisture; no operational/utility-certification or guaranteed ampacity-gain claim.
+
+## Post-audit correction campaign — 17 December 2026
+
+Baseline b6e31bc7dfba6a46e7b47704497cd4ce39f650f2 is preserved in the original checkout. Local branch codex/physics-audit-corrections implements conservative phase enthalpy/storage, complete implicit derivatives, local/global residual acceptance, truthful two-timestep current brackets, nonlinear guards, rollback/accounting, exact endpoints/events, clear-spacing/overlap guards, dynamic footprint terms and source/version provenance. Standalone thermal LU reuse now solves the actual-duration equation with residual refinement; round-off-coincident events are coalesced. See [the derivation](docs/PHYSICS_CORRECTIONS.md).
+
+129 tests pass (104 existing plus 25 new regression items); this is numerical verification, not experimental validation. First supplementary outputs exposing the timestep-cache bug are invalidated and excluded. Existing historical results and withdrawn claims are not rewritten.
+
+[New controlled MF_III summaries](results/darmstadt/post_audit_20261217/experiment_summary.csv) and [parameter provenance](results/darmstadt/post_audit_20261217/parameter_provenance.csv) accompany the new [evaluator](experiments/darmstadt/audit_reconstruction.py). Nominal geometry uses 6 m width and a Figure-2-derived approximately 0.823 m MV centroid, exterior sheath sampling and first-valid same-run moisture. Exact coordinates/support and prehistory remain assumptions. Issue-time moisture is explicitly distinguished from an observation back-extended through warm-up.
+
+The issue-state-consistent coupled scenario still has sheath MAE 20.74 C sand, 11.21 C silt, 29.69 C loam. Sand drying remains deficient. Prescribed measured sand moisture gives about 9.34-9.36 C thermal MAE at 4/2 mm without clipping, but uses future observations and is a diagnostic. Silt/loam remain poorly reconstructed. No contact, heat or vapour multiplier is fitted. Southwire AC-loss definition, actual contact/local drying, initial fields and sensor/source uncertainties remain open. No push or validated engineering rating is authorised by these results; the existing manual-push instruction remains in force.
+
+Reproduce a new output directory, e.g. python soilsens/experiments/darmstadt/audit_reconstruction.py --out <new_directory> --cases reconciled --modes liquid_vapour --warmup-water fixed --dt 0.5 --hfine 0.006. Never overwrite or resume a historical result file as the corrected formulation.

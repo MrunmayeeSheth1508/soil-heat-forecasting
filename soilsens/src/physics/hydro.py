@@ -5,28 +5,20 @@ stored but never applied its far-boundary moisture, clamped theta after every st
 That module is kept as history; its material relations (van Genuchten fit to the Darmstadt retention curve, measured K in the
 measured range) are re-used here through tables.
 
-Formulation (water-equivalent volumes, per metre of cable route, depth y positive downward):
+Formulation (water-equivalent volumes per metre of route; depth y positive downward):
+    dm/dt = -div(q_l + q_v) + B
+    q_l = -K_l grad(f(T) psi - y)
+    q_v = -K_v grad(psi) - D_vT grad(T)/rho_w
+    m = theta_storage + max(phi-theta_storage,0)*rho_v/rho_w (optional vapour storage)
+Faces use separately harmonic phase conductances: phase conversion is assigned to cells,
+with each phase flux continuous across its two half-cell resistances. Thermal vapour flux
+is lagged. A damped mixed-form Newton solve accepts local/global mass residuals.
+Positive-pressure theta is water-equivalent compressible storage, not pore occupancy.
 
-    d m(psi,T)/dt = div[ K_eff(theta,T) grad( f(T) psi - y ) ] + div[ D_vT grad(T) ]/rho_w          (1)
-
-    m          = theta + (phi - theta) rho_v/rho_w                  total water incl. vapour STORAGE (option)
-    K_eff      = K_liquid(theta) + K_vapour,iso(theta,T)            isothermal vapour as an additional conductivity
-    f(T)       = gamma(T)/gamma(T_ref)                              temperature dependence of surface tension: THERMAL
-                                                                    LIQUID flux (option; psi is the reference-T head)
-    D_vT       = beta D_a (rho_vs dh/dT + h drho_vs/dT)             thermally driven vapour (explicit, lagged theta, T)
-
-Gravity is included. Faces use series (harmonic) conductivity of the pressure-head difference, so equal moisture in two
-materials is NOT an equilibrium; equal head is. The system is solved implicitly (mixed-form modified Picard, Celia et al. 1990)
-with sub-step retry. THETA IS NEVER CLIPPED: a failed iteration shortens the step, and a step that cannot converge raises.
-
-Boundaries (explicit, per side): "closed" (no flux), "head" (prescribed pressure head psi_b(y,t), the hydraulic far-field
-condition), and for the top "flux" (prescribed volumetric flux into the soil, m/s, see surface.py). Cable and duct cells are
-hydraulically impermeable.
-
-Energy coupling returned to the thermal solver (W per metre of route, per cell), conservative by construction:
-    * liquid-borne sensible enthalpy  rho_w c_w T_donor Q_liquid across faces,
-    * phase change: -(L + rho_w c_w T) E V with E the net evaporation rate obtained from the liquid mass balance.
-Vapour sensible enthalpy (c_vap T j_v) is neglected; this is a stated second-order omission.
+Heat coupling is conservative face transport, liquid rho_w*c_w*T_donor*q_l and vapour
+rho_w*h_v(T_donor)*q_v, minus the change in stored vapour enthalpy. h_v uses liquid water
+at 0 C as reference. No local phase source is added on top of these face/storage terms.
+See soilsens/docs/PHYSICS_CORRECTIONS.md for the state equations and splitting.
 
 Everything that is not measured carries a label in HydraulicMaterial.assumptions.
 """
@@ -77,6 +69,13 @@ def surface_tension_ratio(T_C, T_ref=20.0):
     g = 75.6 - 0.1425 * np.asarray(T_C, float)
     return g / (75.6 - 0.1425 * T_ref)
 
+
+# Enthalpy reference: liquid water at 0 C. L_VAP is the latent heat at 20 C.
+C_VAP = 1850.0  # J/(kg K), declared constant vapour specific heat approximation
+H_VAP_REF = L_VAP + (C_W-C_VAP)*20.0
+
+def vapour_specific_enthalpy(T_C):
+    return H_VAP_REF + C_VAP*np.asarray(T_C,float)
 
 # ---------------------------------------------------------------------------------------------- material
 class HydraulicMaterial:
@@ -140,6 +139,8 @@ class HydraulicMaterial:
 
         ft = least_squares(lambda p: vg_log_suction(p, r_th[sel2]) - np.log10(-r_psi[sel2]), x0=[1.0, 1.6],
                            bounds=([1e-4, 1.05], [50.0, 8.0]))
+        if not ft.success or not np.isfinite(ft.x).all() or not np.isfinite(ft.fun).all():
+            raise HydroError(f"Hydraulic continuation fit failed for {dataset_id}: {ft.message}")
         self.vg_alpha, self.vg_n = float(ft.x[0]), float(ft.x[1])
         self.fit_rms_log10_suction = float(np.sqrt(np.mean(ft.fun ** 2)))      # honest quality of the K-continuation fit
         m = 1 - 1 / self.vg_n
@@ -152,8 +153,8 @@ class HydraulicMaterial:
             o = np.argsort(kx); kx, ky = kx[o], ky[o]
             lo, hi = kx[0], kx[-1]
             inside = np.interp(th, kx, np.log10(np.maximum(ky, 1e-22)))
-            anchor_lo = np.log10(ky[0]) - np.log10(K_vg(lo)); anchor_hi = np.log10(ky[-1]) - np.log10(K_vg(hi))
-            logK = np.where(th < lo, np.log10(K_vg(th)) + anchor_lo, np.where(th > hi, np.log10(K_vg(th)) + anchor_hi, inside))
+            anchor_lo = np.log10(ky[0]) - np.log10(np.maximum(K_vg(lo),1e-300)); anchor_hi = np.log10(ky[-1]) - np.log10(np.maximum(K_vg(hi),1e-300))
+            logK = np.where(th < lo, np.log10(np.maximum(K_vg(th),1e-300)) + anchor_lo, np.where(th > hi, np.log10(np.maximum(K_vg(th),1e-300)) + anchor_hi, inside))
             self.measured_K_range = (float(lo), float(hi))
         else:
             Ks = K_s or 1e-6
@@ -288,6 +289,7 @@ class HydroGrid:
         self.total_boundary_inflow = 0.0
         self.balance = np.zeros(self.N)          # m3/s per metre per cell; steady 'balancing' source (see set_balance)
         self.balanced = False
+        self.temperature = None
 
     # --- helpers
     def _validate_theta(self, th, where):
@@ -331,8 +333,9 @@ class HydroGrid:
         TK = T + 273.15
         if self.vapour and self.vapour_storage:
             rv = self._by_mat(lambda M, m: M.rho_v(theta[m], T[m]))
-            m_tot = theta + (self.phi - theta) * rv / RHO_W
-            Cm = (1 - rv / RHO_W) * C_th + (self.phi - theta) * (rv / RHO_W) * G / (R_V * TK)
+            air = np.maximum(self.phi-theta,0.)
+            m_tot = theta + air*rv/RHO_W
+            Cm = (1 - np.where(theta < self.phi, rv/RHO_W, 0.)) * C_th + air * (rv/RHO_W) * G/(R_V*TK)
         else:
             m_tot, Cm = theta.copy(), C_th
         f = surface_tension_ratio(T) if self.thermal_liquid else np.ones_like(T)
@@ -347,255 +350,292 @@ class HydroGrid:
         return 2.0 * A / (d1 / np.maximum(Kf[a], 1e-30) + d2 / np.maximum(Kf[b], 1e-30))
 
     # --- boundary heads
-    def _bc_terms(self, t_h, K_eff, f):
-        """returns (diag_add (N,), rhs_add (N,), info) for head/flux boundaries at time t_h."""
-        N = self.N
-        diag, rhs = np.zeros(N), np.zeros(N)
-        ID = np.arange(N).reshape(self.Ny, self.Nx)
-        info = {}
-        Kf, ff = K_eff.ravel(), f.ravel()
-        for side, spec in self.bnd.items():
-            if spec[0] == "closed":
-                continue
-            if side == "left":
-                cells, d, A, y_b = ID[:, 0], self.dx[0], self.dy, self.yc
-            elif side == "right":
-                cells, d, A, y_b = ID[:, -1], self.dx[-1], self.dy, self.yc
-            elif side == "bottom":
-                cells, d, A, y_b = ID[-1, :], self.dy[-1], self.dx, np.full(self.Nx, self.ye[-1])
-            else:
-                cells, d, A, y_b = ID[0, :], self.dy[0], self.dx, np.zeros(self.Nx)
-            ok = self.active.ravel()[cells]
-            cells, A_, yb_ = cells[ok], (A[ok] if np.ndim(A) else A), (y_b[ok] if np.ndim(y_b) else y_b)
-            if spec[0] == "head":
-                psi_b = np.asarray(spec[1](yb_, t_h), float)
-                Gb = 2.0 * Kf[cells] * A_ / d
-                yc_c = self.Y.ravel()[cells]
-                diag[cells] += Gb * ff[cells]
-                rhs[cells] += Gb * (1.0 * psi_b - (yb_ - yc_c) * (1.0 if self.gravity else 0.0))
-                info[side] = ("head", cells, Gb, psi_b, yb_ - yc_c)
-            elif spec[0] == "flux" and side == "top":
-                q = float(spec[1](t_h))
-                rhs[cells] += q * A_
-                info[side] = ("flux", cells, q * A_)
-            else:
-                raise HydroError(f"unsupported boundary {side}:{spec[0]}")
-        return diag, rhs, info
+    def vapour_water(self, theta, T):
+        if not (self.vapour and self.vapour_storage):
+            return np.zeros_like(theta)
+        rv = self._by_mat(lambda M, m: M.rho_v(theta[m], T[m]))
+        return np.maximum(self.phi-theta, 0.)*rv/RHO_W
 
-    # --- one converged implicit step
-    def step(self, dt_s, T_field, t_new_h, max_depth=7, tol_theta=1e-8, max_iter=30) -> StepResult:
-        theta0, u0 = self.theta.copy(), self.u.copy()
-        T = np.asarray(T_field, float)
-        n_sub = 1
-        for depth in range(max_depth + 1):
-            try:
-                th, u, its, res, bflow, evap, S, extra = None, None, 0, 0.0, 0.0, 0.0, None, {}
-                self.theta, self.u = theta0.copy(), u0.copy()
-                S_acc = np.zeros((self.Ny, self.Nx))
-                dts = dt_s / n_sub
-                tot_its, tot_res, tot_b, tot_e = 0, 0.0, 0.0, 0.0
-                for s in range(n_sub):
-                    t_s = t_new_h - (n_sub - 1 - s) * dts / 3600.0
-                    r = self._substep(dts, T, t_s, tol_theta, max_iter)
-                    S_acc += r["S"] * dts
-                    tot_its += r["its"]; tot_res = max(tot_res, r["res"]); tot_b += r["bflow"] * dts; tot_e += r["evap"] * dts
-                self.total_boundary_inflow += tot_b
-                return StepResult(self.theta.copy(), S_acc / dt_s, tot_res, tot_its, n_sub, tot_b, tot_e)
-            except HydroConvergenceError:
-                n_sub *= 2
-        self.theta, self.u = theta0, u0
-        raise HydroConvergenceError(f"water step did not converge after {max_depth} halvings (dt={dt_s} s)")
+    def water_content(self, theta, T):
+        return theta + self.vapour_water(theta, np.asarray(T, float))
 
-    def _vapour_rhs(self, theta_n, T):
-        out = np.zeros(self.N)
-        if not self.vapour:
-            return out
-        Tr = np.asarray(T, float).ravel()
-        DvT = self._by_mat(lambda M, m: M.D_vT(theta_n[m], T[m])).ravel()
-        for kind in ("x", "y"):
-            if kind == "x":
-                a, b, d1, d2, A = self.xa, self.xb, self.x_d1, self.x_d2, self.x_A
-            else:
-                a, b, d1, d2, A = self.ya, self.yb, self.y_d1, self.y_d2, self.y_A
-            Dh = 2.0 * A / (d1 / np.maximum(DvT[a], 1e-30) + d2 / np.maximum(DvT[b], 1e-30))   # kg/(s K) conductance
-            inflow_a = Dh * (Tr[b] - Tr[a]) / RHO_W            # vapour flows down the temperature gradient: into a from hot b
-            np.add.at(out, a, inflow_a); np.add.at(out, b, -inflow_a)
+    def vapour_enthalpy(self, theta, T):
+        """Stored vapour energy density, referenced to liquid water at 0 C."""
+        return RHO_W*self.vapour_water(theta, T)*vapour_specific_enthalpy(T)
+
+    def theta_at_mass(self, mass, T, guess=None):
+        """Invert total water at fixed T; bounded iterates, never clipped accepted mass."""
+        theta = self.theta.copy() if guess is None else guess.copy()
+        for _ in range(24):
+            u = self.psi_of_theta(theta)
+            C = self._by_mat(lambda M, m: M.C_of(u[m]))
+            rv = self._by_mat(lambda M, m: M.rho_v(theta[m], T[m]))/RHO_W
+            air = np.maximum(self.phi-theta, 0.)
+            slope = 1.-np.where(theta<self.phi, rv, 0.) + air*rv*G/(R_V*(T+273.15))/np.maximum(C, 1e-30)
+            error = self.water_content(theta,T)-mass
+            if np.max(np.abs(error[self.active])) < 2e-13:
+                return theta
+            theta -= np.where(self.active, error/np.maximum(slope,1e-12),0.)
+            for name,M in self.materials.items():
+                mask=self._mask[name]
+                if np.any((theta[mask]<M.th_tab[0]) | (theta[mask]>M.theta_max)):
+                    raise InvalidMoistureState("Phase equilibrium lies outside the hydraulic support")
+        raise HydroConvergenceError("Local phase mass equilibrium did not converge")
+
+    def _phase_coefficients(self, theta, u, T):
+        Kl, Kv, Cm, mass, f = self._fields(theta,u,T)
+        C = self._by_mat(lambda M,m: M.C_of(u[m]))
+        dKl = self._by_mat(lambda M,m: M.dK_of(theta[m]))*C
+        air = np.maximum(self.phi-theta,0.)
+        dKv = np.where(air>0., Kv*(G/(R_V*(T+273.15))-C/np.maximum(air,1e-30)),0.)
+        return Kl,Kv,Cm,mass,f,dKl,dKv
+
+    def _bc_terms(self, t_h, K_l, f, K_v=None, T=None):
+        """Separate liquid/vapour conductances and explicit boundary enthalpy data.
+
+        A head callback may expose .temperature(y,t). Otherwise incoming water
+        is explicitly assumed at receiving-cell temperature (reported in diag).
+        """
+        diag,rhs=np.zeros(self.N),np.zeros(self.N)
+        info={};ID=np.arange(self.N).reshape(self.Ny,self.Nx)
+        kl=K_l.ravel();kv=np.zeros(self.N) if K_v is None else K_v.ravel()
+        ff=f.ravel();Tr=np.full(self.N,20.) if T is None else T.ravel()
+        for side,spec in self.bnd.items():
+            if spec[0]=="closed":continue
+            if side=="left":cells,d,A,yb=ID[:,0],self.dx[0],self.dy,self.yc
+            elif side=="right":cells,d,A,yb=ID[:,-1],self.dx[-1],self.dy,self.yc
+            elif side=="bottom":cells,d,A,yb=ID[-1,:],self.dy[-1],self.dx,np.full(self.Nx,self.ye[-1])
+            else:cells,d,A,yb=ID[0,:],self.dy[0],self.dx,np.zeros(self.Nx)
+            ok=self.active.ravel()[cells];cells,A,yb=cells[ok],np.asarray(A)[ok],np.asarray(yb)[ok]
+            if not len(cells):continue
+            if spec[0]=="head":
+                ub=np.broadcast_to(np.asarray(spec[1](yb,t_h),float),cells.shape)
+                temp_fn=getattr(spec[1],"temperature",None)
+                Tb=np.broadcast_to(np.asarray(temp_fn(yb,t_h),float),cells.shape) if temp_fn else Tr[cells]
+                fb=(ff[cells] if T is None and temp_fn is None else surface_tension_ratio(Tb)) if self.thermal_liquid else np.ones_like(Tb)
+                Gl,Gv=2*kl[cells]*A/d,2*kv[cells]*A/d
+                dy=(yb-self.Y.ravel()[cells])*(1. if self.gravity else 0.)
+                diag[cells]+=Gl*ff[cells]+Gv
+                rhs[cells]+=Gl*(fb*ub-dy)+Gv*ub
+                info[side]=dict(kind="head",cells=cells,Gl=Gl,Gv=Gv,ub=ub,fb=fb,dy=dy,
+                                Tin=Tb,assumed_temperature=temp_fn is None)
+            elif spec[0]=="flux" and side=="top":
+                owner=getattr(spec[1],"__self__",None)
+                if owner is not None and hasattr(owner,"exchange"):
+                    inf,ev=owner.exchange(t_h)
+                    ql,qv=inf*A,-ev*A
+                    Tin=owner.water_temperature(t_h,Tr[cells])
+                    info[side]=dict(kind="surface",cells=cells,ql=ql,qv=qv,Tin=Tin,
+                                    infiltration_m_s=inf,evaporation_m_s=ev,runoff_m_s=owner.runoff_rate(t_h))
+                    rhs[cells]+=ql+qv
+                else:
+                    ql=float(spec[1](t_h))*A
+                    info[side]=dict(kind="flux",cells=cells,ql=ql,qv=np.zeros_like(ql),Tin=Tr[cells],assumed_temperature=True)
+                    rhs[cells]+=ql
+            else:raise HydroError(f"unsupported boundary {side}:{spec[0]}")
+        return diag,rhs,info
+
+    def _vapour_face_flux(self, theta_n, T, kind):
+        a,b,d1,d2,A=self._face_geometry(kind)
+        if not self.vapour:return np.zeros(len(a))
+        D=self._by_mat(lambda M,m:M.D_vT(theta_n[m],T[m])).ravel()
+        Dh=2*A/(d1/np.maximum(D[a],1e-30)+d2/np.maximum(D[b],1e-30))
+        return Dh*(T.ravel()[b]-T.ravel()[a])/RHO_W
+
+    def _face_geometry(self,kind):
+        if kind=="x":return self.xa,self.xb,self.x_d1,self.x_d2,self.x_A
+        return self.ya,self.yb,self.y_d1,self.y_d2,self.y_A
+
+    def _vapour_rhs(self,theta_n,T):
+        out=np.zeros(self.N)
+        for kind in ("x","y"):
+            a,b,*_=self._face_geometry(kind)
+            q=self._vapour_face_flux(theta_n,T,kind)
+            np.add.at(out,a,q);np.add.at(out,b,-q)
         return out
 
-    def _newton_system(self, u, T, m_n, vap_rhs, t_h, dt, jac=True):
-        """Residual R(u) (and Jacobian) of the implicit mixed-form step. Returns (R, J|None, fields, scale)."""
-        theta = self.theta_of_psi(u)
-        K_l, K_v, Cm, m_k, f = self._fields(theta, u, T)
-        K_eff = K_l + K_v
-        V = self.V.ravel(); act = self.active.ravel()
-        grav = 1.0 if self.gravity else 0.0
-        ur, ff = u.ravel(), f.ravel()
-        R = V * (m_k.ravel() - m_n.ravel()) / dt - vap_rhs
-        Aabs = np.abs(vap_rhs).copy()
-        rows, cols, vals = [], [], []
-        diag = V * Cm.ravel() / dt
+    def _newton_system(self,u,T,m_n,vap_rhs,t_h,dt,jac=True):
+        theta=self.theta_of_psi(u)
+        Kl,Kv,Cm,mass,f,dKl,dKv=self._phase_coefficients(theta,u,T)
+        V=self.V.ravel();active=self.active.ravel();ur=u.ravel();ff=f.ravel()
+        residual=V*(mass.ravel()-m_n.ravel())/dt-vap_rhs-self.balance
+        absflux=np.abs(vap_rhs).copy();diag=V*Cm.ravel()/dt
+        rows,cols,vals=[],[],[]
+        for kind in ("x","y"):
+            a,b,d1,d2,A=self._face_geometry(kind)
+            dy=self.y_dy if kind=="y" and self.gravity else np.zeros(len(a))
+            for K,dK,fac,gravity in [(Kl,dKl,ff,dy),(Kv,dKv,np.ones(self.N),np.zeros(len(a)))]:
+                Gf=self._face_G(K,kind);kf=K.ravel();dk=dK.ravel()
+                head=fac[b]*ur[b]-fac[a]*ur[a]-gravity;q=Gf*head
+                np.add.at(residual,a,-q);np.add.at(residual,b,q)
+                np.add.at(absflux,a,np.abs(q));np.add.at(absflux,b,np.abs(q))
+                if jac:
+                    da=Gf**2*d1/(2*A*np.maximum(kf[a],1e-30)**2)*dk[a]
+                    db=Gf**2*d2/(2*A*np.maximum(kf[b],1e-30)**2)*dk[b]
+                    np.add.at(diag,a,Gf*fac[a]-da*head);np.add.at(diag,b,Gf*fac[b]+db*head)
+                    rows.extend([a,b]);cols.extend([b,a]);vals.extend([-db*head-Gf*fac[b],da*head-Gf*fac[a]])
+        bd,br,info=self._bc_terms(t_h,Kl,f,Kv,T)
+        residual+=bd*ur-br
         if jac:
-            dK = self._by_mat(lambda M, mm: M.dK_of(theta[mm])) * self._by_mat(lambda M, mm: M.C_of(u[mm]))
-            dKr = dK.ravel()
-        Kr = K_eff.ravel()
-        for kind in ("x", "y"):
-            Gf = self._face_G(K_eff, kind)
-            if kind == "x":
-                a, b, d1, d2, A, dyy = self.xa, self.xb, self.x_d1, self.x_d2, self.x_A, np.zeros(len(self.xa))
-            else:
-                a, b, d1, d2, A, dyy = self.ya, self.yb, self.y_d1, self.y_d2, self.y_A, self.y_dy
-            h = (ff[b] * ur[b] - ff[a] * ur[a]) - grav * dyy
-            q = Gf * h                                           # inflow to a from b
-            np.add.at(R, a, -q); np.add.at(R, b, q)
-            np.add.at(Aabs, a, np.abs(q)); np.add.at(Aabs, b, np.abs(q))
-            if jac:
-                dGa = Gf ** 2 * d1 / (2.0 * A * np.maximum(Kr[a], 1e-30) ** 2) * dKr[a]
-                dGb = Gf ** 2 * d2 / (2.0 * A * np.maximum(Kr[b], 1e-30) ** 2) * dKr[b]
-                np.add.at(diag, a, Gf * ff[a] - dGa * h)
-                np.add.at(diag, b, Gf * ff[b] + dGb * h)
-                rows += [a, b]; cols += [b, a]
-                vals += [-(dGb * h + Gf * ff[b]), -(-dGa * h + Gf * ff[a])]
-        bd, br, binfo = self._bc_terms(t_h, K_eff, f)
-        R += bd * ur - br
-        R -= self.balance
+            diag+=bd
+            for inf in info.values():
+                if inf["kind"]!="head":continue
+                cells=inf["cells"]
+                hl=inf["fb"]*inf["ub"]-ff[cells]*ur[cells]-inf["dy"]
+                hv=inf["ub"]-ur[cells]
+                diag[cells]-=inf["Gl"]*dKl.ravel()[cells]/np.maximum(Kl.ravel()[cells],1e-30)*hl
+                diag[cells]-=inf["Gv"]*dKv.ravel()[cells]/np.maximum(Kv.ravel()[cells],1e-30)*hv
+        residual[~active]=0.
+        scale=max(float(np.abs(V*(mass.ravel()-m_n.ravel())/dt)[active].max()),
+                  float(absflux[active].max()),float(np.abs(br).max()),float(np.abs(self.balance).max()),1e-16)
+        J=None
         if jac:
-            diag += bd
-            for side, inf in binfo.items():
-                if inf[0] == "head":
-                    _, cells, Gb, psi_b, dyb = inf
-                    dGb_ = Gb * dKr[cells] / np.maximum(Kr[cells], 1e-30)
-                    diag[cells] += -dGb_ * (psi_b - ff[cells] * ur[cells] - grav * dyb)
-        R[~act] = 0.0
-        scale = max(float(np.abs(V * (m_k.ravel() - m_n.ravel()) / dt)[act].max()), float(np.abs(br).max()), float(Aabs[act].max()), 1e-16)
-        J = None
-        if jac:
-            diag = np.where(act, diag, 1.0)
-            rows.append(np.arange(self.N)); cols.append(np.arange(self.N)); vals.append(diag)
-            J = sp.coo_matrix((np.concatenate(vals), (np.concatenate(rows), np.concatenate(cols))), shape=(self.N, self.N)).tocsc()
-        return R, J, scale
+            rows.append(np.arange(self.N));cols.append(np.arange(self.N));vals.append(np.where(active,diag,1.))
+            J=sp.coo_matrix((np.concatenate(vals),(np.concatenate(rows),np.concatenate(cols))),shape=(self.N,self.N)).tocsc()
+        return residual,J,scale
 
-    def _substep(self, dt, T, t_h, tol, max_iter):
-        theta_n, u_n = self.theta.copy(), self.u.copy()
-        _, _, _, m_n, _ = self._fields(theta_n, u_n, T)
-        act = self.active.ravel()
-        V = self.V.ravel()
-        Tr = T.ravel()
-        grav = 1.0 if self.gravity else 0.0
-        vap_rhs = self._vapour_rhs(theta_n, T)           # lagged thermal vapour flux (explicit), water-equivalent source
-        u = u_n.copy()
-        theta = theta_n.copy()
-        self.last_trace = []
-        lo = min(M.psi_tab[0] for M in self.materials.values()); hi = max(M.psi_max for M in self.materials.values())
-        R, J, scale = self._newton_system(u, T, m_n, vap_rhs, t_h, dt)
-        r0 = float(np.abs(R).max()) / scale
-        for it in range(1, max_iter + 1):
+    def _substep(self,dt,T,t_h,tol,max_iter,T_previous=None):
+        theta_n,u_n=self.theta.copy(),self.u.copy()
+        Told=T if T_previous is None else T_previous
+        m_n=self.water_content(theta_n,Told)
+        vap_rhs=self._vapour_rhs(theta_n,T)
+        active=self.active.ravel();V=self.V.ravel();Tr=T.ravel()
+        u=u_n.copy();theta=theta_n.copy();self.last_trace=[]
+        lo=min(M.psi_tab[0] for M in self.materials.values());hi=max(M.psi_max for M in self.materials.values())
+        for it in range(1,max_iter+1):
+            R,J,scale=self._newton_system(u,T,m_n,vap_rhs,t_h,dt)
+            r0=float(np.max(np.abs(R)))/scale
+            if r0<1e-10:
+                self.last_resvec=R/scale;break
+            try:du=splu(J).solve(-R).reshape(self.Ny,self.Nx)
+            except RuntimeError as e:raise HydroConvergenceError(f"singular Newton Jacobian ({e})") from e
+            du=np.where(self.active,du,0.)
+            if np.max(np.abs(du))<1e-9 and r0<1e-7:
+                self.last_resvec=R/scale;break
+            alpha=1.
+            for _ in range(16):
+                trial=np.clip(u+alpha*du,lo,hi)
+                Rt,_,_=self._newton_system(trial,T,m_n,vap_rhs,t_h,dt,False)
+                rt=float(np.max(np.abs(Rt)))/scale
+                if rt<(1-1e-4*alpha)*r0 or rt<1e-10:break
+                alpha*=.5
+            theta_try=self.theta_of_psi(trial)
+            error=float(np.max(np.abs(theta_try-theta)[self.active]))
+            u,theta=trial,theta_try
+            self.last_trace.append((it,error,rt,alpha));self.last_resvec=Rt/scale
+            if rt<1e-10 or (error<tol and rt<1e-7):break
+        else:raise HydroConvergenceError(f"Newton did not converge (scaled residual {rt:.3e})")
+        theta=self.theta_of_psi(u)
+        Kl,Kv,_,mass,f=self._fields(theta,u,T)
+        inflow=np.zeros(self.N);liq_in=np.zeros(self.N);heat=np.zeros(self.N);ff=f.ravel();ur=u.ravel()
+        for kind in ("x","y"):
+            a,b,*_=self._face_geometry(kind)
+            dy=self.y_dy if kind=="y" and self.gravity else np.zeros(len(a))
+            ql=self._face_G(Kl,kind)*(ff[b]*ur[b]-ff[a]*ur[a]-dy)
+            qv=self._face_G(Kv,kind)*(ur[b]-ur[a])+self._vapour_face_flux(theta_n,T,kind)
+            enthalpy=RHO_W*(C_W*np.where(ql>0,Tr[b],Tr[a])*ql
+                            +vapour_specific_enthalpy(np.where(qv>0,Tr[b],Tr[a]))*qv)
+            np.add.at(inflow,a,ql+qv);np.add.at(inflow,b,-ql-qv)
+            np.add.at(liq_in,a,ql);np.add.at(liq_in,b,-ql)
+            np.add.at(heat,a,enthalpy);np.add.at(heat,b,-enthalpy)
+        _,_,info=self._bc_terms(t_h,Kl,f,Kv,T)
+        bflow,bheat=0.,0.;surf={};assumed=False
+        for inf in info.values():
+            cells=inf["cells"]
+            if inf["kind"]=="head":
+                ql=inf["Gl"]*(inf["fb"]*inf["ub"]-ff[cells]*ur[cells]-inf["dy"])
+                qv=inf["Gv"]*(inf["ub"]-ur[cells])
+            else:ql,qv=inf["ql"],inf["qv"]
+            Tin=inf["Tin"]
+            hb=RHO_W*(C_W*np.where(ql>0,Tin,Tr[cells])*ql
+                       +vapour_specific_enthalpy(np.where(qv>0,Tin,Tr[cells]))*qv)
+            np.add.at(inflow,cells,ql+qv);np.add.at(liq_in,cells,ql);np.add.at(heat,cells,hb)
+            bflow+=float(np.sum(ql+qv));bheat+=float(np.sum(hb));assumed|=inf.get("assumed_temperature",False)
+            if inf["kind"]=="surface":
+                surf={out:inf[key]*dt for key,out in [("infiltration_m_s","infiltrated_depth_m"),("evaporation_m_s","evaporated_depth_m"),("runoff_m_s","runoff_depth_m")]}
+        balance_heat=RHO_W*C_W*Tr*self.balance
+        vap_dE=(self.vapour_enthalpy(theta,T)-self.vapour_enthalpy(theta_n,Told)).ravel()*V
+        heat+=balance_heat-vap_dE/dt
+        dm=(mass-m_n).ravel()*V
+        local_mass=dm-dt*(inflow+self.balance)
+        mass_abs=abs(float(local_mass[active].sum()))
+        denom=max(float(np.sum(mass.ravel()[active]*V[active])),1e-12)
+        if mass_abs/denom>1e-8 or np.max(np.abs(local_mass[active]))>max(1e-12,denom*1e-9):
+            raise HydroConvergenceError("Water residual exceeds the local/global acceptance tolerance")
+        EV=RHO_W*(liq_in+self.balance-(theta-theta_n).ravel()*V/dt)
+        self.theta,self.u=theta,u
+        k_exposure=retention_exposure=0
+        for name,material in self.materials.items():
+            values=theta[self._mask[name]]
+            if material.measured_K_range is not None:
+                lower,upper=material.measured_K_range
+                k_exposure+=int(((values<lower)|(values>upper)).sum())
+            lower,upper=material.measured_retention_range
+            retention_exposure+=int(((values<lower)|(values>upper)).sum())
+        diag=dict(extrapolated_K_cell_seconds=k_exposure*dt,extrapolated_retention_cell_seconds=retention_exposure*dt,
+                  mass_residual_m3_per_m=mass_abs,local_mass_residual_max_m3_per_m=float(np.abs(local_mass[active]).max()),
+                  boundary_heat_J_per_m=bheat*dt,balance_heat_J_per_m=float(balance_heat[active].sum())*dt,
+                  vapour_storage_change_J_per_m=float(vap_dE[active].sum()),
+                  boundary_temperature_assumed_local=assumed,**surf)
+        return dict(S=np.where(self.active,heat.reshape(self.Ny,self.Nx),0.),its=it,res=mass_abs/denom,
+                    bflow=bflow,evap=float(EV[active].sum()),diag=diag)
+
+    def step(self,dt_s,T_field,t_new_h,max_depth=7,tol_theta=1e-8,max_iter=30):
+        if dt_s<=0:raise ValueError("Positive hydraulic timestep required")
+        theta0,u0=self.theta.copy(),self.u.copy();T=np.asarray(T_field,float)
+        previous=None if self.temperature is None else self.temperature.copy()
+        for depth in range(max_depth+1):
+            self.theta,self.u=theta0.copy(),u0.copy()
+            S_acc=np.zeros_like(self.theta);tot_its,tot_res,tot_b,tot_e=0,0.,0.,0.;diag={}
+            times=np.linspace(t_new_h-dt_s/3600,t_new_h,2**depth+1)
+            events=[]
+            for spec in self.bnd.values():
+                owner=getattr(spec[1],"__self__",None) if len(spec)>1 else None
+                if owner is not None and hasattr(owner,"t_h"):events.extend(owner.t_h)
+            times=np.unique(np.r_[times,[t for t in events if times[0]<t<times[-1]]])
             try:
-                du = splu(J).solve(-R).reshape(self.Ny, self.Nx)
-            except RuntimeError as e:           # singular Jacobian: let the caller halve the sub-step instead of aborting
-                raise HydroConvergenceError(f"singular Newton Jacobian ({e})")
-            du = np.where(self.active, du, 0.0)
-            if float(np.max(np.abs(du))) < 1e-9 and r0 < 1e-5:
-                # the full Newton correction is below 1 nm of pressure head: converged to the representable floor of the
-                # residual (the scaled residual cannot fall further because the update itself is negligible)
-                self.last_trace.append((it, 0.0, r0, 0.0)); self.last_resvec = R / scale
-                break
-            alpha, accepted = 1.0, False
-            for _bt in range(12):
-                u_try = np.clip(u + alpha * du, lo, hi)
-                R_try, _, _ = self._newton_system(u_try, T, m_n, vap_rhs, t_h, dt, jac=False)
-                r_try = float(np.abs(R_try).max()) / scale
-                if r_try < (1.0 - 1e-4 * alpha) * r0 or r_try < 1e-11:
-                    accepted = True
-                    break
-                alpha *= 0.5
-            if not accepted:
-                u_try = np.clip(u + alpha * du, lo, hi); R_try, _, _ = self._newton_system(u_try, T, m_n, vap_rhs, t_h, dt, jac=False)
-                r_try = float(np.abs(R_try).max()) / scale
-            theta_try = self.theta_of_psi(u_try)
-            err = float(np.max(np.abs(theta_try - theta)[self.active]))
-            u, theta = u_try, theta_try
-            self.last_trace.append((it, err, r_try, alpha))
-            self.last_resvec = R_try / scale
-            if r_try < 1e-10 or (alpha >= 1.0 and err < tol) or (err == 0.0 and r_try < 1e-7):
-                break
-            R, J, scale = self._newton_system(u, T, m_n, vap_rhs, t_h, dt)
-            r0 = float(np.abs(R).max()) / scale
-        else:
-            raise HydroConvergenceError(f"Newton did not converge (max dtheta {err:.2e}, scaled residual {r_try:.2e})")
-        # ---- diagnostics: fluxes, mass balance, energy source
-        K_l, K_v, Cm, m_np1, f = self._fields(theta, u, T)
-        K_eff = K_l + K_v
-        _bd, _br, binfo = self._bc_terms(t_h, K_eff, f)
-        ff = f.ravel()
-        inflow = np.zeros(self.N)            # total (liquid+iso-vapour) inflow m3/s/m
-        liq_in = np.zeros(self.N)
-        S = np.zeros(self.N)
-        Tr = T.ravel()
-        ur = u.ravel()
-        for kind in ("x", "y"):
-            Gt = self._face_G(K_eff, kind); Gl = self._face_G(K_l, kind); Gv = self._face_G(K_v, kind)
-            frac = Gl / np.maximum(Gl + Gv, 1e-300)
-            if kind == "x":
-                a, b, dyy = self.xa, self.xb, np.zeros(len(self.xa))
-            else:
-                a, b, dyy = self.ya, self.yb, self.y_dy
-            q_ba = Gt * ((ff[b] * ur[b] - ff[a] * ur[a]) - grav * dyy)       # inflow to a from b
-            np.add.at(inflow, a, q_ba); np.add.at(inflow, b, -q_ba)
-            ql = frac * q_ba
-            np.add.at(liq_in, a, ql); np.add.at(liq_in, b, -ql)
-            donor_T = np.where(ql > 0, Tr[b], Tr[a])                          # liquid from b to a if ql>0
-            Fl = RHO_W * C_W * donor_T * ql                                    # W/m entering a
-            np.add.at(S, a, Fl); np.add.at(S, b, -Fl)
-        bflow = 0.0
-        for side, inf in binfo.items():
-            if inf[0] == "head":
-                _, cells, Gb, psi_b, dyb = inf
-                qb = Gb * (psi_b - ff[cells] * ur[cells] - grav * dyb)
-                fr = K_l.ravel()[cells] / np.maximum(K_eff.ravel()[cells], 1e-300)
-            else:
-                _, cells, qb = inf
-                fr = np.ones(len(cells))
-            np.add.at(inflow, cells, qb)
-            np.add.at(liq_in, cells, fr * qb)
-            np.add.at(S, cells, RHO_W * C_W * Tr[cells] * fr * qb)
-            bflow += float(qb.sum())
-        inflow += vap_rhs
-        dm = (m_np1 - m_n).ravel() * V
-        # vap_rhs is internally conservative (sums to zero), so only boundary flow changes the domain total
-        res = abs(float(dm[act].sum()) - dt * (bflow + float(self.balance[act].sum())))
-        denom = max(float((m_np1.ravel() * V)[act].sum()), 1e-12)
-        # evaporation rate [kg/m3/s]: liquid lost that liquid flow does not explain
-        dtheta_V = (theta - theta_n).ravel() * V
-        EV = RHO_W * (liq_in + self.balance - dtheta_V / dt)                                    # kg/s per metre, per cell
-        EV[~act] = 0.0
-        S_phase = -(L_VAP + C_W * Tr) * EV            # W/m: latent heat + sensible enthalpy of the water that left the liquid
-        S_bal = RHO_W * C_W * Tr * self.balance          # the balancing source supplies water at the local temperature (sensible enthalpy only)
-        S = np.where(act, S + S_phase + S_bal, 0.0)
-        self.theta, self.u = theta, u
-        return dict(S=S.reshape(self.Ny, self.Nx), its=it, res=res / denom, bflow=bflow, evap=float(EV.sum()))
+                for i,(a,b) in enumerate(zip(times[:-1],times[1:])):
+                    dt=(b-a)*3600
+                    r=self._substep(dt,T,b,tol_theta,max_iter,previous if i==0 else T)
+                    S_acc+=r["S"]*dt;tot_its+=r["its"];tot_res=max(tot_res,r["res"])
+                    tot_b+=r["bflow"]*dt;tot_e+=r["evap"]*dt
+                    for key,value in r["diag"].items():
+                        if isinstance(value,bool):diag[key]=diag.get(key,False) or value
+                        elif "max_" in key:diag[key]=max(diag.get(key,0.),value)
+                        else:diag[key]=diag.get(key,0.)+value
+                self.total_boundary_inflow+=tot_b;self.temperature=T.copy()
+                return StepResult(self.theta.copy(),S_acc/dt_s,tot_res,tot_its,len(times)-1,tot_b,tot_e,diag)
+            except HydroConvergenceError:pass
+            except Exception:
+                self.theta,self.u=theta0,u0;self.temperature=previous
+                raise
+        self.theta,self.u=theta0,u0;self.temperature=previous
+        raise HydroConvergenceError(f"water step did not converge after {max_depth} halvings (dt={dt_s} s)")
 
-    def set_balance(self, T_field, t_h):
-        """BALANCED BACKGROUND. Choose a steady source field s so that the INITIAL state is an exact steady solution of the
-        discrete system (storage = 0) with the boundary heads at t_h. The source stands for the unmodelled processes that
-        maintain the observed undisturbed profile (rain, evapotranspiration, regional flow). Only the DEPARTURE from that
-        background (cable heating, changes of the boundary heads) then evolves. It is a declared modelling device; its total
-        is reported (balance_total_m3_per_s) and it carries no latent heat."""
-        self.balance = np.zeros(self.N)
-        theta = self.theta; u = self.u
-        _, _, _, m0, _ = self._fields(theta, u, np.asarray(T_field, float))
-        R0, _, _ = self._newton_system(u, np.asarray(T_field, float), m0, np.zeros(self.N), t_h, 1.0, jac=False)
-        # thermal vapour is evaluated from the initial T each step; include it at t0 so the balance is exact at t0
-        vap0 = self._vapour_rhs(theta, np.asarray(T_field, float))
-        self.balance = np.where(self.active.ravel(), R0 - vap0, 0.0)
-        self.balanced = True
+    def set_balance(self,T_field,t_h):
+        """Declared maintained background: report gross exchange as well as net."""
+        self.balance=np.zeros(self.N);T=np.asarray(T_field,float)
+        m0=self.water_content(self.theta,T)
+        R,_,_=self._newton_system(self.u,T,m0,self._vapour_rhs(self.theta,T),t_h,1.,False)
+        self.balance=np.where(self.active.ravel(),R,0.);self.balanced=True
+        self.temperature=T.copy()
 
     def balance_total_m3_per_s(self):
         return float(self.balance[self.active.ravel()].sum())
 
-    # --- diagnostics
-    def total_water_m3_per_m(self):
-        vap = np.zeros_like(self.theta)
-        return float((self.theta * self.V)[self.active].sum())
+    def balance_gross_m3_per_s(self):
+        return float(np.abs(self.balance[self.active.ravel()]).sum())
+
+    def liquid_water_m3_per_m(self):
+        return float((self.theta*self.V)[self.active].sum())
+
+    def total_water_m3_per_m(self,T_field=None):
+        T=self.temperature if T_field is None else np.asarray(T_field,float)
+        if T is None:
+            if self.vapour and self.vapour_storage:
+                raise ValueError("Temperature is required for total liquid-plus-vapour water")
+            return self.liquid_water_m3_per_m()
+        return float((self.water_content(self.theta,T)*self.V)[self.active].sum())
 
     def mean_theta_mask(self, mask):
         m = np.asarray(mask, bool) & self.active

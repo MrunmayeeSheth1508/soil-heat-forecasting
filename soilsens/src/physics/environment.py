@@ -38,6 +38,10 @@ class Environment:
     def T_profile(self):
         return DEPTHS_M, self.T.tolist()
 
+    def T_at(self,y,t):
+        col=np.array([np.interp(t,self.t_h,self.T[i]) for i in range(5)])
+        return np.interp(y,DEPTHS_M,col)
+
     def theta_at(self, y, t):
         """theta(y, t) with linear interpolation in depth (held beyond the sensors) and in time."""
         y = np.atleast_1d(np.asarray(y, float))
@@ -83,6 +87,8 @@ def build_environment(fc: dict, mode: str, fixed_T_C: float = 25.0, horizon_h: i
                       fixed_kind: str = "climatology") -> Environment:
     if mode not in MODES:
         raise ValueError(mode)
+    if not isinstance(pre_h,int) or pre_h<1 or pre_h+1>len(fc["hist_T"]):
+        raise ValueError("Declared warm-up requires available complete hourly history")
     t_h = np.arange(-pre_h, horizon_h + 1, dtype=float)
     hT = _require(np.asarray(fc["hist_T"], float)[-(pre_h + 1):], "observed temperature history").T          # (5, pre_h+1)
     # moisture history: non-positive readings are invalid (flagged source data, never reset to zero); CAUSAL forward fill with a
@@ -145,6 +151,7 @@ def far_head_function(env: Environment, material: "H.HydraulicMaterial", counter
         counter["above_porosity"] = counter.get("above_porosity", 0) + int((th >= hi).sum())
         counter["below_residual"] = counter.get("below_residual", 0) + int((th <= lo).sum())
         return material.psi_of(np.clip(th, lo, hi))
+    f.temperature = env.T_at
     return f
 
 

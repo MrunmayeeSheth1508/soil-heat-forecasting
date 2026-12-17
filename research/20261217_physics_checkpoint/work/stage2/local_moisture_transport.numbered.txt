@@ -1,0 +1,486 @@
+   1: """
+   2: local_moisture_transport.py  –  Stage B + C local moisture transport for the
+   3: SoilSens cable-ground model.
+   4: 
+   5: STAGE B: isothermal liquid redistribution via Richards equation.
+   6: STAGE C: coupled Philip–de Vries heat-and-moisture transport (liquid + vapour).
+   7: 
+   8: Both stages solve on the same 2D Cartesian finite-volume grid as the thermal
+   9: solver.  The module is called FROM the 2D cross-section solver; it never imports
+  10: the thermal solver directly (to avoid circular imports).
+  11: 
+  12: Design rules (matching the project constraints):
+  13:   - Every parameter that is not directly measured carries basis="assumed" or
+  14:     basis="fitted" and a source string.
+  15:   - K(θ) in the dry range (below the Darmstadt measured range) is NOT
+  16:     silently extrapolated; a van Genuchten fit is applied and labelled "fitted".
+  17:   - No moisture transport output is produced from the thermal-only solver.
+  18:   - Moisture boundary conditions: far boundary held at the prescribed background
+  19:     moisture (from local_state or background series); surface is a no-flux
+  20:     boundary (no rain/evaporation data at this stage).
+  21:   - Mass is conserved to round-off by construction (cell-centred FV, upstream
+  22:     flux, explicit in moisture with sub-stepped time integration).
+  23:   - Outputs: θ field (m³/m³) at each reported timestep; latent-heat source
+  24:     term for the energy equation (Stage C only).
+  25: 
+  26: Physical model summary
+  27: -----------------------
+  28: Liquid flux (Darcy–Richards, gravitational term neglected for near-cable
+  29: horizontal transport at this stage):
+  30:     q_l = -K(θ) ∂ψ/∂x_i   [m/s]
+  31: 
+  32: Vapour flux (Philip–de Vries, Stage C only):
+  33:     q_v = -D_vT ∇T - D_vθ ∇θ   [kg/(m² s)]
+  34:     where D_vT = ρ_vs(T) · D_a · f_tortuosity · β_enhancement · dh/dT
+  35:           D_vθ = ρ_vs(T) · D_a · f_tortuosity · h(T,θ) · dψ/dθ / (ρ_w g)
+  36:     h = exp(ψ g / (R_v T))  [relative humidity at pore scale]
+  37: 
+  38: Moisture conservation (combined liquid + vapour, Stage C):
+  39:     ρ_w ∂θ/∂t + ∂(ρ_vs θ_a)/∂t = -∇·(ρ_w q_l + q_v)
+  40: 
+  41: Energy source correction (Stage C): latent-heat term -L ∇·q_v is added to the
+  42: thermal solver's source field each timestep.
+  43: 
+  44: Numerical method:
+  45:   - Explicit subcycling in moisture with dt_moisture = dt_thermal / N_sub.
+  46:   - N_sub chosen automatically to satisfy a CFL-like stability criterion.
+  47:   - Interface conductances: arithmetic mean of K(θ) at adjacent cell centres.
+  48:   - Gradient at face: (θ_j - θ_i) / d_ij  (central difference).
+  49:   - Mass residual checked each reported timestep; raises if > 1e-8 relative.
+  50: 
+  51: NOT implemented in this module:
+  52:   - Gravitational drainage (∂z term in Darcy flux) — neglected; near-cable
+  53:     horizontal transport dominates over short time scales.
+  54:   - Soil shrinkage and air gaps after drying.
+  55:   - Rain infiltration or surface evaporation boundary conditions.
+  56:   - Contact resistance changes with moisture.
+  57: """
+  58: 
+  59: from __future__ import annotations
+  60: import math
+  61: import warnings
+  62: from dataclasses import dataclass, field
+  63: from pathlib import Path
+  64: from typing import Optional
+  65: 
+  66: import numpy as np
+  67: import pandas as pd
+  68: from scipy.interpolate import interp1d
+  69: 
+  70: # Physical constants
+  71: RHO_W   = 1000.0          # kg/m³ liquid water density
+  72: RHO_ICE = 917.0           # kg/m³ (unused; no freezing)
+  73: C_W     = 4182.0          # J/(kg·K)
+  74: L_VAP   = 2.45e6          # J/kg  latent heat of vaporization (at ~20 °C)
+  75: R_V     = 461.5           # J/(kg·K) specific gas constant of water vapour
+  76: G       = 9.81            # m/s²
+  77: D_A0    = 2.17e-5         # m²/s  binary vapour–air diffusion at 273 K, 1 atm
+  78: T0_K    = 273.15          # K  (0 °C)
+  79: 
+  80: PKG = Path(__file__).resolve().parents[3] / "SoilSens_Ampacity_Dataset"
+  81: _CURVE_CACHE: dict = {}
+  82: 
+  83: 
+  84: # ─────────────────────────────────────────────────────────────── data loading
+  85: def _load_curves(material_id: str) -> dict:
+  86:     """Load water retention ψ(θ) and K(θ) curves from the dataset."""
+  87:     if material_id in _CURVE_CACHE:
+  88:         return _CURVE_CACHE[material_id]
+  89:     C = pd.read_csv(PKG / "03_Installation_and_Materials" / "Material_Curves.csv",
+  90:                     low_memory=False)
+  91:     out: dict = {}
+  92: 
+  93:     # retention: x = VWC %, y = pF (= log10(-h_cm))
+  94:     ret = C[(C.material_id == material_id) & (C.curve_type == "water_retention")]
+  95:     if len(ret) > 0:
+  96:         x = ret.x_value.values / 100.0          # → m³/m³
+  97:         y = ret.y_value.values                  # pF
+  98:         # pF = log10(|ψ| in cm_H2O);  ψ in m = -10^pF × 0.01
+  99:         psi_m = -10.0 ** y * 0.01              # suction head in metres (negative = suction)
+ 100:         idx = np.argsort(x)                     # sort by θ ascending
+ 101:         out["retention_theta"] = x[idx]
+ 102:         out["retention_psi_m"] = psi_m[idx]    # becomes more negative (drier) as θ decreases
+ 103: 
+ 104:     # K(θ): x = VWC %, y = m/s
+ 105:     kh = C[(C.material_id == material_id) & (C.curve_type == "unsaturated_hydraulic_conductivity")]
+ 106:     if len(kh) > 0:
+ 107:         x = kh.x_value.values / 100.0
+ 108:         y = kh.y_value.values                  # m/s
+ 109:         idx = np.argsort(x)
+ 110:         out["K_theta"] = x[idx]
+ 111:         out["K_m_s"]   = y[idx]
+ 112: 
+ 113:     _CURVE_CACHE[material_id] = out
+ 114:     return out
+ 115: 
+ 116: 
+ 117: # ─────────────────────────────────────────────────────────────── van Genuchten fit
+ 118: class VanGenuchten:
+ 119:     """
+ 120:     van Genuchten–Mualem model fitted to the measured retention data.
+ 121:     Used ONLY to extrapolate K(θ) into the dry range where measurements are absent.
+ 122:     Parameters are fitted from the measured ψ(θ) curve; they carry basis='fitted'.
+ 123: 
+ 124:     ψ(θ) = -1/α · [(Se^(-1/m) - 1)^(1/n)]   (m of water head, negative = suction)
+ 125:     Se   = (θ - θ_r) / (θ_s - θ_r)
+ 126:     K(Se)= K_s · Se^0.5 · [1 - (1 - Se^(1/m))^m]^2    (Mualem)
+ 127:     """
+ 128: 
+ 129:     def __init__(self, material_id: str, theta_s: float, theta_r: float = 0.01,
+ 130:                  K_s_m_s: float = 1e-6):
+ 131:         """
+ 132:         material_id  : DARM_SAND etc.
+ 133:         theta_s      : saturated volumetric water content (assumed = porosity)
+ 134:         theta_r      : residual VWC (assumed; labelled)
+ 135:         K_s_m_s      : saturated hydraulic conductivity [m/s] (assumed if not measured)
+ 136:         """
+ 137:         self.mat = material_id
+ 138:         self.theta_s = theta_s
+ 139:         self.theta_r = theta_r
+ 140:         self.K_s = K_s_m_s
+ 141:         # fit α, n from measured retention
+ 142:         curves = _load_curves(material_id)
+ 143:         if "retention_theta" not in curves:
+ 144:             raise ValueError(f"no retention curve for {material_id}")
+ 145:         self._fit(curves["retention_theta"], curves["retention_psi_m"])
+ 146:         # store measured K for the mid-range so the extrapolation is anchored
+ 147:         self._K_meas_theta = curves.get("K_theta")
+ 148:         self._K_meas_m_s   = curves.get("K_m_s")
+ 149:         self._anchor_K_s()
+ 150: 
+ 151:     def _fit(self, theta: np.ndarray, psi_m: np.ndarray):
+ 152:         """Fit n, m=1-1/n, α using log-spaced θ percentiles (robust to noise)."""
+ 153:         from scipy.optimize import curve_fit
+ 154:         # only use points inside (θ_r, θ_s)
+ 155:         mask = (theta > self.theta_r + 0.001) & (theta < self.theta_s - 0.001) & (psi_m < 0)
+ 156:         th, ps = theta[mask], psi_m[mask]
+ 157:         if len(th) < 5:
+ 158:             self.alpha = 0.5; self.n = 1.5; self.m = 1 - 1/1.5; return
+ 159: 
+ 160:         def vg_psi(theta_arr, alpha, n):
+ 161:             Se = np.clip((theta_arr - self.theta_r) / (self.theta_s - self.theta_r), 1e-9, 1 - 1e-9)
+ 162:             m = 1 - 1/n
+ 163:             return -1/alpha * (Se**(-1/m) - 1)**(1/n)
+ 164: 
+ 165:         try:
+ 166:             p0 = [1.0, 1.5]
+ 167:             bounds = ([0.001, 1.001], [100.0, 10.0])
+ 168:             popt, _ = curve_fit(vg_psi, th, ps, p0=p0, bounds=bounds, maxfev=5000)
+ 169:             self.alpha, self.n = float(popt[0]), float(popt[1])
+ 170:         except Exception:
+ 171:             self.alpha, self.n = 0.5, 1.5
+ 172:         self.m = 1 - 1/self.n
+ 173: 
+ 174:     def _anchor_K_s(self):
+ 175:         """Anchor K_s so that the Mualem formula matches measured K in the mid-range."""
+ 176:         if self._K_meas_theta is None or len(self._K_meas_theta) == 0:
+ 177:             return
+ 178:         # use the median measured K and Se to back-calculate K_s
+ 179:         thm = np.median(self._K_meas_theta)
+ 180:         km  = np.median(self._K_meas_m_s)
+ 181:         Se  = np.clip((thm - self.theta_r) / (self.theta_s - self.theta_r), 1e-9, 1-1e-9)
+ 182:         mualem = Se**0.5 * (1 - (1 - Se**(1/self.m))**self.m)**2
+ 183:         if mualem > 1e-12:
+ 184:             self.K_s = km / mualem
+ 185: 
+ 186:     def psi(self, theta: float) -> float:
+ 187:         """Suction head in m (negative = suction)."""
+ 188:         Se = max((theta - self.theta_r) / (self.theta_s - self.theta_r), 1e-9)
+ 189:         Se = min(Se, 1 - 1e-9)
+ 190:         return -1/self.alpha * (Se**(-1/self.m) - 1)**(1/self.n)
+ 191: 
+ 192:     def dpsi_dtheta(self, theta: float) -> float:
+ 193:         """d(psi)/d(theta) in m/(m³/m³). Negative (suction increases as θ decreases)."""
+ 194:         eps = 1e-6 * self.theta_s
+ 195:         return (self.psi(theta + eps) - self.psi(theta - eps)) / (2*eps)
+ 196: 
+ 197:     def K(self, theta: float) -> float:
+ 198:         """Unsaturated hydraulic conductivity in m/s (Mualem–van Genuchten)."""
+ 199:         Se = max((theta - self.theta_r) / (self.theta_s - self.theta_r), 1e-9)
+ 200:         Se = min(Se, 1 - 1e-9)
+ 201:         return self.K_s * Se**0.5 * (1 - (1 - Se**(1/self.m))**self.m)**2
+ 202: 
+ 203: 
+ 204: # ────────────────────────────────────────────────────────── moisture model config
+ 205: @dataclass
+ 206: class MoistureParams:
+ 207:     """
+ 208:     Per-region moisture parameters.  Every non-measured value carries a note.
+ 209:     """
+ 210:     material_id: str            # e.g. 'DARM_SAND'
+ 211:     theta_s: float              # saturated VWC = porosity [m³/m³]; sourced from dataset
+ 212:     theta_r: float = 0.01       # residual VWC [m³/m³]; assumed (labelled)
+ 213:     K_s_m_s: float = 1e-6      # sat. hydraulic conductivity [m/s]; assumed if not measured
+ 214:     stage: str = "B"            # "B" = isothermal Richards; "C" = coupled P-dV
+ 215:     # vapour closure params (Stage C) — all assumed from literature
+ 216:     tortuosity: float = 0.66    # De Vries tortuosity factor (assumed)
+ 217:     beta_enhancement: float = 4.0  # thermal enhancement factor (assumed; 2–10 in literature)
+ 218:     _vg: VanGenuchten = field(init=False, repr=False)
+ 219: 
+ 220:     def __post_init__(self):
+ 221:         self._vg = VanGenuchten(self.material_id, self.theta_s, self.theta_r, self.K_s_m_s)
+ 222: 
+ 223:     def psi(self, theta: float) -> float:
+ 224:         return self._vg.psi(theta)
+ 225: 
+ 226:     def dpsi_dtheta(self, theta: float) -> float:
+ 227:         return self._vg.dpsi_dtheta(theta)
+ 228: 
+ 229:     def K_liq(self, theta: float) -> float:
+ 230:         """Hydraulic conductivity [m/s]; uses measured K where available, VG fit elsewhere."""
+ 231:         curves = _load_curves(self.material_id)
+ 232:         if "K_theta" in curves:
+ 233:             K_th = curves["K_theta"]
+ 234:             K_ms = curves["K_m_s"]
+ 235:             if K_th.min() <= theta <= K_th.max():
+ 236:                 return float(np.interp(theta, K_th, K_ms))
+ 237:         return self._vg.K(theta)
+ 238: 
+ 239:     def D_liq(self, theta: float) -> float:
+ 240:         """Soil water diffusivity D_l = K(θ) |dψ/dθ| [m²/s]."""
+ 241:         return self.K_liq(theta) * abs(self.dpsi_dtheta(theta))
+ 242: 
+ 243:     # ---- vapour closures (Stage C) ----------------------------------------
+ 244:     @staticmethod
+ 245:     def sat_vapour_density(T_C: float) -> float:
+ 246:         """Saturated vapour density ρ_vs [kg/m³] via Tetens approximation."""
+ 247:         T = T_C + 273.15
+ 248:         e_s = 611.2 * math.exp(17.67 * T_C / (T_C + 243.5))   # Pa
+ 249:         return e_s / (R_V * T)
+ 250: 
+ 251:     @staticmethod
+ 252:     def dsat_vapour_density_dT(T_C: float) -> float:
+ 253:         """d(ρ_vs)/dT [kg/(m³·K)]."""
+ 254:         eps = 0.1
+ 255:         return (MoistureParams.sat_vapour_density(T_C + eps) -
+ 256:                 MoistureParams.sat_vapour_density(T_C - eps)) / (2*eps)
+ 257: 
+ 258:     def relative_humidity(self, theta: float, T_C: float) -> float:
+ 259:         """Pore-scale relative humidity from Kelvin equation h=exp(ψ·g/(R_v·T))."""
+ 260:         psi = self.psi(theta)                   # m (suction, negative)
+ 261:         T_K = T_C + 273.15
+ 262:         return math.exp(psi * G / (R_V * T_K))
+ 263: 
+ 264:     def D_a(self, T_C: float, theta: float, porosity: float) -> float:
+ 265:         """Vapour diffusion coefficient in soil pores [m²/s] (De Vries)."""
+ 266:         T_K = T_C + 273.15
+ 267:         D_a_free = D_A0 * (T_K / T0_K)**1.75   # free-air diffusion vs T
+ 268:         theta_a = max(porosity - theta, 0.0)    # air-filled porosity
+ 269:         return D_a_free * self.tortuosity * theta_a
+ 270: 
+ 271:     def D_vT(self, theta: float, T_C: float, porosity: float) -> float:
+ 272:         """Thermal vapour diffusivity [kg/(m·s·K)] driving ∇T part of vapour flux."""
+ 273:         h   = self.relative_humidity(theta, T_C)
+ 274:         drv = self.dsat_vapour_density_dT(T_C)
+ 275:         # from Philip & de Vries: q_v_thermal = -D_vT ∇T
+ 276:         # D_vT = D_a · ρ_vs_slope + ρ_vs · h_slope_T  (simplified; full form is below)
+ 277:         rho_vs = self.sat_vapour_density(T_C)
+ 278:         # dh/dT at fixed θ: d/dT [exp(ψ g/(R_v T))] = h·ψ·g/(R_v·T²)·(-1)  (psi is fixed here)
+ 279:         T_K = T_C + 273.15
+ 280:         psi = self.psi(theta)
+ 281:         dh_dT = h * (-psi * G / (R_V * T_K**2))   # positive if psi<0: RH rises with T
+ 282:         Da = self.D_a(T_C, theta, porosity)
+ 283:         return self.beta_enhancement * Da * (rho_vs * dh_dT + h * drv)
+ 284: 
+ 285:     def D_vtheta(self, theta: float, T_C: float, porosity: float) -> float:
+ 286:         """Moisture vapour diffusivity [kg/m/s/(m³/m³)] driving ∇θ part of vapour flux."""
+ 287:         h   = self.relative_humidity(theta, T_C)
+ 288:         rho_vs = self.sat_vapour_density(T_C)
+ 289:         # dh/dθ via chain rule: dh/dψ · dψ/dθ; dh/dψ = h·g/(R_v·T) (from Kelvin)
+ 290:         T_K = T_C + 273.15
+ 291:         dh_dpsi = h * G / (R_V * T_K)
+ 292:         dpsi_dth = self.dpsi_dtheta(theta)
+ 293:         Da = self.D_a(T_C, theta, porosity)
+ 294:         return self.beta_enhancement * Da * rho_vs * dh_dpsi * dpsi_dth
+ 295: 
+ 296: 
+ 297: # ─────────────────────────────────────────────────────────── moisture grid state
+ 298: class MoistureGrid:
+ 299:     """
+ 300:     Holds the θ field on the same grid as the thermal solver.
+ 301:     Provides one-step and multi-step transport.
+ 302: 
+ 303:     Parameters
+ 304:     ----------
+ 305:     theta_init : (Ny, Nx) ndarray  initial VWC field
+ 306:     region     : (Ny, Nx) str array — 'backfill', 'native', 'cable:*' etc.
+ 307:     params_map : dict[region_kind_str -> MoistureParams]  — 'backfill' and 'native'
+ 308:     dx, dy     : (Nx,) and (Ny,) cell widths [m]
+ 309:     theta_far  : float  far-boundary moisture (held fixed = background scenario)
+ 310:     stage      : 'B' or 'C'
+ 311:     """
+ 312: 
+ 313:     def __init__(self, theta_init: np.ndarray, region: np.ndarray,
+ 314:                  params_map: dict, dx: np.ndarray, dy: np.ndarray,
+ 315:                  theta_far: float, stage: str = "B"):
+ 316:         self.theta = theta_init.copy().astype(float)
+ 317:         self.region = region
+ 318:         self.params_map = params_map
+ 319:         self.dx = dx
+ 320:         self.dy = dy
+ 321:         self.theta_far = theta_far
+ 322:         self.stage = stage
+ 323:         Ny, Nx = theta_init.shape
+ 324:         self.Ny, self.Nx = Ny, Nx
+ 325:         # cable cells: no moisture transport (replace by backfill θ in diagnostics)
+ 326:         self.cable_mask = np.array(
+ 327:             [[reg.startswith("cable") for reg in row] for row in region], dtype=bool)
+ 328:         self.active = ~self.cable_mask
+ 329:         self.mass0 = self._total_mass()
+ 330: 
+ 331:     # ---- helpers ------------------------------------------------------------
+ 332:     def _params(self, i: int, j: int) -> Optional[MoistureParams]:
+ 333:         reg = self.region[i, j]
+ 334:         kind = reg.split(":")[0]
+ 335:         return self.params_map.get(kind)
+ 336: 
+ 337:     def _D_liq(self, i: int, j: int) -> float:
+ 338:         p = self._params(i, j)
+ 339:         if p is None:
+ 340:             return 0.0
+ 341:         return p.D_liq(float(self.theta[i, j]))
+ 342: 
+ 343:     def _total_mass(self) -> float:
+ 344:         """Sum θ·dx·dy over active (non-cable) cells."""
+ 345:         vol = np.outer(self.dy, self.dx)
+ 346:         return float((self.theta * vol * self.active).sum())
+ 347: 
+ 348:     # ---- explicit subcycled step -------------------------------------------
+ 349:     def step(self, dt_s: float, T_field: Optional[np.ndarray] = None) -> np.ndarray:
+ 350:         """
+ 351:         Advance moisture by dt_s seconds.  Returns the latent-heat source field
+ 352:         [W/m³] for use in the thermal solver (zero for Stage B).
+ 353: 
+ 354:         Uses explicit subcycling with N_sub substeps for stability.
+ 355:         Stage C: T_field (Ny, Nx) in °C is required for vapour fluxes.
+ 356:         """
+ 357:         if self.stage == "C" and T_field is None:
+ 358:             raise ValueError("Stage C requires T_field")
+ 359: 
+ 360:         # estimate stable dt via D_max · dt / h² < 0.5
+ 361:         h_min = min(self.dx.min(), self.dy.min())
+ 362:         D_arr = np.zeros((self.Ny, self.Nx))
+ 363:         for i in range(self.Ny):
+ 364:             for j in range(self.Nx):
+ 365:                 D_arr[i, j] = self._D_liq(i, j)
+ 366:         D_max = max(float(D_arr.max()), 1e-20)
+ 367:         dt_cfl = 0.4 * h_min**2 / D_max
+ 368:         N_sub = max(1, math.ceil(dt_s / dt_cfl))
+ 369:         dt_sub = dt_s / N_sub
+ 370: 
+ 371:         Q_latent = np.zeros((self.Ny, self.Nx))   # accumulated latent-heat [J/m³] per dt_s
+ 372:         for _ in range(N_sub):
+ 373:             dth, q_lat = self._explicit_step(dt_sub, T_field)
+ 374:             self.theta += dth
+ 375:             Q_latent += q_lat
+ 376:         # latent heat source rate [W/m³] = J/m³ / dt_s
+ 377:         return Q_latent / dt_s
+ 378: 
+ 379:     def _explicit_step(self, dt_s: float, T_field: Optional[np.ndarray]) -> tuple:
+ 380:         """Single explicit substep. Returns (dtheta, Q_latent_J_per_m3)."""
+ 381:         theta = self.theta
+ 382:         flux_x = np.zeros((self.Ny, self.Nx + 1))   # x-faces
+ 383:         flux_y = np.zeros((self.Ny + 1, self.Nx))   # y-faces
+ 384:         qv_x   = np.zeros_like(flux_x)
+ 385:         qv_y   = np.zeros_like(flux_y)
+ 386: 
+ 387:         # ---- liquid fluxes (m³ of water / (m² s)) = K dψ/dx = D_l dθ/dx --
+ 388:         # interior x-faces
+ 389:         for i in range(self.Ny):
+ 390:             for j in range(1, self.Nx):
+ 391:                 if not self.active[i, j-1] or not self.active[i, j]:
+ 392:                     continue
+ 393:                 D_L = 0.5 * (self._D_liq(i, j-1) + self._D_liq(i, j))
+ 394:                 dx_f = 0.5 * (self.dx[j-1] + self.dx[j])
+ 395:                 flux_x[i, j] = -D_L * (theta[i, j] - theta[i, j-1]) / dx_f
+ 396:         # interior y-faces
+ 397:         for i in range(1, self.Ny):
+ 398:             for j in range(self.Nx):
+ 399:                 if not self.active[i-1, j] or not self.active[i, j]:
+ 400:                     continue
+ 401:                 D_L = 0.5 * (self._D_liq(i-1, j) + self._D_liq(i, j))
+ 402:                 dy_f = 0.5 * (self.dy[i-1] + self.dy[i])
+ 403:                 flux_y[i, j] = -D_L * (theta[i, j] - theta[i-1, j]) / dy_f
+ 404: 
+ 405:         # ---- vapour fluxes (Stage C) [kg/(m² s)] → convert to m³/m³/s -----
+ 406:         q_latent = np.zeros((self.Ny, self.Nx))
+ 407:         if self.stage == "C" and T_field is not None:
+ 408:             for i in range(self.Ny):
+ 409:                 for j in range(1, self.Nx):
+ 410:                     if not self.active[i, j-1] or not self.active[i, j]:
+ 411:                         continue
+ 412:                     p = self._params(i, j) or self._params(i, j-1)
+ 413:                     if p is None:
+ 414:                         continue
+ 415:                     T_f = 0.5 * (T_field[i, j-1] + T_field[i, j])
+ 416:                     th_f = 0.5 * (theta[i, j-1] + theta[i, j])
+ 417:                     por = p.theta_s
+ 418:                     dT = (T_field[i, j] - T_field[i, j-1]) / (0.5*(self.dx[j-1]+self.dx[j]))
+ 419:                     dth = (theta[i, j] - theta[i, j-1]) / (0.5*(self.dx[j-1]+self.dx[j]))
+ 420:                     DvT = p.D_vT(th_f, T_f, por)
+ 421:                     Dvth = p.D_vtheta(th_f, T_f, por)
+ 422:                     qv_x[i, j] = -(DvT * dT + Dvth * dth)   # kg/(m² s)
+ 423:             for i in range(1, self.Ny):
+ 424:                 for j in range(self.Nx):
+ 425:                     if not self.active[i-1, j] or not self.active[i, j]:
+ 426:                         continue
+ 427:                     p = self._params(i, j) or self._params(i-1, j)
+ 428:                     if p is None:
+ 429:                         continue
+ 430:                     T_f = 0.5 * (T_field[i-1, j] + T_field[i, j])
+ 431:                     th_f = 0.5 * (theta[i-1, j] + theta[i, j])
+ 432:                     por = p.theta_s
+ 433:                     dT = (T_field[i, j] - T_field[i-1, j]) / (0.5*(self.dy[i-1]+self.dy[i]))
+ 434:                     dth = (theta[i, j] - theta[i-1, j]) / (0.5*(self.dy[i-1]+self.dy[i]))
+ 435:                     DvT = p.D_vT(th_f, T_f, por)
+ 436:                     Dvth = p.D_vtheta(th_f, T_f, por)
+ 437:                     qv_y[i, j] = -(DvT * dT + Dvth * dth)
+ 438: 
+ 439:         # ---- divergence → dθ/dt -------------------------------------------
+ 440:         dtheta = np.zeros((self.Ny, self.Nx))
+ 441:         for i in range(self.Ny):
+ 442:             for j in range(self.Nx):
+ 443:                 if not self.active[i, j]:
+ 444:                     continue
+ 445:                 dx_i, dy_i = self.dx[j], self.dy[i]
+ 446:                 # liquid divergence [m³/m²/s] / m = /s × dx·dy
+ 447:                 liq_div = (flux_x[i, j+1] - flux_x[i, j]) / dx_i + \
+ 448:                           (flux_y[i+1, j] - flux_y[i, j]) / dy_i
+ 449:                 dtheta[i, j] = -liq_div * dt_s
+ 450:                 # vapour divergence → both mass and latent heat
+ 451:                 if self.stage == "C":
+ 452:                     vap_div = (qv_x[i, j+1] - qv_x[i, j]) / (dx_i * RHO_W) + \
+ 453:                               (qv_y[i+1, j] - qv_y[i, j]) / (dy_i * RHO_W)
+ 454:                     dtheta[i, j] -= vap_div * dt_s
+ 455:                     # latent heat source: -L·∇·q_v [W/m³]; here accumulated as J/m³
+ 456:                     vap_div_kg = (qv_x[i, j+1] - qv_x[i, j]) / dx_i + \
+ 457:                                  (qv_y[i+1, j] - qv_y[i, j]) / dy_i
+ 458:                     q_latent[i, j] = -L_VAP * vap_div_kg * dt_s   # J/m³ per substep
+ 459: 
+ 460:         # apply; clamp to [0, theta_s]
+ 461:         theta_new = theta + dtheta
+ 462:         for i in range(self.Ny):
+ 463:             for j in range(self.Nx):
+ 464:                 p = self._params(i, j)
+ 465:                 if p is not None:
+ 466:                     theta_new[i, j] = float(np.clip(theta_new[i, j], p.theta_r * 0.5, p.theta_s))
+ 467:         dtheta = theta_new - theta
+ 468: 
+ 469:         # cable cells: no change
+ 470:         dtheta[self.cable_mask] = 0.0
+ 471:         q_latent[self.cable_mask] = 0.0
+ 472:         return dtheta, q_latent
+ 473: 
+ 474:     # ---- diagnostics --------------------------------------------------------
+ 475:     def mass_residual(self) -> float:
+ 476:         """Fractional mass residual = (current - initial) / initial."""
+ 477:         m = self._total_mass()
+ 478:         return (m - self.mass0) / max(abs(self.mass0), 1e-12)
+ 479: 
+ 480:     def mean_theta(self, region_kind: str) -> float:
+ 481:         mask = np.array([[r.split(":")[0] == region_kind for r in row]
+ 482:                          for row in self.region], dtype=bool)
+ 483:         if not mask.any():
+ 484:             return float("nan")
+ 485:         vol = np.outer(self.dy, self.dx)
+ 486:         return float((self.theta * vol * mask).sum() / (vol * mask).sum())

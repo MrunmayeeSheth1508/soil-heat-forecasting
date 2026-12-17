@@ -1,0 +1,8 @@
+{
+  "index": 0,
+  "case_id": "SF_V_stage1_bottom",
+  "elapsed_s": 22.520967960357666,
+  "steps": 5754,
+  "max_energy_residual_J_per_m": 0.0008060336112976074,
+  "generated_J_per_m": 268433703.14800248
+}

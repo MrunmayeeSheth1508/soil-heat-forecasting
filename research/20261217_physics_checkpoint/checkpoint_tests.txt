@@ -1,0 +1,4 @@
+Executed before checkpoint commit, 17 December 2026
+Command: python -m pytest soilsens/tests proposal/code/07_local_ground_model -q
+129 passed in 82.43s (0:01:22)
+All checkpoint hashes and 501 inherited results verified; git diff --cached --check passed.

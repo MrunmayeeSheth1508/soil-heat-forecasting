@@ -262,6 +262,16 @@ class Model:
                 "Reduce dt_s or increase picard."
             )
 
+        Tc=[float((Tn[ch["idx"][ch["is_cond"]]]*w).sum()) for ch,w in zip(self.chains,cond_w)]
+        final_source,_=_sources(self,Ic,Tc,0.5*(t_old+t_new))
+        if S_extra is not None:final_source=final_source+S_extra
+        Cold=self.C if C_prev is None else C_prev
+        residual=self.C*Tn-Cold*self.T-dt_s*(final_source+bnd-self.K@Tn)
+        scale=np.maximum.reduce([np.abs(Cold*self.T),np.abs(dt_s*final_source),np.ones(self.Ntot)])
+        if np.any(np.abs(residual[free])>np.maximum(1e-5,1e-9*scale[free])):
+            raise RuntimeError("thermal_step: local energy residual exceeds tolerance")
+        self.thermal_diagnostics=dict(local_energy_residual_max_J_per_m=float(np.abs(residual[free]).max()),
+                                      energy_residual_J_per_m=float(residual[free].sum()))
         self.T = Tn
         return self.T
 
@@ -302,7 +312,8 @@ def _series_at(s, t):
 FOOTPRINT_AREA_CORRECTION = False
 
 
-def build_model(cfg, refine=1.0):
+def build_model(cfg, refine=1.0, footprint_correction=None):
+    footprint_correction = FOOTPRINT_AREA_CORRECTION if footprint_correction is None else bool(footprint_correction)
     R.validate_config(cfg)
     if "cross_section_2d" not in cfg["solver_support"]:
         raise NotImplementedError(f"case {cfg['case_id']}: cross_section_2d not in solver_support {cfg['solver_support']}")
@@ -329,6 +340,20 @@ def build_model(cfg, refine=1.0):
     for (cx, cy), cab in zip(cable_pos, cfg["cables"]):
         rs = val(cfg["cable_types"][cab["cable_type"]]["layers"][-1]["r_outer_m"])
         fine_x.append((cx - rs - 0.01, cx + rs + 0.01)); fine_y.append((cy - rs - 0.01, cy + rs + 0.01))
+    for i, (cab, (cx, cy)) in enumerate(zip(cfg["cables"], cable_pos)):
+        rs = val(cfg["cable_types"][cab["cable_type"]]["layers"][-1]["r_outer_m"])
+        if cx-rs < x0 or cx+rs > x1 or cy-rs < 0 or cy+rs > H:
+            raise R.ConfigError(f"cable {cab['cable_id']} lies outside the domain")
+        if cab.get("duct_ref"):
+            duct = ducts[cab["duct_ref"]]
+            distance = math.hypot(cx-val(duct["centre_x_m"]), cy-val(duct["centre_depth_m"]))
+            if distance+rs > val(duct["inner_diameter_m"])/2+1e-10:
+                raise R.ConfigError(f"cable {cab['cable_id']} does not fit inside its duct")
+        for j in range(i):
+            other = cfg["cables"][j]
+            rr = val(cfg["cable_types"][other["cable_type"]]["layers"][-1]["r_outer_m"])
+            if math.hypot(cx-cable_pos[j][0],cy-cable_pos[j][1]) < rs+rr-1e-10:
+                raise R.ConfigError(f"cables {other['cable_id']} and {cab['cable_id']} overlap")
     for hb in inst.get("heat_bodies", []):
         cx, cy, rr = val(hb["centre_x_m"]), val(hb["centre_depth_m"]), val(hb["radius_m"])
         fine_x.append((cx - rr - 0.01, cx + rr + 0.01)); fine_y.append((cy - rr - 0.01, cy + rr + 0.01))
@@ -375,6 +400,8 @@ def build_model(cfg, refine=1.0):
         m = (np.hypot(g.X - cx, g.Y - cy) <= rs) & ~fixed
         if m.sum() < 3:
             raise R.ConfigError(f"cable {cab['cable_id']}: footprint has {m.sum()} cells; refine the grid")
+        if any(np.any(m & previous) for previous in foot):
+            raise R.ConfigError("Cable voxel footprints overlap; refine the grid")
         foot.append(m); region[m] = f"cable:{cab['cable_id']}"
     # cell properties
     th = {"backfill": float(val(ls["backfill"]["theta"])), "native": float(val(ls["native_near"]["theta"]))}
@@ -427,7 +454,7 @@ def build_model(cfg, refine=1.0):
         r_s = edges_all[-1][1]
         G_surf = 2 * math.pi * ks[-1] / math.log(r_s / nodes_r[-1])
         G_surf_raw = G_surf; r_eff = math.sqrt(float((g.DX * g.DY)[foot[ci]].sum()) / math.pi); R_corr = 0.0
-        if FOOTPRINT_AREA_CORRECTION:
+        if footprint_correction:
             from scipy.ndimage import binary_dilation
             ring = binary_dilation(foot[ci], iterations=1) & ~allfoot & ~fixed
             k_ring = float(k[ring].mean()) if ring.any() else float(k[~allfoot].mean())
@@ -437,7 +464,7 @@ def build_model(cfg, refine=1.0):
             else:
                 R_corr = 0.0
         chains.append(dict(cable=cab, ct=ct, idx=np.arange(off, off + n_c), G=Gc, G_surf=G_surf, C=Cs, area=areas, is_cond=isc, foot=foot[ci], n=n_c,
-                           G_surf_raw=G_surf_raw, r_eff_m=r_eff, r_s_m=r_s, R_footprint_corr=R_corr))
+                           G_surf_raw=G_surf_raw, r_eff_m=r_eff, r_s_m=r_s, R_footprint_corr=R_corr, footprint_correction=footprint_correction))
         off += n_c
     Ntot = off
     mdl = Model()
@@ -448,6 +475,19 @@ def build_model(cfg, refine=1.0):
 
 
 def _assemble(m):
+    # Recompute geometry corrections whenever moisture changes the ring conductivity.
+    from scipy.ndimage import binary_dilation
+    for ch in m.chains:
+        correction=0.
+        if ch.get("footprint_correction",False):
+            ring=binary_dilation(ch["foot"]) & ~m.cable_footprint_mask & ~m.fixed
+            conductivity=float(m.k[ring].mean()) if ring.any() else float(m.k[~m.cable_footprint_mask].mean())
+            correction=math.log(ch["r_eff_m"]/ch["r_s_m"])/(2*math.pi*conductivity)
+            if 1/ch["G_surf_raw"]+correction<=0:
+                raise R.ConfigError("Footprint correction gives nonpositive resistance; refine geometry")
+        ch["R_footprint_corr"]=correction
+        ch["G_surf"]=1/(1/ch["G_surf_raw"]+correction+ch.get("R_contact",0.))
+
     g = m.g; k = m.k
     ID = g.idx()
     rows, cols, vals = [], [], []
@@ -554,12 +594,42 @@ def _chain_source(ch, I, Tc):
 
 
 # ----------------------------------------------------------------------------------------------- simulation
+class _RefinedThermalSolve:
+    """Reuse a nearby-duration LU as a preconditioner, solving the ACTUAL system.
+
+    No rounded-duration matrix is accepted as the physical equation. Residual
+    corrections use the requested duration; a fresh exact LU is the fallback.
+    """
+    def __init__(self,factor,capacity_rate,conductance):
+        self.factor=factor;self.capacity_rate=capacity_rate;self.conductance=conductance
+        self.absolute_conductance=abs(conductance)
+
+    def solve(self,rhs):
+        value=self.factor.solve(rhs)
+        for _ in range(4):
+            residual=rhs-self.capacity_rate*value-self.conductance@value
+            backward_scale=np.abs(rhs)+np.abs(self.capacity_rate*value)+self.absolute_conductance@np.abs(value)
+            tolerance=8*np.finfo(float).eps*backward_scale+1e-13*max(float(np.max(np.abs(rhs))),1.)
+            if np.all(np.abs(residual)<=tolerance):
+                return value
+            value+=self.factor.solve(residual)
+        exact=(sp.diags(self.capacity_rate)+self.conductance).tocsc()
+        return splu(exact).solve(rhs)
+
+
 def _lu(m, dt_s):
-    key = round(dt_s, 6)
+    if not np.isfinite(dt_s) or dt_s<=0:
+        raise ValueError("Positive finite thermal timestep required")
+    # Tiny steps have exact keys. Ordinary nearby steps may SHARE ONLY A
+    # PRECONDITIONER; their RHS/matrix/energy equations retain exact durations.
+    key=float(dt_s) if dt_s<1e-3 else round(float(dt_s),6)
     if key not in m._lu:
-        A = (sp.diags(m.C[m.free] / dt_s) + m.K_FF).tocsc()
-        m._lu[key] = splu(A)
-    return m._lu[key]
+        A=(sp.diags(m.C[m.free]/dt_s)+m.K_FF).tocsc()
+        if len(m._lu)>=8:m._lu.pop(next(iter(m._lu)))
+        m._lu[key]=(float(dt_s),splu(A))
+    cached_dt,factor=m._lu[key]
+    if cached_dt==dt_s:return factor
+    return _RefinedThermalSolve(factor,m.C[m.free]/dt_s,m.K_FF)
 
 
 def initial_state(m, t0):
@@ -607,7 +677,7 @@ def probe_value(m, p, T):
     return float(T[:g.N][sel].mean())
 
 
-def simulate(cfg, dt_s=600.0, refine=1.0, future_current_A=None, include_history=False, picard=4, model=None):
+def simulate(cfg, dt_s=600.0, refine=1.0, future_current_A=None, include_history=False, picard=40, model=None):
     m = model or build_model(cfg, refine)
     g = m.g
     hist = cfg["loading"]["previous"]["current_A"]; fut = cfg["loading"]["future"]["current_A"]
@@ -620,7 +690,9 @@ def simulate(cfg, dt_s=600.0, refine=1.0, future_current_A=None, include_history
     T = initial_state(m, t_hist0)
     lu = _lu(m, dt_s)
     free = m.free; Gsum = m.Gsum_FD
-    t_grid = np.arange(t_hist0, t_end + 1e-9, dt_s / 3600.0)
+    bg=cfg["background"]
+    bg_times=bg["temperature_profile"]["t_h"] if "temperature_profile" in bg else bg["temperature"]["t_h"]
+    t_grid=R.event_time_grid(t_hist0,t_end,dt_s,list(hist["t_h"])+list(fut["t_h"])+list(bg_times))
     probes = cfg.get("probes", [])
     rows = []
     gen_cum = out_cum = stored_cum = 0.0
@@ -630,6 +702,8 @@ def simulate(cfg, dt_s=600.0, refine=1.0, future_current_A=None, include_history
     cond_w = [ch["area"][ch["is_cond"]] / ch["area"][ch["is_cond"]].sum() for ch in m.chains]
     for n in range(1, len(t_grid)):
         t_old, t_new = t_grid[n - 1], t_grid[n]; tm = 0.5 * (t_old + t_new)
+        step_s=(t_new-t_old)*3600.
+        lu=_lu(m,step_s)
         if tm < t0:
             Ibase = float(R._series_hold(tm, hist))
         else:
@@ -639,10 +713,11 @@ def simulate(cfg, dt_s=600.0, refine=1.0, future_current_A=None, include_history
         bnd = _bnd_rhs(m, t_new)
         fixed_rhs = (-(m.K_FD @ TD_new)) if m.K_FD is not None else 0.0
         Tn = T.copy()
+        done = False
         for _ in range(picard):
             Tc = [float((Tn[ch["idx"][ch["is_cond"]]] * w).sum()) for ch, w in zip(m.chains, cond_w)]
             S, gen = _sources(m, Ic, Tc, tm)
-            rhs = (m.C[free] / dt_s) * T[free] + S[free] + bnd[free] + fixed_rhs
+            rhs = (m.C[free] / step_s) * T[free] + S[free] + bnd[free] + fixed_rhs
             Tf = lu.solve(rhs)
             done = np.max(np.abs(Tf - Tn[free])) < 1e-8
             Tn[free] = Tf
@@ -650,8 +725,14 @@ def simulate(cfg, dt_s=600.0, refine=1.0, future_current_A=None, include_history
                 Tn[m.fixed_idx] = TD_new
             if done:
                 break
+        if not done:
+            raise RuntimeError(f"simulate: Picard iteration did not converge at t={t_new:g} h")
         Tc = [float((Tn[ch["idx"][ch["is_cond"]]] * w).sum()) for ch, w in zip(m.chains, cond_w)]
         S, gen = _sources(m, Ic, Tc, tm)
+        equation_residual=m.C*(Tn-T)-step_s*(S+bnd-m.K@Tn)
+        energy_scale=np.maximum.reduce([np.abs(m.C*T),np.abs(step_s*S),np.ones(m.Ntot)])
+        if np.any(np.abs(equation_residual[free])>np.maximum(1e-5,1e-9*energy_scale[free])):
+            raise RuntimeError(f"simulate: local energy residual exceeds tolerance at t={t_new:g} h")
         # heat leaving: Dirichlet-profile boundaries + fixed cells
         out_b = 0.0
         for side, cells, Gv, xs, ys in m.bnd:
@@ -659,10 +740,10 @@ def simulate(cfg, dt_s=600.0, refine=1.0, future_current_A=None, include_history
         out_f = float(Gsum @ Tn[free] - (-(m.K_FD @ TD_new)).sum()) if m.K_FD is not None else 0.0
         out = out_b + out_f
         dE = float((m.C * (Tn - T))[free].sum())
-        gen_cum += gen * dt_s; out_cum += out * dt_s; stored_cum += dE
+        gen_cum += gen * step_s; out_cum += out * step_s; stored_cum += dE
         in_window = t_new >= t0 - 1e-9
         if in_window and gen_a0 is None:
-            gen_a0, out_a0, stored_a0 = gen_cum - gen * dt_s, out_cum - out * dt_s, stored_cum - dE
+            gen_a0, out_a0, stored_a0 = gen_cum, out_cum, stored_cum
         T = Tn
         if in_window or include_history:
             rec = dict(t_h=t_new, I_A=Ibase, heat_generated_W_per_m=gen, heat_out_boundaries_W_per_m=out_b, heat_out_fixed_cells_W_per_m=out_f)
@@ -696,6 +777,7 @@ def steady_state(cfg, currents_A, refine=1.0, picard=60, model=None, t_ref=0.0):
     fixed_rhs = (-(m.K_FD @ TD)) if m.K_FD is not None else 0.0
     T = initial_state(m, t_ref)
     cond_w = [ch["area"][ch["is_cond"]] / ch["area"][ch["is_cond"]].sum() for ch in m.chains]
+    done = False
     for _ in range(picard):
         Tc = [float((T[ch["idx"][ch["is_cond"]]] * w).sum()) for ch, w in zip(m.chains, cond_w)]
         S, gen = _sources(m, currents_A, Tc, t_ref)
@@ -706,4 +788,6 @@ def steady_state(cfg, currents_A, refine=1.0, picard=60, model=None, t_ref=0.0):
             T[m.fixed_idx] = TD
         if done:
             break
+    if not done:
+        raise RuntimeError("steady_state: Picard iteration did not converge")
     return T, m

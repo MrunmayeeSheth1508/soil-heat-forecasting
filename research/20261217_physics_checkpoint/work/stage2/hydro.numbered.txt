@@ -1,0 +1,606 @@
+   1: """physics/hydro.py - implicit, conservative liquid + vapour water transport for the SoilSens local ground model.
+   2: 
+   3: Replaces the earlier explicit module (proposal/code/07_local_ground_model/local_moisture_transport.py), which had no gravity,
+   4: stored but never applied its far-boundary moisture, clamped theta after every step (so lost water) and used Python loops.
+   5: That module is kept as history; its material relations (van Genuchten fit to the Darmstadt retention curve, measured K in the
+   6: measured range) are re-used here through tables.
+   7: 
+   8: Formulation (water-equivalent volumes, per metre of cable route, depth y positive downward):
+   9: 
+  10:     d m(psi,T)/dt = div[ K_eff(theta,T) grad( f(T) psi - y ) ] + div[ D_vT grad(T) ]/rho_w          (1)
+  11: 
+  12:     m          = theta + (phi - theta) rho_v/rho_w                  total water incl. vapour STORAGE (option)
+  13:     K_eff      = K_liquid(theta) + K_vapour,iso(theta,T)            isothermal vapour as an additional conductivity
+  14:     f(T)       = gamma(T)/gamma(T_ref)                              temperature dependence of surface tension: THERMAL
+  15:                                                                     LIQUID flux (option; psi is the reference-T head)
+  16:     D_vT       = beta D_a (rho_vs dh/dT + h drho_vs/dT)             thermally driven vapour (explicit, lagged theta, T)
+  17: 
+  18: Gravity is included. Faces use series (harmonic) conductivity of the pressure-head difference, so equal moisture in two
+  19: materials is NOT an equilibrium; equal head is. The system is solved implicitly (mixed-form modified Picard, Celia et al. 1990)
+  20: with sub-step retry. THETA IS NEVER CLIPPED: a failed iteration shortens the step, and a step that cannot converge raises.
+  21: 
+  22: Boundaries (explicit, per side): "closed" (no flux), "head" (prescribed pressure head psi_b(y,t), the hydraulic far-field
+  23: condition), and for the top "flux" (prescribed volumetric flux into the soil, m/s, see surface.py). Cable and duct cells are
+  24: hydraulically impermeable.
+  25: 
+  26: Energy coupling returned to the thermal solver (W per metre of route, per cell), conservative by construction:
+  27:     * liquid-borne sensible enthalpy  rho_w c_w T_donor Q_liquid across faces,
+  28:     * phase change: -(L + rho_w c_w T) E V with E the net evaporation rate obtained from the liquid mass balance.
+  29: Vapour sensible enthalpy (c_vap T j_v) is neglected; this is a stated second-order omission.
+  30: 
+  31: Everything that is not measured carries a label in HydraulicMaterial.assumptions.
+  32: """
+  33: from __future__ import annotations
+  34: 
+  35: import math
+  36: import sys
+  37: from dataclasses import dataclass, field
+  38: from pathlib import Path
+  39: 
+  40: import numpy as np
+  41: import scipy.sparse as sp
+  42: from scipy.sparse.linalg import splu
+  43: 
+  44: PHYS = Path(__file__).resolve().parents[3] / "proposal" / "code" / "07_local_ground_model"
+  45: if str(PHYS) not in sys.path:
+  46:     sys.path.insert(0, str(PHYS))
+  47: import local_moisture_transport as LMT  # noqa: E402  (material curves and the van Genuchten fit)
+  48: 
+  49: RHO_W, C_W, L_VAP = 1000.0, 4182.0, 2.45e6
+  50: R_V, G, D_A0 = 461.5, 9.81, 2.17e-5
+  51: 
+  52: 
+  53: class HydroError(RuntimeError):
+  54:     pass
+  55: 
+  56: 
+  57: class HydroConvergenceError(HydroError):
+  58:     pass
+  59: 
+  60: 
+  61: class InvalidMoistureState(HydroError):
+  62:     pass
+  63: 
+  64: 
+  65: # ---------------------------------------------------------------------------------------------- vapour physics (vectorised)
+  66: def rho_vs(T_C):
+  67:     T = np.asarray(T_C, float)
+  68:     return 611.2 * np.exp(17.67 * T / (T + 243.5)) / (R_V * (T + 273.15))
+  69: 
+  70: 
+  71: def drho_vs_dT(T_C):
+  72:     return (rho_vs(np.asarray(T_C, float) + 0.1) - rho_vs(np.asarray(T_C, float) - 0.1)) / 0.2
+  73: 
+  74: 
+  75: def surface_tension_ratio(T_C, T_ref=20.0):
+  76:     """gamma(T)/gamma(T_ref), gamma = 75.6 - 0.1425 T [mN/m] (linear approximation; assumed constant)."""
+  77:     g = 75.6 - 0.1425 * np.asarray(T_C, float)
+  78:     return g / (75.6 - 0.1425 * T_ref)
+  79: 
+  80: 
+  81: # ---------------------------------------------------------------------------------------------- material
+  82: class HydraulicMaterial:
+  83:     """Retention psi(theta) and unsaturated conductivity K(theta) as monotone tables, plus vapour closures.
+  84: 
+  85:     dataset_id : Darmstadt material id with a measured retention curve (DARM_FBF, DARM_SAND, DARM_SILT, DARM_LOAM).
+  86:     Every number not read from the dataset is listed in `assumptions`. The van Genuchten fit is only used to
+  87:     continue K into the dry range and its quality is stored (fit_rms_log10_suction), not hidden.
+  88:     """
+  89: 
+  90:     def __init__(self, name, dataset_id, theta_s, theta_r=0.001, K_s=None, tortuosity=0.66, beta_thermal=4.0, n_tab=600,
+  91:                  psi_sat_m=-0.01, specific_storage=1e-4, psi_max_pos=20.0, K_scale=1.0):
+  92:         from scipy.optimize import least_squares
+  93:         self.name, self.dataset_id = name, dataset_id
+  94:         self.theta_s, self.theta_r = float(theta_s), float(theta_r)
+  95:         self.phi = self.theta_s
+  96:         self.tortuosity, self.beta = float(tortuosity), float(beta_thermal)
+  97:         curves = LMT._load_curves(dataset_id)
+  98:         r_th, r_psi = curves["retention_theta"], curves["retention_psi_m"]
+  99:         # ---- retention: the MEASURED curve is used directly (monotone envelope in log suction), not a fit
+ 100:         sel = (r_psi < 0) & (r_th < self.theta_s - 1e-4)
+ 101:         order = np.argsort(r_th[sel])
+ 102:         x, ls = r_th[sel][order], np.log10(-r_psi[sel][order])
+ 103:         ls = np.minimum.accumulate(ls)                      # suction must not increase with wetness
+ 104:         ux, first = np.unique(x, return_index=True)         # merge duplicate theta
+ 105:         uls = np.array([ls[x == v].min() for v in ux])
+ 106:         if ux[-1] < self.theta_s - 2e-4:                     # unsampled interval up to porosity: log-linear to an assumed air-entry head
+ 107:             ux = np.r_[ux, self.theta_s - 2e-4]; uls = np.r_[uls, np.log10(-psi_sat_m)]
+ 108:         if ux[0] > self.theta_r + 2e-4:                      # below the driest sample: continue the last slope (flagged)
+ 109:             slope = (uls[min(5, len(uls) - 1)] - uls[0]) / max(ux[min(5, len(ux) - 1)] - ux[0], 1e-6)
+ 110:             ux = np.r_[self.theta_r + 2e-4, ux]; uls = np.r_[uls[0] + slope * (self.theta_r + 2e-4 - ux[1]), uls]
+ 111:         th = np.linspace(ux[0], ux[-1], n_tab)
+ 112:         lsu = np.interp(th, ux, uls)
+ 113:         # The measured curve is only monotone as an envelope: plateaus (equal suction over a range of theta) mean INFINITE capacity
+ 114:         # (dtheta/dpsi up to 1e7 1/m was found for sand and the fluidized backfill) and made the Newton iteration stall.  The nearest
+ 115:         # curve with log10-suction falling at least KAPPA per unit theta is used (isotonic regression of ls + KAPPA*theta); the
+ 116:         # maximum departure from the measured envelope is stored in self.retention_smoothing_max_dlog10.
+ 117:         from sklearn.isotonic import IsotonicRegression
+ 118:         KAPPA = 0.05
+ 119:         g_ = IsotonicRegression(increasing=False).fit_transform(th, lsu + KAPPA * th)
+ 120:         ls_new = g_ - KAPPA * th
+ 121:         self.retention_smoothing_max_dlog10 = float(np.max(np.abs(ls_new - lsu)))
+ 122:         lsu = ls_new - np.arange(n_tab) * 1e-10
+ 123:         # positive-pressure (saturated) branch: theta = theta_s + Ss*psi, so saturated cells can hold extra water under pressure
+ 124:         # instead of the iteration degenerating. Ss is an ASSUMED small specific storage (1/m).
+ 125:         self.Ss = float(specific_storage)
+ 126:         psi_pos = np.linspace(1e-4, psi_max_pos, 60)
+ 127:         th_pos = th[-1] + self.Ss * (psi_pos + abs(psi_sat_m))
+ 128:         th = np.r_[th, th_pos]
+ 129:         self.th_tab = th
+ 130:         self.psi_tab = np.r_[-10.0 ** lsu, psi_pos]            # ascending with theta (dry -> wet -> pressurised)
+ 131:         self.psi_max = float(psi_pos[-1]); self.theta_max = float(th[-1])
+ 132:         self.C_tab = np.gradient(th, self.psi_tab)
+ 133:         # ---- van Genuchten-Mualem used ONLY to continue K outside the measured K range; fitted in log suction
+ 134:         sel2 = (r_th > self.theta_r + 2e-3) & (r_th < self.theta_s - 3e-3) & (r_psi < 0)
+ 135: 
+ 136:         def vg_log_suction(p, thv):
+ 137:             a, n = p
+ 138:             Se = np.clip((thv - self.theta_r) / (self.theta_s - self.theta_r), 1e-9, 1 - 1e-9)
+ 139:             return np.log10((Se ** (-n / (n - 1.0)) - 1.0) ** (1.0 / n) / a)
+ 140: 
+ 141:         ft = least_squares(lambda p: vg_log_suction(p, r_th[sel2]) - np.log10(-r_psi[sel2]), x0=[1.0, 1.6],
+ 142:                            bounds=([1e-4, 1.05], [50.0, 8.0]))
+ 143:         self.vg_alpha, self.vg_n = float(ft.x[0]), float(ft.x[1])
+ 144:         self.fit_rms_log10_suction = float(np.sqrt(np.mean(ft.fun ** 2)))      # honest quality of the K-continuation fit
+ 145:         m = 1 - 1 / self.vg_n
+ 146: 
+ 147:         def K_vg(thv):
+ 148:             Se = np.clip((thv - self.theta_r) / (self.theta_s - self.theta_r), 1e-9, 1 - 1e-9)
+ 149:             return Se ** 0.5 * (1 - (1 - Se ** (1 / m)) ** m) ** 2
+ 150:         if "K_theta" in curves and len(curves["K_theta"]):
+ 151:             kx, ky = curves["K_theta"], curves["K_m_s"]
+ 152:             o = np.argsort(kx); kx, ky = kx[o], ky[o]
+ 153:             lo, hi = kx[0], kx[-1]
+ 154:             inside = np.interp(th, kx, np.log10(np.maximum(ky, 1e-22)))
+ 155:             anchor_lo = np.log10(ky[0]) - np.log10(K_vg(lo)); anchor_hi = np.log10(ky[-1]) - np.log10(K_vg(hi))
+ 156:             logK = np.where(th < lo, np.log10(K_vg(th)) + anchor_lo, np.where(th > hi, np.log10(K_vg(th)) + anchor_hi, inside))
+ 157:             self.measured_K_range = (float(lo), float(hi))
+ 158:         else:
+ 159:             Ks = K_s or 1e-6
+ 160:             logK = np.log10(Ks * K_vg(th)); self.measured_K_range = None
+ 161:         self.K_tab = 10.0 ** np.maximum(logK, -22) * float(K_scale)     # K_scale: sensitivity multiplier on unsaturated hydraulic conductivity
+ 162:         self.K_scale = float(K_scale)
+ 163:         self.dK_tab = np.gradient(self.K_tab, self.th_tab)
+ 164:         self.measured_retention_range = (float(r_th.min()), float(r_th.max()))
+ 165:         self.assumptions = {
+ 166:             "theta_s": "published Darmstadt porosity (V4 section 16.7)", "theta_r": "assumed 0.001 (explicit default)",
+ 167:             "retention": "measured Darmstadt curve used directly (monotone envelope); log-linear to psi_sat in any unsampled wet interval "
+ 168:                          f"(psi_sat={psi_sat_m} m, assumed)",
+ 169:             "K_range": "measured K interpolated in log units inside the measured range; Mualem-van Genuchten continuation anchored "
+ 170:                        "to the measured end points outside it (assumption)",
+ 171:             "tortuosity": "assumed 0.66 (De Vries)", "beta_thermal": "assumed 4 (thermal vapour enhancement), not fitted",
+ 172:             "pore_connectivity": "0.5 (Mualem), assumed"}
+ 173: 
+ 174:     # --- vectorised relations.  Monotone cubic (PCHIP) interpolation of the measured/derived tables: the functions are C1, so
+ 175:     #     the exact analytic derivatives used in the Newton Jacobian are continuous (piecewise-linear tables made the Newton
+ 176:     #     iteration cycle across segment kinks in near-steady states; see PROGRESS.md "Newton kinks").
+ 177:     def _smooth(self):
+ 178:         if getattr(self, "_sm", None) is None:
+ 179:             from scipy.interpolate import PchipInterpolator
+ 180:             self._sm = dict(th_of_psi=PchipInterpolator(self.psi_tab, self.th_tab, extrapolate=False),
+ 181:                             psi_of_th=PchipInterpolator(self.th_tab, self.psi_tab, extrapolate=False),
+ 182:                             logK=PchipInterpolator(self.th_tab, np.log10(np.maximum(self.K_tab, 1e-22)), extrapolate=False))
+ 183:             self._sm["C"] = self._sm["th_of_psi"].derivative()
+ 184:             self._sm["dlogK"] = self._sm["logK"].derivative()
+ 185:         return self._sm
+ 186: 
+ 187:     def psi_of(self, theta):
+ 188:         """exact inverse of theta_of: PCHIP inverse as the first guess, then Newton polishing on theta_of (so theta_of(psi_of(t)) == t)."""
+ 189:         s = self._smooth()
+ 190:         th = np.clip(theta, self.th_tab[0], self.th_tab[-1])
+ 191:         p = s["psi_of_th"](th)
+ 192:         for _ in range(6):
+ 193:             f = s["th_of_psi"](np.clip(p, self.psi_tab[0], self.psi_tab[-1])) - th
+ 194:             c = np.maximum(s["C"](np.clip(p, self.psi_tab[0], self.psi_tab[-1])), 1e-12)
+ 195:             p = np.clip(p - f / c, self.psi_tab[0], self.psi_tab[-1])
+ 196:         return p
+ 197: 
+ 198:     def theta_of(self, psi):
+ 199:         return self._smooth()["th_of_psi"](np.clip(psi, self.psi_tab[0], self.psi_tab[-1]))
+ 200: 
+ 201:     def C_of(self, psi):
+ 202:         """d theta / d psi of the smooth retention interpolant (consistent with theta_of, so the Jacobian is exact)."""
+ 203:         return self._smooth()["C"](np.clip(psi, self.psi_tab[0], self.psi_tab[-1]))
+ 204: 
+ 205:     def dK_of(self, theta):
+ 206:         """dK/dtheta of the smooth (log-K PCHIP) conductivity interpolant."""
+ 207:         s = self._smooth(); th = np.clip(theta, self.th_tab[0], self.th_tab[-1])
+ 208:         return np.log(10.0) * 10.0 ** s["logK"](th) * s["dlogK"](th)
+ 209: 
+ 210:     def K_of(self, theta):
+ 211:         s = self._smooth(); th = np.clip(theta, self.th_tab[0], self.th_tab[-1])
+ 212:         return 10.0 ** s["logK"](th)
+ 213: 
+ 214:     def D_air(self, T_C, theta):
+ 215:         TK = np.asarray(T_C, float) + 273.15
+ 216:         return D_A0 * (TK / 273.15) ** 1.75 * self.tortuosity * np.maximum(self.phi - theta, 0.0)
+ 217: 
+ 218:     def K_vapour_iso(self, theta, T_C):
+ 219:         """isothermal vapour flux expressed as a conductivity on the pressure-head gradient (m/s)."""
+ 220:         TK = np.asarray(T_C, float) + 273.15
+ 221:         psi = self.psi_of(theta)
+ 222:         h = np.exp(psi * G / (R_V * TK))
+ 223:         return self.D_air(T_C, theta) * rho_vs(T_C) * h * G / (R_V * TK) / RHO_W
+ 224: 
+ 225:     def D_vT(self, theta, T_C):
+ 226:         """thermal vapour diffusivity kg/(m s K) = beta D_a (rho_vs dh/dT + h drho_vs/dT)."""
+ 227:         TK = np.asarray(T_C, float) + 273.15
+ 228:         psi = self.psi_of(theta)
+ 229:         h = np.exp(psi * G / (R_V * TK))
+ 230:         dh_dT = h * (-psi * G / (R_V * TK ** 2))
+ 231:         return self.beta * self.D_air(T_C, theta) * (rho_vs(T_C) * dh_dT + h * drho_vs_dT(T_C))
+ 232: 
+ 233:     def rho_v(self, theta, T_C):
+ 234:         TK = np.asarray(T_C, float) + 273.15
+ 235:         return np.exp(self.psi_of(theta) * G / (R_V * TK)) * rho_vs(T_C)
+ 236: 
+ 237: 
+ 238: # ---------------------------------------------------------------------------------------------- grid solver
+ 239: @dataclass
+ 240: class StepResult:
+ 241:     theta: np.ndarray
+ 242:     heat_source_W_per_m: np.ndarray          # (Ny, Nx) per cell, to be added to the thermal nodes
+ 243:     mass_residual_rel: float
+ 244:     iterations: int
+ 245:     substeps: int
+ 246:     boundary_inflow_m3_per_m: float
+ 247:     evaporation_kg_per_m: float              # net phase change summed over the domain (condensation negative)
+ 248:     diag: dict = field(default_factory=dict)
+ 249: 
+ 250: 
+ 251: class HydroGrid:
+ 252:     """Water state on the thermal solver's Cartesian grid.
+ 253: 
+ 254:     mat_names : (Ny, Nx) object array of HydraulicMaterial names, None for impermeable cells (cable, duct, heat bodies)
+ 255:     boundaries: {"left"|"right"|"bottom"|"top": spec}; spec = ("closed",) | ("head", f(y_array, t_h) -> psi [m])
+ 256:                 | ("flux", f(t_h) -> volumetric flux into the soil [m/s], applied uniformly along the top)
+ 257:     """
+ 258: 
+ 259:     def __init__(self, dx, dy, y_edges, mat_names, materials: dict, theta_init, boundaries=None,
+ 260:                  vapour=True, vapour_storage=True, thermal_liquid=False, gravity=True, max_dtheta_iter=0.01):
+ 261:         self.max_dtheta_iter = float(max_dtheta_iter)
+ 262:         self.dx, self.dy = np.asarray(dx, float), np.asarray(dy, float)
+ 263:         self.Nx, self.Ny = len(self.dx), len(self.dy)
+ 264:         self.ye = np.asarray(y_edges, float)
+ 265:         self.yc = 0.5 * (self.ye[:-1] + self.ye[1:])
+ 266:         self.N = self.Nx * self.Ny
+ 267:         self.materials = materials
+ 268:         self.mat_names = mat_names
+ 269:         self.active = np.array([[n is not None for n in row] for row in mat_names], bool)
+ 270:         self.vapour, self.vapour_storage, self.thermal_liquid, self.gravity = vapour, vapour_storage, thermal_liquid, gravity
+ 271:         self.bnd = {s: ("closed",) for s in ("left", "right", "bottom", "top")}
+ 272:         self.bnd.update(boundaries or {})
+ 273:         self.DX, self.DY = np.meshgrid(self.dx, self.dy)
+ 274:         self.V = (self.DX * self.DY)
+ 275:         self.Y = np.repeat(self.yc[:, None], self.Nx, axis=1)
+ 276:         self.phi = np.zeros((self.Ny, self.Nx))
+ 277:         self._mask = {}
+ 278:         for nm, M in materials.items():
+ 279:             m = np.array([[n == nm for n in row] for row in mat_names], bool)
+ 280:             self._mask[nm] = m
+ 281:             self.phi[m] = M.phi
+ 282:         th = np.asarray(theta_init, float).copy()
+ 283:         self.theta = np.where(self.active, th, 0.0)
+ 284:         self._validate_theta(self.theta, "initial state")
+ 285:         self.u = self.psi_of_theta(self.theta)
+ 286:         self.u[~self.active] = 0.0
+ 287:         self._faces()
+ 288:         self.total_boundary_inflow = 0.0
+ 289:         self.balance = np.zeros(self.N)          # m3/s per metre per cell; steady 'balancing' source (see set_balance)
+ 290:         self.balanced = False
+ 291: 
+ 292:     # --- helpers
+ 293:     def _validate_theta(self, th, where):
+ 294:         for nm, M in self.materials.items():
+ 295:             v = th[self._mask[nm]]
+ 296:             if v.size and (v.min() <= M.theta_r or v.max() >= M.theta_s):
+ 297:                 raise InvalidMoistureState(f"{where}: theta of {nm} must lie strictly inside (theta_r={M.theta_r}, theta_s={M.theta_s}); "
+ 298:                                            f"got [{v.min():.4f}, {v.max():.4f}]. Not clipped.")
+ 299: 
+ 300:     def _by_mat(self, fn):
+ 301:         out = np.zeros((self.Ny, self.Nx))
+ 302:         for nm, M in self.materials.items():
+ 303:             m = self._mask[nm]
+ 304:             if m.any():
+ 305:                 out[m] = fn(M, m)
+ 306:         return out
+ 307: 
+ 308:     def psi_of_theta(self, theta):
+ 309:         return self._by_mat(lambda M, m: M.psi_of(theta[m]))
+ 310: 
+ 311:     def theta_of_psi(self, psi):
+ 312:         return self._by_mat(lambda M, m: M.theta_of(psi[m]))
+ 313: 
+ 314:     def _faces(self):
+ 315:         ID = np.arange(self.N).reshape(self.Ny, self.Nx)
+ 316:         ax = self.active[:, :-1] & self.active[:, 1:]
+ 317:         self.xa, self.xb = ID[:, :-1][ax], ID[:, 1:][ax]
+ 318:         self.x_d1, self.x_d2 = self.DX[:, :-1][ax], self.DX[:, 1:][ax]
+ 319:         self.x_A = self.DY[:, :-1][ax]
+ 320:         ay = self.active[:-1, :] & self.active[1:, :]
+ 321:         self.ya, self.yb = ID[:-1, :][ay], ID[1:, :][ay]
+ 322:         self.y_d1, self.y_d2 = self.DY[:-1, :][ay], self.DY[1:, :][ay]
+ 323:         self.y_A = self.DX[:-1, :][ay]
+ 324:         self.y_dy = (self.Y.ravel()[self.yb] - self.Y.ravel()[self.ya])   # y_b - y_a (>0, depth increases with row)
+ 325: 
+ 326:     # --- constitutive fields at the current iterate
+ 327:     def _fields(self, theta, u, T):
+ 328:         K_l = self._by_mat(lambda M, m: M.K_of(theta[m]))
+ 329:         K_v = self._by_mat(lambda M, m: M.K_vapour_iso(theta[m], T[m])) if self.vapour else np.zeros_like(K_l)
+ 330:         C_th = self._by_mat(lambda M, m: M.C_of(u[m]))
+ 331:         TK = T + 273.15
+ 332:         if self.vapour and self.vapour_storage:
+ 333:             rv = self._by_mat(lambda M, m: M.rho_v(theta[m], T[m]))
+ 334:             m_tot = theta + (self.phi - theta) * rv / RHO_W
+ 335:             Cm = (1 - rv / RHO_W) * C_th + (self.phi - theta) * (rv / RHO_W) * G / (R_V * TK)
+ 336:         else:
+ 337:             m_tot, Cm = theta.copy(), C_th
+ 338:         f = surface_tension_ratio(T) if self.thermal_liquid else np.ones_like(T)
+ 339:         return K_l, K_v, Cm, m_tot, f
+ 340: 
+ 341:     def _face_G(self, K, kind):
+ 342:         Kf = K.ravel()
+ 343:         if kind == "x":
+ 344:             a, b, d1, d2, A = self.xa, self.xb, self.x_d1, self.x_d2, self.x_A
+ 345:         else:
+ 346:             a, b, d1, d2, A = self.ya, self.yb, self.y_d1, self.y_d2, self.y_A
+ 347:         return 2.0 * A / (d1 / np.maximum(Kf[a], 1e-30) + d2 / np.maximum(Kf[b], 1e-30))
+ 348: 
+ 349:     # --- boundary heads
+ 350:     def _bc_terms(self, t_h, K_eff, f):
+ 351:         """returns (diag_add (N,), rhs_add (N,), info) for head/flux boundaries at time t_h."""
+ 352:         N = self.N
+ 353:         diag, rhs = np.zeros(N), np.zeros(N)
+ 354:         ID = np.arange(N).reshape(self.Ny, self.Nx)
+ 355:         info = {}
+ 356:         Kf, ff = K_eff.ravel(), f.ravel()
+ 357:         for side, spec in self.bnd.items():
+ 358:             if spec[0] == "closed":
+ 359:                 continue
+ 360:             if side == "left":
+ 361:                 cells, d, A, y_b = ID[:, 0], self.dx[0], self.dy, self.yc
+ 362:             elif side == "right":
+ 363:                 cells, d, A, y_b = ID[:, -1], self.dx[-1], self.dy, self.yc
+ 364:             elif side == "bottom":
+ 365:                 cells, d, A, y_b = ID[-1, :], self.dy[-1], self.dx, np.full(self.Nx, self.ye[-1])
+ 366:             else:
+ 367:                 cells, d, A, y_b = ID[0, :], self.dy[0], self.dx, np.zeros(self.Nx)
+ 368:             ok = self.active.ravel()[cells]
+ 369:             cells, A_, yb_ = cells[ok], (A[ok] if np.ndim(A) else A), (y_b[ok] if np.ndim(y_b) else y_b)
+ 370:             if spec[0] == "head":
+ 371:                 psi_b = np.asarray(spec[1](yb_, t_h), float)
+ 372:                 Gb = 2.0 * Kf[cells] * A_ / d
+ 373:                 yc_c = self.Y.ravel()[cells]
+ 374:                 diag[cells] += Gb * ff[cells]
+ 375:                 rhs[cells] += Gb * (1.0 * psi_b - (yb_ - yc_c) * (1.0 if self.gravity else 0.0))
+ 376:                 info[side] = ("head", cells, Gb, psi_b, yb_ - yc_c)
+ 377:             elif spec[0] == "flux" and side == "top":
+ 378:                 q = float(spec[1](t_h))
+ 379:                 rhs[cells] += q * A_
+ 380:                 info[side] = ("flux", cells, q * A_)
+ 381:             else:
+ 382:                 raise HydroError(f"unsupported boundary {side}:{spec[0]}")
+ 383:         return diag, rhs, info
+ 384: 
+ 385:     # --- one converged implicit step
+ 386:     def step(self, dt_s, T_field, t_new_h, max_depth=7, tol_theta=1e-8, max_iter=30) -> StepResult:
+ 387:         theta0, u0 = self.theta.copy(), self.u.copy()
+ 388:         T = np.asarray(T_field, float)
+ 389:         n_sub = 1
+ 390:         for depth in range(max_depth + 1):
+ 391:             try:
+ 392:                 th, u, its, res, bflow, evap, S, extra = None, None, 0, 0.0, 0.0, 0.0, None, {}
+ 393:                 self.theta, self.u = theta0.copy(), u0.copy()
+ 394:                 S_acc = np.zeros((self.Ny, self.Nx))
+ 395:                 dts = dt_s / n_sub
+ 396:                 tot_its, tot_res, tot_b, tot_e = 0, 0.0, 0.0, 0.0
+ 397:                 for s in range(n_sub):
+ 398:                     t_s = t_new_h - (n_sub - 1 - s) * dts / 3600.0
+ 399:                     r = self._substep(dts, T, t_s, tol_theta, max_iter)
+ 400:                     S_acc += r["S"] * dts
+ 401:                     tot_its += r["its"]; tot_res = max(tot_res, r["res"]); tot_b += r["bflow"] * dts; tot_e += r["evap"] * dts
+ 402:                 self.total_boundary_inflow += tot_b
+ 403:                 return StepResult(self.theta.copy(), S_acc / dt_s, tot_res, tot_its, n_sub, tot_b, tot_e)
+ 404:             except HydroConvergenceError:
+ 405:                 n_sub *= 2
+ 406:         self.theta, self.u = theta0, u0
+ 407:         raise HydroConvergenceError(f"water step did not converge after {max_depth} halvings (dt={dt_s} s)")
+ 408: 
+ 409:     def _vapour_rhs(self, theta_n, T):
+ 410:         out = np.zeros(self.N)
+ 411:         if not self.vapour:
+ 412:             return out
+ 413:         Tr = np.asarray(T, float).ravel()
+ 414:         DvT = self._by_mat(lambda M, m: M.D_vT(theta_n[m], T[m])).ravel()
+ 415:         for kind in ("x", "y"):
+ 416:             if kind == "x":
+ 417:                 a, b, d1, d2, A = self.xa, self.xb, self.x_d1, self.x_d2, self.x_A
+ 418:             else:
+ 419:                 a, b, d1, d2, A = self.ya, self.yb, self.y_d1, self.y_d2, self.y_A
+ 420:             Dh = 2.0 * A / (d1 / np.maximum(DvT[a], 1e-30) + d2 / np.maximum(DvT[b], 1e-30))   # kg/(s K) conductance
+ 421:             inflow_a = Dh * (Tr[b] - Tr[a]) / RHO_W            # vapour flows down the temperature gradient: into a from hot b
+ 422:             np.add.at(out, a, inflow_a); np.add.at(out, b, -inflow_a)
+ 423:         return out
+ 424: 
+ 425:     def _newton_system(self, u, T, m_n, vap_rhs, t_h, dt, jac=True):
+ 426:         """Residual R(u) (and Jacobian) of the implicit mixed-form step. Returns (R, J|None, fields, scale)."""
+ 427:         theta = self.theta_of_psi(u)
+ 428:         K_l, K_v, Cm, m_k, f = self._fields(theta, u, T)
+ 429:         K_eff = K_l + K_v
+ 430:         V = self.V.ravel(); act = self.active.ravel()
+ 431:         grav = 1.0 if self.gravity else 0.0
+ 432:         ur, ff = u.ravel(), f.ravel()
+ 433:         R = V * (m_k.ravel() - m_n.ravel()) / dt - vap_rhs
+ 434:         Aabs = np.abs(vap_rhs).copy()
+ 435:         rows, cols, vals = [], [], []
+ 436:         diag = V * Cm.ravel() / dt
+ 437:         if jac:
+ 438:             dK = self._by_mat(lambda M, mm: M.dK_of(theta[mm])) * self._by_mat(lambda M, mm: M.C_of(u[mm]))
+ 439:             dKr = dK.ravel()
+ 440:         Kr = K_eff.ravel()
+ 441:         for kind in ("x", "y"):
+ 442:             Gf = self._face_G(K_eff, kind)
+ 443:             if kind == "x":
+ 444:                 a, b, d1, d2, A, dyy = self.xa, self.xb, self.x_d1, self.x_d2, self.x_A, np.zeros(len(self.xa))
+ 445:             else:
+ 446:                 a, b, d1, d2, A, dyy = self.ya, self.yb, self.y_d1, self.y_d2, self.y_A, self.y_dy
+ 447:             h = (ff[b] * ur[b] - ff[a] * ur[a]) - grav * dyy
+ 448:             q = Gf * h                                           # inflow to a from b
+ 449:             np.add.at(R, a, -q); np.add.at(R, b, q)
+ 450:             np.add.at(Aabs, a, np.abs(q)); np.add.at(Aabs, b, np.abs(q))
+ 451:             if jac:
+ 452:                 dGa = Gf ** 2 * d1 / (2.0 * A * np.maximum(Kr[a], 1e-30) ** 2) * dKr[a]
+ 453:                 dGb = Gf ** 2 * d2 / (2.0 * A * np.maximum(Kr[b], 1e-30) ** 2) * dKr[b]
+ 454:                 np.add.at(diag, a, Gf * ff[a] - dGa * h)
+ 455:                 np.add.at(diag, b, Gf * ff[b] + dGb * h)
+ 456:                 rows += [a, b]; cols += [b, a]
+ 457:                 vals += [-(dGb * h + Gf * ff[b]), -(-dGa * h + Gf * ff[a])]
+ 458:         bd, br, binfo = self._bc_terms(t_h, K_eff, f)
+ 459:         R += bd * ur - br
+ 460:         R -= self.balance
+ 461:         if jac:
+ 462:             diag += bd
+ 463:             for side, inf in binfo.items():
+ 464:                 if inf[0] == "head":
+ 465:                     _, cells, Gb, psi_b, dyb = inf
+ 466:                     dGb_ = Gb * dKr[cells] / np.maximum(Kr[cells], 1e-30)
+ 467:                     diag[cells] += -dGb_ * (psi_b - ff[cells] * ur[cells] - grav * dyb)
+ 468:         R[~act] = 0.0
+ 469:         scale = max(float(np.abs(V * (m_k.ravel() - m_n.ravel()) / dt)[act].max()), float(np.abs(br).max()), float(Aabs[act].max()), 1e-16)
+ 470:         J = None
+ 471:         if jac:
+ 472:             diag = np.where(act, diag, 1.0)
+ 473:             rows.append(np.arange(self.N)); cols.append(np.arange(self.N)); vals.append(diag)
+ 474:             J = sp.coo_matrix((np.concatenate(vals), (np.concatenate(rows), np.concatenate(cols))), shape=(self.N, self.N)).tocsc()
+ 475:         return R, J, scale
+ 476: 
+ 477:     def _substep(self, dt, T, t_h, tol, max_iter):
+ 478:         theta_n, u_n = self.theta.copy(), self.u.copy()
+ 479:         _, _, _, m_n, _ = self._fields(theta_n, u_n, T)
+ 480:         act = self.active.ravel()
+ 481:         V = self.V.ravel()
+ 482:         Tr = T.ravel()
+ 483:         grav = 1.0 if self.gravity else 0.0
+ 484:         vap_rhs = self._vapour_rhs(theta_n, T)           # lagged thermal vapour flux (explicit), water-equivalent source
+ 485:         u = u_n.copy()
+ 486:         theta = theta_n.copy()
+ 487:         self.last_trace = []
+ 488:         lo = min(M.psi_tab[0] for M in self.materials.values()); hi = max(M.psi_max for M in self.materials.values())
+ 489:         R, J, scale = self._newton_system(u, T, m_n, vap_rhs, t_h, dt)
+ 490:         r0 = float(np.abs(R).max()) / scale
+ 491:         for it in range(1, max_iter + 1):
+ 492:             try:
+ 493:                 du = splu(J).solve(-R).reshape(self.Ny, self.Nx)
+ 494:             except RuntimeError as e:           # singular Jacobian: let the caller halve the sub-step instead of aborting
+ 495:                 raise HydroConvergenceError(f"singular Newton Jacobian ({e})")
+ 496:             du = np.where(self.active, du, 0.0)
+ 497:             if float(np.max(np.abs(du))) < 1e-9 and r0 < 1e-5:
+ 498:                 # the full Newton correction is below 1 nm of pressure head: converged to the representable floor of the
+ 499:                 # residual (the scaled residual cannot fall further because the update itself is negligible)
+ 500:                 self.last_trace.append((it, 0.0, r0, 0.0)); self.last_resvec = R / scale
+ 501:                 break
+ 502:             alpha, accepted = 1.0, False
+ 503:             for _bt in range(12):
+ 504:                 u_try = np.clip(u + alpha * du, lo, hi)
+ 505:                 R_try, _, _ = self._newton_system(u_try, T, m_n, vap_rhs, t_h, dt, jac=False)
+ 506:                 r_try = float(np.abs(R_try).max()) / scale
+ 507:                 if r_try < (1.0 - 1e-4 * alpha) * r0 or r_try < 1e-11:
+ 508:                     accepted = True
+ 509:                     break
+ 510:                 alpha *= 0.5
+ 511:             if not accepted:
+ 512:                 u_try = np.clip(u + alpha * du, lo, hi); R_try, _, _ = self._newton_system(u_try, T, m_n, vap_rhs, t_h, dt, jac=False)
+ 513:                 r_try = float(np.abs(R_try).max()) / scale
+ 514:             theta_try = self.theta_of_psi(u_try)
+ 515:             err = float(np.max(np.abs(theta_try - theta)[self.active]))
+ 516:             u, theta = u_try, theta_try
+ 517:             self.last_trace.append((it, err, r_try, alpha))
+ 518:             self.last_resvec = R_try / scale
+ 519:             if r_try < 1e-10 or (alpha >= 1.0 and err < tol) or (err == 0.0 and r_try < 1e-7):
+ 520:                 break
+ 521:             R, J, scale = self._newton_system(u, T, m_n, vap_rhs, t_h, dt)
+ 522:             r0 = float(np.abs(R).max()) / scale
+ 523:         else:
+ 524:             raise HydroConvergenceError(f"Newton did not converge (max dtheta {err:.2e}, scaled residual {r_try:.2e})")
+ 525:         # ---- diagnostics: fluxes, mass balance, energy source
+ 526:         K_l, K_v, Cm, m_np1, f = self._fields(theta, u, T)
+ 527:         K_eff = K_l + K_v
+ 528:         _bd, _br, binfo = self._bc_terms(t_h, K_eff, f)
+ 529:         ff = f.ravel()
+ 530:         inflow = np.zeros(self.N)            # total (liquid+iso-vapour) inflow m3/s/m
+ 531:         liq_in = np.zeros(self.N)
+ 532:         S = np.zeros(self.N)
+ 533:         Tr = T.ravel()
+ 534:         ur = u.ravel()
+ 535:         for kind in ("x", "y"):
+ 536:             Gt = self._face_G(K_eff, kind); Gl = self._face_G(K_l, kind); Gv = self._face_G(K_v, kind)
+ 537:             frac = Gl / np.maximum(Gl + Gv, 1e-300)
+ 538:             if kind == "x":
+ 539:                 a, b, dyy = self.xa, self.xb, np.zeros(len(self.xa))
+ 540:             else:
+ 541:                 a, b, dyy = self.ya, self.yb, self.y_dy
+ 542:             q_ba = Gt * ((ff[b] * ur[b] - ff[a] * ur[a]) - grav * dyy)       # inflow to a from b
+ 543:             np.add.at(inflow, a, q_ba); np.add.at(inflow, b, -q_ba)
+ 544:             ql = frac * q_ba
+ 545:             np.add.at(liq_in, a, ql); np.add.at(liq_in, b, -ql)
+ 546:             donor_T = np.where(ql > 0, Tr[b], Tr[a])                          # liquid from b to a if ql>0
+ 547:             Fl = RHO_W * C_W * donor_T * ql                                    # W/m entering a
+ 548:             np.add.at(S, a, Fl); np.add.at(S, b, -Fl)
+ 549:         bflow = 0.0
+ 550:         for side, inf in binfo.items():
+ 551:             if inf[0] == "head":
+ 552:                 _, cells, Gb, psi_b, dyb = inf
+ 553:                 qb = Gb * (psi_b - ff[cells] * ur[cells] - grav * dyb)
+ 554:                 fr = K_l.ravel()[cells] / np.maximum(K_eff.ravel()[cells], 1e-300)
+ 555:             else:
+ 556:                 _, cells, qb = inf
+ 557:                 fr = np.ones(len(cells))
+ 558:             np.add.at(inflow, cells, qb)
+ 559:             np.add.at(liq_in, cells, fr * qb)
+ 560:             np.add.at(S, cells, RHO_W * C_W * Tr[cells] * fr * qb)
+ 561:             bflow += float(qb.sum())
+ 562:         inflow += vap_rhs
+ 563:         dm = (m_np1 - m_n).ravel() * V
+ 564:         # vap_rhs is internally conservative (sums to zero), so only boundary flow changes the domain total
+ 565:         res = abs(float(dm[act].sum()) - dt * (bflow + float(self.balance[act].sum())))
+ 566:         denom = max(float((m_np1.ravel() * V)[act].sum()), 1e-12)
+ 567:         # evaporation rate [kg/m3/s]: liquid lost that liquid flow does not explain
+ 568:         dtheta_V = (theta - theta_n).ravel() * V
+ 569:         EV = RHO_W * (liq_in + self.balance - dtheta_V / dt)                                    # kg/s per metre, per cell
+ 570:         EV[~act] = 0.0
+ 571:         S_phase = -(L_VAP + C_W * Tr) * EV            # W/m: latent heat + sensible enthalpy of the water that left the liquid
+ 572:         S_bal = RHO_W * C_W * Tr * self.balance          # the balancing source supplies water at the local temperature (sensible enthalpy only)
+ 573:         S = np.where(act, S + S_phase + S_bal, 0.0)
+ 574:         self.theta, self.u = theta, u
+ 575:         return dict(S=S.reshape(self.Ny, self.Nx), its=it, res=res / denom, bflow=bflow, evap=float(EV.sum()))
+ 576: 
+ 577:     def set_balance(self, T_field, t_h):
+ 578:         """BALANCED BACKGROUND. Choose a steady source field s so that the INITIAL state is an exact steady solution of the
+ 579:         discrete system (storage = 0) with the boundary heads at t_h. The source stands for the unmodelled processes that
+ 580:         maintain the observed undisturbed profile (rain, evapotranspiration, regional flow). Only the DEPARTURE from that
+ 581:         background (cable heating, changes of the boundary heads) then evolves. It is a declared modelling device; its total
+ 582:         is reported (balance_total_m3_per_s) and it carries no latent heat."""
+ 583:         self.balance = np.zeros(self.N)
+ 584:         theta = self.theta; u = self.u
+ 585:         _, _, _, m0, _ = self._fields(theta, u, np.asarray(T_field, float))
+ 586:         R0, _, _ = self._newton_system(u, np.asarray(T_field, float), m0, np.zeros(self.N), t_h, 1.0, jac=False)
+ 587:         # thermal vapour is evaluated from the initial T each step; include it at t0 so the balance is exact at t0
+ 588:         vap0 = self._vapour_rhs(theta, np.asarray(T_field, float))
+ 589:         self.balance = np.where(self.active.ravel(), R0 - vap0, 0.0)
+ 590:         self.balanced = True
+ 591: 
+ 592:     def balance_total_m3_per_s(self):
+ 593:         return float(self.balance[self.active.ravel()].sum())
+ 594: 
+ 595:     # --- diagnostics
+ 596:     def total_water_m3_per_m(self):
+ 597:         vap = np.zeros_like(self.theta)
+ 598:         return float((self.theta * self.V)[self.active].sum())
+ 599: 
+ 600:     def mean_theta_mask(self, mask):
+ 601:         m = np.asarray(mask, bool) & self.active
+ 602:         return float((self.theta * self.V)[m].sum() / self.V[m].sum())
+ 603: 
+ 604:     def mean_theta(self, material=None):
+ 605:         m = self._mask[material] if material else self.active
+ 606:         return float((self.theta * self.V)[m].sum() / self.V[m].sum())

@@ -1,0 +1,11 @@
+{
+  "closed_energy_defect_J_per_m": -36.81390427243581,
+  "sealed_heating_total_water_error_m3_per_m": 3.6923590311419116e-08,
+  "failure_frontier_search": {
+    "status": "ok",
+    "I_star_A": 99.90234375,
+    "highest_feasible_tested": null
+  },
+  "radial_constant_capacity_max_enthalpy_fraction_error": 0.9971880675784004,
+  "vapour_jacobian_relative_error": 0.0003775259148710413
+}

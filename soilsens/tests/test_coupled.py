@@ -141,7 +141,7 @@ def test_search_reports_explicit_statuses():
     m = model(transport=False)
     # an absurd prior load: either the warm-up exceeds the limit or no converged state exists (thermal runaway); both are explicit
     # infeasible statuses and never a rating
-    assert C.find_current_limit(m, 40.0, prior_A=5000.0)["status"] in ("infeasible_initial_state_exceeds_limit", "infeasible_prior_load_diverged")
+    assert C.find_current_limit(m, 40.0, prior_A=5000.0)["status"] in ("infeasible_initial_state_exceeds_limit", "prior_load_solver_failure")
     assert C.find_current_limit(m, 1.0e6, prior_A=100.0, max_expand=2)["status"] == "no_upper_bracket"
     assert C.find_current_limit(m, 10.0, prior_A=0.0)["status"] == "infeasible_initial_state_exceeds_limit"
     cfg = small_cfg()                                            # background that warms during the horizon (reaches the cable slightly)

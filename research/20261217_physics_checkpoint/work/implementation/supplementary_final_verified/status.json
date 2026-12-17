@@ -1,0 +1,12 @@
+{
+  "SF_V_VI": {
+    "status": "completed",
+    "rows": 28,
+    "scope": "Thermal reconstruction only; no same-run moisture data; no fitted grout/contact/loss multiplier"
+  },
+  "MF_IV_silt": {
+    "status": "completed",
+    "rows": 2,
+    "scope": "Thermal reconstruction only; no same-run moisture data; no fitted grout/contact/loss multiplier"
+  }
+}

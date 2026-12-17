@@ -172,8 +172,41 @@ def heat_capacity(mat, theta=None, T_C=20.0):
         raise ConfigError("bulk porous heat capacity needs theta")
     cs20 = float(val(h["solid_specific_heat_20C_J_per_kgK"]))
     cs70 = float(val(h["solid_specific_heat_70C_J_per_kgK"]))
-    cs = cs20 + (cs70 - cs20) * float(np.clip((T_C - 20.0) / 50.0, 0.0, 1.0))
+    cs = cs20 + (cs70 - cs20) * np.clip((np.asarray(T_C) - 20.0) / 50.0, 0.0, 1.0)
     return float(val(h["dry_bulk_density_kg_per_m3"])) * cs + theta * RHO_W * C_W      # BULK basis
+
+
+def material_enthalpy(mat,theta,T_C):
+    """Integral of Cv(T,theta)dT, referenced to 0 C (fixed local moisture)."""
+    T=np.asarray(T_C,float);h=mat["heat_capacity"]
+    if h["type"]=="constant_volumetric":
+        return float(val(h["Cv_J_per_m3K"]))*T
+    rho=float(val(h["dry_bulk_density_kg_per_m3"]))
+    c0=float(val(h["solid_specific_heat_20C_J_per_kgK"]))
+    slope=(float(val(h["solid_specific_heat_70C_J_per_kgK"]))-c0)/50.
+    d=np.clip(T-20.,0.,50.)
+    integral=.5*d*d+50.*np.maximum(T-70.,0.)
+    return (rho*c0+theta*RHO_W*C_W)*T+rho*slope*integral
+
+
+def event_time_grid(start,end,dt_s,events=()):
+    if dt_s<=0 or end<start:
+        raise ConfigError("Positive dt and ordered time bounds required")
+    # Exact forcing events/endpoints, with nominal steps restarted at each event.
+    # Decimal measurement times can differ by round-off at nominally equal knots.
+    # Merge within 1e-8 h (36 microseconds), far below these hourly/minute inputs.
+    raw=sorted(set([float(start),float(end)]+[float(t) for t in events if start<t<end]))
+    knots=[float(start)]
+    for value in raw[1:-1]:
+        if value-knots[-1]>1e-8 and end-value>1e-8:
+            knots.append(value)
+    if end>start:knots.append(float(end))
+    times=[float(start)]
+    for a,b in zip(knots[:-1],knots[1:]):
+        while times[-1]+dt_s/3600.<b-1e-10:
+            times.append(times[-1]+dt_s/3600.)
+        times.append(b)
+    return np.asarray(times)
 
 
 # ----------------------------------------------------------------------------------------------- geometry / regions
@@ -316,15 +349,21 @@ def simulate(cfg, dt_s=600.0, refine=1, future_current_A=None, include_history=F
     nat_i = [i for i, R in enumerate(regions) if R["kind"] == "native"]
     T[np.isin(g["rid"], bf_i)] = float(val(ls["backfill"]["T_initial_C"]))
     T[np.isin(g["rid"], nat_i)] = float(val(ls["native_near"]["T_initial_C"]))
-    # heat capacities
+    def enthalpy(Tvec):
+        values=np.empty(N)
+        for ri,region in enumerate(regions):
+            mask=g["rid"]==ri
+            values[mask]=material_enthalpy(mats[region["mat"]],region["theta"],Tvec[mask])*g["area"][mask]
+        return values
     def capacities(Tvec):
-        Cv = np.empty(N)
-        for ri, R in enumerate(regions):
-            m = g["rid"] == ri
-            th = R["theta"]
-            Cv[m] = heat_capacity(mats[R["mat"]], th, Tvec[m].mean())
-        return Cv * g["area"]
-    t_grid = np.arange(t_hist0, t_end + 1e-9, dt_s / 3600.0)
+        values=np.empty(N)
+        for ri,region in enumerate(regions):
+            mask=g["rid"]==ri
+            values[mask]=heat_capacity(mats[region["mat"]],region["theta"],Tvec[mask])*g["area"][mask]
+        return values
+    events=list(hist["t_h"])+list(fut["t_h"])+list(bg["t_h"])
+    t_grid=event_time_grid(t_hist0,t_end,dt_s,events)
+    T_assessment=None
     cond = g["rid"] == 0
     w_c = g["area"][cond] / g["area"][cond].sum()
     rows = []
@@ -334,17 +373,22 @@ def simulate(cfg, dt_s=600.0, refine=1, future_current_A=None, include_history=F
     stored_reg_cum = {ri: 0.0 for ri in range(len(regions))}
     for n in range(1, len(t_grid)):
         t_old, t_new = t_grid[n - 1], t_grid[n]
+        step_s=(t_new-t_old)*3600.
         tm = 0.5 * (t_old + t_new)
         I = float(_series_hold(tm, hist)) if tm < t0 else (float(_series_hold(tm, fut)) if future_current_A is None else float(future_current_A))
         Tbg_new = float(_series_lin(t_new, bg))
+        H_old=enthalpy(T)
         C = capacities(T)
         Tn = T.copy()
         converged = False
         for _pic in range(picard):
+            delta=Tn-T
+            H_guess=enthalpy(Tn)
+            C=np.divide(H_guess-H_old,delta,out=capacities(T).copy(),where=np.abs(delta)>1e-7)
             Tc = float((Tn[cond] * w_c).sum())
             S, qtot = source_vector(g, I, Tc, cfg)
-            ab = np.zeros((3, N)); ab[1] = C / dt_s + Gl + Gr; ab[0, 1:] = -g["G"]; ab[2, :-1] = -g["G"]
-            rhs = C / dt_s * T + S
+            ab = np.zeros((3, N)); ab[1] = C / step_s + Gl + Gr; ab[0, 1:] = -g["G"]; ab[2, :-1] = -g["G"]
+            rhs = C / step_s * T + S
             rhs[-1] += g["Gb"] * Tbg_new
             Tnew = solve_banded((1, 1), ab, rhs)
             converged = np.max(np.abs(Tnew - Tn)) < 1e-9
@@ -358,16 +402,17 @@ def simulate(cfg, dt_s=600.0, refine=1, future_current_A=None, include_history=F
         Tc = float((Tn[cond] * w_c).sum())
         S, qtot = source_vector(g, I, Tc, cfg)            # implicit-state source used in the energy balance
         Qb = g["Gb"] * (Tn[-1] - Tbg_new)
-        dE_cells = C * (Tn - T)
-        gen_cum += float(S.sum()) * dt_s
-        out_cum += Qb * dt_s
+        dE_cells = enthalpy(Tn)-H_old
+        gen_cum += float(S.sum()) * step_s
+        out_cum += Qb * step_s
         stored_cum += float(dE_cells.sum())
         in_window = t_new >= t0 - 1e-9
-        if in_window and gen_a0 is None:
-            gen_a0 = gen_cum - float(S.sum()) * dt_s; out_a0 = out_cum - Qb * dt_s; stored_a0 = stored_cum - float(dE_cells.sum())
-        if in_window:
+        if T_assessment is None and abs(t_new-t0)<1e-9:
+            T_assessment=Tn.copy()
+            gen_a0,out_a0,stored_a0=gen_cum,out_cum,stored_cum
+        if t_old >= t0-1e-9:
             for ri in range(len(regions)):
-                stored_reg_cum[ri] += float(dE_cells[g["rid"] == ri].sum())
+                stored_reg_cum[ri]+=float(dE_cells[g["rid"]==ri].sum())
         T = Tn
         if in_window or include_history:
             rec = dict(t_h=t_new, I_A=I, T_background_C=Tbg_new, T_conductor_C=Tc, heat_generated_W_per_m=float(S.sum()),
@@ -385,32 +430,13 @@ def simulate(cfg, dt_s=600.0, refine=1, future_current_A=None, include_history=F
                 rec["energy_balance_residual_J_per_m"] = (gen_cum - gen_a0) - (stored_cum - stored_a0) - (out_cum - out_a0)
             rows.append(rec)
     df = pd.DataFrame(rows)
-    # Enthalpy cross-check: compare stored_dE_total against integral of Cv*dT for each region.
-    # Because Cv depends on T, the discrete dE accumulation (Cv evaluated at t_old) differs from
-    # the material enthalpy change int_{T_init}^{T_final} Cv(T) dT.  Compute the latter from the
-    # final temperature profile and the initial temperature stored in local_state, and report the
-    # fractional difference.  A large value flags temperature-dependent Cv effects that the linear
-    # approximation misses; it is informational, not a failure criterion.
-    enthalpy_check = {}
-    if gen_a0 is not None and len(df) > 0:
-        mats_cfg = cfg["materials"]
-        ls_cfg = cfg["local_state"]
-        for ri, R in enumerate(g["regions"]):
-            m = g["rid"] == ri
-            T_init = float(val(ls_cfg["backfill"]["T_initial_C"]) if R["kind"] == "backfill"
-                           else val(ls_cfg["native_near"]["T_initial_C"]) if R["kind"] == "native"
-                           else _series_lin(t_grid[0], cfg["background"]["temperature"]))
-            T_final_col = f"T_{R['name']}_C"
-            if T_final_col in df.columns:
-                T_final = float(df[T_final_col].iloc[-1])
-                mat = mats_cfg[R["mat"]]
-                # integrate Cv(T) dT using trapezoidal rule over 10 temperature points
-                Ts = np.linspace(T_init, T_final, 10)
-                Cvs = np.array([heat_capacity(mat, R["theta"], float(tt)) for tt in Ts])
-                dH = float(np.trapezoid(Cvs, Ts)) * float(g["area"][m].sum())
-                enthalpy_check[R["name"]] = dict(dH_J_per_m=dH,
-                                                  stored_dE_J_per_m=stored_reg_cum[ri],
-                                                  frac_diff=(dH - stored_reg_cum[ri]) / max(abs(dH), 1e-12))
+    enthalpy_check={}
+    if T_assessment is not None:
+        change=enthalpy(T)-enthalpy(T_assessment)
+        for ri,region in enumerate(regions):
+            dH=float(change[g["rid"]==ri].sum());stored=stored_reg_cum[ri]
+            enthalpy_check[region["name"]]=dict(dH_J_per_m=dH,stored_dE_J_per_m=stored,
+                                              frac_diff=(dH-stored)/max(abs(dH),1e-12))
     df.attrs.update(dict(
         case_id=cfg["case_id"], warnings=warnings, solver="radial_single_cable (thermal only)",
         moisture="scenario/measured local states; moisture transport NOT implemented; no dry-out time is computed",
@@ -454,7 +480,7 @@ def peak_conductor_temperature(cfg, current_A, dt_s=600.0, refine=1):
     return float(df.T_conductor_C.max()), df
 
 
-def max_constant_current(cfg, T_limit_C, dt_s=600.0, refine=1, I_lo=1.0, tol_A=0.05, monotone_check=True):
+def max_constant_current(cfg, T_limit_C, dt_s=600.0, refine=1, I_lo=0.0, tol_A=0.05, monotone_check=True):
     """largest constant future current whose WHOLE-window conductor temperature stays <= T_limit_C (thermal-only, scenario moisture).
     Returns dict(feasible, I_star_A, peak_C, monotone_ok). If the limit is already exceeded at I_lo the case is INFEASIBLE."""
     p_lo, _ = peak_conductor_temperature(cfg, I_lo, dt_s, refine)

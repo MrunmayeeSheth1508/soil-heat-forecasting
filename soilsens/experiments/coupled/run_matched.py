@@ -15,6 +15,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
 
+from soilsens.src.physics.coupled import FORMULATION_VERSION
+
 PHYSICS = {
     "thermal_only": dict(transport=False),
     "liquid": dict(transport=True, vapour=False, vapour_storage=False),
@@ -41,6 +43,27 @@ def residual_pool(variant="V3", seed=20260001):
     return _RES[key]
 
 
+class UnsupportedLoadShape(ValueError):
+    pass
+
+
+def load_shape(spec):
+    """Explicit waveform only: historical named shapes have no stored definition."""
+    if spec is None:return None
+    if not isinstance(spec,dict):
+        raise UnsupportedLoadShape(f"No authoritative waveform is supplied for {spec!r}; provide t_h, values_A and interpolation")
+    import numpy as np
+    times=np.asarray(spec["t_h"],float);values=np.asarray(spec["values_A"],float)
+    kind=spec.get("interpolation","hold")
+    if len(times)!=len(values) or len(times)<2 or not np.isfinite(times).all() or not np.isfinite(values).all() or np.any(np.diff(times)<=0) or np.any(values<0) or kind not in ("hold","linear"):
+        raise UnsupportedLoadShape("Invalid explicit loading waveform")
+    def current(t):
+        if t<times[0] or t>times[-1]:raise UnsupportedLoadShape("Load shape does not cover requested horizon")
+        return float(np.interp(t,times,values)) if kind=="linear" else float(values[max(0,np.searchsorted(times,t,side="right")-1)])
+    current.events_h=times.tolist();current.spec=spec
+    return current
+
+
 def work(spec):
     import warnings
     warnings.filterwarnings("ignore")
@@ -50,6 +73,7 @@ def work(spec):
     t0 = time.time()
     try:
         env_override = None
+        shape_fn=load_shape(spec.get("shape"))
         if spec.get("residual") is not None:
             import numpy as np
             from soilsens.src.forecasting.inference import forecast_issue
@@ -59,7 +83,7 @@ def work(spec):
             env_override = E.with_residual(E.build_environment(forecast_issue(spec["station"], spec["issue"], spec.get("model", "GRUens_V3")), "trained_forecast"), rT[j], rM[j])
         o = assess_coupled(spec["station"], spec["issue"], spec["mode"], spec.get("model", "GRUens_V3"), T_limit_C=spec.get("T_limit_C", 90.0),
                            prior_A=spec.get("prior_A", 250.0), proposed_A=spec.get("prior_A", 250.0), search=True, save=False, I_guess=spec.get("I_guess", 550.0),
-                           dt_h=spec.get("dt_h", 1.0), tag=spec["id"], env_override=env_override, **kw)
+                           dt_h=spec.get("dt_h", 1.0), pre_h=spec.get("pre_h",96), shape_fn=shape_fn, tag=spec["id"], env_override=env_override, **kw)
         s = o.get("search", {})
         row = dict(id=spec["id"], station=spec["station"], issue=spec["issue"], mode=spec["mode"], model=spec.get("model") if spec["mode"] == "trained_forecast" else None,
                    physics=spec.get("physics", "liquid_vapour"), status=o["status"], I_star_A=o.get("I_star_A", o.get("multiplier")), peak_C=o.get("peak_C"),
@@ -70,9 +94,20 @@ def work(spec):
                    T_cond_issue_C=s.get("T_conductor_at_issue_C"),
                    plus1_exceeds=(s.get("verification") or {}).get("plus_1_exceeds"), error=o.get("error") or s.get("error"),
                    cells=(o.get("grid") or {}).get("cells"), tag_kw=spec.get("kw"), group=spec.get("group"))
+    except UnsupportedLoadShape as e:
+        row=dict(id=spec["id"],status="unsupported_load_shape",error=str(e),group=spec.get("group"))
     except Exception as e:                       # keep the failure
         row = dict(id=spec["id"], status="exception", error=repr(e), runtime_s=round(time.time() - t0, 1), group=spec.get("group"))
+    row["physics_version"]=FORMULATION_VERSION
     return row
+
+
+def check_resume_version(path):
+    """Keep old results intact; require a new output path for another formulation."""
+    if not path.exists():return
+    for line in path.read_text(encoding="utf8").splitlines():
+        if line.strip() and json.loads(line).get("physics_version")!=FORMULATION_VERSION:
+            raise ValueError("Existing results use another or unrecorded physics formulation. Choose a new output path; old results are preserved.")
 
 
 def main():
@@ -83,11 +118,12 @@ def main():
     specs = json.load(open(a.specs))
     out = Path(a.out).with_suffix(".jsonl"); out.parent.mkdir(parents=True, exist_ok=True)
     done = set()
+    check_resume_version(out)
     if out.exists() and a.retry_failed:
         keep, hist = [], []
         for ln in open(out):
             if ln.strip():
-                (keep if json.loads(ln)["status"].startswith("ok") else hist).append(ln)
+                (keep if json.loads(ln)["status"] == "ok" else hist).append(ln)
         if hist:
             with open(out.with_name(out.stem + "_failed_history.jsonl"), "a") as fh:
                 fh.writelines(hist)

@@ -1,0 +1,12 @@
+[stage1_internal | SF V | bundle bottom | air k_eff=0.21] 13s  loaded-row bias -20.89 C  MAE 20.89
+[stage2_external | SF V | undisturbed sand theta=0.122] 54s  loaded-row bias -14.69 C  MAE 14.69
+[stage3_complete | SF V | bundle bottom | undisturbed sand theta=0.122] 98s  cond bias -39.85 MAE 39.85 | pipe bias -16.62 MAE 16.62  resid 1.7e+01
+[stage2_external | SF V | near-cable sand theta=0.049] 53s  loaded-row bias -12.43 C  MAE 12.63
+[stage3_complete | SF V | bundle bottom | near-cable sand theta=0.049] 85s  cond bias -36.47 MAE 36.47 | pipe bias -14.56 MAE 14.58  resid 1.4e+01
+[stage1_internal | SF VI | bundle bottom] 14s  loaded-row bias -7.15 C  MAE 7.15
+[stage2_external | SF VI | undisturbed sand theta=0.122] 56s  loaded-row bias -15.07 C  MAE 15.07
+[stage3_complete | SF VI | bundle bottom | undisturbed sand theta=0.122] 100s  cond bias -30.68 MAE 30.68 | pipe bias -17.97 MAE 17.97  resid 1.2e+01
+[stage2_external | SF VI | near-cable sand theta=0.049] 55s  loaded-row bias -11.87 C  MAE 12.69
+[stage3_complete | SF VI | bundle bottom | near-cable sand theta=0.049] 91s  cond bias -27.47 MAE 27.47 | pipe bias -15.14 MAE 15.20  resid 9.8e+00
+[stage3_complete | MF_IV silt | undisturbed, theta=0.273] 24s bias -39.65 MAE 39.65  resid 2.7e+01
+{"SF_V_VI": {"status": "completed", "rows": 28, "scope": "Thermal reconstruction only; no same-run moisture data; no fitted grout/contact/loss multiplier"}, "MF_IV_silt": {"status": "completed", "rows": 2, "scope": "Thermal reconstruction only; no same-run moisture data; no fitted grout/contact/loss multiplier"}}
