@@ -1,6 +1,6 @@
 # SoilSens: verified framework results
 
-Generated UTC: 2026-12-17T18:18:52.353981+00:00. Population still running: 41/45 complete, 32 successful, 9 refused.
+Generated UTC: 2026-12-17T18:28:00.594050+00:00. All45requests have complete success/refusal records.
 
 The production solver/service passes **223 tests**. Numerical execution, measured forecasting, experimental cable reconstruction and model-reference ampacity are different evidence levels. This report is assembled from complete saved trajectories; no partial prefix is scored. Historical sources and results remain preserved.
 
@@ -104,34 +104,34 @@ These are conductor differences against a subsequently observed-environment mode
 
 ## Whole-horizon ampacity and retrospective replays
 
-41/45requests have parsed completed records: 32successful and 9refused. The selected subset was fixed before physical outcomes. The wet Montrose case is outside the measured sand conductivity support; observations/porosity were not clipped. Current summaries below include only complete successful nine-mode groups (2cases at generation).
+45/45requests have parsed completed records: 36successful and 9refused. The selected subset was fixed before physical outcomes. The wet Montrose case is outside the measured sand conductivity support; observations/porosity were not clipped. Current summaries below include only complete successful nine-mode groups (4cases at generation).
 
 | mode | cases | current_MAE_A | current_RMSE_A | current_bias_A | maximum_positive_difference_A |
 |---|---|---|---|---|---|
-| COND_GLOBAL | 2 | 0.9808 | 0.9861 | -0.1027 | 0.8780 |
-| GRUr_V4 | 2 | 0.7316 | 0.7461 | 0.1465 | 0.8780 |
-| GRUr_V4+PM | 2 | 0.7316 | 0.7461 | 0.1465 | 0.8780 |
-| GRUr_V4+VM | 2 | 0.7316 | 0.7461 | 0.1465 | 0.8780 |
-| LGBMp_V3 | 2 | 0.5418 | 0.6376 | 0.3363 | 0.8780 |
-| STAT_DIURNAL | 2 | 0.9808 | 0.9861 | -0.1027 | 0.8780 |
-| fixed_reference | 2 | 1.3169 | 1.3882 | 1.3169 | 1.7561 |
-| observed_future | 2 | 0.0000 | 0.0000 | 0.0000 | 0.0000 |
-| persistence | 2 | 1.6096 | 1.9080 | 1.6096 | 2.6341 |
+| COND_GLOBAL | 4 | 1.0037 | 1.0117 | 0.0204 | 1.1702 |
+| GRUr_V4 | 4 | 0.8060 | 0.8160 | 0.0719 | 0.8780 |
+| GRUr_V4+PM | 4 | 0.8060 | 0.8160 | 0.0719 | 0.8780 |
+| GRUr_V4+VM | 4 | 0.8060 | 0.8160 | 0.0719 | 0.8780 |
+| LGBMp_V3 | 4 | 0.8573 | 0.9660 | 0.3130 | 1.4627 |
+| STAT_DIURNAL | 4 | 1.0037 | 1.0117 | 0.0204 | 1.1702 |
+| fixed_reference | 4 | 2.2953 | 2.5147 | 2.2953 | 3.3294 |
+| observed_future | 4 | 0.0000 | 0.0000 | 0.0000 | 0.0000 |
+| persistence | 4 | 1.5055 | 1.7145 | 1.5055 | 2.6341 |
 
 Errors are forecast rating minus observed-environment model-reference rating. The search resolves thermal upper bounds at coarse/refined timesteps and performs+1Achecks; constant-current brackets are at most0.5A. Small numerical differences should not be advertised as capacity gains.
 
-Full observed-environment replays are matched only on cases with all eight forecast-derived ratings replayed successfully (2complete replay groups). Exceedances below are model-reference outcomes under subsequently observed boundaries, not operational safety certification.
+Full observed-environment replays are matched only on cases with all eight forecast-derived ratings replayed successfully (4complete replay groups). Exceedances below are model-reference outcomes under subsequently observed boundaries, not operational safety certification.
 
 | mode | cases | mean_peak_C | worst_peak_C | exceedance_cases |
 |---|---|---|---|---|
-| COND_GLOBAL | 2 | 89.8815 | 90.2920 | 1 |
-| GRUr_V4 | 2 | 89.9816 | 90.2920 | 1 |
-| GRUr_V4+PM | 2 | 89.9816 | 90.2920 | 1 |
-| GRUr_V4+VM | 2 | 89.9816 | 90.2920 | 1 |
-| LGBMp_V3 | 2 | 90.0577 | 90.2920 | 1 |
-| STAT_DIURNAL | 2 | 89.8815 | 90.2920 | 1 |
-| fixed_reference | 2 | 90.4728 | 90.6805 | 2 |
-| persistence | 2 | 90.6261 | 91.1077 | 2 |
+| COND_GLOBAL | 4 | 89.9338 | 90.2927 | 2 |
+| GRUr_V4 | 4 | 89.9571 | 90.2920 | 2 |
+| GRUr_V4+PM | 4 | 89.9571 | 90.2920 | 2 |
+| GRUr_V4+VM | 4 | 89.9571 | 90.2920 | 2 |
+| LGBMp_V3 | 4 | 90.0489 | 90.4006 | 2 |
+| STAT_DIURNAL | 4 | 89.9338 | 90.2927 | 2 |
+| fixed_reference | 4 | 90.7624 | 91.0692 | 4 |
+| persistence | 4 | 90.5084 | 91.1077 | 4 |
 
 The selected engineering population uses a declared sand installation and hydraulic proxy. It does not identify actual station soil or utility loading. Four valid stratified cases, when complete, are descriptive examples rather than a population-wide ampacity validation.
 

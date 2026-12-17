@@ -23,7 +23,7 @@ def main():
      for q in p.children(recursive=True)+[p]:
       if q.pid not in seen:q.suspend();frozen.append(q);seen.add(q.pid)
    except (psutil.NoSuchProcess,psutil.AccessDenied):pass
-  for script in ['evaluate_population_progress.py','consolidate_engineering_extended.py','consolidate_surface_variants.py','consolidate_execution_followup.py','consolidate_rainfall_engineering.py','consolidate_sf_evidence.py','v4_current_matrix.py','audit_fixed_waveform_history.py']:
+  for script in ['evaluate_population_progress.py','consolidate_engineering_extended.py','consolidate_surface_variants.py','consolidate_execution_followup.py','consolidate_rainfall_engineering.py','consolidate_sf_evidence.py','v4_current_matrix.py','audit_fixed_waveform_history.py','summarize_framework_stage.py']:
    subprocess.run([sys.executable,'soilsens/scripts/'+script],cwd=R,check=True,stdout=subprocess.DEVNULL)
   scope=json.loads((B/'consolidated/Engineering_Extended_Scope.json').read_text());n=scope['completed'];ok=scope['successful']
   physical=[]

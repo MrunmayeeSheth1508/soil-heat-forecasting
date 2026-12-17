@@ -5,3 +5,5 @@ CHECKPOINTING {'ratings': 39, 'replays': 25, 'quarter': True, 'cyclic': True, 'r
 WAITING_FOR_POPULATION_FINALIZER {'ratings': 45, 'replays': 30, 'quarter': True, 'cyclic': True, 'resolution': True, 'initialization': True, 'fine_rating': True, 'rainfall': True}
 WAITING_FOR_POPULATION_FINALIZER {'ratings': 45, 'replays': 30, 'quarter': True, 'cyclic': True, 'resolution': True, 'initialization': True, 'fine_rating': True, 'rainfall': True}
 WAITING_FOR_POPULATION_FINALIZER {'ratings': 45, 'replays': 31, 'quarter': True, 'cyclic': True, 'resolution': True, 'initialization': True, 'fine_rating': True, 'rainfall': True}
+WAITING_FOR_POPULATION_FINALIZER {'ratings': 45, 'replays': 32, 'quarter': True, 'cyclic': True, 'resolution': True, 'initialization': True, 'fine_rating': True, 'rainfall': True}
+CHECKPOINTING {'ratings': 45, 'replays': 32, 'quarter': True, 'cyclic': True, 'resolution': True, 'initialization': True, 'fine_rating': True, 'rainfall': True} C:\Users\jtani\.codex\worktrees\soilsens-physics\soil-heat-forecasting\soilsens\results\framework_20261217\periodic_checkpoint_20261217T182738Z.log
