@@ -1,0 +1,1404 @@
+{
+  "audited_utc": "2026-12-17T23:43:15.803188+00:00",
+  "audited_revision": "54a911307e79c1cf9137025730d9e615d48ba85c",
+  "branch": "codex/physics-audit-corrections",
+  "protocol": "purged_replicated_v2",
+  "variants": 4,
+  "seeds": [
+    20260001,
+    20260002,
+    20260003
+  ],
+  "completed_training_runs": 12,
+  "best_checkpoints": 12,
+  "restart_checkpoints": 12,
+  "prediction_archives": 36,
+  "all_archives_crc_checked": true,
+  "distinct_checkpoints_and_temperature_predictions_per_variant": true,
+  "all_files_match_committed_git_blobs": true,
+  "selected_models": {
+    "GRUr_V1": {
+      "seed": 20260002,
+      "model_path": "soilsens/results/framework_20261217/training/V1_s20260002/model.pt",
+      "model_sha256": "3d9e398efc2ce33adc30120ce07715ab0691ac3e7449f9b55efda87005a9f312"
+    },
+    "GRUr_V2": {
+      "seed": 20260001,
+      "model_path": "soilsens/results/framework_20261217/training/V2_s20260001/model.pt",
+      "model_sha256": "3d8e08edbafd8886393577ef34db434b477b9992eb1f36ad10dbf6967913b76d"
+    },
+    "GRUr_V3": {
+      "seed": 20260002,
+      "model_path": "soilsens/results/framework_20261217/training/V3_s20260002/model.pt",
+      "model_sha256": "20a0ba1fa626e9109612de364d1d0337517d16d1ad728ed1ae20ba9511fba143"
+    },
+    "GRUr_V4": {
+      "seed": 20260003,
+      "model_path": "soilsens/results/framework_20261217/training/V4_s20260003/model.pt",
+      "model_sha256": "b6ceb4533ccbda3c74ef6ce8fc5b3f7a3f6b2867c5fd8afb50e9aad9f2135e1a"
+    }
+  },
+  "training_source_bindings": [
+    {
+      "original_path": "soilsens/scripts/verified_training.py",
+      "verified_snapshot": "soilsens/results/framework_20261217/training/verified_training.py",
+      "sha256": "094dc439ac53667902c35877a2807d82b93a6971141054e4196eda92455f53d8",
+      "current_source_matches": false
+    },
+    {
+      "original_path": "soilsens/src/forecasting/train.py",
+      "verified_snapshot": "soilsens/results/framework_20261217/training/train.py",
+      "sha256": "4421680492b387464191ba1305f815ba73eb56850f625b51b10223b1f42bea5c",
+      "current_source_matches": true
+    },
+    {
+      "original_path": "soilsens/src/forecasting/data.py",
+      "verified_snapshot": "soilsens/results/framework_20261217/training/data.py",
+      "sha256": "4e567a581f53539245e0b1ab618abb4b32a380ce01a97a9ba6c9b96d677f07c6",
+      "current_source_matches": true
+    },
+    {
+      "original_path": "soilsens/models/cache_purged/scaler.pkl",
+      "verified_snapshot": "soilsens/models/cache_purged/scaler.pkl",
+      "sha256": "1728398ca30adbaf9b3d4c2dba81db6af2c2fa667a1410f0c1ef7ac5d8da0e9c",
+      "current_source_matches": true
+    },
+    {
+      "original_path": "soilsens/models/cache/train.npz",
+      "verified_snapshot": "soilsens/models/cache/train.npz",
+      "sha256": "2202ea1d54690b4b2a3bc0184baaad54b29fba856efc96e3a507f1cf73382069",
+      "current_source_matches": true
+    },
+    {
+      "original_path": "soilsens/models/cache/val.npz",
+      "verified_snapshot": "soilsens/models/cache/val.npz",
+      "sha256": "a4be95f0a2b09830e1e7703b4331c90e618734d3ec2977fad778bf6539bb066c",
+      "current_source_matches": true
+    }
+  ],
+  "historical_family": {
+    "checkpoints": 12,
+    "prediction_archives": 36,
+    "scope": "Older family retained separately; not the corrected current campaign."
+  },
+  "dataset_note": "Corrected runner reads committed models/cache/*.npz and applies chronological train/validation purging on load. Ignored cache_purged/*.npz files are not required by this runner; the required purged scaler is committed.",
+  "files": [
+    {
+      "path": "soilsens/models/cache/eval_all.npz",
+      "bytes": 56474477,
+      "git_blob_oid": "3d9540591899c93da65a4deabecaa2318ec61c74",
+      "sha256": "36a1def0701c3e8baf4149ba31f525eaddd9f2eaf4c14fc0367d9833b513e343"
+    },
+    {
+      "path": "soilsens/models/cache/eval_spell.npz",
+      "bytes": 4213058,
+      "git_blob_oid": "6aea355cb79f0afdf5ad71fc4dd600d77ca3b8d9",
+      "sha256": "c0309a1d886351f53f0feb4bef5744d525fc24c995e4b1fac5be56bb76615e4f"
+    },
+    {
+      "path": "soilsens/models/cache/scaler.pkl",
+      "bytes": 781,
+      "git_blob_oid": "b836dbb113910e50c590b529ffe4d227b59e9d96",
+      "sha256": "1728398ca30adbaf9b3d4c2dba81db6af2c2fa667a1410f0c1ef7ac5d8da0e9c"
+    },
+    {
+      "path": "soilsens/models/cache/train.npz",
+      "bytes": 54127444,
+      "git_blob_oid": "a8f20abf565164ae1928af30163a8f157bf430a4",
+      "sha256": "2202ea1d54690b4b2a3bc0184baaad54b29fba856efc96e3a507f1cf73382069"
+    },
+    {
+      "path": "soilsens/models/cache/val.npz",
+      "bytes": 25720221,
+      "git_blob_oid": "0f4a471bc703870d9acf283a1c650ac4e490364d",
+      "sha256": "a4be95f0a2b09830e1e7703b4331c90e618734d3ec2977fad778bf6539bb066c"
+    },
+    {
+      "path": "soilsens/models/cache_purged/scaler.pkl",
+      "bytes": 781,
+      "git_blob_oid": "b836dbb113910e50c590b529ffe4d227b59e9d96",
+      "sha256": "1728398ca30adbaf9b3d4c2dba81db6af2c2fa667a1410f0c1ef7ac5d8da0e9c"
+    },
+    {
+      "path": "soilsens/models/verified/registry.json",
+      "bytes": 60525,
+      "git_blob_oid": "0dedf2fc38033b4cd8e636aff4da7713a996f4c8",
+      "sha256": "3f286a4a15cec2480f8d735286b91fd6618026cdbe43509d24a63e1d8bf3fbb1"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/consolidated/Forecast_Overall.csv",
+      "bytes": 6962,
+      "git_blob_oid": "f0de54324dbe50cb8d1fcd827633e49ec7371dff",
+      "sha256": "2f9eb0acd020befbc19c90d21fc9b746b66fd33b27fd07bb05e5407631f0475c"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/consolidated/Three_Seed_Metrics.csv",
+      "bytes": 21347,
+      "git_blob_oid": "cfdab0d68a36de906070911cf8d911d0c4786768",
+      "sha256": "d553ba06a71912b7319645ea90448c73c6a6789628989bdba1e5c08f2b24f182"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/consolidated/Three_Seed_Spread.csv",
+      "bytes": 8026,
+      "git_blob_oid": "f7018c43891e42c7ef9b8b58605c722f330132da",
+      "sha256": "5bfc7c7f7a482a3a5db4f28df02d2188ba6371120808e9b53355e53f17eb4864"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/FORECAST_SELECTION_POLICY.json",
+      "bytes": 7036,
+      "git_blob_oid": "3c7b7bf0b6b6f385d577f749d841011f8822e01b",
+      "sha256": "a0b6b8e2c45ef2e833d3c6be551770a1e32592481acc50ab08f91d8a9ee6046b"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/FORECAST_SELECTION_POLICY.md",
+      "bytes": 1492,
+      "git_blob_oid": "e64433ff0b493428ee11a84a1e1ed6eac09f89fb",
+      "sha256": "f951798a13b6d27d8b43a4d67c7970de303999fe64948032107021a63bb7d0e7"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/training/data.py",
+      "bytes": 7703,
+      "git_blob_oid": "7395caddb06fee0c4710fb60bbeb3ccc1d42ad50",
+      "sha256": "4e567a581f53539245e0b1ab618abb4b32a380ce01a97a9ba6c9b96d677f07c6"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/training/protocol.json",
+      "bytes": 1332,
+      "git_blob_oid": "34dcc1e6054ea65e9668e5a9299ff5b84dd535ee",
+      "sha256": "7d8caba0d7d6af69a3067bd9bb8afbca108c15c6300e166b03082050d556378d"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/training/split_manifest.json",
+      "bytes": 2510,
+      "git_blob_oid": "9552e81dcae744262099180f766229b773c9b85c",
+      "sha256": "1fc51041b138678ddeb7723861328f34e44666c2f18503b93f8e27812c397923"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/training/train.py",
+      "bytes": 9679,
+      "git_blob_oid": "dc3070a9eef6895de2a62d94b328c16c7b41d6ab",
+      "sha256": "4421680492b387464191ba1305f815ba73eb56850f625b51b10223b1f42bea5c"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/training/V1_s20260001/COMPLETED.json",
+      "bytes": 168,
+      "git_blob_oid": "ad0d3d0cef927f47d01f00f3e8ae69bbaf1f6c1d",
+      "sha256": "7a751e3f3658b9dea117f116682f2b8a2b1698f78c0a227bbbbe960ca7fa1039"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/training/V1_s20260001/latest.pt",
+      "bytes": 1058106,
+      "git_blob_oid": "cc01091ce8bf097927ab32d20596edc2108456bf",
+      "sha256": "86ff9b0c70764a83a6de12c3fc57f022127aa7e92e294a5c156e8cbcd54475f6"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/training/V1_s20260001/learning_curve.csv",
+      "bytes": 5957,
+      "git_blob_oid": "eba1409cbf3e5f105b58161ef0a45a267b4778b6",
+      "sha256": "562f60a6e0e97f310d8a7e28ffe3e55e79a250e2d3efb22ca4b0031696b97f9d"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/training/V1_s20260001/model.pt",
+      "bytes": 262348,
+      "git_blob_oid": "9c20aea5dd4e1ea943b4db4199547ba3b47c6e78",
+      "sha256": "cd0979d06997d626301ccbbf8d49b2599c0fa56863d5b8928a3556e2570c0cbc"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/training/V1_s20260001/pred_eval_all.npz",
+      "bytes": 46092533,
+      "git_blob_oid": "ea43802ace87e967589a0c15744b60673d324a6a",
+      "sha256": "cf87354cebaaa637db17c2a0514afb9432f120ffb488205acdc0d33abb867a9c"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/training/V1_s20260001/pred_eval_spell.npz",
+      "bytes": 2018094,
+      "git_blob_oid": "847e58addf4d3bfd2877d224343cf87532e2bd91",
+      "sha256": "2fc4390dd6b4c30de55644114226a2c68070d5908b38af5fbe1a8561bedd9a0e"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/training/V1_s20260001/pred_val.npz",
+      "bytes": 17086662,
+      "git_blob_oid": "0caac0091006075c97606c7282a927ef2ffa71bc",
+      "sha256": "01139badfb824cfa48c022ca42c2c306b2e982ca8c4d3fd03dfce3022fe46efb"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/training/V1_s20260001/request.json",
+      "bytes": 1800,
+      "git_blob_oid": "37b4d3987c5f0f2bc25cf1360838ee153f6c8cb7",
+      "sha256": "5f42839a24845327210914216783146eda694e918b1ccfc3f39ca2a1a1ccacdb"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/training/V1_s20260002/COMPLETED.json",
+      "bytes": 168,
+      "git_blob_oid": "291e3d293bec36a3d66d6518617ebf15c4d43a73",
+      "sha256": "0d9882035dc7f11ea2fcb874e52b0c1932f24d0794b451788af97444257ab9b6"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/training/V1_s20260002/latest.pt",
+      "bytes": 1058106,
+      "git_blob_oid": "4e047b23b935362803528e278ab7b03c58336e82",
+      "sha256": "936ae4dcf7739d997aec255592daf4b3a8cc48c89664a6b3fa7d1b80397355db"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/training/V1_s20260002/learning_curve.csv",
+      "bytes": 5959,
+      "git_blob_oid": "bf8b72937b0e958c2d717d2d7fd2512493565399",
+      "sha256": "58df5883a297ee8dd795730659a63463f2b2b15a614109032a439a350646f292"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/training/V1_s20260002/model.pt",
+      "bytes": 262348,
+      "git_blob_oid": "71a5aafbb380460b3c6390fd98321146553ae45c",
+      "sha256": "3d9e398efc2ce33adc30120ce07715ab0691ac3e7449f9b55efda87005a9f312"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/training/V1_s20260002/pred_eval_all.npz",
+      "bytes": 46128655,
+      "git_blob_oid": "24d22fd62df392270d2b17a321a78736698d30df",
+      "sha256": "0283fa3f46a0e74fc0797efa0e6bbfe96ecbf430754ab009e50d702926317166"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/training/V1_s20260002/pred_eval_spell.npz",
+      "bytes": 2019471,
+      "git_blob_oid": "8f3e997e94fc65d9ca82b138aeb4252df5fafd5c",
+      "sha256": "19087949b2f9c155e2d83ab15591d3f6a2d65c0316bec941314b5c2b57c6ecd3"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/training/V1_s20260002/pred_val.npz",
+      "bytes": 17103351,
+      "git_blob_oid": "e570710f33934643444ad715cc7fd447d6e555eb",
+      "sha256": "1f4cbfdc7166d8f83381364c70aef4c3db2a9537bb750c8b4325497cb16061d6"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/training/V1_s20260002/request.json",
+      "bytes": 1800,
+      "git_blob_oid": "e1d2465dce79721ab7fb73432ca643adc0293b36",
+      "sha256": "7ecb3bdcbce984a3ed2af8856f91db9b1b3b03891b62a752c356a366dac9ae1c"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/training/V1_s20260003/COMPLETED.json",
+      "bytes": 168,
+      "git_blob_oid": "4f910f19bbe285a969c142cf6d08fbdacba3e354",
+      "sha256": "0fa422ec35a7775ced71b922e42411216fdb820d235f5bbb0c577f8cf2d2464c"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/training/V1_s20260003/latest.pt",
+      "bytes": 1058234,
+      "git_blob_oid": "023b7e1977470a457997820f4fb7e5a9c5e5148d",
+      "sha256": "47507106dede2c8d562139097d171576fe23a080d2cbfc3939774fc669b6c0fa"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/training/V1_s20260003/learning_curve.csv",
+      "bytes": 5963,
+      "git_blob_oid": "38a2b07f0c8966dd1b85f8951c8fe701f498ce34",
+      "sha256": "c6586035901caad3d80afb9e97d6bce8203b92800bcae80f93ad8de44af1d974"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/training/V1_s20260003/model.pt",
+      "bytes": 262348,
+      "git_blob_oid": "30a5e84acfefcae79619c675ac81b13684aa49b4",
+      "sha256": "bf4d94658f42d3bd6995842e5331654569db357f0db0ff1ea31eabe1cdf4c665"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/training/V1_s20260003/pred_eval_all.npz",
+      "bytes": 46057621,
+      "git_blob_oid": "a478e6cb5747c37a849a91e4c44ee2a450695374",
+      "sha256": "151540578d675bb3e0db397b99735c6babfb08bbcb51c3ab1140d9ae3ee70094"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/training/V1_s20260003/pred_eval_spell.npz",
+      "bytes": 2018764,
+      "git_blob_oid": "0a1f788431588bd652641c24c52780e7fe61bccc",
+      "sha256": "9da5d9e514ecd67fe18d5289960eef4b4b41978300f8aa69459e6edd762569c7"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/training/V1_s20260003/pred_val.npz",
+      "bytes": 17081371,
+      "git_blob_oid": "e53903e956b33f2e1c2524ae87cfb4a2b2ad474e",
+      "sha256": "05b98996ed5650e358d7c71894fff1f855bc0050bc0ce8c2fd6a72e5d166b946"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/training/V1_s20260003/request.json",
+      "bytes": 1800,
+      "git_blob_oid": "6fed19059f88cd40c5cdd7d8bc5e323db379d044",
+      "sha256": "a896531c849b66a2ef799c757d0fda4d839bbe18bd6c086bc82be41abebb23bb"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/training/V2_s20260001/COMPLETED.json",
+      "bytes": 168,
+      "git_blob_oid": "bf097c2c948dd3995fbfcd6458c2c1f49e1e0d47",
+      "sha256": "975196cc9f09c28ed08d5a50651a64eb35b7a8e6c172b610f438e318cbd86dd6"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/training/V2_s20260001/latest.pt",
+      "bytes": 1064250,
+      "git_blob_oid": "4305224427044fcc2957b63e41442bbcfdcb29f6",
+      "sha256": "a52fcb5cebf0e4a8a1c1bad466d6c0552bf129d98c276dc266f81ebb3653af4c"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/training/V2_s20260001/learning_curve.csv",
+      "bytes": 5968,
+      "git_blob_oid": "eb8b10982da67c72fffd3e024a40a9b25ca82e46",
+      "sha256": "89118ab41d384b9b27a7c5b88029f61b72ce1e327797ea84ece97eaaaf5020f1"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/training/V2_s20260001/model.pt",
+      "bytes": 263884,
+      "git_blob_oid": "67d4a279a32d2e8cfdca3cff3c0c54b2657cd85e",
+      "sha256": "3d8e08edbafd8886393577ef34db434b477b9992eb1f36ad10dbf6967913b76d"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/training/V2_s20260001/pred_eval_all.npz",
+      "bytes": 46165495,
+      "git_blob_oid": "47fe52b195757fc3213dea3a85c7f71149d76045",
+      "sha256": "1150b44b61f654fd6aff9716b55cd3b2d1c9d13bf46665e69dfe91006581db69"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/training/V2_s20260001/pred_eval_spell.npz",
+      "bytes": 2021377,
+      "git_blob_oid": "1e46c742cba1aa43d02bca6ca85ef497fb936969",
+      "sha256": "718ec711aff5a2199d48dd3ef73596d3fa0b99f630ce9435433df4be84a73470"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/training/V2_s20260001/pred_val.npz",
+      "bytes": 17118577,
+      "git_blob_oid": "d2a7dd2776396c520e2094ad9a5db4d2e45ffdfb",
+      "sha256": "a8827231869b8994382b37b861d8acccd1fbf52c22369621ee2a1894000532ac"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/training/V2_s20260001/request.json",
+      "bytes": 1825,
+      "git_blob_oid": "4d2ad15c0d0e6318d96878c51995913a3095ace2",
+      "sha256": "a55b19c50ca8faea85fc8c64dd25f846246fa8d4d08d2ffc43b32880d77cda04"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/training/V2_s20260002/COMPLETED.json",
+      "bytes": 168,
+      "git_blob_oid": "4b61d26156163ee06ed69a636d0500c333244f67",
+      "sha256": "c83e2e43dada695f41106482bd4359263cc156786465513224bdd8014ba5d9c6"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/training/V2_s20260002/latest.pt",
+      "bytes": 1064122,
+      "git_blob_oid": "86debb55aa719e215bbabae6106f95448d7f9fce",
+      "sha256": "bc15c2906d20c3474784bb47715c972df8cfd0f5a99dd24e7ac80b4906100153"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/training/V2_s20260002/learning_curve.csv",
+      "bytes": 5873,
+      "git_blob_oid": "455018388bc7fcefe9defc734d1b0d36030b0ffd",
+      "sha256": "23f0ff23d449f3ecc78dfd7014300560c52f9bd67e11bd1d55233ebb859999ab"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/training/V2_s20260002/model.pt",
+      "bytes": 263884,
+      "git_blob_oid": "113c2805ca3acb2bcde028b8978ffafd5d7b9fb9",
+      "sha256": "9418bf01852798a216296cecb56a7801530012c3dd7529394521ae0961d6dcc3"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/training/V2_s20260002/pred_eval_all.npz",
+      "bytes": 46025193,
+      "git_blob_oid": "2b599f6184fafdacbea7497a1267c16b50815e28",
+      "sha256": "a7f2e4a8f52b3b07bb6858e6e3c015b25f4d73a05d5613828c3e919672311209"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/training/V2_s20260002/pred_eval_spell.npz",
+      "bytes": 2014296,
+      "git_blob_oid": "67a18768756d85ee60782cff4b01aa32271794c7",
+      "sha256": "e3d8e159b536c3d930dd7047a6e3acba9e14d416b0cc8c599a048f89252c8581"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/training/V2_s20260002/pred_val.npz",
+      "bytes": 17074429,
+      "git_blob_oid": "4397bc0b6a61af03867b2114c5f20f05eca0d2da",
+      "sha256": "472b6e8ae6ed1f2af7aa1e21baaa2659ebcc786dcf538ff1550218c702ff89bc"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/training/V2_s20260002/request.json",
+      "bytes": 1825,
+      "git_blob_oid": "456b0abef7ca36be67d5a7b23789992dbf636041",
+      "sha256": "29b9f481f3318c85c4b591f317db57f8941f112a5d239bbbb6534fe4f8d427be"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/training/V2_s20260003/COMPLETED.json",
+      "bytes": 168,
+      "git_blob_oid": "9f17532379a3014027a3c427fcb3e1beab7f5093",
+      "sha256": "0abace56089cb7b5412cc9d6b6ef1f51de5d6cabdac5ea31bad2f5766b58c4a2"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/training/V2_s20260003/latest.pt",
+      "bytes": 1064378,
+      "git_blob_oid": "992f754ac527c64ab4a9bd92d6efbfbd31f44170",
+      "sha256": "94c4a3861aac76a2391a97b969c60532e39b733cddc128ad1cdadcaa68b3ff9b"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/training/V2_s20260003/learning_curve.csv",
+      "bytes": 5956,
+      "git_blob_oid": "654441b51612fc3bca3a5a5a5c60c63bdad0e7e8",
+      "sha256": "c53d966459e157683787c97bb98ff11846bfe609ce479d0d12092d8ea50ce896"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/training/V2_s20260003/model.pt",
+      "bytes": 263884,
+      "git_blob_oid": "dd4eca8c9fa95bd10f659bd1a8ab3a6e2c13064a",
+      "sha256": "93200d24bc3b61d0eb3847fbced134707157a6ba1248f289f19656b169c841e4"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/training/V2_s20260003/pred_eval_all.npz",
+      "bytes": 46126257,
+      "git_blob_oid": "8879ecbedddad3d757b5c1c1ca222cb4aeb6588f",
+      "sha256": "e5e66f276a4e2fa4256e760e41c6adeb8d26b6895602a65f275ab45fc8549945"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/training/V2_s20260003/pred_eval_spell.npz",
+      "bytes": 2018122,
+      "git_blob_oid": "7f41d0b7bbab5b1be938ffc23f1c3d435d4ecd99",
+      "sha256": "c89ad2a22f9f87902bc5a9a8e8607081f6e0b71cad43c7148af8104b83ef0d17"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/training/V2_s20260003/pred_val.npz",
+      "bytes": 17105133,
+      "git_blob_oid": "56768d8f60c9bb797959a8e23e40eb9e5bd278f6",
+      "sha256": "553467ab39e6e249503a031b1e372959ecfe2b0e5e6ed30e315168af2482a301"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/training/V2_s20260003/request.json",
+      "bytes": 1825,
+      "git_blob_oid": "e1a47335475ed771e5bddb39fc0a16c1b6c6959b",
+      "sha256": "6eb01e24c37fcdb5c9b8d7e2c4a5632a4ad1fc2be10540bbb7504c9a5652461e"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/training/V3_s20260001/COMPLETED.json",
+      "bytes": 168,
+      "git_blob_oid": "653dfbe54de39556697d40a9e762a341d308fe09",
+      "sha256": "498c63148d0e02a1eb9977958b0efd6a1420a50f4a09f4cf28853953f8549a1c"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/training/V3_s20260001/latest.pt",
+      "bytes": 1092922,
+      "git_blob_oid": "96e0b6c79493aa51cc9125732c1db4d98f15e009",
+      "sha256": "c7b7ade2645e0088c4a28fadfe705bd2c3af9540f2e7758c45656143fcfab304"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/training/V3_s20260001/learning_curve.csv",
+      "bytes": 3627,
+      "git_blob_oid": "c6cd855468c5ce93ea5f461948e8ad792d4a996e",
+      "sha256": "330a34918dd1b1617735d4fc00cfb931b3c57f57ccc7f791526b7842e806bafd"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/training/V3_s20260001/model.pt",
+      "bytes": 271884,
+      "git_blob_oid": "8d90915926f9c638b7036e2d85cf9ad5707d32e0",
+      "sha256": "f82622acb1da3913955e4f64c20cf7110d96ec9982d5a7ca045898395e829eef"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/training/V3_s20260001/pred_eval_all.npz",
+      "bytes": 46023073,
+      "git_blob_oid": "58fefbfb83a4a148ef5847b6f6cf191e4e075024",
+      "sha256": "f2b63139f89fb41eed70d2f1a6016a7a078e9a10ed6b1a39cd4c131ad88267eb"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/training/V3_s20260001/pred_eval_spell.npz",
+      "bytes": 2022332,
+      "git_blob_oid": "678fc029dc42bec3a5c94b30a121b5349253ae35",
+      "sha256": "e4034183e0e9b67e3897b41b89ddf8f939e188b9108a191cf9a34450e81ddc07"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/training/V3_s20260001/pred_val.npz",
+      "bytes": 17085801,
+      "git_blob_oid": "7cf365e20711379c6d45ee570dccc3d41eed8024",
+      "sha256": "68966950221d3cf3057e17455a7f33adefe7175cdb04d177e5efe530bcfd4ded"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/training/V3_s20260001/request.json",
+      "bytes": 2010,
+      "git_blob_oid": "1d974914e09b24c551c9f37c0147c984dc6a534f",
+      "sha256": "e054dda500297669d88959bd3ef663e272b2818f09b11be4cf0e4df87badba32"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/training/V3_s20260002/COMPLETED.json",
+      "bytes": 167,
+      "git_blob_oid": "7a8649f6e43c78d0e3892a5ae0cb48ddf403af57",
+      "sha256": "edf6812c9aa7003756eb8160904a9c21d68dceccabdc980c97a2de1cc4103843"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/training/V3_s20260002/latest.pt",
+      "bytes": 1093626,
+      "git_blob_oid": "d79cf800be8a70b0fb874856e797a1f3eb5dd176",
+      "sha256": "dbb3c2a2dae1866a1d73caaa450659828a4ce76d3142f090fabf5bf8a11b11c1"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/training/V3_s20260002/learning_curve.csv",
+      "bytes": 4430,
+      "git_blob_oid": "1b27c4751c2ff52532f097d3d42e144dd7cd828c",
+      "sha256": "285fe3524f898cbbc9e771e8676366d00c6549b43699caf369d2824b73caa175"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/training/V3_s20260002/model.pt",
+      "bytes": 271884,
+      "git_blob_oid": "38c9fc4ba92cba088a50579eb82295f0ae3f699f",
+      "sha256": "20a0ba1fa626e9109612de364d1d0337517d16d1ad728ed1ae20ba9511fba143"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/training/V3_s20260002/pred_eval_all.npz",
+      "bytes": 46042041,
+      "git_blob_oid": "64c5d63ae05b71b25ebf74de15f96661a61c6b22",
+      "sha256": "214920cf0942485e9d9703c9bbf6da6e55909521dce4ca7177745c298c520bf2"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/training/V3_s20260002/pred_eval_spell.npz",
+      "bytes": 2023455,
+      "git_blob_oid": "7830c95e2e92ad5cf5984ea7f63a4d81acfe73a0",
+      "sha256": "821c1afe9e61b09524ca04d1f94b9b1ce7c2a07610c5367dc4c2c7bf57610327"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/training/V3_s20260002/pred_val.npz",
+      "bytes": 17092730,
+      "git_blob_oid": "bded81816dfb3749baec92b7a89442ebe7b58891",
+      "sha256": "40346f2169ea25ee6405e23651a95a7c5698d4c98ebc0c2dc43498323031c2f6"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/training/V3_s20260002/request.json",
+      "bytes": 2010,
+      "git_blob_oid": "c8165ac29c035edae6621c15598528a60d10c757",
+      "sha256": "bc4322f1154629f56dadcb09ea4dea65f764309218d296a6d8bbc714b8d3b43b"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/training/V3_s20260003/COMPLETED.json",
+      "bytes": 168,
+      "git_blob_oid": "8bded567656a302bd2210a2009678521c726a680",
+      "sha256": "7fdf2a10e598b9ddceffece797876abf980e450b4a02e900b9de5ab9fea45683"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/training/V3_s20260003/latest.pt",
+      "bytes": 1093882,
+      "git_blob_oid": "9debab424d2fd29c0fc72948f1055885ff31a50d",
+      "sha256": "38733fc65dcf6bd8c3c629a1314e0c12ee648a59130671759535c157cb823e7a"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/training/V3_s20260003/learning_curve.csv",
+      "bytes": 4637,
+      "git_blob_oid": "4e6e6fe8480153535d1a18f910d2b415768ae671",
+      "sha256": "ada5a98c9fce8fc57b2c6e49671dd2bf9ea25fafb23a8222ba821d06dfcde4ad"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/training/V3_s20260003/model.pt",
+      "bytes": 271884,
+      "git_blob_oid": "95c4085a9cd7df762e9163e3e300b16856a35603",
+      "sha256": "397e638deca7416c4aa662785e703f0061ebf7a27e36740197b9d157446a7fe1"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/training/V3_s20260003/pred_eval_all.npz",
+      "bytes": 46038124,
+      "git_blob_oid": "84693569a0924a67ef6814602714a79cd4ec7032",
+      "sha256": "403c7cd2193dc28096757cbf991ec9120a16e290f05294d9406504e33b3c05ba"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/training/V3_s20260003/pred_eval_spell.npz",
+      "bytes": 2022535,
+      "git_blob_oid": "cbaccef6eda687368056ed6f978eaf966b329534",
+      "sha256": "675832492de75aa7617a20926a71929595fb733634221cbc2e07c4dccebdae7a"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/training/V3_s20260003/pred_val.npz",
+      "bytes": 17088839,
+      "git_blob_oid": "b4a166ff06f00d18148ebf0b4bbfd9958dfdeffc",
+      "sha256": "beba39b09c71adcef61435708e24ecee1e27bbe0ea92ceae630fec9a39e8a31a"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/training/V3_s20260003/request.json",
+      "bytes": 2010,
+      "git_blob_oid": "46c9471f6801aa581e4ecd9e8f6df1ea73222018",
+      "sha256": "33f98f93853d7d6fe27f9e9dc1996e3254765f04c6c0ae7fa66e7b3b110e0832"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/training/V4_s20260001/COMPLETED.json",
+      "bytes": 168,
+      "git_blob_oid": "5db4319eef04dacf3e71588a6bb7c6786cd80954",
+      "sha256": "358887ba2da2ef0dafcf52e8de93b7f50145ca2e19add11fb2d2b5e1d8be2c9b"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/training/V4_s20260001/latest.pt",
+      "bytes": 1123706,
+      "git_blob_oid": "c5f445700d417cf9384015a72c05dbd44e805514",
+      "sha256": "5429f47af6f6006bc1d9faeb6a5e788f61c40479df08cbd32f36fe33eec543eb"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/training/V4_s20260001/learning_curve.csv",
+      "bytes": 3731,
+      "git_blob_oid": "d2e96a5654baf6cc26b98494276cb8c5095b4c48",
+      "sha256": "64500899d5bc7e66e6482d8c4e0887deec2c513a0133e6eb893d02164c7e19f7"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/training/V4_s20260001/model.pt",
+      "bytes": 279820,
+      "git_blob_oid": "11a5cae001efbbc0f885c03a5e0625b529aaecb4",
+      "sha256": "95b22f09f4a466cf295e8ef6104f07024f9a7892cfebd4928df698978d98ed2b"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/training/V4_s20260001/pred_eval_all.npz",
+      "bytes": 46041923,
+      "git_blob_oid": "8657b0b449084e3c1c6bd4642ddde2c1fede1bd0",
+      "sha256": "61da84b45442e8aec84cc0058f876913e284541b506c0df47842a044ee44b6fe"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/training/V4_s20260001/pred_eval_spell.npz",
+      "bytes": 2023088,
+      "git_blob_oid": "4f54c4ee359a039b5a402f9542c7fecb76d0da00",
+      "sha256": "c1a1440825d6d541f760d997bb96fd0041844815cfd5253d811b5482da9024f0"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/training/V4_s20260001/pred_val.npz",
+      "bytes": 17090031,
+      "git_blob_oid": "3e22ea56283b1bb85ecd473ef41ec4593af0a723",
+      "sha256": "ffcc3f2531d7c9882abd94bc75c005a56f2d7ee9c81a41e229075db26ae110e6"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/training/V4_s20260001/request.json",
+      "bytes": 2160,
+      "git_blob_oid": "94f2f0fed6e325f1ad8c248f8e33502c60955a3f",
+      "sha256": "ce9f37fba0f65ea4ed397c4b8e16b0e86aea6c5e7983e74b37b1798681da0b99"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/training/V4_s20260002/COMPLETED.json",
+      "bytes": 168,
+      "git_blob_oid": "b7138183a0669abfe99adeb1a84a2e388f594a36",
+      "sha256": "70a2e6663ddc3f3273958aeb49afa0e0062ecdf6f8e2713ae9be3caff2e43c4b"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/training/V4_s20260002/latest.pt",
+      "bytes": 1124090,
+      "git_blob_oid": "d70aa8e2706f524922cd06f4947c3124b6d98f8f",
+      "sha256": "00cc88da6d140ab99a68ef730c6d58df623c99e824fec5f6fc0628bc76766176"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/training/V4_s20260002/learning_curve.csv",
+      "bytes": 4128,
+      "git_blob_oid": "0e7a7138bd48e64e8f7e48b430e0d48b412308a3",
+      "sha256": "b13183da1a08643dc6f707785c5a5b2e178f9f7e0876ab9d07c2afa22720cc86"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/training/V4_s20260002/model.pt",
+      "bytes": 279820,
+      "git_blob_oid": "e9ede768880b7d50c611a3556bab9556e7aa9cd4",
+      "sha256": "034950ef80a6f38e5f8245f5c0694d30957a8900ffb73234a9d8b730e08bfd8d"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/training/V4_s20260002/pred_eval_all.npz",
+      "bytes": 46049413,
+      "git_blob_oid": "78a584930a510e2c0879f532f4df33ab89650153",
+      "sha256": "6a071d3bd534fdb5e9ad8e80fe5089fde114f226f93d3708283d0842526ea353"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/training/V4_s20260002/pred_eval_spell.npz",
+      "bytes": 2022825,
+      "git_blob_oid": "588ef1ecf9964a4f1642995fd57663967e04c9f2",
+      "sha256": "6a9575459e86f6c880ab402768327ddcc5498431e0bc089d54b28d69a300bbbe"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/training/V4_s20260002/pred_val.npz",
+      "bytes": 17096713,
+      "git_blob_oid": "32b778cecc7d289bb3da683a361ca687bf3e022e",
+      "sha256": "5c9ed5338ca4a5f20b6ea1cb461130bcb02d47e3becbc8fce8d26f45ef8c9c2f"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/training/V4_s20260002/request.json",
+      "bytes": 2160,
+      "git_blob_oid": "e6e8fa9041a1583eeb1fac9289dccca4e78eb3f2",
+      "sha256": "1d00ccaadc7b83924e5c27a178d0eac578ff83311e6c803e4e3a69959bd8d945"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/training/V4_s20260003/COMPLETED.json",
+      "bytes": 168,
+      "git_blob_oid": "8e4f6c3d8dc8dcc14f7983cadb748b409f60eb78",
+      "sha256": "cfab79db15d6520d38023d64819a55b943a55478d67a052f50927693fd93b95a"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/training/V4_s20260003/latest.pt",
+      "bytes": 1123770,
+      "git_blob_oid": "46f05adfb291917f538439f1287fe3b6930f65e6",
+      "sha256": "6981d808bf6a764ab2c21159fa5857b5c8b674a0923d2c65fdedfaf87148cb92"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/training/V4_s20260003/learning_curve.csv",
+      "bytes": 3629,
+      "git_blob_oid": "e19116dbe8541cc69fd5ede87650643cab93dd49",
+      "sha256": "1c7c863006d3c95d8a8f04968094bda41f6f86dacb0beeb4052f1934a3ed3881"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/training/V4_s20260003/model.pt",
+      "bytes": 279820,
+      "git_blob_oid": "931f60f7585cfb409b9cfc69f7f8c0c655300422",
+      "sha256": "b6ceb4533ccbda3c74ef6ce8fc5b3f7a3f6b2867c5fd8afb50e9aad9f2135e1a"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/training/V4_s20260003/pred_eval_all.npz",
+      "bytes": 46021660,
+      "git_blob_oid": "722dd0647b0c73e3c0e8a4657fd1dc3f4784de08",
+      "sha256": "973ebfb5fc275758becde68957c3cd3db51850e4464830eb21a4aa8c6edd8faf"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/training/V4_s20260003/pred_eval_spell.npz",
+      "bytes": 2022459,
+      "git_blob_oid": "8753ad4bd5bee35794978712b65356917da10dd3",
+      "sha256": "39e28435224ad72bc834bf5dbd8303d9073b3b77133af52eecd22461eb180f31"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/training/V4_s20260003/pred_val.npz",
+      "bytes": 17086831,
+      "git_blob_oid": "48abf49b37ecfc7463b7c6b3735c57da42598c5b",
+      "sha256": "1bec642c523256edb7e8d9d70179faca386735e5c9fba3384312eb3b41d33ac3"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/training/V4_s20260003/request.json",
+      "bytes": 2160,
+      "git_blob_oid": "237cf3b215179809e37758ba27352290a0465056",
+      "sha256": "a68b6ca2060178dafcb8522fd8eaaed77cbefe8c77d4719eb4c1c4322f7caf1b"
+    },
+    {
+      "path": "soilsens/results/framework_20261217/training/verified_training.py",
+      "bytes": 9389,
+      "git_blob_oid": "69ba72747909f693b1004e3656df5430b6f06d94",
+      "sha256": "094dc439ac53667902c35877a2807d82b93a6971141054e4196eda92455f53d8"
+    }
+  ],
+  "runs": [
+    {
+      "variant": "V1",
+      "seed": 20260001,
+      "model_path": "soilsens/results/framework_20261217/training/V1_s20260001/model.pt",
+      "model_sha256": "cd0979d06997d626301ccbbf8d49b2599c0fa56863d5b8928a3556e2570c0cbc",
+      "best_epoch": 54,
+      "epochs_run": 60,
+      "best_validation_loss": 1.1881836500104526,
+      "predictions": {
+        "val": {
+          "path": "soilsens/results/framework_20261217/training/V1_s20260001/pred_val.npz",
+          "shape": [
+            6674,
+            72,
+            5
+          ],
+          "array_sha256": {
+            "dT.npy": "cb7e5ddec79b0fc9c8a67999f71f69b69c9199dd09e47dc9fae74230de8d77c6",
+            "M.npy": "c4c1309f1d23dd03c04ee34b36419951676e864e5280887433a15e7b5b4c844c",
+            "station.npy": "fd9410e8471d7cf63b34fe8b15392aee6b8b72abbad34f19e69e24e05db5fa96",
+            "time.npy": "b53674d3024bb2826e3a8934fba6cc2895d74be9b65999e63b1a73ea36134033"
+          }
+        },
+        "eval_all": {
+          "path": "soilsens/results/framework_20261217/training/V1_s20260001/pred_eval_all.npz",
+          "shape": [
+            17999,
+            72,
+            5
+          ],
+          "array_sha256": {
+            "dT.npy": "61c7aebe2e614fcf08776f4c096545089630fbc527498c90e0bc9b2f9634621c",
+            "M.npy": "a23a262762e97c726473dd4896a3f40a22e51733efeb0d1c50ba911cc6a42abd",
+            "station.npy": "8b888182d76a0558d51acd3fc1c8515c741fa07d7ddedbec1be77027c6c38435",
+            "time.npy": "be3af1ec6fb5f8072db8b702b7cec5b39fe8d99faa1ae126c474d61f46c5d1e1"
+          }
+        },
+        "eval_spell": {
+          "path": "soilsens/results/framework_20261217/training/V1_s20260001/pred_eval_spell.npz",
+          "shape": [
+            779,
+            72,
+            5
+          ],
+          "array_sha256": {
+            "dT.npy": "e9b60cac77e42957d9e18076fa46ea387290f719dff98611ed42c5a811b019e5",
+            "M.npy": "8d3bb15644d63c2055c75aa0ead0abcfd5d1eb73749ed4e31a5e7b6fc77d947c",
+            "station.npy": "15bf1176974ba20b4ddcdf1e1bc6efad537b16412cde90251f05ba35879537fa",
+            "time.npy": "cc6b1f8d5aaa28e4a7b43612f58423f03b363281a0756dbacc758608c131fabc"
+          }
+        }
+      }
+    },
+    {
+      "variant": "V1",
+      "seed": 20260002,
+      "model_path": "soilsens/results/framework_20261217/training/V1_s20260002/model.pt",
+      "model_sha256": "3d9e398efc2ce33adc30120ce07715ab0691ac3e7449f9b55efda87005a9f312",
+      "best_epoch": 54,
+      "epochs_run": 60,
+      "best_validation_loss": 1.1768105669019866,
+      "predictions": {
+        "val": {
+          "path": "soilsens/results/framework_20261217/training/V1_s20260002/pred_val.npz",
+          "shape": [
+            6674,
+            72,
+            5
+          ],
+          "array_sha256": {
+            "dT.npy": "77236b63365449475d73d39cae7b9cb2e7ad98acacafa8e0d5c680ea1f23f4f9",
+            "M.npy": "e5c3b62788f46db2b4c1bcc0cfcff93cf873c243e93f17d39c96b204897ca9b0",
+            "station.npy": "fd9410e8471d7cf63b34fe8b15392aee6b8b72abbad34f19e69e24e05db5fa96",
+            "time.npy": "b53674d3024bb2826e3a8934fba6cc2895d74be9b65999e63b1a73ea36134033"
+          }
+        },
+        "eval_all": {
+          "path": "soilsens/results/framework_20261217/training/V1_s20260002/pred_eval_all.npz",
+          "shape": [
+            17999,
+            72,
+            5
+          ],
+          "array_sha256": {
+            "dT.npy": "8336ae052519e9e6d4e85dc663c249bbb9967e4fd010d6e34679cc1bd3af9997",
+            "M.npy": "e15a2b44d4ff7082f1ea37e170c2c646b52373ac0bbdce7af9829b306262b26d",
+            "station.npy": "8b888182d76a0558d51acd3fc1c8515c741fa07d7ddedbec1be77027c6c38435",
+            "time.npy": "be3af1ec6fb5f8072db8b702b7cec5b39fe8d99faa1ae126c474d61f46c5d1e1"
+          }
+        },
+        "eval_spell": {
+          "path": "soilsens/results/framework_20261217/training/V1_s20260002/pred_eval_spell.npz",
+          "shape": [
+            779,
+            72,
+            5
+          ],
+          "array_sha256": {
+            "dT.npy": "f98f214a81c25817341743b7f5e0f1c5dac55c89f98c005f8e0eb2b88ffe10c3",
+            "M.npy": "6618c154f89f5dae6fdf8bff849f5bae2e71807e0c59d11d249f7e30b2f9c59d",
+            "station.npy": "15bf1176974ba20b4ddcdf1e1bc6efad537b16412cde90251f05ba35879537fa",
+            "time.npy": "cc6b1f8d5aaa28e4a7b43612f58423f03b363281a0756dbacc758608c131fabc"
+          }
+        }
+      }
+    },
+    {
+      "variant": "V1",
+      "seed": 20260003,
+      "model_path": "soilsens/results/framework_20261217/training/V1_s20260003/model.pt",
+      "model_sha256": "bf4d94658f42d3bd6995842e5331654569db357f0db0ff1ea31eabe1cdf4c665",
+      "best_epoch": 59,
+      "epochs_run": 60,
+      "best_validation_loss": 1.1804101449540734,
+      "predictions": {
+        "val": {
+          "path": "soilsens/results/framework_20261217/training/V1_s20260003/pred_val.npz",
+          "shape": [
+            6674,
+            72,
+            5
+          ],
+          "array_sha256": {
+            "dT.npy": "637b763092a8fd758a07973f34d16e72312add71aa3ee880bc41645fb7f52829",
+            "M.npy": "2f7cce884746dd910f06e62bb0806380affb6d3cf4a16cd6590580570cddd2ef",
+            "station.npy": "fd9410e8471d7cf63b34fe8b15392aee6b8b72abbad34f19e69e24e05db5fa96",
+            "time.npy": "b53674d3024bb2826e3a8934fba6cc2895d74be9b65999e63b1a73ea36134033"
+          }
+        },
+        "eval_all": {
+          "path": "soilsens/results/framework_20261217/training/V1_s20260003/pred_eval_all.npz",
+          "shape": [
+            17999,
+            72,
+            5
+          ],
+          "array_sha256": {
+            "dT.npy": "7821129920d247df929ab862f9d0e1ed75b1517e557ad7679bf596f6d25b032c",
+            "M.npy": "8c43684665e7eefb75e064ef92448921855d4bd36795526dfe6f9f676062ee3d",
+            "station.npy": "8b888182d76a0558d51acd3fc1c8515c741fa07d7ddedbec1be77027c6c38435",
+            "time.npy": "be3af1ec6fb5f8072db8b702b7cec5b39fe8d99faa1ae126c474d61f46c5d1e1"
+          }
+        },
+        "eval_spell": {
+          "path": "soilsens/results/framework_20261217/training/V1_s20260003/pred_eval_spell.npz",
+          "shape": [
+            779,
+            72,
+            5
+          ],
+          "array_sha256": {
+            "dT.npy": "79a93f36b5673855bca058cf9ca522ff3a267f14da20e3604b0b794889e3e129",
+            "M.npy": "7207cff8c63a5b177a6eb0c294f4b08bf3104b8bd06fb29dc286b3998ed1e020",
+            "station.npy": "15bf1176974ba20b4ddcdf1e1bc6efad537b16412cde90251f05ba35879537fa",
+            "time.npy": "cc6b1f8d5aaa28e4a7b43612f58423f03b363281a0756dbacc758608c131fabc"
+          }
+        }
+      }
+    },
+    {
+      "variant": "V2",
+      "seed": 20260001,
+      "model_path": "soilsens/results/framework_20261217/training/V2_s20260001/model.pt",
+      "model_sha256": "3d8e08edbafd8886393577ef34db434b477b9992eb1f36ad10dbf6967913b76d",
+      "best_epoch": 56,
+      "epochs_run": 60,
+      "best_validation_loss": 1.1626864106535526,
+      "predictions": {
+        "val": {
+          "path": "soilsens/results/framework_20261217/training/V2_s20260001/pred_val.npz",
+          "shape": [
+            6674,
+            72,
+            5
+          ],
+          "array_sha256": {
+            "dT.npy": "a40ddc34fc46a30f6e77c0189411f8c007687f8cc0b357f6f4aca5d67fb7ea48",
+            "M.npy": "3753fd070f2896f8e8d2587c4dfefb462f6a5f40d6c2430cd46d963589f4e5cf",
+            "station.npy": "fd9410e8471d7cf63b34fe8b15392aee6b8b72abbad34f19e69e24e05db5fa96",
+            "time.npy": "b53674d3024bb2826e3a8934fba6cc2895d74be9b65999e63b1a73ea36134033"
+          }
+        },
+        "eval_all": {
+          "path": "soilsens/results/framework_20261217/training/V2_s20260001/pred_eval_all.npz",
+          "shape": [
+            17999,
+            72,
+            5
+          ],
+          "array_sha256": {
+            "dT.npy": "f1a266007470aed8a24a80602aebd2a450411a6bbf24026724b0a6a5ffec6ab6",
+            "M.npy": "d90ecef07cf61d0b8fc65f2dd0341992c8fbf0c38897caab10e0ace4ffd3b0ba",
+            "station.npy": "8b888182d76a0558d51acd3fc1c8515c741fa07d7ddedbec1be77027c6c38435",
+            "time.npy": "be3af1ec6fb5f8072db8b702b7cec5b39fe8d99faa1ae126c474d61f46c5d1e1"
+          }
+        },
+        "eval_spell": {
+          "path": "soilsens/results/framework_20261217/training/V2_s20260001/pred_eval_spell.npz",
+          "shape": [
+            779,
+            72,
+            5
+          ],
+          "array_sha256": {
+            "dT.npy": "d565a5d93999217e3800551ac6b3d08013b9c9635e2a8ea5da1897bd8dd77300",
+            "M.npy": "b92ead54cd23d789fc1b52976969da50637f99c27ffc5e76f40aaa85e453de9b",
+            "station.npy": "15bf1176974ba20b4ddcdf1e1bc6efad537b16412cde90251f05ba35879537fa",
+            "time.npy": "cc6b1f8d5aaa28e4a7b43612f58423f03b363281a0756dbacc758608c131fabc"
+          }
+        }
+      }
+    },
+    {
+      "variant": "V2",
+      "seed": 20260002,
+      "model_path": "soilsens/results/framework_20261217/training/V2_s20260002/model.pt",
+      "model_sha256": "9418bf01852798a216296cecb56a7801530012c3dd7529394521ae0961d6dcc3",
+      "best_epoch": 51,
+      "epochs_run": 59,
+      "best_validation_loss": 1.1718283585735927,
+      "predictions": {
+        "val": {
+          "path": "soilsens/results/framework_20261217/training/V2_s20260002/pred_val.npz",
+          "shape": [
+            6674,
+            72,
+            5
+          ],
+          "array_sha256": {
+            "dT.npy": "263ecec8e3adad30791c72fe196b35f0a0876a3af67d59a945ff53e9c76214b5",
+            "M.npy": "2c21011d29412442e940d972379091ebf84ebae7f5aeb36c4f9eda3d5db5d635",
+            "station.npy": "fd9410e8471d7cf63b34fe8b15392aee6b8b72abbad34f19e69e24e05db5fa96",
+            "time.npy": "b53674d3024bb2826e3a8934fba6cc2895d74be9b65999e63b1a73ea36134033"
+          }
+        },
+        "eval_all": {
+          "path": "soilsens/results/framework_20261217/training/V2_s20260002/pred_eval_all.npz",
+          "shape": [
+            17999,
+            72,
+            5
+          ],
+          "array_sha256": {
+            "dT.npy": "c12fc1f326184cf5a06d4c60373566c274ce2cdc87bd86006bbf45618c949680",
+            "M.npy": "b3248712ee5c38bedc704423e33facf32e2cf8e0b59a6491c8221ebd8f7d5833",
+            "station.npy": "8b888182d76a0558d51acd3fc1c8515c741fa07d7ddedbec1be77027c6c38435",
+            "time.npy": "be3af1ec6fb5f8072db8b702b7cec5b39fe8d99faa1ae126c474d61f46c5d1e1"
+          }
+        },
+        "eval_spell": {
+          "path": "soilsens/results/framework_20261217/training/V2_s20260002/pred_eval_spell.npz",
+          "shape": [
+            779,
+            72,
+            5
+          ],
+          "array_sha256": {
+            "dT.npy": "eea52c73f521521202e1ff065ef08efd862b93393b61ad98868c27010f27d783",
+            "M.npy": "6018e267427d999293993569b60e0ec44175355c6d51819147cacfe4f3a2fdf3",
+            "station.npy": "15bf1176974ba20b4ddcdf1e1bc6efad537b16412cde90251f05ba35879537fa",
+            "time.npy": "cc6b1f8d5aaa28e4a7b43612f58423f03b363281a0756dbacc758608c131fabc"
+          }
+        }
+      }
+    },
+    {
+      "variant": "V2",
+      "seed": 20260003,
+      "model_path": "soilsens/results/framework_20261217/training/V2_s20260003/model.pt",
+      "model_sha256": "93200d24bc3b61d0eb3847fbced134707157a6ba1248f289f19656b169c841e4",
+      "best_epoch": 52,
+      "epochs_run": 60,
+      "best_validation_loss": 1.1671527167665374,
+      "predictions": {
+        "val": {
+          "path": "soilsens/results/framework_20261217/training/V2_s20260003/pred_val.npz",
+          "shape": [
+            6674,
+            72,
+            5
+          ],
+          "array_sha256": {
+            "dT.npy": "57dc07d557c1a16bea902bb7d174fe702a45465d81901b4ab1844948c8fb663e",
+            "M.npy": "c2b26fd5fccdd7f5aa86a020ed588bcddeb99db693cae7eb134471ef3433eb53",
+            "station.npy": "fd9410e8471d7cf63b34fe8b15392aee6b8b72abbad34f19e69e24e05db5fa96",
+            "time.npy": "b53674d3024bb2826e3a8934fba6cc2895d74be9b65999e63b1a73ea36134033"
+          }
+        },
+        "eval_all": {
+          "path": "soilsens/results/framework_20261217/training/V2_s20260003/pred_eval_all.npz",
+          "shape": [
+            17999,
+            72,
+            5
+          ],
+          "array_sha256": {
+            "dT.npy": "d2f5880127e3603a96c4ea9b0b8ca829f4706000765bdcdd36c6cb73cd8e0391",
+            "M.npy": "987dde6fa33369fc6ef4d51d37a18879e97c344310c946f93167c18c238a1876",
+            "station.npy": "8b888182d76a0558d51acd3fc1c8515c741fa07d7ddedbec1be77027c6c38435",
+            "time.npy": "be3af1ec6fb5f8072db8b702b7cec5b39fe8d99faa1ae126c474d61f46c5d1e1"
+          }
+        },
+        "eval_spell": {
+          "path": "soilsens/results/framework_20261217/training/V2_s20260003/pred_eval_spell.npz",
+          "shape": [
+            779,
+            72,
+            5
+          ],
+          "array_sha256": {
+            "dT.npy": "90de886422887eaec0910a7b0742cee847463187ced061ef7592f44f61c3ea40",
+            "M.npy": "1241d9a159253388f76bd2dac48ffa0b0cbb950117e32eddd8357f0c5acdb9eb",
+            "station.npy": "15bf1176974ba20b4ddcdf1e1bc6efad537b16412cde90251f05ba35879537fa",
+            "time.npy": "cc6b1f8d5aaa28e4a7b43612f58423f03b363281a0756dbacc758608c131fabc"
+          }
+        }
+      }
+    },
+    {
+      "variant": "V3",
+      "seed": 20260001,
+      "model_path": "soilsens/results/framework_20261217/training/V3_s20260001/model.pt",
+      "model_sha256": "f82622acb1da3913955e4f64c20cf7110d96ec9982d5a7ca045898395e829eef",
+      "best_epoch": 28,
+      "epochs_run": 36,
+      "best_validation_loss": 0.7901643609980593,
+      "predictions": {
+        "val": {
+          "path": "soilsens/results/framework_20261217/training/V3_s20260001/pred_val.npz",
+          "shape": [
+            6674,
+            72,
+            5
+          ],
+          "array_sha256": {
+            "dT.npy": "759395c726bc56d055cac9a4e0efcf408784dcdfdb0b519bb21c682e061c0a23",
+            "M.npy": "2b0a69a65ef3afe3c891fc663e6bc8d5a2eb272f8de5638aed20cc0bb74e267e",
+            "station.npy": "fd9410e8471d7cf63b34fe8b15392aee6b8b72abbad34f19e69e24e05db5fa96",
+            "time.npy": "b53674d3024bb2826e3a8934fba6cc2895d74be9b65999e63b1a73ea36134033"
+          }
+        },
+        "eval_all": {
+          "path": "soilsens/results/framework_20261217/training/V3_s20260001/pred_eval_all.npz",
+          "shape": [
+            17999,
+            72,
+            5
+          ],
+          "array_sha256": {
+            "dT.npy": "97874b37a64a9cde69205b668d4fa9cecf2ca52388b09e5f821cc3bc52398786",
+            "M.npy": "96835db225da5676333d968171763319fa8f4c27c8d29ff11a6bf9e61276cf22",
+            "station.npy": "8b888182d76a0558d51acd3fc1c8515c741fa07d7ddedbec1be77027c6c38435",
+            "time.npy": "be3af1ec6fb5f8072db8b702b7cec5b39fe8d99faa1ae126c474d61f46c5d1e1"
+          }
+        },
+        "eval_spell": {
+          "path": "soilsens/results/framework_20261217/training/V3_s20260001/pred_eval_spell.npz",
+          "shape": [
+            779,
+            72,
+            5
+          ],
+          "array_sha256": {
+            "dT.npy": "5d97fe1d4306e2d7b7b9491d166d348eabfdabdb9614a147ddc8f66e279ce782",
+            "M.npy": "9f9409b7ddddb6f1cc5b347a2c1ab920c576a275ee2227d51d1bfca38107308e",
+            "station.npy": "15bf1176974ba20b4ddcdf1e1bc6efad537b16412cde90251f05ba35879537fa",
+            "time.npy": "cc6b1f8d5aaa28e4a7b43612f58423f03b363281a0756dbacc758608c131fabc"
+          }
+        }
+      }
+    },
+    {
+      "variant": "V3",
+      "seed": 20260002,
+      "model_path": "soilsens/results/framework_20261217/training/V3_s20260002/model.pt",
+      "model_sha256": "20a0ba1fa626e9109612de364d1d0337517d16d1ad728ed1ae20ba9511fba143",
+      "best_epoch": 36,
+      "epochs_run": 44,
+      "best_validation_loss": 0.786831982418594,
+      "predictions": {
+        "val": {
+          "path": "soilsens/results/framework_20261217/training/V3_s20260002/pred_val.npz",
+          "shape": [
+            6674,
+            72,
+            5
+          ],
+          "array_sha256": {
+            "dT.npy": "a20534f2fcd6b7f6ca3dcb138f1deb4107da2cfa630691b235621e8f0ea97c62",
+            "M.npy": "fae3d315a1026d1cbdc7c3c8a25c5c85569ac1353dc149b4fb5cb9ec14d17bdb",
+            "station.npy": "fd9410e8471d7cf63b34fe8b15392aee6b8b72abbad34f19e69e24e05db5fa96",
+            "time.npy": "b53674d3024bb2826e3a8934fba6cc2895d74be9b65999e63b1a73ea36134033"
+          }
+        },
+        "eval_all": {
+          "path": "soilsens/results/framework_20261217/training/V3_s20260002/pred_eval_all.npz",
+          "shape": [
+            17999,
+            72,
+            5
+          ],
+          "array_sha256": {
+            "dT.npy": "e7fb26a682b0d521744ccd113cb102e95f899130b7565479fe03350d048aff37",
+            "M.npy": "6fc7f639ef63545fe345667f83b59bc738401731e34b457fe118acacfd7ce50a",
+            "station.npy": "8b888182d76a0558d51acd3fc1c8515c741fa07d7ddedbec1be77027c6c38435",
+            "time.npy": "be3af1ec6fb5f8072db8b702b7cec5b39fe8d99faa1ae126c474d61f46c5d1e1"
+          }
+        },
+        "eval_spell": {
+          "path": "soilsens/results/framework_20261217/training/V3_s20260002/pred_eval_spell.npz",
+          "shape": [
+            779,
+            72,
+            5
+          ],
+          "array_sha256": {
+            "dT.npy": "e2c114e4513db8e3276c0b698cdf5aa01e5118bf3e597f6f412256b425908d8d",
+            "M.npy": "a331891111d825f47c48e6a606c3324bc228bc3ba5038d3dd44a6605a4cf10eb",
+            "station.npy": "15bf1176974ba20b4ddcdf1e1bc6efad537b16412cde90251f05ba35879537fa",
+            "time.npy": "cc6b1f8d5aaa28e4a7b43612f58423f03b363281a0756dbacc758608c131fabc"
+          }
+        }
+      }
+    },
+    {
+      "variant": "V3",
+      "seed": 20260003,
+      "model_path": "soilsens/results/framework_20261217/training/V3_s20260003/model.pt",
+      "model_sha256": "397e638deca7416c4aa662785e703f0061ebf7a27e36740197b9d157446a7fe1",
+      "best_epoch": 38,
+      "epochs_run": 46,
+      "best_validation_loss": 0.7882401153474121,
+      "predictions": {
+        "val": {
+          "path": "soilsens/results/framework_20261217/training/V3_s20260003/pred_val.npz",
+          "shape": [
+            6674,
+            72,
+            5
+          ],
+          "array_sha256": {
+            "dT.npy": "30ba9a06b0280c219f81170f218710438e9ae3b24cc6fcb7844897c8bc6ff19a",
+            "M.npy": "f82da4958e37c113db9463c44c15be5bc7b1f4774220a7dc8168de4db91b45c3",
+            "station.npy": "fd9410e8471d7cf63b34fe8b15392aee6b8b72abbad34f19e69e24e05db5fa96",
+            "time.npy": "b53674d3024bb2826e3a8934fba6cc2895d74be9b65999e63b1a73ea36134033"
+          }
+        },
+        "eval_all": {
+          "path": "soilsens/results/framework_20261217/training/V3_s20260003/pred_eval_all.npz",
+          "shape": [
+            17999,
+            72,
+            5
+          ],
+          "array_sha256": {
+            "dT.npy": "cd6d482dcf1a1479e24b8b2f3290ba8d7b56d101d4ea58b77dc73a098bf53d2c",
+            "M.npy": "22614ba2c91b6ee8decb415fd6442b9f017bfe423e66d8fc6e1b249190726525",
+            "station.npy": "8b888182d76a0558d51acd3fc1c8515c741fa07d7ddedbec1be77027c6c38435",
+            "time.npy": "be3af1ec6fb5f8072db8b702b7cec5b39fe8d99faa1ae126c474d61f46c5d1e1"
+          }
+        },
+        "eval_spell": {
+          "path": "soilsens/results/framework_20261217/training/V3_s20260003/pred_eval_spell.npz",
+          "shape": [
+            779,
+            72,
+            5
+          ],
+          "array_sha256": {
+            "dT.npy": "cabbe8bf7ee29d0812e0f90f8c22e96eb545b6673ddd7b3e1c90eb14bf82271d",
+            "M.npy": "0dcc76e9d6f1fd618c804dd768638cb4bf9edc217a9e0e3639917859797c2b4f",
+            "station.npy": "15bf1176974ba20b4ddcdf1e1bc6efad537b16412cde90251f05ba35879537fa",
+            "time.npy": "cc6b1f8d5aaa28e4a7b43612f58423f03b363281a0756dbacc758608c131fabc"
+          }
+        }
+      }
+    },
+    {
+      "variant": "V4",
+      "seed": 20260001,
+      "model_path": "soilsens/results/framework_20261217/training/V4_s20260001/model.pt",
+      "model_sha256": "95b22f09f4a466cf295e8ef6104f07024f9a7892cfebd4928df698978d98ed2b",
+      "best_epoch": 29,
+      "epochs_run": 37,
+      "best_validation_loss": 0.7882564930032675,
+      "predictions": {
+        "val": {
+          "path": "soilsens/results/framework_20261217/training/V4_s20260001/pred_val.npz",
+          "shape": [
+            6674,
+            72,
+            5
+          ],
+          "array_sha256": {
+            "dT.npy": "8f03cc95124beae30e067075352a3d84f9c5d5779ff90baa43f4eb50c25819b8",
+            "M.npy": "ed5888118a4b48fe0a08268bbe775e566484214ba8c1fad7bdc6154259903951",
+            "station.npy": "fd9410e8471d7cf63b34fe8b15392aee6b8b72abbad34f19e69e24e05db5fa96",
+            "time.npy": "b53674d3024bb2826e3a8934fba6cc2895d74be9b65999e63b1a73ea36134033"
+          }
+        },
+        "eval_all": {
+          "path": "soilsens/results/framework_20261217/training/V4_s20260001/pred_eval_all.npz",
+          "shape": [
+            17999,
+            72,
+            5
+          ],
+          "array_sha256": {
+            "dT.npy": "362f5b2f3c743fff626bd7e710122ff949dad5020068d5c40df84573ffe3a5c7",
+            "M.npy": "bda28aaa307a7e4d66b6c5ef7f2ef36adc51757bf29dcb5e08f1104359a56be0",
+            "station.npy": "8b888182d76a0558d51acd3fc1c8515c741fa07d7ddedbec1be77027c6c38435",
+            "time.npy": "be3af1ec6fb5f8072db8b702b7cec5b39fe8d99faa1ae126c474d61f46c5d1e1"
+          }
+        },
+        "eval_spell": {
+          "path": "soilsens/results/framework_20261217/training/V4_s20260001/pred_eval_spell.npz",
+          "shape": [
+            779,
+            72,
+            5
+          ],
+          "array_sha256": {
+            "dT.npy": "0e9532220f0b6269a392af337eef41cca7129c4cb2730a65470aef8af311b2b5",
+            "M.npy": "8a267a0b0d97eff662cd3add328448aaab8bfc39321ba147d584cd7b2e7fe59c",
+            "station.npy": "15bf1176974ba20b4ddcdf1e1bc6efad537b16412cde90251f05ba35879537fa",
+            "time.npy": "cc6b1f8d5aaa28e4a7b43612f58423f03b363281a0756dbacc758608c131fabc"
+          }
+        }
+      }
+    },
+    {
+      "variant": "V4",
+      "seed": 20260002,
+      "model_path": "soilsens/results/framework_20261217/training/V4_s20260002/model.pt",
+      "model_sha256": "034950ef80a6f38e5f8245f5c0694d30957a8900ffb73234a9d8b730e08bfd8d",
+      "best_epoch": 33,
+      "epochs_run": 41,
+      "best_validation_loss": 0.7885130324910771,
+      "predictions": {
+        "val": {
+          "path": "soilsens/results/framework_20261217/training/V4_s20260002/pred_val.npz",
+          "shape": [
+            6674,
+            72,
+            5
+          ],
+          "array_sha256": {
+            "dT.npy": "be82f8511f22d50e8e55dbd9f04125450bc1ba681ef4589c7a8236ea0c857083",
+            "M.npy": "c8298f7041dd21feb79e9ceed6773bcf36204c06b25808bbac9619d7caeee5b9",
+            "station.npy": "fd9410e8471d7cf63b34fe8b15392aee6b8b72abbad34f19e69e24e05db5fa96",
+            "time.npy": "b53674d3024bb2826e3a8934fba6cc2895d74be9b65999e63b1a73ea36134033"
+          }
+        },
+        "eval_all": {
+          "path": "soilsens/results/framework_20261217/training/V4_s20260002/pred_eval_all.npz",
+          "shape": [
+            17999,
+            72,
+            5
+          ],
+          "array_sha256": {
+            "dT.npy": "800d1590b8e060668dbf803d3f6f759ef6de2ba9036ff1f75500f2cbe54555fd",
+            "M.npy": "1010cf473ead7e3bed54ca446cffea789b70f14c6df2dc2dd56a744e4507f92e",
+            "station.npy": "8b888182d76a0558d51acd3fc1c8515c741fa07d7ddedbec1be77027c6c38435",
+            "time.npy": "be3af1ec6fb5f8072db8b702b7cec5b39fe8d99faa1ae126c474d61f46c5d1e1"
+          }
+        },
+        "eval_spell": {
+          "path": "soilsens/results/framework_20261217/training/V4_s20260002/pred_eval_spell.npz",
+          "shape": [
+            779,
+            72,
+            5
+          ],
+          "array_sha256": {
+            "dT.npy": "ea2f2ff00b3c88a53ddb87db043cead2827be99cdf96fc54ca8b7f74d4d67142",
+            "M.npy": "4c9d489535de4449d49bea421d700578f82393a7ef3adeeeadebbe791468879c",
+            "station.npy": "15bf1176974ba20b4ddcdf1e1bc6efad537b16412cde90251f05ba35879537fa",
+            "time.npy": "cc6b1f8d5aaa28e4a7b43612f58423f03b363281a0756dbacc758608c131fabc"
+          }
+        }
+      }
+    },
+    {
+      "variant": "V4",
+      "seed": 20260003,
+      "model_path": "soilsens/results/framework_20261217/training/V4_s20260003/model.pt",
+      "model_sha256": "b6ceb4533ccbda3c74ef6ce8fc5b3f7a3f6b2867c5fd8afb50e9aad9f2135e1a",
+      "best_epoch": 36,
+      "epochs_run": 36,
+      "best_validation_loss": 0.7854198723493178,
+      "predictions": {
+        "val": {
+          "path": "soilsens/results/framework_20261217/training/V4_s20260003/pred_val.npz",
+          "shape": [
+            6674,
+            72,
+            5
+          ],
+          "array_sha256": {
+            "dT.npy": "82c7d4c343c57c81032803236d6a1e73d9e63e21a44e164cfc566953e9bce14d",
+            "M.npy": "2910c75c054f885e8ab9893a408a918343755b6f0fc85bf45e3b78526b9622bb",
+            "station.npy": "fd9410e8471d7cf63b34fe8b15392aee6b8b72abbad34f19e69e24e05db5fa96",
+            "time.npy": "b53674d3024bb2826e3a8934fba6cc2895d74be9b65999e63b1a73ea36134033"
+          }
+        },
+        "eval_all": {
+          "path": "soilsens/results/framework_20261217/training/V4_s20260003/pred_eval_all.npz",
+          "shape": [
+            17999,
+            72,
+            5
+          ],
+          "array_sha256": {
+            "dT.npy": "866978173a68fe4c403a224f331f0a6b7f8a2c4eb98bd619084bb0f556c40c0f",
+            "M.npy": "8ac82b1217952c47857e85f20bdd83bdaa85d0d101e481dd9ca5de49f87512f7",
+            "station.npy": "8b888182d76a0558d51acd3fc1c8515c741fa07d7ddedbec1be77027c6c38435",
+            "time.npy": "be3af1ec6fb5f8072db8b702b7cec5b39fe8d99faa1ae126c474d61f46c5d1e1"
+          }
+        },
+        "eval_spell": {
+          "path": "soilsens/results/framework_20261217/training/V4_s20260003/pred_eval_spell.npz",
+          "shape": [
+            779,
+            72,
+            5
+          ],
+          "array_sha256": {
+            "dT.npy": "fd05d899e1e482f10aeefad58d340c85d849814b9df225ee3375da9d5f5c814e",
+            "M.npy": "e5b3087cf4862e892f0118c1f6aa86b95b3e36116c2e6e7ebfc8824c41b4e1c2",
+            "station.npy": "15bf1176974ba20b4ddcdf1e1bc6efad537b16412cde90251f05ba35879537fa",
+            "time.npy": "cc6b1f8d5aaa28e4a7b43612f58423f03b363281a0756dbacc758608c131fabc"
+          }
+        }
+      }
+    }
+  ],
+  "scope": "Artifact integrity and development-selection provenance audit; does not retrain models or change the frozen physical/engineering evaluation. One development-selected checkpoint is deployed per variant, not an ensemble of all seeds."
+}
