@@ -29,6 +29,9 @@ def main():
   p=B/'engineering'/('reference_rain_'+model+'_observed_replay')/'COMPLETED.json';assert json.loads(p.read_text())['status']=='ok'
  field=json.loads((B/'FINAL_FIELD_PROVENANCE.json').read_text());assert field['signatures_verified'] and field['t_h']==840.
  physical=json.loads((B/'PHYSICAL_COMPLETED.json').read_text());assert physical['status']=='ok' and physical['completed_end_h']==840.
+ detail=json.loads((R/physical['folder']/'cass_cond_gain7_integral_rain.json').read_text())
+ assert detail['initial_state_conditioning'] is False and detail['warm_mode']=='thermal' and detail['warm_h']==96.
+ assert detail['dt_h']==.25 and detail['h_fine_m']==.002 and detail['h_max_y_m']==.01
  f=pd.read_csv(R/physical['folder']/'cass_cond_gain7_integral_rain.csv');assert f.t_h.iloc[0]==0. and f.t_h.iloc[-1]==840. and (np.diff(f.t_h)>0).all()
  assert np.isfinite(f[['T_sheath_C','T_conductor_max_C','theta_probe']]).all().all()
  register=pd.read_csv(R/'soilsens/results/framework_20261217/consolidated/Ampacity_45_Register.csv');assert len(register)==45 and register.status.eq('ok').sum()==36

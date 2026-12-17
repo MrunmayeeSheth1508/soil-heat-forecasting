@@ -64,9 +64,9 @@ The following complete-run differences use identical output times and0–72h win
 
 ## Final public implementation: executed engineering cases
 
-{md(register[['case','status','profile','peak_C','I_star_A','multiplier','max_mass_relative','max_energy_defect_J_m']])}
+{md(register[['case','status','evidence_status','profile','peak_C','I_star_A','multiplier','max_mass_relative','max_energy_defect_J_m']])}
 
-Only complete72h trajectories are scored. Positive current or multiplier is usable only when the numerical search verification flags pass. Refusals/errors remain in the register; a failed candidate never becomes a rating. Fixed proposed-load temperatures above90C are diagnostics of excessive loading, not permissible limits.
+Only complete72h trajectories are scored. Rows marked superseded thermal-buffer diagnostics are preserved before-correction controls and are excluded as final-model predictions. Earlier exact-window source revisions are retained only with the explicit equivalence proof. Positive current or multiplier is usable only when the numerical search verification flags pass. Refusals/errors remain in the register; a failed candidate never becomes a rating. Fixed proposed-load temperatures above90C are diagnostics of excessive loading, not permissible limits.
 
 The final-reference matched rain-case searches and subsequent observed-environment replays are below. Their environmental inputs differ by information mode, while physical settings and observed prehistory are matched. Small current differences must be interpreted against the thermal brackets and numerical sensitivity.
 

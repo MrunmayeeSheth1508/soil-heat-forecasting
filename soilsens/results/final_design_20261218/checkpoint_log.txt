@@ -288,3 +288,29 @@ To github.com:Tanishi1/soil-heat-forecasting.git
 ## codex/physics-audit-corrections...origin/codex/physics-audit-corrections
  M soilsens/results/final_design_20261218/checkpoint_log.txt
 
+
+
+[codex/physics-audit-corrections 097babf] Preserve final surface reconstruction accepted through 336h
+ 33 files changed, 1093 insertions(+), 18 deletions(-)
+ create mode 100644 soilsens/results/final_design_20261218/EXECUTED_PHYSICAL_SOURCE_ARCHIVE.json
+ create mode 100644 soilsens/results/final_design_20261218/control_sources/ACTIVE_FINAL_HANDOFF.md
+ create mode 100644 soilsens/results/final_design_20261218/control_sources/archive_executed_physical_sources.py
+ create mode 100644 soilsens/results/final_design_20261218/control_sources/complete_adoption_scope.py
+ create mode 100644 soilsens/results/final_design_20261218/control_sources/final_freeze_validation.py
+ create mode 100644 soilsens/results/final_design_20261218/control_sources/watch_final_execution.py
+ create mode 100644 soilsens/results/final_design_20261218/executed_physical_sources/proposal/code/07_local_ground_model/cross_section_thermal_solver.py
+ create mode 100644 soilsens/results/final_design_20261218/executed_physical_sources/soilsens/experiments/darmstadt/checkpoint_io.py
+ create mode 100644 soilsens/results/final_design_20261218/executed_physical_sources/soilsens/experiments/darmstadt/electrical_correction_screen.py
+ create mode 100644 soilsens/results/final_design_20261218/executed_physical_sources/soilsens/experiments/darmstadt/radial_hydraulic_diagnostic.py
+ create mode 100644 soilsens/results/final_design_20261218/executed_physical_sources/soilsens/src/physics/angular_cable.py
+ create mode 100644 soilsens/results/final_design_20261218/executed_physical_sources/soilsens/src/physics/coupled.py
+ create mode 100644 soilsens/results/final_design_20261218/executed_physical_sources/soilsens/src/physics/hydro.py
+ create mode 100644 soilsens/results/final_design_20261218/executed_physical_sources/soilsens/src/physics/initialization.py
+ create mode 100644 soilsens/results/final_design_20261218/executed_physical_sources/soilsens/src/physics/integral_conductivity.py
+ create mode 100644 soilsens/results/final_design_20261218/executed_physical_sources/soilsens/src/physics/surface.py
+
+To github.com:Tanishi1/soil-heat-forecasting.git
+   d9d185d..097babf  HEAD -> codex/physics-audit-corrections
+
+## codex/physics-audit-corrections...origin/codex/physics-audit-corrections
+

@@ -85,6 +85,12 @@ def physical():
  for previous in reversed(attempts):
   state=previous/(case+'_accepted_state.npz');records=previous/(case+'_progress.csv');issue=previous/(case+'_issue_state.npz')
   if state.exists() and records.exists() and issue.exists():
+   request=json.loads((previous/'request.json').read_text())
+   expected=dict(angular=32,h_fine=.002,h_max_y=.01,dt=.25,warm_mode='thermal',warm=96.,cases=case,evap_ra=25.,end=840.,bed='sand',bed_clay=.01,reference=20.,match_issue_water=False,initial_offset=0.)
+   for key,value in expected.items():assert request.get(key)==value,'Physical resume request mismatch: '+key
+   with np.load(state,allow_pickle=False) as z:context=json.loads(str(z['metadata_json'].item()))['context']
+   bindings=context.get('source_sha256',context.get('sources',{}));assert bindings,'Missing executed-source bindings'
+   for relative,sha in bindings.items():assert hashlib.sha256((R/relative).read_bytes()).hexdigest()==sha,'Physical resume source changed: '+relative
    command+=['--resume-state',str(state),'--resume-sha',hashlib.sha256(state.read_bytes()).hexdigest(),'--resume-records',str(records),'--resume-issue',str(issue)];break
  execute(command,'physical_reference840h',B/(out.name+'_physical.log'),physical=True)
  result=json.loads((out/(case+'.json')).read_text());atomic(B/'PHYSICAL_COMPLETED.json',dict(folder=str(out.relative_to(R)),status=result['status'],completed_end_h=result['completed_end_h']))

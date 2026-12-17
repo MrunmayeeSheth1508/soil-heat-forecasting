@@ -435,7 +435,7 @@
   },
   {
     "id": "D32",
-    "discovery": "Retention-Mualem, film/PDI and dry-range identifiability",
+    "discovery": "Retained-WRC Mualem diagnostic alternative",
     "diagnosed": true,
     "implemented": true,
     "verified": true,
@@ -460,5 +460,19 @@
     "final_adoption_decision": "Expose native Johansen thermal approximation (porosity0.4,dry density1550kg/m3,quartz proxy0.5) separately from Darmstadt sand hydraulic proxy porosity0.391. These are declared study approximations, not a characterized native material. No parameter is adjusted merely to align descriptors or lower error; site-characterized data remain necessary.",
     "evidence": "Actual saved configurations; DEFAULT_INSTALLATION_GEOMETRY.json materials; measured sand bedding versus native proxy distinction in V4.",
     "previous_result_impact": "Unchanged engineering scenario evidence remains conditional on these assumptions; it is not field-soil or universal-material validation. Darmstadt geometry/material reconstruction remains separately configured."
+  },
+  {
+    "id": "D34",
+    "discovery": "Complete capillary, adsorptive and film (PDI) dry-range closure",
+    "diagnosed": true,
+    "implemented": false,
+    "verified": false,
+    "integrated": false,
+    "enabled": false,
+    "rejected": false,
+    "unresolved": true,
+    "final_adoption_decision": "Not implemented or claimed as part of the final solver. Retain the identified need for dry-range measurements; the present labelled finite tail is not a full PDI/film law.",
+    "evidence": "Primary Peters/Durner studies and dry-range identifiability references in the original Darmstadt investigation report.",
+    "previous_result_impact": "No final result is described as PDI-validated or as identifying unmeasured film conductivity."
   }
 ]
