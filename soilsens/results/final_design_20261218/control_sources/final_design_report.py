@@ -30,6 +30,7 @@ def main():
   f=f.copy();f['physical_profile']='sand_closed_screening_v2 compatible';f['evidence_status']='Reused unchanged operators/input windows, with production equivalence';f.to_csv(B/(name+'.csv'),index=False)
  newratings=register[register.case.str.endswith('_rating')].copy();newreplays=register[register.case.str.endswith('_observed_replay')].copy()
  reference_text=md(pd.read_csv(B/'Final_Reference_Rating_Comparison.csv')[['mode','current_A','current_error_A','refined_lower_A','refined_upper_A','observed_replay_peak_C','observed_replay_exceedance_C','observed_replay_time_above_limit_h']]) if (B/'Final_Reference_Rating_Comparison.csv').exists() else 'Reference rating and replay comparison is not complete yet.'
+ trajectory_text=md(pd.read_csv(B/'Final_Reference_Rating_Comparison.csv')[['mode','same_current_temperature_MAE_C','same_current_temperature_RMSE_C','same_current_temperature_bias_C','same_current_temperature_peak_error_C']]) if (B/'Final_Reference_Rating_Comparison.csv').exists() else ''
  environmental_text=''
  if (B/'Final_Reference_Environmental_Metrics.csv').exists():
   environmental=pd.read_csv(B/'Final_Reference_Environmental_Metrics.csv')
@@ -89,6 +90,10 @@ Waveform RMS is integrated exactly over its declared 0–72 h piecewise loading.
 {reference_text}
 
 Current errors above use the subsequently observed-environment rating as the model reference. The replay column applies each forecast-derived current to the identical observed environmental arrays over the complete 72 h. Equal forecast-derived currents produce coincident observed-environment replays by construction. The CSV also reports complete-trajectory temperature MAE/RMSE/bias/peak error for each forecast versus its replay at the identical current; these are model-reference errors, not instrumented cable errors. Time above the limit uses linear crossings between accepted 0.25 h output samples. These results cover one final-reference case; they supplement the broader screening population without establishing a general forecast ranking or field safety.
+
+{trajectory_text}
+
+In this case GRU reduces the conductor-trajectory MAE from about 0.105 to 0.071 C while producing the same resolved permissible current as persistence. Both exceed the observed-environment model limit by about 0.207 C for 0.857 h; the peak underprediction remains slightly larger for GRU. Improved average trajectory error does not establish safer current limits.
 
 The exact environmental inputs for this same issue are scored below at leads 1–72 h over five observed depths; depth-specific metrics remain in Final_Reference_Environmental_Metrics.csv. Past arrays are identical across modes, and this case has no filled moisture observations. These are one-issue environmental forecast errors, not measured cable errors or a new independent forecasting benchmark. Unavailable future rain is not scored as a predicted zero.
 

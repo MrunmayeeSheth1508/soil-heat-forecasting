@@ -1,6 +1,6 @@
 # SoilSens consolidated design and verified results
 
-Generated UTC: 2026-12-17T23:32:04.756634+00:00. **Targeted adoption/revalidation stage completed.** The full original V4 scope and field validation remain incomplete; see FINAL_V4_SCOPE.json. This report distinguishes experimental cable reconstruction, environmental forecasting, scenario studies and retrospective model-reference ampacity.
+Generated UTC: 2026-12-17T23:34:21.261183+00:00. **Targeted adoption/revalidation stage completed.** The full original V4 scope and field validation remain incomplete; see FINAL_V4_SCOPE.json. This report distinguishes experimental cable reconstruction, environmental forecasting, scenario studies and retrospective model-reference ampacity.
 
 ## Implemented final design
 
@@ -105,6 +105,14 @@ Waveform RMS is integrated exactly over its declared 0–72 h piecewise loading.
 | GRUr_V4 | 752.022 | 0.877619 | 752.022 | 752.39 | 90.2073 | 0.20728 | 0.857 |
 
 Current errors above use the subsequently observed-environment rating as the model reference. The replay column applies each forecast-derived current to the identical observed environmental arrays over the complete 72 h. Equal forecast-derived currents produce coincident observed-environment replays by construction. The CSV also reports complete-trajectory temperature MAE/RMSE/bias/peak error for each forecast versus its replay at the identical current; these are model-reference errors, not instrumented cable errors. Time above the limit uses linear crossings between accepted 0.25 h output samples. These results cover one final-reference case; they supplement the broader screening population without establishing a general forecast ranking or field safety.
+
+| mode | same_current_temperature_MAE_C | same_current_temperature_RMSE_C | same_current_temperature_bias_C | same_current_temperature_peak_error_C |
+| --- | --- | --- | --- | --- |
+| observed_future | 0 | 0 | 0 | 0 |
+| persistence | 0.104557 | 0.142049 | -0.104557 | -0.296167 |
+| GRUr_V4 | 0.070966 | 0.116077 | -0.0708072 | -0.307274 |
+
+In this case GRU reduces the conductor-trajectory MAE from about 0.105 to 0.071 C while producing the same resolved permissible current as persistence. Both exceed the observed-environment model limit by about 0.207 C for 0.857 h; the peak underprediction remains slightly larger for GRU. Improved average trajectory error does not establish safer current limits.
 
 The exact environmental inputs for this same issue are scored below at leads 1–72 h over five observed depths; depth-specific metrics remain in Final_Reference_Environmental_Metrics.csv. Past arrays are identical across modes, and this case has no filled moisture observations. These are one-issue environmental forecast errors, not measured cable errors or a new independent forecasting benchmark. Unavailable future rain is not scored as a predicted zero.
 

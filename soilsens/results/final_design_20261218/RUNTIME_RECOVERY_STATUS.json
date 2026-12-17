@@ -1,0 +1,19 @@
+{
+  "resolved_utc": "2026-12-17T23:34:21.980012+00:00",
+  "targeted_stage_complete": true,
+  "markers": [
+    {
+      "original": "CAMPAIGN_INTERRUPTED.json",
+      "archive": "soilsens\\results\\final_design_20261218\\runtime_interruptions\\CAMPAIGN_INTERRUPTED_16643e094887.json",
+      "sha256": "16643e094887d552b5e5622bbffe458337887b9977495f8171a88df59f545d73",
+      "resolution": "All declared targeted stages subsequently completed and the final source/result consistency gate passed."
+    },
+    {
+      "original": "FINALIZER_INTERRUPTED.json",
+      "archive": "soilsens\\results\\final_design_20261218\\runtime_interruptions\\FINALIZER_INTERRUPTED_eedd161f9d7a.json",
+      "sha256": "eedd161f9d7a6c54b69ef03ff4225739eed7c08f2f41d228ff62d12fc9cfbd12",
+      "resolution": "All declared targeted stages subsequently completed and the final source/result consistency gate passed."
+    }
+  ],
+  "scope": "Controller/source-history and checkpoint presentation failures remain preserved. No unfinished numerical source signature or validity guard was relaxed."
+}

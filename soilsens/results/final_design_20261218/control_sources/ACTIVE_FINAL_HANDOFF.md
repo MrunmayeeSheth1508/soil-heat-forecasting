@@ -1,3 +1,13 @@
+# Completed targeted research freeze — 18 December 05:02 IST
+
+All numerical workers have finished. Automatic final gate and two checkpoint/push passes succeeded through8d757d7 (completionc8746e7). Full840hproduction revalidation and all18engineering receipts are complete;2oldthermal-buffer cases are explicitly superseded diagnostics, not final predictions. The233-test source gate and74-source archive check pass. Final publication figures/tables/configurations/APIhandover are generated. Canonical completion/status/scope: FINAL_DELIVERY_STATUS.json, FINAL_RESEARCH_FREEZE.json and FINAL_DESIGN_RESULTS.md. Do not restart simulations when resuming this completed stage.
+
+Fine-reference P/GRU752.02178955Aversus observed-model751.14417076A; bothobservedreplays90.207279596C/0.856999988habove90. Conductor-trajectory model-reference MAE P.10455698C/GRU.070966C; environmentalcaseMAE canstillbeworse forGRU. Cyclicscreeningfactor.9620170593/RMS721.5127945A/peak89.870899C at.125h. Fine surface750Aobserved89.722903854C/GRU89.442731529C. Fullphysical24–840hMAE6.086587C/RMSE7.046469/bias−5.690364/peakerror−10.872591; drying77.1344%. Original45screeningrequests/36valid/9wet-propertyrefusals and32replaysretained.
+
+The final manual seal archives resolved interruption markers, renormalizes the final package into exact-byte Git blobs, reruns final_freeze_validation and pushes the checkpoint. verify_final_blob_audit.py is a read-only check against both working files and committed Git blobs; it must pass on the clean final HEAD. See actual gitHEAD for the final seal commit. Future work is the explicit incomplete V4/material/native characterization/front/field-validation scope, not rerunning completed targetcases. No UI change, no main merge, no forecast retraining.
+
+---
+
 # Latest execution override — 18 December 04:13 IST
 
 Current main6072/finisher12800 (03:48:40 external logs) are healthy. GRU fine-reference rating completed and pushed9837d19at04:06: I752.0217895507812A(same as persistence at.3677368Arefined bracketwidth), peak89.900005367C, verified.25h; +1A90.246036C, allflagsTrue. Observed_future rating now running, PID13400,18completed journal entries by04:13. Then cyclic,2observed replays and2fine surface cases. Full840hphysical remainscomplete6.086587CMAE/77.1344%drying. No production source changed after233gate; readonlyrestoreverified74files/0mismatches.
