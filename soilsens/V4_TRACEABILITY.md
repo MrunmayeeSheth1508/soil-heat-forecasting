@@ -68,3 +68,16 @@ Status as of 2026-12-17 01:22 IST (checkpoint after `c4ac6e7`). Legend for **Lev
 ## Post-audit numerical contracts — 17 December 2026
 
 The physical corrections and new regression/evaluation records are described in [PHYSICS_CORRECTIONS.md](docs/PHYSICS_CORRECTIONS.md) and [the new MF_III result register](results/darmstadt/post_audit_20261217/experiment_summary.csv). V4 16.6-16.8 now have explicit material/mixture enthalpy, liquid-plus-vapour mass history, phase-face fluxes, nonlinear/local-budget acceptance, transactional state and resolved thermal brackets. Their level is I/NV for the stated reduced equations. V4 experimental reconstruction remains **not EV**: nominal source-based cases still substantially underpredict temperatures/drying. Source/initial/sensor limitations and optional surface/constitutive assumptions remain. The unavailable exact V4 continuation is not claimed as reproduced.
+
+
+## Resumed mechanism investigation — 17 December 2026
+
+The paused checkpoint `323a1e06f17556dade07d2900f61a7ccc285989a` is preserved and pushed. The user has explicitly authorised pushing **only** `codex/physics-audit-corrections`; no merge into main is authorised. This supersedes the earlier manual-push restriction above.
+
+The current numerical suite passes **145 tests** (142 at the paused research checkpoint plus three checkpoint-restoration regressions). The 129-test count above belongs to the first correction checkpoint. Tests establish numerical contracts, not field validation.
+
+The thermal investigation reconciles workbook columns/electrical losses, SF V/VI pipe-conditioned geometry, MF IV CL/EVU/PV, MF III prescribed-moisture/history/local dry layers, and a frozen independent resistance evaluation. The calibrated effective resistance **failed reliable transfer**, so zero contact remains default. Temperature-constrained hydraulics already show that fixing sheath temperature alone does not reproduce the measured sand drying: completed 4 mm diagnostic drop 0.01547 versus measured 0.10899. Unmeasured dry-range properties and source/sensor geometry remain uncertainties.
+
+Checked, atomic full-state checkpoint I/O now preserves settings signatures and balance arrays. Legacy migration requires the recorded SHA256 and explicit opt-in. Independent old/current source processes reproduce accepted next steps from both paused full states: max temperature difference below 5e-14 C; water totals and balancing sources identical. The continued trajectories identify their inherited prefix and restrict new cumulative diagnostics to the continued segment.
+
+Fresh results live in `results/darmstadt/resumed_20261217`; no historical output is overwritten. The balanced 4 mm continuation stops numerically at 598.5 h (partial, not successful 648 h). Fine 2 mm continuation and the identical-temperature hydraulic matrix are running. The locked-temperature helper now obtains the actual saved configuration's background profile rather than a provisional hardcoded profile. Its soil temperature field is conditional/unmeasured; observed sheath temperature is an input. No best-MAE physical parameter has been selected. Full reintegration/reconstruction remains pending this checkpoint.

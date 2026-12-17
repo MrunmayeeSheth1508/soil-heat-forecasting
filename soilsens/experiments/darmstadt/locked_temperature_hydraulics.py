@@ -61,6 +61,7 @@ def run(out,path,mode,dt):
     began=time.time()
     with np.load(path) as f:data={k:f[k].copy() for k in f.files}
     names=data['names'].astype(object);names[names=='']=None
+    cfg=json.loads((path.parent/'temperature_field_config.json').read_text(encoding='utf8'))
     extra={'clay_fraction':float(mode.split('_')[-1].replace('p','.'))} if mode.startswith('cass_') else {}
     factory=CassHydraulicMaterial if extra else H.HydraulicMaterial
     material=factory('sand','DARM_SAND',.391,beta_thermal=0. if mode=='beta0' else 1. if mode in ['beta1','beta1_no_liquid'] else 4.,dry_endpoint_head_m=None if mode=='strict_endpoint' else -1e5,**extra)
@@ -70,10 +71,10 @@ def run(out,path,mode,dt):
     g.temperature=data['T_C'][0].copy()
     if mode=='head_boundary':
         def head(y,t):return material.psi_of(np.where(np.asarray(y)<=2.5,.11228528,.1305333))
-        head.temperature=lambda y,t:np.interp(y,[0,.8,3],[7.7,10.,14.])
+        head.temperature=lambda y,t:X.background_T(cfg,y,t)
         for side in ['left','right','bottom']:g.bnd[side]=('head',head)
     if mode=='balanced':
-        actual=g.temperature.copy();background=np.interp(data['depth_m'],[0.,.8,3.],[7.7,10.,14.])
+        actual=g.temperature.copy();background=X.background_T(cfg,data['depth_m'],0.)
         g.set_balance(background,0.);g.temperature=actual
     ledger(g,probe);initial=g.total_water_m3_per_m();massmax=localmax=0.;thermostat=0.;thermostatgross=0.;energydef=0.;boundary=0.;balance_water=0.;phase={};rows=[];status='ok';error=None
     solid=1620.*764.
@@ -98,13 +99,16 @@ def run(out,path,mode,dt):
             rows.append(dict(t_h=end,theta_probe=g.mean_theta_mask(probe),theta_min=float(g.theta[g.active].min()),temperature_probe_C=float(Tnew[probe].mean()),mass_defect_m3_m=massmax))
             if abs(end/72-round(end/72))<1e-9:
                 pd.DataFrame(rows).to_csv(out/(mode+'_accepted_progress.csv'),index=False)
+                temporary=out/(mode+'_accepted_state.npz.tmp')
+                with temporary.open('wb') as stream:np.savez_compressed(stream,theta=g.theta,u=g.u,T_C=g.temperature,t_h=end,balance=g.balance,water_in=g.total_boundary_inflow,temperature_field_sha256=np.asarray(hashlib.sha256(path.read_bytes()).hexdigest()))
+                temporary.replace(out/(mode+'_accepted_state.npz'))
                 print(f'locked-field {mode} {end:g} h theta={rows[-1]["theta_probe"]:.6f}',flush=True)
     except Exception as exc:status='failed';error=repr(exc)
     frame=pd.DataFrame(rows)
     m=D.load()[3];m=m[(m.sensor_id=='MF_III_CL_VWC_sand')&(m.volumetric_water_content_pct>0)&(m.elapsed_time_h>=24)&(m.elapsed_time_h<=completed)]
     score=float(abs(np.interp(m.elapsed_time_h,frame.t_h,frame.theta_probe)-m.volumetric_water_content_pct/100).mean()) if len(frame) and len(m) else None
     initial_probe=float(np.sum(data['theta_initial'][probe]*g.V[probe])/g.V[probe].sum())
-    result=dict(mode=mode,status=status,error=error,completed_end_h=completed,requested_end_h=648.,dt_h=dt,formulation=C.FORMULATION_VERSION,temperature_field_sha256=hashlib.sha256(path.read_bytes()).hexdigest(),temperature_field_source=str(path.relative_to(ROOT)),scope='Same locked 2D temperature field for every hydraulic mode; observed sheath and unmeasured spatial thermal-field assumptions are inputs; no independent validation',model_drying_drop=initial_probe-float(frame.theta_probe.iloc[-1]) if len(frame) else None,theta_probe_end=float(frame.theta_probe.iloc[-1]) if len(frame) else None,theta_min_end=float(g.theta[g.active].min()),conditional_moisture_MAE=score,water_mass_defect_max_m3_m=massmax,water_local_defect_max_m3_m=localmax,thermostat_heat_net_J_m=thermostat,thermostat_heat_gross_J_m=thermostatgross,energy_ledger_defect_max_J_m=energydef,boundary_water_m3_m=boundary,balance_water_m3_m=balance_water,balance_gross_rate_m3_s=g.balance_gross_m3_per_s(),region_flux_ledger=phase,material_assumptions=material.assumptions,runtime_s=time.time()-began)
+    result=dict(mode=mode,status=status,error=error,completed_end_h=completed,requested_end_h=648.,dt_h=dt,formulation=C.FORMULATION_VERSION,temperature_field_sha256=hashlib.sha256(path.read_bytes()).hexdigest(),temperature_field_source=str(path.relative_to(ROOT)),scope='Same locked 2D temperature field for every hydraulic mode; observed sheath and unmeasured spatial thermal-field assumptions are inputs; no independent validation',model_drying_drop=initial_probe-float(frame.theta_probe.iloc[-1]) if len(frame) else None,theta_probe_end=float(frame.theta_probe.iloc[-1]) if len(frame) else None,theta_min_end=float(g.theta[g.active].min()),conditional_moisture_MAE=score,water_mass_defect_max_m3_m=massmax,water_local_defect_max_m3_m=localmax,thermostat_heat_net_J_m=thermostat,thermostat_heat_gross_J_m=thermostatgross,energy_ledger_defect_max_J_m=energydef,boundary_water_m3_m=boundary,balance_water_m3_m=balance_water,balance_gross_rate_m3_s=g.balance_gross_m3_per_s(),region_flux_ledger=phase,material_assumptions=material.assumptions,background_profile_source=str((path.parent/'temperature_field_config.json').relative_to(ROOT)),runtime_s=time.time()-began)
     frame.to_csv(out/(mode+'.csv'),index=False);np.savez_compressed(out/(mode+'_final.npz'),theta=g.theta,T_C=g.temperature,x_m=data['x_m'],depth_m=data['depth_m'],active=g.active)
     dump(out/(mode+'.json'),result);print(json.dumps(result),flush=True)
     return result

@@ -18,6 +18,10 @@ P.add_argument('--beds',default='sand,silt,loam')
 P.add_argument('--end',type=float,default=648.)
 P.add_argument('--dt',type=float,default=.5)
 P.add_argument('--hfine',type=float,default=.004)
+P.add_argument('--resume-state',type=Path)
+P.add_argument('--resume-progress',type=Path)
+P.add_argument('--resume-sha')
+P.add_argument('--setup-only',action='store_true')
 A=P.parse_args();ROOT=A.root.resolve();OUT=A.out.resolve()
 OUT.mkdir(parents=True,exist_ok=False)
 sys.path[:0]=[str(ROOT),str(ROOT/'proposal/code/07_local_ground_model'),str(ROOT/'soilsens/experiments/darmstadt')]
@@ -26,9 +30,11 @@ import radial_thermal_solver as R
 import cross_section_thermal_solver as X
 from soilsens.src.physics import coupled as C,hydro as H
 import mf_iii_coupled as M3
+from soilsens.experiments.darmstadt.checkpoint_io import save_checkpoint,restore_checkpoint,file_sha
 T,L,W,M=D.load()
 SOURCE={p.relative_to(ROOT).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for folder in ['soilsens/src/physics','proposal/code/07_local_ground_model'] for p in sorted((ROOT/folder).glob('*.py'))}
 SOURCE['soilsens/experiments/darmstadt/radial_hydraulic_diagnostic.py']=hashlib.sha256((ROOT/'soilsens/experiments/darmstadt/radial_hydraulic_diagnostic.py').read_bytes()).hexdigest()
+SOURCE['soilsens/experiments/darmstadt/checkpoint_io.py']=file_sha(ROOT/'soilsens/experiments/darmstadt/checkpoint_io.py')
 SOURCE['diagnostic_campaign.py']=hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
 SUMMARY=[]
 (OUT/'request.json').write_text(json.dumps({k:str(v) if isinstance(v,Path) else v for k,v in vars(A).items()},indent=2),encoding='utf8')
@@ -221,7 +227,40 @@ def m3(case,bed,hydraulic=False):
             pd.DataFrame(dict(theta=material.th_tab,psi_m=material.psi_tab,K_m_s=material.K_tab)).to_csv(OUT/f'{bed}_{case}_{name}_constitutive.csv',index=False)
     initial_matched=False;initial_scale=1.;initial_heat=0.
     started=False
-    status='ok';error=None
+    status='ok';error=None;resume_context=None;diagnostics_start_h=-warm_h
+    def activate_water():
+        model.transport=True;model.hy.temperature=model.th.T_field().copy()
+        if physical_case=='balanced':
+            real=model.hy.temperature.copy();model.hy.set_balance(X.background_T(cfg,model.g.Y,0.),0.);model.hy.temperature=real
+        if physical_case=='head_boundary':
+            def head(y,t):return np.full_like(np.asarray(y),float(model.hmat[bed].psi_of(model.theta0[probe].mean())))
+            head.temperature=lambda y,t:X.background_T(cfg,y,t)
+            model.far_head=head;model._set_boundaries()
+    def row_now(diag=None):
+        ss=surface_temperatures(model);field=model.th.T_field()
+        return dict(t_h=model.t_h,sheath_C=float(np.mean(ss)),sheath_min_C=min(ss),sheath_max_C=max(ss),theta_probe=float(model.hy.mean_theta_mask(probe)),theta_probe_min=float(model.hy.theta[probe].min()),theta_near_mean=float(model.hy.mean_theta_mask((distance<=.02)&model.ground)),temperature_probe_C=float(field[probe].mean()),required_reservoir_power_W_m=float((model.th.K@model.th.T)[model.th.fixed_idx].sum()) if forced else 0.,**{k:float('nan') if diag is None else diag.get(k,0.) for k in ['region_liquid_in_m3','region_vapour_in_m3','region_balance_in_m3','region_mass_defect_m3']})
+    if A.resume_state:
+        if not hydraulic or len(A.beds.split(','))!=1 or len(A.cases.split(','))!=1:
+            raise ValueError('A saved state must select exactly one hydraulic case and bedding')
+        if not A.resume_progress or not A.resume_sha:raise ValueError('Resume requires the saved progress and recorded state SHA256')
+        original=json.loads((A.resume_state.parent/'request.json').read_text(encoding='utf8'))
+        if case not in original['cases'].split(',') or bed not in original['beds'].split(',') or original['hfine']!=A.hfine or original['dt']!=A.dt:
+            raise ValueError('Saved experiment request differs from resume parameters')
+        activate_water();started=True
+        inherited=restore_checkpoint(model,A.resume_state,expected_sha=A.resume_sha,allow_legacy=True)
+        if len(model.th.fixed_idx) and np.max(abs(model.th.T[model.th.fixed_idx]-X._fixed_values(model.th,model.t_h)))>1e-7:
+            raise ValueError('Saved thermal boundary values disagree with the reconstructed forcing')
+        prefix=pd.read_csv(A.resume_progress)
+        if prefix.empty or prefix.t_h.max()>model.t_h+1e-9 or prefix.t_h.max()<model.t_h-A.dt-1e-9:
+            raise ValueError('Saved scalar trajectory does not reach the accepted-state time')
+        rows=prefix.to_dict('records')
+        if rows[-1]['t_h']<model.t_h-1e-9:rows.append(row_now())
+        diagnostics_start_h=model.t_h
+        resume_context=dict(state_path=str(A.resume_state.resolve()),state_sha256=file_sha(A.resume_state),progress_path=str(A.resume_progress.resolve()),progress_sha256=file_sha(A.resume_progress),resumed_at_h=model.t_h,inherited_metadata=inherited,scope='Full trajectory combines the preserved prefix and the checked continuation. Diagnostic maxima, phase ledgers and reservoir heat cover the continued segment only; missing prefix diagnostics are not replaced with zero.')
+        fields_t.append(model.t_h);fields_theta.append(model.hy.theta[local].copy());fields_temp.append(model.th.T_field()[local].copy())
+    write_json(OUT/f'{bed}_{case}_setup_config.json',cfg)
+    if A.setup_only:return model
+    accepted=model.snapshot()
     try:
         while model.t_h<A.end-1e-9:
             old_t=model.t_h;new_t=min(old_t+A.dt,A.end,0. if old_t<0 else A.end);dt=new_t-old_t
@@ -235,15 +274,7 @@ def m3(case,bed,hydraulic=False):
                 model.hy.theta=state;model.hy.u=model.hy.psi_of_theta(state);model._apply_props(state)
                 external_energy+=float((model.th.C*model.th.T).sum())-old_energy;external_water+=float((state*model.hy.V).sum())-old_water
             if hydraulic and old_t>=-1e-10 and not started:
-                model.transport=True;model.hy.temperature=model.th.T_field().copy();started=True
-                if physical_case=='balanced':
-                    real=model.hy.temperature.copy();model.hy.set_balance(X.background_T(cfg,model.g.Y,0.),0.);model.hy.temperature=real
-                if physical_case=='head_boundary':
-                    def head(y,t):
-                        y=np.asarray(y);value=np.full_like(y,float(model.hmat[bed].psi_of(model.theta0[probe].mean())))
-                        return value
-                    head.temperature=lambda y,t:X.background_T(cfg,y,t)
-                    model.far_head=head;model._set_boundaries()
+                activate_water();started=True
             if not hydraulic and case in ['initial_matched','initial_matched_720h'] and old_t>=0 and not initial_matched:
                 predicted=float(np.mean(surface_temperatures(model)))
                 background_surface=float(X.background_T(cfg,np.array([.823]),0.)[0])
@@ -254,7 +285,7 @@ def m3(case,bed,hydraulic=False):
                 initial_heat=float((model.th.C*model.th.T).sum())-before
                 model.hy.temperature=model.th.T_field().copy();initial_matched=True
             current=0. if forced else float(iv[0]) if old_t<0 else rms(ti,iv,old_t,new_t)
-            model.step(current,dt);diag=model.last_diagnostics
+            model.step(current,dt);diag=model.last_diagnostics;accepted=model.snapshot()
             energymax=max(energymax,abs(diag['energy_residual_J_per_m']));massmax=max(massmax,abs(diag['mass_residual']))
             if old_t>=0:
                 for key in ['region_liquid_in_m3','region_vapour_in_m3','region_balance_in_m3','region_water_change_m3','region_mass_defect_m3','thermal_dry_extension_cell_seconds']:
@@ -263,17 +294,21 @@ def m3(case,bed,hydraulic=False):
                 input_heat+=float((model.th.K@model.th.T)[model.th.fixed_idx].sum())*dt*3600
             if new_t>=0 and abs(new_t/24-round(new_t/24))<1e-8:
                 fields_t.append(new_t);fields_theta.append(model.hy.theta[local].copy());fields_temp.append(model.th.T_field()[local].copy())
-                pd.DataFrame(rows).to_csv(OUT/f'{bed}_{case}_accepted_progress.csv',index=False)
-                np.savez_compressed(OUT/f'{bed}_{case}_accepted_state.npz',t_h=model.t_h,T=model.th.T,theta=model.hy.theta,u=model.hy.u,water_in=model.hy.total_boundary_inflow)
+
             if abs(new_t/24-round(new_t/24))<1e-8:print(f'progress {bed} {case} t={new_t:g} h theta={model.hy.mean_theta_mask(probe):.6f}',flush=True)
-            if new_t>=-1e-9:
-                ss=surface_temperatures(model);field=model.th.T_field()
-                rows.append(dict(t_h=new_t,sheath_C=float(np.mean(ss)),sheath_min_C=min(ss),sheath_max_C=max(ss),theta_probe=float(model.hy.mean_theta_mask(probe)),theta_probe_min=float(model.hy.theta[probe].min()),theta_near_mean=float(model.hy.mean_theta_mask((distance<=.02)&model.ground)),temperature_probe_C=float(field[probe].mean()),required_reservoir_power_W_m=float((model.th.K@model.th.T)[model.th.fixed_idx].sum()) if forced else 0.,**{k:diag.get(k,0.) for k in ['region_liquid_in_m3','region_vapour_in_m3','region_balance_in_m3','region_mass_defect_m3']}))
+            if new_t>=-1e-9:rows.append(row_now(diag))
+            if new_t>=0 and abs(new_t/24-round(new_t/24))<1e-8:
+                frame=pd.DataFrame(rows);temporary=OUT/f'{bed}_{case}_accepted_progress.csv.tmp';frame.to_csv(temporary,index=False);temporary.replace(OUT/f'{bed}_{case}_accepted_progress.csv')
+                save_checkpoint(model,OUT/f'{bed}_{case}_accepted_state.npz',context=dict(case=case,bed=bed,request=vars(A),source_sha256=SOURCE,resume=resume_context),accumulators=dict(phase_ledger=ledger,max_energy_residual_J_m=energymax,max_mass_residual_relative=massmax,diagnostics_start_h=diagnostics_start_h))
+    except KeyboardInterrupt:
+        model.restore(accepted);status='paused';error='Interrupted at user request; last accepted state restored'
+        if not rows or rows[-1]['t_h']<model.t_h-1e-9:rows.append(row_now())
     except Exception as exc:
         status='failed';error=repr(exc)
+    save_checkpoint(model,OUT/f'{bed}_{case}_final_state.npz',context=dict(case=case,bed=bed,status=status,resume=resume_context,source_sha256=SOURCE))
     np.savez_compressed(OUT/f'{bed}_{case}_fields.npz',x_m=model.g.X[local],depth_m=model.g.Y[local],t_h=fields_t,theta=fields_theta,temperature_C=fields_temp)
     df=pd.DataFrame(rows);me=metrics(df.t_h,df.theta_probe,f'MF_III_CL_VWC_{bed}','volumetric_water_content_pct')
-    save(f'{bed}_{case}',cfg,df,dict(status=status,error=error,hydraulic_material_assumptions={name:{**mat.assumptions,'actual_beta':mat.beta,'actual_K_min':float(mat.K_tab.min()),'actual_K_max':float(mat.K_tab.max())} for name,mat in model.hmat.items()},warm_h=warm_h,prescribed_moisture_radius_m=moisture_radius,initial_field_scale=initial_scale,issue_initial_heat_J_m=initial_heat,stage='temperature_constrained_hydraulic' if hydraulic else 'prescribed_moisture_thermal',bed=bed,case=case,dt_h=A.dt,h_fine_m=A.hfine,requested_end_h=A.end,completed_end_h=model.t_h,thermal=metrics(df.t_h,df.sheath_C,f'MF_III_CL_sheath_{bed}'),moisture=me,model_drying_drop=float(df.theta_probe.iloc[0]-df.theta_probe.iloc[-1]),measured_drying_drop=float(mv[0]-np.interp(A.end,tm,mv)),model_theta_end=float(df.theta_probe.iloc[-1]),measured_theta_end=float(np.interp(A.end,tm,mv)),theta_probe_min_end=float(df.theta_probe_min.iloc[-1]),temperature_probe_max_C=float(df.temperature_probe_C.max()),contact_R_K_m_W=rc,dry_layer_width_m=dry_width,forcing='Measured sheath at every cable footprint; externally supplied heat, not I-squared-R prediction' if forced else 'Same-run interval-RMS current; electrical heat',hydraulic_extension=case if hydraulic else None,region_flux_ledger=ledger,max_energy_residual_J_m=energymax,max_mass_residual_relative=massmax,external_prescribed_water_m3_m=external_water,external_prescribed_sensible_energy_J_m=external_energy,temperature_reservoir_heat_including_warmup_J_m=input_heat,scope='Prescribed-temperature or moisture diagnostics use future observations, declared spatial assumptions and reservoir exchange; not validation',runtime_s=time.time()-began))
+    save(f'{bed}_{case}',cfg,df,dict(status=status,error=error,resume=resume_context,diagnostics_start_h=diagnostics_start_h,diagnostics_scope='Continued segment only' if resume_context else 'Entire executed run',hydraulic_material_assumptions={name:{**mat.assumptions,'actual_beta':mat.beta,'actual_K_min':float(mat.K_tab.min()),'actual_K_max':float(mat.K_tab.max())} for name,mat in model.hmat.items()},warm_h=warm_h,prescribed_moisture_radius_m=moisture_radius,initial_field_scale=initial_scale,issue_initial_heat_J_m=initial_heat,stage='temperature_constrained_hydraulic' if hydraulic else 'prescribed_moisture_thermal',bed=bed,case=case,dt_h=A.dt,h_fine_m=A.hfine,requested_end_h=A.end,completed_end_h=model.t_h,thermal=metrics(df.t_h,df.sheath_C,f'MF_III_CL_sheath_{bed}'),moisture=me,model_drying_drop=float(df.theta_probe.iloc[0]-df.theta_probe.iloc[-1]),measured_drying_drop=float(mv[0]-np.interp(A.end,tm,mv)),model_theta_end=float(df.theta_probe.iloc[-1]),measured_theta_end=float(np.interp(A.end,tm,mv)),theta_probe_min_end=float(df.theta_probe_min.iloc[-1]),temperature_probe_max_C=float(df.temperature_probe_C.max()),contact_R_K_m_W=rc,dry_layer_width_m=dry_width,forcing='Measured sheath at every cable footprint; externally supplied heat, not I-squared-R prediction' if forced else 'Same-run interval-RMS current; electrical heat',hydraulic_extension=case if hydraulic else None,region_flux_ledger=ledger,max_energy_residual_J_m=energymax,max_mass_residual_relative=massmax,external_prescribed_water_m3_m=external_water,external_prescribed_sensible_energy_J_m=external_energy,temperature_reservoir_heat_including_warmup_J_m=None if resume_context else input_heat,temperature_reservoir_heat_segment_J_m=input_heat,scope='Prescribed-temperature or moisture diagnostics use future observations, declared spatial assumptions and reservoir exchange; not validation',runtime_s=time.time()-began))
 
 def source_audit():
     import openpyxl
@@ -313,5 +348,5 @@ for case in A.cases.split(','):
         for bed in A.beds.split(','):
             try:
                 if A.stage=='mfiv':mfiv(case,bed)
-                else:m3(case,bed,hydraulic=A.stage=='hydraulic')
+                else:LAST_MODEL=m3(case,bed,hydraulic=A.stage=='hydraulic')
             except Exception as e:failed(bed+'_'+case,e)

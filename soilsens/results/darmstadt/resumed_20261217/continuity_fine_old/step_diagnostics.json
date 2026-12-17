@@ -1,0 +1,33 @@
+{
+  "diagnostics": {
+    "coupled_substeps": 1,
+    "mass_residual": 5.252914019463154e-19,
+    "iters": 4.0,
+    "substeps": 1.0,
+    "energy_residual_J_per_m": 5.734182195737958e-08,
+    "energy_residual_rel": 1.0736531772543898e-16,
+    "local_energy_residual_max_J_per_m": 2.1649611881002784e-08,
+    "phase_energy_residual_max_J_per_m3": 4.470348358154297e-08,
+    "total_water_m3_per_m": 2.0720378010253158,
+    "total_water_change_m3_per_m": 4.440892098500626e-16,
+    "balance_gross_m3_per_s": 0.0,
+    "thermal_dry_extension_cell_seconds": 0.0,
+    "extrapolated_K_cell_seconds": 452700.0,
+    "extrapolated_retention_cell_seconds": 0.0,
+    "mass_residual_m3_per_m": 1.0884236413863487e-18,
+    "local_mass_residual_max_m3_per_m": 1.6747958949585653e-18,
+    "boundary_heat_J_per_m": 0.0,
+    "balance_heat_J_per_m": 0.0,
+    "vapour_storage_change_J_per_m": 2.0193492765690375,
+    "boundary_temperature_assumed_local": false,
+    "region_liquid_in_m3": -4.556198722120669e-08,
+    "region_vapour_in_m3": 3.428829135816687e-08,
+    "region_balance_in_m3": 0.0,
+    "region_water_change_m3": -1.1273695863040789e-08,
+    "region_mass_defect_m3": -9.661469554619363e-22
+  },
+  "archived_overlay_sha256": {
+    "hydro": "b4697e7998bb73be52964210b52571dec161d478a6727821f18829ab0d106c79",
+    "coupled": "ef27a25b6665bd1f0c60c355875fd05c7fd3d72daae0d8e724ce6ec122cbd7df"
+  }
+}
