@@ -1,0 +1,21 @@
+{
+  "time_utc": "2026-12-17T17:37:13.609041+00:00",
+  "tests_passed": 223,
+  "log": "soilsens\\results\\framework_20261217\\full_verification_initialization.txt",
+  "log_sha256": "827b71adced18bb082537263c0f5956ede4784e46bbe7434b6feb4c7ea26cbd6",
+  "verified_sources": {
+    "soilsens\\src\\assessment\\coupled_service.py": "3520dde00086ae541896e3aed85317a6005498ab91c918a03a8b1a8c64788e8e",
+    "soilsens\\src\\physics\\coupled.py": "302a9515fd632f13ca9fab856e652d9fada0e86909c82cbad8fb293d5746672d",
+    "soilsens\\src\\physics\\hydro.py": "8a14b2a8a02de9cd6634e87cdc76b60adc7374c5ba0d26773f76530102fb1ecc",
+    "soilsens\\src\\physics\\environment.py": "56f741d521afdb92d14030499fe6a41e0ad756988d74b796305357e8a73f9704",
+    "soilsens\\src\\physics\\installation.py": "769ee18a6a17acf77b8d396cb006abc84786afbeac6d60dbcad2831cd665bbc5",
+    "soilsens\\src\\physics\\surface.py": "ca70e25b972ee734d202153084441a755fba5c83821e15025ade660afa96416e",
+    "proposal\\code\\07_local_ground_model\\cross_section_thermal_solver.py": "c9af8727563c8d7d4e79e47bd348317dc9a9591a8348133d3087139f6b13ae38",
+    "proposal\\code\\07_local_ground_model\\radial_thermal_solver.py": "93a2b049580ac7a03ec0acb8c2123e3f8fe20e01598034e52caaa0249f920385",
+    "soilsens\\src\\physics\\integral_conductivity.py": "e91a36ebe2e2e51e81923eab8f4fc0cf7309aa89d2d904001c6fa2bd7f2fb652",
+    "soilsens\\src\\physics\\angular_cable.py": "c886da942640b89c33912994f1418cbac7e10e75a9a18e9d65599c25b76b427e",
+    "soilsens\\src\\assessment\\search_checkpoint.py": "8bf9efda8e159d9343b647a2be3717613a054bff68869e7148bb1ac4898731f3",
+    "soilsens\\src\\assessment\\physics_profiles.py": "28dcb46672c0414f5301a983669aafa332e6854e6626ee250c2c6f6d36fc2150"
+  },
+  "scope": "Source files held unchanged throughout this complete-suite execution. Exact production versions are checked before automatic commits; experimental runners/derived figures have their own source provenance."
+}

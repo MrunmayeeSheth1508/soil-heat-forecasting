@@ -1,3 +1,9 @@
+# Final design consolidation in progress
+
+The completed baseline contains45processed ampacity requests,36successful ratings,9explicit refusals and32retrospective replays. The223-test baseline is frozen. Research completion now requires the additional [design adoption and targeted revalidation stage](results/final_design_20261218/PLAN_AND_GATES.md), with the [adoption register](results/final_design_20261218/DESIGN_ADOPTION_REGISTER.csv). Pointwise evaporation promotion is pending; UI remains untouched.
+
+---
+
 # Verified waveform correction and engineering follow-up
 
 The full suite passes 223 tests. See [Priority0–5 current status](results/framework_20261217/PRIORITY_STATUS_CURRENT.md), [current V4 evidence register](results/framework_20261217/consolidated/V4_Current_Requirement_Register.md) and FOLLOWUP_EXECUTION_CHECKPOINT.json. Fixed-waveform execution is corrected; the live constant-load population retains exact source-bound service bytes. The 45 ampacity assessments continue with five bounded workers. Historical entries below remain preserved.
