@@ -1,0 +1,9 @@
+# Metadata clarifications (original records preserved)
+
+The early imported-field results under full_issue_gain7/full_issue_retention/full_issue_conductive_tl and issue_field_screen recorded an initial_state_trials row before importing the common field. That row is a pre-import placeholder, not the actual initial state. The CSV t=0, initial error fields, source checkpoint and source SHA are authoritative; future runner rows explicitly replace that placeholder. No numerical state is altered by this clarification.
+
+The first three full_evap_ra8/25/42 JSON records retain a stale surface_assumptions phrase Epot=0. Their explicit evaporation_Ra_MJ_m2_day, evaporation_scope, demand CSVs and nonzero accepted evaporated_m counters identify the actual nonzero-demand experiment. This is a text-only metadata defect; original bytes are preserved.
+
+The exploratory silt Cass .15 scenario in transfer_silt is inadmissible as a material estimate: the primary grain-size table has D10=.007mm, which bounds the clay fraction below .10 at .002mm. Its results are preserved as an invalid material-property scenario and must not be cited as physical transfer. The baseline and constant-beta4 alternatives in that folder do not use a clay fraction. Loam .20 remains an unmeasured, bounded texture scenario, not a fit or validation.
+
+Ra8/25/42 are predeclared extraterrestrial-radiation scenarios spanning approximately the annual range at Darmstadt latitude. The exact experimental calendar dates are unavailable. Hargreaves reference-grass demand is used as a bare-soil demand scenario and limited by surface moisture; it is not measured evaporation or a complete atmospheric energy balance. Source: FAO56 Eq52 and Hargreaves/Samani1985 (doi:10.13031/2013.26773). No best-error Ra is identified as the true radiation.

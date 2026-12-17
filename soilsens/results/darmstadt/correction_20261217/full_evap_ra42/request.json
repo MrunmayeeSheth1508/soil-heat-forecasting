@@ -1,0 +1,16 @@
+{
+  "evap_ra": 42.0,
+  "bed_clay": 0.01,
+  "h_fine": 0.004,
+  "initial_field": null,
+  "initial_sha": null,
+  "initial_offset": 0.0,
+  "root": ".",
+  "out": "soilsens\\results\\darmstadt\\correction_20261217\\full_evap_ra42",
+  "cases": "cass_cond_gain7_rain",
+  "end": 840.0,
+  "dt": 0.5,
+  "bed": "sand",
+  "warm": 96.0,
+  "reference": 20.0
+}

@@ -1,0 +1,16 @@
+{
+  "evap_ra": null,
+  "bed_clay": 0.01,
+  "h_fine": 0.004,
+  "initial_field": null,
+  "initial_sha": null,
+  "initial_offset": 0.0,
+  "root": ".",
+  "out": "soilsens\\results\\darmstadt\\correction_20261217\\initial_loam",
+  "cases": "base_issue",
+  "end": 1.0,
+  "dt": 0.5,
+  "bed": "loam",
+  "warm": 96.0,
+  "reference": 20.0
+}

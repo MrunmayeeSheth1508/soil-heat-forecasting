@@ -2,7 +2,7 @@
 from pathlib import Path
 import argparse,copy,hashlib,json,sys,time
 import numpy as np,pandas as pd
-p=argparse.ArgumentParser();p.add_argument('--h-fine',type=float,default=.004);p.add_argument('--initial-field',type=Path);p.add_argument('--initial-sha');p.add_argument('--initial-offset',type=float,default=0.);p.add_argument('--root',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--cases',default='cass');p.add_argument('--end',type=float,default=336.);p.add_argument('--dt',type=float,default=.5);p.add_argument('--bed',default='sand');p.add_argument('--warm',type=float,default=96.);p.add_argument('--reference',type=float,default=20.);a=p.parse_args();ROOT=a.root.resolve();a.out.mkdir(parents=True,exist_ok=False)
+p=argparse.ArgumentParser();p.add_argument('--evap-ra',type=float);p.add_argument('--bed-clay',type=float,default=.01);p.add_argument('--h-fine',type=float,default=.004);p.add_argument('--initial-field',type=Path);p.add_argument('--initial-sha');p.add_argument('--initial-offset',type=float,default=0.);p.add_argument('--root',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--cases',default='cass');p.add_argument('--end',type=float,default=336.);p.add_argument('--dt',type=float,default=.5);p.add_argument('--bed',default='sand');p.add_argument('--warm',type=float,default=96.);p.add_argument('--reference',type=float,default=20.);a=p.parse_args();ROOT=a.root.resolve();a.out.mkdir(parents=True,exist_ok=False)
 sys.path[:0]=[str(ROOT),str(ROOT/'proposal/code/07_local_ground_model')]
 from soilsens.src.physics import coupled as C,hydro as H
 from soilsens.experiments.darmstadt.radial_hydraulic_diagnostic import CassHydraulicMaterial
@@ -33,13 +33,13 @@ for case in a.cases.split(','):
     factory=H.HydraulicMaterial if case.startswith('base') else H.CassSaitoMaterial
     mats={}
     for name in set([a.bed,'sand']):
-        phi={'sand':.391,'silt':.356,'loam':.364}[name];kwargs={} if factory is H.HydraulicMaterial else {'clay_fraction':.01}
+        phi={'sand':.391,'silt':.356,'loam':.364}[name];kwargs={} if factory is H.HydraulicMaterial else {'clay_fraction':a.bed_clay if name==a.bed else .01}
         mats[name]=factory(name,'DARM_'+name.upper(),phi,liquid_viscosity='visc' in case,stefan='stefan' in case,dry_endpoint_head_m=-1e5 if name=='sand' else None,**kwargs)
         if name=='sand':cfg['materials'][name]['conductivity']['dry_extension']='constant_to_zero'
         if 'retention' in case and name=='sand':
             from soilsens.experiments.darmstadt.radial_hydraulic_diagnostic import change_K
             change_K(mats[name],'retention_mualem')
-    model=C.CoupledModel(cfg,{a.bed:a.bed,'sand':'sand'},mats,transport=conditioned,vapour=True,vapour_storage=True,thermal_liquid='tl' in case,thermal_liquid_gain=7. if 'gain7' in case else None,balanced=False,gravity=True,backfill_init='scenario',footprint_correction=True,conductivity_convention='conductive_reference' if 'cond' in case else 'as_measured',property_reference_C=a.reference)
+    model=C.CoupledModel(cfg,{a.bed:a.bed,'sand':'sand'},mats,transport=conditioned,vapour=True,vapour_storage=True,thermal_liquid='tl' in case,thermal_liquid_gain=7. if 'gain7' in case else (1. if 'gain1' in case else None),balanced=False,gravity=True,backfill_init='scenario',footprint_correction=True,conductivity_convention='conductive_reference' if 'cond' in case else 'as_measured',property_reference_C=a.reference)
     probe=(np.hypot(model.g.X,model.g.Y-.723)<=.03)&model.ground
     original=model.th.fixed.copy()
     if conditioned and a.initial_field is None:
@@ -58,10 +58,21 @@ for case in a.cases.split(','):
         if not a.initial_sha:raise ValueError('An initial-field source SHA is required')
         from soilsens.src.physics.initialization import import_issue_field
         model.initial_field_provenance=import_issue_field(model,a.initial_field,a.initial_sha)
+        trials[-1].update(issue_theta=float(model.hy.mean_theta_mask(probe)),issue_sheath_C=sheath(model),state_source='Imported shared t=0 field; this row supersedes the pre-import placeholder')
     if 'rain' in case:
         from soilsens.src.physics.surface import SurfaceWater
         tr,rain=D.weather(W,'MF_III_CL','precipitation_mm_per_h');ta,air=D.weather(W,'MF_III_CL','air_temperature_C')
-        sf=SurfaceWater(tr,rain,model.hmat[a.bed],lambda:float(model.hy.theta[0,model.hy.active[0]].mean()),e_pot_mm_h=0.,water_temperature_fn=lambda t:float(np.interp(t,ta,air)))
+        demand=0.
+        if a.evap_ra is not None:
+            from soilsens.src.physics.surface import hargreaves_reference_mm_day
+            days=np.floor(ta/24.).astype(int);lookup={}
+            for day in range(int(np.ceil(a.end/24.))):
+                values=air[days==day]
+                if len(values)<24:raise ValueError('Incomplete daily weather for evaporation scenario')
+                lookup[day]=float(hargreaves_reference_mm_day(values.mean(),values.min(),values.max(),a.evap_ra))/24.
+            demand=np.array([lookup[min(max(int(np.floor((t-1e-9)/24.)),0),max(lookup))] for t in tr])
+            pd.DataFrame(dict(t_h=tr,potential_reference_mm_h=demand)).to_csv(a.out/(case+'_evaporation_demand.csv'),index=False)
+        sf=SurfaceWater(tr,rain,model.hmat[a.bed],lambda:float(model.hy.theta[0,model.hy.active[0]].mean()),e_pot_mm_h=demand,water_temperature_fn=lambda t:float(np.interp(t,ta,air)))
         model.surface=sf;model.top_flux=sf.flux;model._set_boundaries()
     return model,probe
  m=None;status='ok';error=None;rows=[];maxenergy=maxmass=0.;fit_offset=a.initial_offset if a.initial_field else 0.
@@ -82,7 +93,7 @@ for case in a.cases.split(','):
  except Exception as exc:status='failed';error=repr(exc)
  frame=pd.DataFrame(rows);frame.to_csv(a.out/(case+'.csv'),index=False)
  done=float(frame.t_h.max()) if len(frame) else None
- result=dict(case=case,status=status,error=error,completed_end_h=done,requested_end_h=a.end,source_sha256=sources,formulation=C.FORMULATION_VERSION,physical_options=getattr(m,'physical_options',{}) if m is not None else {},initial_state_conditioning=conditioned,initial_field_provenance=getattr(m,'initial_field_provenance',None) if m is not None else None,initial_state_trials=trials,prehistory_theta_offset=fit_offset,property_reference_C=a.reference,thermal_liquid='tl' in case,clay_fraction=.01 if not case.startswith('base') else None,elapsed_s=time.time()-began,max_step_energy_defect_J_m=maxenergy,max_mass_relative=maxmass,surface_counters=m.surface.snapshot() if m is not None and m.surface else None,surface_assumptions='Measured hour-ending rainfall, no ponding, Epot=0 (unmeasured); rain temperature=air' if 'rain' in case else 'Closed water boundaries',scope='Electrical current drives every t>0 step. Only issue-time sheath/moisture inform conditioned initial states; all conditioning removed at t=0. Reference 20 C decomposition is an explicit measurement-temperature scenario, not a fitted multiplier.')
+ result=dict(case=case,status=status,error=error,completed_end_h=done,requested_end_h=a.end,source_sha256=sources,formulation=C.FORMULATION_VERSION,physical_options=getattr(m,'physical_options',{}) if m is not None else {},initial_state_conditioning=conditioned,initial_field_provenance=getattr(m,'initial_field_provenance',None) if m is not None else None,initial_state_trials=trials,prehistory_theta_offset=fit_offset,property_reference_C=a.reference,thermal_liquid='tl' in case,clay_fraction=a.bed_clay if not case.startswith('base') else None,elapsed_s=time.time()-began,max_step_energy_defect_J_m=maxenergy,max_mass_relative=maxmass,surface_counters=m.surface.snapshot() if m is not None and m.surface else None,evaporation_Ra_MJ_m2_day=a.evap_ra,evaporation_scope='FAO56 Hargreaves reference-grass demand used as an explicit bare-soil demand scenario; calendar/radiation unavailable; no calibration against cable/moisture targets' if a.evap_ra is not None else None,surface_assumptions='Measured hour-ending rainfall, no ponding, Epot=0 (unmeasured); rain temperature=air' if 'rain' in case else 'Closed water boundaries',scope='Electrical current drives every t>0 step. Only issue-time sheath/moisture inform conditioned initial states; all conditioning removed at t=0. Reference 20 C decomposition is an explicit measurement-temperature scenario, not a fitted multiplier.')
  if len(frame):
     result.update(temperature=errors(ts,vs,frame.t_h,frame.T_sheath_C,24.,min(a.end,done)),moisture=errors(tm,vm,frame.t_h,frame.theta_probe,24.,min(a.end,done)),model_drying_drop=float(frame.theta_probe.iloc[0]-frame.theta_probe.iloc[-1]),observed_drying_drop=float(vm[0]-np.interp(done,tm,vm)),initial_sheath_error_C=float(frame.T_sheath_C.iloc[0]-vs[0]),initial_theta_error=float(frame.theta_probe.iloc[0]-vm[0]))
     save_checkpoint(m,a.out/(case+'_final_state.npz'),context=dict(case=case,status=status,source_sha256=sources))

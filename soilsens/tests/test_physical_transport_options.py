@@ -87,3 +87,28 @@ def test_corrections_reach_assessment_materials_surface_and_metadata():
     m.step(300.,.125)
     assert m.last_diagnostics['mass_residual']<1e-8
     assert abs(m.last_diagnostics['energy_residual_J_per_m'])<1e-3
+
+def test_reference_evaporation_units_and_time_varying_surface_demand():
+    from soilsens.src.physics.surface import hargreaves_reference_mm_day,SurfaceWater
+    assert float(hargreaves_reference_mm_day(20.,10.,30.,30.))==pytest.approx(4.7590037991,rel=1e-7)
+    material=H.HydraulicMaterial('sand','DARM_SAND',.391)
+    sf=SurfaceWater([0.,1.],[0.,0.],material,lambda:.3,e_pot_mm_h=[0.,.2])
+    assert sf.exchange(0.)[1]==0.
+    assert sf.exchange(.5)[1]==pytest.approx(.1/1000/3600)
+    with pytest.raises(ValueError):SurfaceWater([0.,1.],[0.,0.],material,lambda:.3,e_pot_mm_h=[.1])
+    with pytest.raises(ValueError):hargreaves_reference_mm_day(20.,30.,10.,30.)
+
+
+def test_assessment_gap_policy_is_explicit_and_counted():
+    from soilsens.src.physics.environment import Environment
+    from soilsens.src.assessment import coupled_service as service
+    from soilsens.src.physics.coupled import DryRangeUnsupported
+    t=np.arange(-96.,73.);env=Environment(t,np.full((5,len(t)),20.),np.full((5,len(t)),.10),np.zeros(len(t)),'persistence')
+    cfg,mapping=service.build_case(env,backfill_material='sand_bed',arrangement='single_direct',h_fine_m=.004)
+    cfg['local_state']['backfill']['theta']['value']=.018
+    with pytest.raises(ValueError,match='gap'):service.make_model(env,cfg,mapping,backfill_init='scenario',balanced=False,dry_endpoint_head_m=-1e5)
+    model,_,_=service.make_model(env,cfg,mapping,backfill_init='scenario',balanced=False,dry_endpoint_head_m=-1e5,measured_gap_policy='interpolate_labelled')
+    model.initialise(0.);model.step(0.,1/3600)
+    assert model.last_diagnostics['thermal_interpolated_gap_cell_seconds']>0
+    assert model.last_diagnostics['mass_residual']<1e-8
+    assert cfg['materials']['sand_bed']['conductivity']['gap_policy']=='error' # caller config remains owned

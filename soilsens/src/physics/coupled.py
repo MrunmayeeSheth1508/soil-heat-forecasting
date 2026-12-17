@@ -372,12 +372,18 @@ class CoupledModel:
                   total_water_m3_per_m=self.hy.total_water_m3_per_m(th.T_field()),
                   total_water_change_m3_per_m=self.hy.total_water_m3_per_m(th.T_field())-water_before,
                   balance_gross_m3_per_s=self.hy.balance_gross_m3_per_s())
-        dry_cells=0
+        dry_cells=gap_cells=0
         for name,material in self.cfg["materials"].items():
             closure=material.get("conductivity",{})
             if closure.get("dry_extension")=="constant_to_zero":
                 lower=R.measured_curve(closure["dataset_material_id"])[0][0]
                 dry_cells+=int(((self.th.mat==name)&self.ground&(self.hy.theta<lower)).sum())
+            if closure.get("type")=="measured_curve" and closure.get("gap_policy")=="interpolate_labelled":
+                xs,_=R.measured_curve(closure["dataset_material_id"])
+                theta=self.hy.theta[(self.th.mat==name)&self.ground]
+                j=np.clip(np.searchsorted(xs,theta),1,len(xs)-1)
+                gap_cells+=int(((theta>xs[j-1])&(theta<xs[j])&(np.diff(xs)[j-1]>R.GAP_PTS)).sum())
+        diag["thermal_interpolated_gap_cell_seconds"]=gap_cells*dt_s
         diag["thermal_dry_extension_cell_seconds"]=dry_cells*dt_s
         if r is not None:diag.update(r.diag)
         self.t_h=t_new

@@ -1,0 +1,35 @@
+{
+  "time_step_half_vs_quarter_h": {
+    "window_h": [
+      0,
+      840.0
+    ],
+    "T_sheath_C": {
+      "max_abs": 0.33129078621182373,
+      "mean_abs": 0.014163528734912226,
+      "final_difference": -0.006135715132380426
+    },
+    "theta_probe": {
+      "max_abs": 0.0001332401575697001,
+      "mean_abs": 1.917097618542929e-05,
+      "final_difference": 8.447010192400278e-06
+    }
+  },
+  "mesh_4_vs_2_mm_same_0_336_window": {
+    "window_h": [
+      0,
+      336.0
+    ],
+    "T_sheath_C": {
+      "max_abs": 0.9430962789740178,
+      "mean_abs": 0.695803542216581,
+      "final_difference": -0.7610107767041967
+    },
+    "theta_probe": {
+      "max_abs": 0.005794532737253694,
+      "mean_abs": 0.0018450981533385412,
+      "final_difference": -0.005794532737253694
+    }
+  },
+  "scope": "No incomplete prefix is compared against a different-duration full record; 2mm is a completed 336h control, not full severe-drying convergence."
+}

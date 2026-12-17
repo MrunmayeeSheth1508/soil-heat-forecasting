@@ -1,0 +1,9 @@
+{
+  "source_references": 2949,
+  "unique_source_hashes": 42,
+  "missing": [],
+  "historical_files_checked": 400,
+  "historical_files_changed": [],
+  "tests": "166 passed; numerical_tests_166.txt",
+  "scope": "In-flight result directories may still add records; complete numerical comparisons require completed_end_h=requested_end_h. No formal field validation."
+}

@@ -1,0 +1,13 @@
+{
+  "forecast_family": "purged_corrected",
+  "forecast_model": "GRUp_V3",
+  "station": "ND_Northgate_5_ESE",
+  "issue": "2018-05-25 08:00:00",
+  "sha256": {
+    "soilsens\\models\\purged\\gru_V3.pt": "223fbfdd26857e3c9ef0784f5ba71e1e08de6db302561277300e8532551b4da2",
+    "soilsens\\models\\cache\\scaler.pkl": "1728398ca30adbaf9b3d4c2dba81db6af2c2fa667a1410f0c1ef7ac5d8da0e9c",
+    "soilsens\\src\\forecasting\\inference.py": "4ac9782792bcd576520673fbba9388d5d2ed8d7fc524f7ca35e934ad7b55b4d5",
+    "soilsens\\src\\physics\\environment.py": "ef7e6c2099b7a28bbd384f07500e97aad0faaa1d6f135ce246ecf0ac3f00b7c4",
+    "soilsens\\experiments\\coupled\\corrected_engineering.py": "b12e7da86a4300742a1864f0153ed90f72ba5d6596098a3ea0ac3a6e8c7e6fb4"
+  }
+}

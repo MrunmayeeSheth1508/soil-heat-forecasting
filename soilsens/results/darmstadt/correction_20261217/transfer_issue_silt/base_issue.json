@@ -1,0 +1,95 @@
+{
+  "case": "base_issue",
+  "status": "ok",
+  "error": null,
+  "completed_end_h": 840.0,
+  "requested_end_h": 840.0,
+  "source_sha256": {
+    "soilsens/src/physics/coupled.py": "436587538d3f322fdc0827d4eaf0301936cb6fa7f0c09c0e63e2329eaf1511ec",
+    "soilsens/src/physics/hydro.py": "4be810490e2bd4dd18963bd8aa9695b0d377f0180f4a6cefa78d3585f25f6a5d",
+    "soilsens/src/physics/initialization.py": "06309f58557b56e1cae106c17eefa31445ccc168125a8f6f3201d78568cf2a10",
+    "soilsens/experiments/darmstadt/checkpoint_io.py": "2cfa0077565b67f162b29afa5bd77821b46707774fd80372abde46206f33c47a",
+    "soilsens/src/physics/surface.py": "42ff6e5bde8f9d01910f2b2a2ead8b1b8c4e046b61e67aceefa6f459699ebe79",
+    "proposal/code/07_local_ground_model/cross_section_thermal_solver.py": "2f6c5f4428a90f3462959b064a36c42b07b660bbd128a38cc20654b6336a4cc4",
+    "soilsens/experiments/darmstadt/radial_hydraulic_diagnostic.py": "d457478a9fb3d77c6a50a95286ce918270b2c8bd7fab79d89a589b13f75e3b46",
+    "soilsens/experiments/darmstadt/electrical_correction_screen.py": "ac42154270a380488be7d94fa08727eb4c6f4c1d50c0e782f74de36834b5a6b9"
+  },
+  "formulation": "conservative_phase_enthalpy_v5_owned_materials",
+  "physical_options": {},
+  "initial_state_conditioning": true,
+  "initial_field_provenance": {
+    "source": "soilsens\\results\\darmstadt\\correction_20261217\\initial_silt\\base_issue_issue_state.npz",
+    "sha256": "fd3db53b974cb9fd6a711769ade5730e8314f3ff186f3cd152e72c88adb1795c",
+    "source_context": {
+      "case": "base_issue",
+      "initial_state_trials": [
+        {
+          "issue_sheath_C": 39.86666737946188,
+          "issue_theta": 0.31573560705525755,
+          "prehistory_theta_offset": 0.0
+        },
+        {
+          "issue_sheath_C": 39.866693786702236,
+          "issue_theta": 0.32568052415944426,
+          "prehistory_theta_offset": 0.01
+        },
+        {
+          "issue_sheath_C": 39.866667591938885,
+          "issue_theta": 0.3159834892068228,
+          "prehistory_theta_offset": 0.0002652339300358779
+        }
+      ],
+      "sources": {
+        "proposal/code/07_local_ground_model/cross_section_thermal_solver.py": "2f6c5f4428a90f3462959b064a36c42b07b660bbd128a38cc20654b6336a4cc4",
+        "soilsens/experiments/darmstadt/checkpoint_io.py": "2cfa0077565b67f162b29afa5bd77821b46707774fd80372abde46206f33c47a",
+        "soilsens/experiments/darmstadt/electrical_correction_screen.py": "ac42154270a380488be7d94fa08727eb4c6f4c1d50c0e782f74de36834b5a6b9",
+        "soilsens/experiments/darmstadt/radial_hydraulic_diagnostic.py": "d457478a9fb3d77c6a50a95286ce918270b2c8bd7fab79d89a589b13f75e3b46",
+        "soilsens/src/physics/coupled.py": "a62e53c4a292cbf167093e89c32c07a440d5c645777451a44aca6730184885cc",
+        "soilsens/src/physics/hydro.py": "4be810490e2bd4dd18963bd8aa9695b0d377f0180f4a6cefa78d3585f25f6a5d",
+        "soilsens/src/physics/initialization.py": "06309f58557b56e1cae106c17eefa31445ccc168125a8f6f3201d78568cf2a10",
+        "soilsens/src/physics/surface.py": "42ff6e5bde8f9d01910f2b2a2ead8b1b8c4e046b61e67aceefa6f459699ebe79"
+      }
+    },
+    "source_time_h": 0.0,
+    "scope": "Shared observation-initialized issue field; different future flux laws explicitly allowed; not identical-physics checkpoint resume",
+    "total_initial_water_m3_m": 5.264513140589381
+  },
+  "initial_state_trials": [
+    {
+      "prehistory_theta_offset": 0.000265233930035878,
+      "issue_theta": 0.3159834892068228,
+      "issue_sheath_C": 39.866667591938885,
+      "state_source": "Imported shared t=0 field; this row supersedes the pre-import placeholder"
+    }
+  ],
+  "prehistory_theta_offset": 0.000265233930035878,
+  "property_reference_C": 20.0,
+  "thermal_liquid": false,
+  "clay_fraction": null,
+  "elapsed_s": 214.00528597831726,
+  "max_step_energy_defect_J_m": 9.213166777044535e-06,
+  "max_mass_relative": 2.7485965928332743e-12,
+  "surface_counters": null,
+  "evaporation_Ra_MJ_m2_day": null,
+  "evaporation_scope": null,
+  "surface_assumptions": "Closed water boundaries",
+  "scope": "Electrical current drives every t>0 step. Only issue-time sheath/moisture inform conditioned initial states; all conditioning removed at t=0. Reference 20 C decomposition is an explicit measurement-temperature scenario, not a fitted multiplier.",
+  "temperature": {
+    "n": 4865,
+    "MAE": 10.745972589308096,
+    "RMSE": 10.89812713040989,
+    "bias": -10.745972589308096,
+    "peak_error": -10.836140348094617
+  },
+  "moisture": {
+    "n": 1529,
+    "MAE": 0.012220739988598501,
+    "RMSE": 0.016917495690712287,
+    "bias": 0.011371648483139396,
+    "peak_error": -0.00626076464168418
+  },
+  "model_drying_drop": -0.0018930061514930152,
+  "observed_drying_drop": -0.002699879999999988,
+  "initial_sheath_error_C": 0.007667591938883334,
+  "initial_theta_error": -1.5890793177208984e-05
+}

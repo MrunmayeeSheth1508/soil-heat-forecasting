@@ -85,13 +85,18 @@ def build_case(env: E.Environment, *, arrangement="single_ducted", cable_id=None
 def make_model(env, cfg, hmap, *, transport=True, vapour=True, vapour_storage=True, thermal_liquid=False, use_surface=False, backfill_init="equilibrium",
                native_proxy="sand", gravity=True, balanced=True, refine=1.0, native_init="background", e_pot_mm_h=0.0, k_scale=1.0, K_scale=1.0, footprint_correction=True,
                vapour_model="constant", clay_fraction=None, conductivity_convention="as_measured", property_reference_C=20.,
-               liquid_viscosity=False, stefan=False, thermal_liquid_gain=None, dry_endpoint_head_m=None):
+               liquid_viscosity=False, stefan=False, thermal_liquid_gain=None, dry_endpoint_head_m=None, measured_gap_policy="error"):
     names = set(hmap.values())
     mats = {n: hyd(n, K_scale=K_scale, vapour_model=vapour_model,
                    clay_fraction=clay_fraction.get(n) if isinstance(clay_fraction,dict) else clay_fraction,
                    liquid_viscosity=liquid_viscosity,stefan=stefan,dry_endpoint_head_m=dry_endpoint_head_m) for n in names}
+    if measured_gap_policy not in ("error","interpolate_labelled"):raise ValueError("Unknown measured-property gap policy")
+    cfg=copy.deepcopy(cfg)
+    for name in hmap:
+        conductivity=cfg["materials"][name]["conductivity"]
+        if conductivity["type"]=="measured_curve":
+            conductivity["gap_policy"]=measured_gap_policy
     if dry_endpoint_head_m is not None:
-        cfg=copy.deepcopy(cfg)
         for name in hmap:
             conductivity=cfg["materials"][name]["conductivity"]
             if conductivity["type"]=="measured_curve":
@@ -126,7 +131,7 @@ def assess_coupled(station, issue, mode, model="GRU_V3", *, T_limit_C=90.0, prio
     model_kw = {k: kw.pop(k) for k in list(kw) if k in ("transport", "vapour", "vapour_storage", "thermal_liquid", "use_surface", "backfill_init", "gravity",
                                                       "balanced", "refine", "native_init", "e_pot_mm_h", "k_scale", "K_scale", "footprint_correction",
                                                       "vapour_model", "clay_fraction", "conductivity_convention", "property_reference_C",
-                                                      "liquid_viscosity", "stefan", "thermal_liquid_gain", "dry_endpoint_head_m")}
+                                                      "liquid_viscosity", "stefan", "thermal_liquid_gain", "dry_endpoint_head_m", "measured_gap_policy")}
     scen = kw.pop("scenario", None)
     if kw:
         raise ValueError(f"Unsupported assessment options: {sorted(kw)}")
@@ -149,9 +154,11 @@ def assess_coupled(station, issue, mode, model="GRU_V3", *, T_limit_C=90.0, prio
         native_proxy = case_kw.get("native_proxy", "sand")
         cfg, hmap = build_case(env, prior_A=prior_A, future_A=prior_A if proposed_A is None else proposed_A, T_limit_C=T_limit_C, **case_kw)
         mdl, flags, sf = make_model(env, cfg, hmap, native_proxy=native_proxy, **model_kw)
+        cfg=mdl.cfg
         out["environment"]["hydraulic_boundary_flags"] = flags
         out["hydraulic_assumptions"] = {n: m.assumptions for n, m in mdl.hmat.items()}
         out["active_physical_options"]=mdl.physical_options
+        out["measured_property_policy"]={name:material["conductivity"] for name,material in mdl.cfg["materials"].items() if material.get("conductivity",{}).get("type")=="measured_curve"}
         out["grid"] = dict(Nx=mdl.g.Nx, Ny=mdl.g.Ny, cells=mdl.g.N)
         if search:
             res = C.find_current_limit(mdl, T_limit_C, prior_A, shape_fn=shape_fn, I_guess=I_guess, dt_h=dt_h, pre_h=pre_h, horizon_h=horizon_h)

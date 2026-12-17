@@ -22,7 +22,10 @@ class SurfaceWater:
         self.t_h = np.asarray(t_h, float)
         self.rain = np.asarray(rain_mm_h, float) / 1000.0 / 3600.0          # m/s
         self.cap = float(material.K_tab[-1])                                 # m/s
-        self.e_pot = float(e_pot_mm_h) / 1000.0 / 3600.0
+        demand=np.asarray(e_pot_mm_h,float)
+        if demand.ndim and demand.shape!=self.t_h.shape:raise ValueError("Evaporation demand series must match surface times")
+        if not np.isfinite(demand).all() or np.any(demand<0.):raise ValueError("Evaporation demand must be finite and nonnegative")
+        self.e_pot = demand / 1000.0 / 3600.0
         self.theta_w = float(material.theta_of(-153.0)); self.theta_fc = float(material.theta_of(-3.4))
         self.theta_top_fn = theta_top_fn
         self.water_temperature_fn = water_temperature_fn
@@ -39,7 +42,8 @@ class SurfaceWater:
     def exchange(self,t_h):
         inf=min(self.rain_rate(t_h),self.cap)
         beta=float(np.clip((self.theta_top_fn()-self.theta_w)/max(self.theta_fc-self.theta_w,1e-9),0.,1.))
-        return inf,beta*self.e_pot
+        demand=float(self.e_pot) if self.e_pot.ndim==0 else float(np.interp(t_h,self.t_h,self.e_pot))
+        return inf,beta*demand
 
     def runoff_rate(self,t_h):
         return max(self.rain_rate(t_h)-self.cap,0.)
@@ -71,3 +75,15 @@ class SurfaceWater:
     def restore(self, state):
         for key, value in state.items():
             setattr(self, key, value)
+
+
+def hargreaves_reference_mm_day(Tmean_C,Tmin_C,Tmax_C,Ra_MJ_m2_day):
+    """FAO56 Eq52 reference-grass demand, not a measured bare-soil flux.
+
+    Ra is extraterrestrial radiation in MJ/m2/day; .408 converts to mm/day.
+    No regional calibration is inferred. Bare-soil use and unknown calendar
+    radiation must be declared as scenarios, with soil-water limitation applied.
+    """
+    mean,lo,hi,ra=np.broadcast_arrays(*[np.asarray(x,float) for x in (Tmean_C,Tmin_C,Tmax_C,Ra_MJ_m2_day)])
+    if not all(np.isfinite(x).all() for x in (mean,lo,hi,ra)) or np.any(hi<lo) or np.any(ra<0.):raise ValueError("Invalid temperature/radiation for reference evaporation")
+    return .0023*np.maximum(mean+17.8,0.)*np.sqrt(hi-lo)*.408*ra
