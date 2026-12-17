@@ -30,11 +30,11 @@ def main():
  physical_text='The final reference840h run is not complete and is not scored. Historical full840h controls remain explicitly versioned.'
  if physical_complete:
   p=pd.read_csv(B/'Final_Darmstadt_Matched_Metrics.csv');physical_text=md(p[p.window=='full'][['case','temperature_n','temperature_MAE','temperature_RMSE','temperature_bias','temperature_peak_error','moisture_MAE','moisture_RMSE','drying_recovery_pct','rewetting_delta']])
- fig,axes=plt.subplots(1,3,figsize=(13,4),layout='constrained')
- for ax,var,label in [(axes[0],'T','Environmental temperature MAE (°C)'),(axes[1],'M','Environmental moisture MAE (m³/m³)')]:
-  f=forecast[forecast.variable==var];ax.bar(f.model,f.MAE);ax.set_ylabel(label);ax.tick_params(axis='x',rotation=55);ax.grid(axis='y',alpha=.2)
- f=ratings[ratings['mode'].isin(['fixed_reference','persistence','LGBMp_V3','GRUr_V4'])];axes[2].bar(f['mode'],f.current_MAE_A);axes[2].set_ylabel('Screening model-reference current MAE (A)');axes[2].tick_params(axis='x',rotation=55);axes[2].grid(axis='y',alpha=.2)
- fig.suptitle('Retained forecasting and final-compatible closed screening evidence\n17999retrospective forecast issues; four complete matched rating cases; different evidence levels')
+ fig,axes=plt.subplots(1,3,figsize=(13,4.8),layout='constrained')
+ for ax,var,label in [(axes[0],'T','Temperature MAE (°C)'),(axes[1],'M','Moisture MAE (m³/m³)')]:
+  f=forecast[forecast.variable==var];ax.bar(f.model,f.MAE);ax.set_ylabel(label);ax.set_title('Environmental forecasts',fontsize=10);ax.tick_params(axis='x',rotation=55,labelsize=9);ax.grid(axis='y',alpha=.2)
+ f=ratings[ratings['mode'].isin(['fixed_reference','persistence','LGBMp_V3','GRUr_V4'])];axes[2].bar(f['mode'],f.current_MAE_A);axes[2].set_ylabel('Permissible-current MAE (A)');axes[2].set_title('Screening model reference',fontsize=10);axes[2].tick_params(axis='x',rotation=55,labelsize=9);axes[2].grid(axis='y',alpha=.2)
+ fig.suptitle('Retained environmental forecasting and final-compatible closed screening\n17,999 forecast issues across depths/leads; four complete matched rating cases',fontsize=12)
  fig.savefig(B/'Final_Forecast_Engineering_Context.png',dpi=175);fig.savefig(B/'Final_Forecast_Engineering_Context.pdf');plt.close(fig)
  report=f'''# SoilSens consolidated design and verified results
 
@@ -54,7 +54,7 @@ Constant-current reference search uses1h/.25h verification; waveform verificatio
 
 ## Adoption, evidence and numerical verification
 
-DESIGN_ADOPTION_REGISTER.csv contains{len(adopted)}decisions with separate diagnosed/implemented/verified/integrated/enabled/rejected/unresolved fields. EVIDENCE_IMPACT_REGISTER.csv distinguishes retained, superseded, invalidated, diagnostic and unresolved evidence. CURRENT_VERIFICATION.json binds the **{verification['tests_passed']}passing tests** to exact source bytes; the223and230test checkpoints remain archived. VERIFIED_SOURCE_ARCHIVE.json preserves byte-exact sources for strict replay, including line endings. No convergence or conservation guard was relaxed.
+DESIGN_ADOPTION_REGISTER.csv contains {len(adopted)} decisions with separate diagnosed/implemented/verified/integrated/enabled/rejected/unresolved fields. EVIDENCE_IMPACT_REGISTER.csv distinguishes retained, superseded, invalidated, diagnostic and unresolved evidence. CURRENT_VERIFICATION.json binds the **{verification['tests_passed']} passing tests** to exact source bytes; the 223-, 230- and 231-test checkpoints remain archived. VERIFIED_SOURCE_ARCHIVE.json preserves byte-exact sources for strict replay, including line endings. No convergence or conservation guard was relaxed.
 
 EVIDENCE_REUSE_VERIFICATION.json establishes unchanged closed operators, identical hydraulic AST outside the top-flux branch, exact96h input windows, unchanged selected model/scaler, and full72h output equivalence. Thus the old closed matched campaign is final-compatible **screening** evidence, not newly executed fine-reference/field validation. Old row-mean evaporation results are controls; affected unused-buffer, ignored-waveform and shared-GRU-mode results are not final predictions. Contact/temperature/dry-zone interventions remain conditional or rejected defaults.
 

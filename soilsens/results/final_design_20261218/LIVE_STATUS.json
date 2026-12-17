@@ -1,36 +1,8 @@
 {
-  "updated_utc": "2026-12-17T19:38:43.773953+00:00",
+  "updated_utc": "2026-12-17T19:53:03.906596+00:00",
   "active": {
-    "label": "physical_reference840h",
     "pid": 2400,
-    "command": [
-      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
-      "-u",
-      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\experiments\\darmstadt\\electrical_correction_screen.py",
-      "--root",
-      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting",
-      "--out",
-      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\final_design_20261218\\physical\\attempt01",
-      "--angular",
-      "32",
-      "--h-fine",
-      ".002",
-      "--h-max-y",
-      ".01",
-      "--dt",
-      ".25",
-      "--warm-mode",
-      "thermal",
-      "--warm",
-      "96",
-      "--cases",
-      "cass_cond_gain7_integral_rain",
-      "--evap-ra",
-      "25",
-      "--end",
-      "840"
-    ],
-    "log": "soilsens\\results\\final_design_20261218\\attempt01_physical.log"
+    "checkpoint_pause": true
   },
   "engineering_requested": 10,
   "engineering_completed": 6,
@@ -81,8 +53,8 @@
   "physical": [
     {
       "attempt": "attempt01",
-      "accepted_h": 72.0,
-      "state_sha256": "6002df418e6a9fbc300ced9fcc653c25b863354fdf3f0416ff00cf63395481cd"
+      "accepted_h": 168.0,
+      "state_sha256": "33f54033b5cf62a84ef705302decc54708f3a97e2709a3b3ea5852ae338514e5"
     }
   ],
   "scope": "Sequential gated revalidation. A completed refusal is retained, never interpreted as a current. Partial physical prefixes are checkpoints only, never full-period scores."

@@ -1,0 +1,20 @@
+{
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "packages": {
+    "numpy": "2.2.6",
+    "scipy": "1.17.1",
+    "pandas": "3.0.2",
+    "torch": "2.6.0+cu124",
+    "lightgbm": "4.7.0",
+    "scikit-learn": "1.8.0",
+    "matplotlib": "3.10.9",
+    "psutil": "7.2.2",
+    "pytest": "9.0.3"
+  },
+  "thread_policy": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1"
+  },
+  "scope": "Executed environment versions; no packages or model weights changed in final adoption."
+}

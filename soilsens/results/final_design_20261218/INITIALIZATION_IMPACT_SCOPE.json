@@ -1,0 +1,9 @@
+{
+  "saved_coupled_assessments_with_config": 303,
+  "counts": {
+    "exact_window_unaffected": 301,
+    "affected_thermal_reference": 1,
+    "declared_start_correct": 1
+  },
+  "scope": "Inventory of saved coupled result.json/config.json pairs. Exact-window classification addresses this initialization defect only, not other historical solver/runner validity. Extra-buffer cases with unknown native initialization remain review-required. Failed or unsupported results are retained; source/results are not overwritten."
+}

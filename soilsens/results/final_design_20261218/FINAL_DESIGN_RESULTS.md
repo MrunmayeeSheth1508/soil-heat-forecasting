@@ -1,6 +1,6 @@
 # SoilSens consolidated design and verified results
 
-Generated UTC: 2026-12-17T19:21:28.984782+00:00. **Targeted adoption/revalidation is still running.** The full original V4 scope and field validation remain incomplete; see FINAL_V4_SCOPE.json. This report distinguishes experimental cable reconstruction, environmental forecasting, scenario studies and retrospective model-reference ampacity.
+Generated UTC: 2026-12-17T19:52:22.141410+00:00. **Targeted adoption/revalidation is still running.** The full original V4 scope and field validation remain incomplete; see FINAL_V4_SCOPE.json. This report distinguishes experimental cable reconstruction, environmental forecasting, scenario studies and retrospective model-reference ampacity.
 
 ## Implemented final design
 
@@ -8,7 +8,7 @@ The production implementation retains conservative water/phase enthalpy accounti
 
 The existing moisture-limited evaporation law now uses the accepted moisture **at each actual top cell**, instead of the row mean. This prevents a moist neighbour from imposing evaporation on a locally dry cell. Local liquid/vapour boundary fluxes and their separate enthalpy remain local; scalar water counters integrate physical surface-face areas. The correction is production code, not a runtime patch. Manufactured dry/wet, unequal-area, mixed-material, conservation and regression checks passed. This reduced boundary is not an atmospheric energy-balance model.
 
-Native moisture initializes at the declared warm-up start rather than the earliest unused environment buffer. Absolute-amperes fixed waveforms and exact events reach the solver; a waveform search returns a dimensionless multiplier. Ambiguous loading is refused. Whole-horizon current searches retain refined thermal brackets, a+1Acheck and numerical-failure refusal. Default operational-hour normalization is verified through the registered forecaster and environment factory.
+Native moisture and the local thermal reference initialize at the declared warm-up start rather than the earliest unused environment buffer. The expanded full72hcheck diagnosed a further0.208961Cthermal offset after the moisture-only correction; the earlier two runs remain diagnostic controls. Temperature-varying and fractional-start regression tests and new complete72hcorrected cases distinguish the final fix from that historical result. Absolute-amperes fixed waveforms and exact events reach the solver; a waveform search returns a dimensionless multiplier. Ambiguous loading is refused. Whole-horizon current searches retain refined thermal brackets, a+1Acheck and numerical-failure refusal. Default operational-hour normalization is verified through the registered forecaster and environment factory.
 
 The exact options are in RECOMMENDED_CONFIGURATIONS.json and DEFAULT_INSTALLATION_GEOMETRY.json. Four named profiles distinguish closed/surface and screening/reference:4mm/8sectors versus2mm/32sectors; surface vertical caps20mm versus10mm. Sand-specific Cass/Saito clay0.01, published gain7, conductive-reference20C, labelled curve gaps and dry continuation are explicit study assumptions. They are not assigned to silt/loam or inferred from station location. The measurement convention and native hydraulic proxy remain uncertain. The explicit gain7cross term is distinct from the disabled legacy head-scaling flag.
 
@@ -16,7 +16,7 @@ Constant-current reference search uses1h/.25h verification; waveform verificatio
 
 ## Adoption, evidence and numerical verification
 
-DESIGN_ADOPTION_REGISTER.csv contains29decisions with separate diagnosed/implemented/verified/integrated/enabled/rejected/unresolved fields. EVIDENCE_IMPACT_REGISTER.csv distinguishes retained, superseded, invalidated, diagnostic and unresolved evidence. CURRENT_VERIFICATION.json binds the **231passing tests** to exact source bytes; the223and230test checkpoints remain archived. VERIFIED_SOURCE_ARCHIVE.json preserves byte-exact sources for strict replay, including line endings. No convergence or conservation guard was relaxed.
+DESIGN_ADOPTION_REGISTER.csv contains 30 decisions with separate diagnosed/implemented/verified/integrated/enabled/rejected/unresolved fields. EVIDENCE_IMPACT_REGISTER.csv distinguishes retained, superseded, invalidated, diagnostic and unresolved evidence. CURRENT_VERIFICATION.json binds the **233 passing tests** to exact source bytes; the 223-, 230- and 231-test checkpoints remain archived. VERIFIED_SOURCE_ARCHIVE.json preserves byte-exact sources for strict replay, including line endings. No convergence or conservation guard was relaxed.
 
 EVIDENCE_REUSE_VERIFICATION.json establishes unchanged closed operators, identical hydraulic AST outside the top-flux branch, exact96h input windows, unchanged selected model/scaler, and full72h output equivalence. Thus the old closed matched campaign is final-compatible **screening** evidence, not newly executed fine-reference/field validation. Old row-mean evaporation results are controls; affected unused-buffer, ignored-waveform and shared-GRU-mode results are not final predictions. Contact/temperature/dry-zone interventions remain conditional or rejected defaults.
 
@@ -48,6 +48,14 @@ The following complete-run differences use identical output times and0–72h win
 | surface production GRU_unavailable_future_rain | theta_near_cable_mean | 289 | 0 | 0 | 0 |
 | surface production GRU_unavailable_future_rain | theta_backfill_mean | 289 | 0 | 0 | 0 |
 | surface production GRU_unavailable_future_rain | theta_native_mean | 289 | 0 | 0 | 0 |
+| Diagnosed residual thermal-buffer offset before final correction | T_conductor_max_C | 289 | 0.257648 | 0.171481 | -0.169622 |
+| Diagnosed residual thermal-buffer offset before final correction | theta_near_cable_mean | 289 | 6.29332e-05 | 4.19473e-05 | 3.96609e-05 |
+| Diagnosed residual thermal-buffer offset before final correction | theta_backfill_mean | 289 | 2.17832e-05 | 1.70368e-05 | 1.66236e-05 |
+| Diagnosed residual thermal-buffer offset before final correction | theta_native_mean | 289 | 2.39453e-05 | 2.33388e-05 | 2.33279e-05 |
+| 48h final thermal and water start; unused buffer invariance | T_conductor_max_C | 289 | 0 | 0 | 0 |
+| 48h final thermal and water start; unused buffer invariance | theta_near_cable_mean | 289 | 0 | 0 | 0 |
+| 48h final thermal and water start; unused buffer invariance | theta_backfill_mean | 289 | 0 | 0 | 0 |
+| 48h final thermal and water start; unused buffer invariance | theta_native_mean | 289 | 0 | 0 | 0 |
 
 ## Final public implementation: executed engineering cases
 
@@ -55,6 +63,10 @@ The following complete-run differences use identical output times and0–72h win
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | closed_reference_dry_GRU | ok | sand_closed_reference_v2 | 80.5195 | nan | nan | 6.35495e-13 | 2.12605e-06 |
 | closed_screening_dry_GRU | ok | sand_closed_screening_v2 | 80.5301 | nan | nan | 6.3699e-13 | 2.10863e-06 |
+| initialization48_cropped | ok | sand_closed_screening_v2 | 76.9515 | nan | nan | 3.31128e-12 | 2.12701e-06 |
+| initialization48_full_buffer | ok | sand_closed_screening_v2 | 77.1605 | nan | nan | 3.18453e-12 | 2.08754e-06 |
+| initialization48_thermal_corrected_cropped | ok | sand_closed_screening_v2 | 76.9515 | nan | nan | 3.31128e-12 | 2.12701e-06 |
+| initialization48_thermal_corrected_full_buffer | ok | sand_closed_screening_v2 | 76.9515 | nan | nan | 3.31128e-12 | 2.12701e-06 |
 | operational_closed_screening_dry_GRU | ok | sand_closed_screening_v2 | 80.5301 | nan | nan | 6.3699e-13 | 2.10863e-06 |
 | surface_screening_GRU_unavailable_future_rain | ok | sand_surface_screening_v2 | 89.1084 | nan | nan | 9.08801e-12 | 2.08502e-06 |
 | surface_screening_observed_with_rain | ok | sand_surface_screening_v2 | 89.3918 | nan | nan | 9.08801e-12 | 2.11816e-06 |

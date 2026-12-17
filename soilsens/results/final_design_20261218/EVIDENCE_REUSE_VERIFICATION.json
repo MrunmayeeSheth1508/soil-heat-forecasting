@@ -39,6 +39,7 @@
     1
   ],
   "exact96h_environment_archives_checked": 142,
+  "declared_thermal_start_equals_old_first_profile_for_all_checked_inputs": true,
   "input_archives": [
     {
       "path": "soilsens\\results\\framework_20261217\\engineering_population\\00_ND_Northgate_5_ESE_20210817\\COND_GLOBAL.npz",

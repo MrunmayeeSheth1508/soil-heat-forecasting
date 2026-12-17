@@ -43,7 +43,12 @@ def main():
   exact96h_environment_archives_checked=len(windows),declared_thermal_start_equals_old_first_profile_for_all_checked_inputs=True,input_archives=windows,complete_equivalence_comparisons=closed.to_dict('records'),forecast_checkpoint_scaler_unchanged=True,
   scope='Supports reuse of closed, exact-window study evidence at its original material, information mode and numerical fidelity. It does not certify all possible states or field ampacity. Surface, ignored-waveform, shared-forecast-mode and extra-buffer initialization evidence follow separate impact rules. No old journal signature is migrated.')
  (B/'EVIDENCE_REUSE_VERIFICATION.json').write_text(json.dumps(result,indent=2))
- frame=pd.read_csv(B/'EVIDENCE_IMPACT_REGISTER.csv');mask=frame.evidence_group.eq('45-request closed-surface rating population /126fixed /32replays');frame.loc[mask,'status']='valid_final_compatible_screening';frame.loc[mask,'final_use']='Reuse with exact operator/window proof and complete72h production equivalence; preserve original screening/model-reference scope. See EVIDENCE_REUSE_VERIFICATION.json.';frame.to_csv(B/'EVIDENCE_IMPACT_REGISTER.csv',index=False);(B/'EVIDENCE_IMPACT_REGISTER.json').write_text(frame.to_json(orient='records',indent=2))
+ frame=pd.read_csv(B/'EVIDENCE_IMPACT_REGISTER.csv');mask=frame.evidence_group.eq('45-request closed-surface rating population /126fixed /32replays');frame.loc[mask,'status']='valid_final_compatible_screening';frame.loc[mask,'final_use']='Reuse with exact operator/window proof and complete72h production equivalence; preserve original screening/model-reference scope. See EVIDENCE_REUSE_VERIFICATION.json.'
+ mask=frame.evidence_group.str.startswith('Unused extra-history')
+ frame.loc[mask,'evidence_group']='Unused extra-history thermal/water initialization'
+ frame.loc[mask,'reason']='Earliest-buffer water and/or thermal references differ from the declared start. The initial constant-temperature moisture test did not detect the later0.208961Cthermal-buffer discrepancy. Exact-window cases are unchanged.'
+ frame.loc[mask,'final_use']='Final production corrects both thermal and native-water references; retain earlier affected runs as diagnostics and compare the new complete72hcorrected pair. See THERMAL_BUFFER_DIAGNOSTIC.json and D30.'
+ frame.to_csv(B/'EVIDENCE_IMPACT_REGISTER.csv',index=False);(B/'EVIDENCE_IMPACT_REGISTER.json').write_text(frame.to_json(orient='records',indent=2))
  print('REUSE_VERIFIED',len(windows),'input archives;',len(closed),'closed trajectory equivalence checks')
 
 

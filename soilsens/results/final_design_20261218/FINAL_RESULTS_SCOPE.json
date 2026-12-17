@@ -1,7 +1,7 @@
 {
-  "generated_utc": "2026-12-17T19:16:42.711629+00:00",
-  "engineering_complete_receipts": 6,
-  "engineering_successful": 6,
+  "generated_utc": "2026-12-17T19:52:14.868876+00:00",
+  "engineering_complete_receipts": 10,
+  "engineering_successful": 10,
   "physical_reference840h_complete": false,
   "sources": [
     {
@@ -11,6 +11,22 @@
     {
       "path": "soilsens\\results\\final_design_20261218\\engineering\\closed_screening_dry_GRU\\COMPLETED.json",
       "sha256": "f5e3e04ef3efcdd19a68d45963005db210ab4082e0e6a5ee51a4e8eae904d695"
+    },
+    {
+      "path": "soilsens\\results\\final_design_20261218\\engineering\\initialization48_cropped\\COMPLETED.json",
+      "sha256": "886371fa3a432ac70ac620eac1f40c7faaa1cfe2164dfacfcff8ebbc5351169d"
+    },
+    {
+      "path": "soilsens\\results\\final_design_20261218\\engineering\\initialization48_full_buffer\\COMPLETED.json",
+      "sha256": "84124ae5c8ac0db08afd001366c2c20c88587239f165e002066178060fda2e96"
+    },
+    {
+      "path": "soilsens\\results\\final_design_20261218\\engineering\\initialization48_thermal_corrected_cropped\\COMPLETED.json",
+      "sha256": "f6244773b34d644001bad9b49717c753bfdfcff008a57c918c1ed721a3e228c1"
+    },
+    {
+      "path": "soilsens\\results\\final_design_20261218\\engineering\\initialization48_thermal_corrected_full_buffer\\COMPLETED.json",
+      "sha256": "9dfd67e7f0064a18809ef34f658dad468b49aa95db49120d246a7d8889b30e83"
     },
     {
       "path": "soilsens\\results\\final_design_20261218\\engineering\\operational_closed_screening_dry_GRU\\COMPLETED.json",

@@ -59,7 +59,7 @@ def main():
    if name.startswith('surface_screening_'):axes[1].plot(f.t_h,f.T_conductor_max_C,label=name.removeprefix('surface_screening_'))
    elif name in ['closed_screening_dry_GRU','closed_reference_dry_GRU','operational_closed_screening_dry_GRU']:axes[0].plot(f.t_h,f.T_conductor_max_C,label=name)
   for ax in axes:ax.set(xlabel='Assessment time (h)',ylabel='Conductor hotspot (°C)',xlim=(0,72));ax.grid(alpha=.2);ax.legend(fontsize=7)
-  fig.suptitle('Final public implementation: complete72h checks; specified sand study')
+  fig.suptitle('Final public implementation: complete 72 h checks; specified sand study')
   fig.savefig(B/'Final_Engineering_Revalidation.png',dpi=170);fig.savefig(B/'Final_Engineering_Revalidation.pdf');plt.close(fig)
  # Independent materials and forecasting are unchanged evidence, explicitly sourced.
  unchanged=[]
