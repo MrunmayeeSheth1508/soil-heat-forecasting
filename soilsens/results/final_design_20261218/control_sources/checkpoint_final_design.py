@@ -2,6 +2,7 @@
 from pathlib import Path
 import hashlib,json,datetime,subprocess,re,shutil,argparse
 R=Path(r'C:/Users/jtani/.codex/worktrees/soilsens-physics/soil-heat-forecasting');B=R/'soilsens/results/final_design_20261218'
+if not R.exists():R=Path(__file__).resolve().parents[4];B=R/'soilsens/results/final_design_20261218'
 
 
 def sources():
@@ -25,7 +26,7 @@ def main():
  control=B/'control_sources';control.mkdir(exist_ok=True)
  for name in ['final_revalidation.py','checkpoint_final_design.py','final_design_documents.py','final_adoption_tests.py','install_production_surface.py','install_final_profiles_api.py','complete_final_api_identity.py','finalize_provenance_fields.py','final_surface_class.py','final_profile_extension.py','final_design_api.py','final_loading.py']:
   source=Path(__file__).parent/name
-  if source.exists():shutil.copy2(source,control/name)
+  if source.exists() and source.resolve()!=(control/name).resolve():shutil.copy2(source,control/name)
  print(git('diff','--check'))
  print(git('add','soilsens/src','soilsens/tests','soilsens/experiments','soilsens/results/final_design_20261218','soilsens/results/framework_20261217/AMPACITY_PROGRESS.json','soilsens/PROGRESS.md','soilsens/V4_TRACEABILITY.md'))
  if git('diff','--cached','--name-only').strip():print(git('commit','-m',a.message))

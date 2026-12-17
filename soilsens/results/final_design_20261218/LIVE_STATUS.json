@@ -1,0 +1,28 @@
+{
+  "updated_utc": "2026-12-17T18:59:49.751111+00:00",
+  "active": {
+    "label": "closed_reference_dry_GRU",
+    "pid": 29688,
+    "command": [
+      "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "-u",
+      "C:\\Users\\jtani\\Documents\\Codex\\2026-12-17\\c-users-jtani-gemini-antigravity-scratch\\work\\framework\\final_revalidation.py",
+      "--job",
+      "closed_reference_dry_GRU"
+    ],
+    "log": "soilsens\\results\\final_design_20261218\\logs\\closed_reference_dry_GRU.log"
+  },
+  "engineering_requested": 11,
+  "engineering_completed": 1,
+  "engineering": [
+    {
+      "id": "closed_screening_dry_GRU",
+      "status": "ok",
+      "I_star_A": null,
+      "multiplier": null,
+      "peak_C": 80.53008363602153
+    }
+  ],
+  "physical": [],
+  "scope": "Sequential gated revalidation. A completed refusal is retained, never interpreted as a current. Partial physical prefixes are checkpoints only, never full-period scores."
+}
