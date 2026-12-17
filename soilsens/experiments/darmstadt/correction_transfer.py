@@ -2,7 +2,7 @@
 from pathlib import Path
 import argparse,copy,hashlib,json,sys,time
 import numpy as np,pandas as pd
-p=argparse.ArgumentParser();p.add_argument('--angular',type=int);p.add_argument('--liquid-face',choices=['harmonic','integral'],default='harmonic');p.add_argument('--dt',type=float);p.add_argument('--h-fine',type=float);p.add_argument('--warm',type=float);p.add_argument('--warm-mode',choices=['thermal','coupled'],default='thermal');p.add_argument('--root',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--group',choices=['sf','mfiv'],required=True);p.add_argument('--beds',default='sand,silt,loam,fbf');p.add_argument('--loads',default='CL,EVU,PV');p.add_argument('--variants',default='base,corr');p.add_argument('--end',type=float);a=p.parse_args();r=a.root.resolve();a.out.mkdir(parents=True,exist_ok=False)
+p=argparse.ArgumentParser();p.add_argument('--resume-state',type=Path);p.add_argument('--resume-sha');p.add_argument('--resume-records',type=Path);p.add_argument('--resume-issue',type=Path);p.add_argument('--angular',type=int);p.add_argument('--liquid-face',choices=['harmonic','integral'],default='harmonic');p.add_argument('--dt',type=float);p.add_argument('--h-fine',type=float);p.add_argument('--warm',type=float);p.add_argument('--warm-mode',choices=['thermal','coupled'],default='thermal');p.add_argument('--root',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--group',choices=['sf','mfiv'],required=True);p.add_argument('--beds',default='sand,silt,loam,fbf');p.add_argument('--loads',default='CL,EVU,PV');p.add_argument('--variants',default='base,corr');p.add_argument('--end',type=float);a=p.parse_args();r=a.root.resolve();a.out.mkdir(parents=True,exist_ok=False)
 sys.path[:0]=[str(r),str(r/'proposal/code/07_local_ground_model')]
 from soilsens.src.physics import coupled as C,hydro as H
 from soilsens.experiments.darmstadt.checkpoint_io import save_checkpoint
@@ -35,7 +35,7 @@ for bed,which,path in jobs:
     mats[n]=factory(n,'DARM_'+n.upper(),{'sand':.391,'silt':.356,'loam':.364,'fbf':.404}[n],dry_endpoint_head_m=-1e5 if n=='sand' else None,**options)
     if n=='sand':cfg['materials'][n]['conductivity']['dry_extension']='constant_to_zero'
    m=C.CoupledModel(cfg,{bed:bed,'sand':'sand'},mats,transport=a.warm_mode=='coupled',balanced=False,angular_sectors=a.angular,liquid_face=a.liquid_face,conductivity_convention='conductive_reference' if variant=='corr' else 'as_measured',thermal_liquid_gain=(7. if bed=='sand' else 1.) if variant=='corr' else None)
-   (a.out/(name+'_config.json')).write_text(json.dumps(cfg,indent=2));warm=a.warm if a.warm is not None else (0. if a.group=='sf' else 720.);m.initialise(-warm)
+   (a.out/(name+'_config.json')).write_text(json.dumps(cfg,indent=2));warm=a.warm if a.warm is not None else (0. if a.group=='sf' else 720.);m.initialise(0. if a.resume_state else -warm)
    while m.t_h<-1e-9:m.step(float(ii[0]),min(dt,-m.t_h))
    m.transport=True;m.hy.temperature=m.th.T_field().copy();m._set_boundaries()
    def record():
@@ -43,15 +43,25 @@ for bed,which,path in jobs:
     row.update({'T_conductor_'+k+'_C':float(v) for k,v in m.th.conductor_temperatures().items()})
     if a.group=='sf':row['T_pipe_C']=X.probe_value(m.th,cfg['probes'][0],m.th.T)
     return row
-   rows=[record()];save_checkpoint(m,a.out/(name+'_issue_state.npz'),context=dict(source_sha256=sources))
+   resume_provenance=None
+   if a.resume_state:
+    if len(jobs)!=1 or len(a.variants.split(','))!=1:raise ValueError('Resume exactly one material/load/variant per invocation')
+    if not a.resume_sha or not a.resume_records or not a.resume_issue:raise ValueError('Resume requires state SHA, prefix records and issue checkpoint')
+    from soilsens.experiments.darmstadt.resume_support import restore_prefix
+    rows,metadata,resume_provenance=restore_prefix(m,a.resume_state,a.resume_sha,a.resume_records,record)
+    import shutil
+    shutil.copy2(a.resume_issue,a.out/(name+'_issue_state.npz'))
+    maxenergy=metadata.get('accumulators',{}).get('max_energy',0.);maxmass=metadata.get('accumulators',{}).get('max_mass',0.)
+   else:
+    rows=[record()];save_checkpoint(m,a.out/(name+'_issue_state.npz'),context=dict(source_sha256=sources))
    while m.t_h<end-1e-9:
     lo=m.t_h;hi=min(lo+dt,end);x=np.r_[lo,ti[(ti>lo)&(ti<hi)],hi];v=np.interp(x,ti,ii);current=float(np.sqrt(np.sum(np.diff(x)*(v[:-1]**2+v[:-1]*v[1:]+v[1:]**2)/3)/(hi-lo)))
     m.step(current,hi-lo);rows.append(record());d=m.last_diagnostics;maxmass=max(maxmass,d['mass_residual']);maxenergy=max(maxenergy,abs(d['energy_residual_J_per_m']))
     if abs(hi/24-round(hi/24))<1e-9:
-     pd.DataFrame(rows).to_csv(a.out/(name+'_progress.csv'),index=False);save_checkpoint(m,a.out/(name+'_accepted_state.npz'),context=dict(source_sha256=sources));print(name,hi,rows[-1]['T_conductor_mean_C'],flush=True)
+     pd.DataFrame(rows).to_csv(a.out/(name+'_progress.csv'),index=False);save_checkpoint(m,a.out/(name+'_accepted_state.npz'),context=dict(source_sha256=sources),accumulators=dict(max_energy=maxenergy,max_mass=maxmass));print(name,hi,rows[-1]['T_conductor_mean_C'],flush=True)
   except Exception as exc:status='failed';err=repr(exc)
   df=pd.DataFrame(rows);df.to_csv(a.out/(name+'.csv'),index=False);done=float(df.t_h.max()) if len(df) else None
-  result=dict(name=name,group=a.group,bed=bed,loading=which,variant=variant,status=status,error=err,completed_end_h=done,requested_end_h=end if m else None,source_sha256=sources,source_config=str(path.relative_to(r)),source_config_sha256=hashlib.sha256(path.read_bytes()).hexdigest(),physical_options=m.physical_options if m else None,max_mass_relative=maxmass,max_energy_defect_J_m=maxenergy,runtime_s=time.time()-start,warm_mode=a.warm_mode,warm_h=warm,angular_sectors=a.angular,liquid_face=a.liquid_face,dt_h=dt,h_fine_m=cfg['domain']['cross_section']['h_fine_m'],scope='Electrical hindcast; same-run current/weather, no future cable/soil-state constraint. Initial moisture is a cross-run MF III scenario, not a coincident measurement. Sand: published gain7 and Cass .01 scenario. Other materials: nominal gain1 and constant beta4; no clay fit. SF conductor and pipe scored separately.')
+  result=dict(resume_provenance=locals().get('resume_provenance'),numerical_budget_scope='Resumed segment plus saved prefix accumulators where available' if a.resume_state else 'Complete run',name=name,group=a.group,bed=bed,loading=which,variant=variant,status=status,error=err,completed_end_h=done,requested_end_h=end if m else None,source_sha256=sources,source_config=str(path.relative_to(r)),source_config_sha256=hashlib.sha256(path.read_bytes()).hexdigest(),physical_options=m.physical_options if m else None,max_mass_relative=maxmass,max_energy_defect_J_m=maxenergy,runtime_s=time.time()-start,warm_mode=a.warm_mode,warm_h=warm,angular_sectors=a.angular,liquid_face=a.liquid_face,dt_h=dt,h_fine_m=cfg['domain']['cross_section']['h_fine_m'],scope='Electrical hindcast; same-run current/weather, no future cable/soil-state constraint. Initial moisture is a cross-run MF III scenario, not a coincident measurement. Sand: published gain7 and Cass .01 scenario. Other materials: nominal gain1 and constant beta4; no clay fit. SF conductor and pipe scored separately.')
   if status=='ok':
    conductor='SF_V_VI_config_'+which+'_conductor' if a.group=='sf' else exp+'_conductor_'+('fluidized_backfill' if bed=='fbf' else bed)
    result['conductor']=score(df,'T_conductor_mean_C',conductor,end)

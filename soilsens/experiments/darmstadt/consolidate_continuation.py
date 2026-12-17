@@ -26,7 +26,7 @@ for path in b.glob('*/*.json'):
   bed=json.loads((path.parent/'request.json').read_text())['bed'];ts,ys=D.ser_of(T,'MF_III_CL_sheath_'+bed,'temperature_C');mo=M[(M.sensor_id=='MF_III_CL_VWC_'+bed)&(M.volumetric_water_content_pct>0)&(M.volumetric_water_content_pct<100)].sort_values('elapsed_time_h');tm=mo.elapsed_time_h.to_numpy();ym=mo.volumetric_water_content_pct.to_numpy()/100
   if df.t_h.max()<839.99:continue
   for window,lo,hi in [('primary',24,648),('rewetting',648,840),('full',24,840)]:
-   row=dict(source=str(dfpath.relative_to(r)),case=path.parent.name,bed=bed,window=window)
+   row=dict(source=str(dfpath.relative_to(r)),case=path.parent.name,bed=bed,window=window,numerical_budget_scope=d.get('numerical_budget_scope','Complete run'))
    row.update({'temperature_'+k:v for k,v in score(ts,ys,df,'T_sheath_C',lo,hi).items()});row.update({'moisture_'+k:v for k,v in score(tm,ym,df,'theta_probe',lo,hi).items()})
    row.update(drying_recovery_pct=100*(df.theta_probe.iloc[0]-np.interp(648,df.t_h,df.theta_probe))/(ym[0]-np.interp(648,tm,ym)),rewetting_648_840=float(df.theta_probe.iloc[-1]-np.interp(648,df.t_h,df.theta_probe)),observed_rewetting_648_840=float(np.interp(840,tm,ym)-np.interp(648,tm,ym)),max_mass_relative=d.get('max_mass_relative'),max_energy_defect_J_m=d.get('max_step_energy_defect_J_m'))
    rows.append(row)
@@ -44,7 +44,7 @@ table=pd.concat([historical,table],ignore_index=True)
 table.to_csv(out/'mfiii_matched.csv',index=False)
 trans=[]
 old=r/'soilsens/results/darmstadt/correction_20261217'
-for directory in [old/'transfer_mfiv',*b.glob('mfiv_*')]:
+for directory in [old/'transfer_mfiv',*b.glob('mfiv_*'),*b.glob('continued_mfiv_*')]:
  for path in directory.glob('mfiv_*.json'):
   if any(x in path.stem for x in ['config']):continue
   d=json.loads(path.read_text())

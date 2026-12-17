@@ -2,7 +2,7 @@
 from pathlib import Path
 import argparse,copy,hashlib,json,sys,time
 import numpy as np,pandas as pd
-p=argparse.ArgumentParser();p.add_argument('--warm-mode',choices=['thermal','coupled'],default='thermal');p.add_argument('--angular',type=int);p.add_argument('--evap-ra',type=float);p.add_argument('--bed-clay',type=float,default=.01);p.add_argument('--h-fine',type=float,default=.004);p.add_argument('--initial-field',type=Path);p.add_argument('--initial-sha');p.add_argument('--initial-offset',type=float,default=0.);p.add_argument('--root',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--cases',default='cass');p.add_argument('--end',type=float,default=336.);p.add_argument('--dt',type=float,default=.5);p.add_argument('--bed',default='sand');p.add_argument('--warm',type=float,default=96.);p.add_argument('--reference',type=float,default=20.);a=p.parse_args();ROOT=a.root.resolve();a.out.mkdir(parents=True,exist_ok=False)
+p=argparse.ArgumentParser();p.add_argument('--resume-state',type=Path);p.add_argument('--resume-sha');p.add_argument('--resume-records',type=Path);p.add_argument('--resume-issue',type=Path);p.add_argument('--warm-mode',choices=['thermal','coupled'],default='thermal');p.add_argument('--angular',type=int);p.add_argument('--evap-ra',type=float);p.add_argument('--bed-clay',type=float,default=.01);p.add_argument('--h-fine',type=float,default=.004);p.add_argument('--initial-field',type=Path);p.add_argument('--initial-sha');p.add_argument('--initial-offset',type=float,default=0.);p.add_argument('--root',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--cases',default='cass');p.add_argument('--end',type=float,default=336.);p.add_argument('--dt',type=float,default=.5);p.add_argument('--bed',default='sand');p.add_argument('--warm',type=float,default=96.);p.add_argument('--reference',type=float,default=20.);a=p.parse_args();ROOT=a.root.resolve();a.out.mkdir(parents=True,exist_ok=False)
 sys.path[:0]=[str(ROOT),str(ROOT/'proposal/code/07_local_ground_model')]
 from soilsens.src.physics import coupled as C,hydro as H
 from soilsens.experiments.darmstadt.radial_hydraulic_diagnostic import CassHydraulicMaterial
@@ -39,16 +39,16 @@ for case in a.cases.split(','):
     model=C.CoupledModel(cfg,{a.bed:a.bed,'sand':'sand'},mats,transport=conditioned or a.warm_mode=='coupled',vapour=True,vapour_storage=True,thermal_liquid='tl' in case,thermal_liquid_gain=7. if 'gain7' in case else (1. if 'gain1' in case else None),liquid_face='integral' if 'integral' in case else 'harmonic',angular_sectors=a.angular,balanced=False,gravity=True,backfill_init='scenario',footprint_correction=True,conductivity_convention='conductive_reference' if 'cond' in case else 'as_measured',property_reference_C=a.reference)
     probe=(np.hypot(model.g.X,model.g.Y-.723)<=.03)&model.ground
     original=model.th.fixed.copy()
-    if conditioned and a.initial_field is None:
+    if conditioned and a.initial_field is None and a.resume_state is None:
         mask=model.th.cable_footprint_mask.copy();model.th.fixed|=mask
         model.th.fixed_T['issue_only_initializer']=(mask,D.ser([-a.warm-1.,0.],[float(vs[0])]*2,'C','scenario','Only issue-time sheath observation extended through assumed prehistory; removed at issue; no future temperature supplied'))
         X._assemble(model.th)
-    model.initialise(0. if a.initial_field else -a.warm)
+    model.initialise(0. if a.initial_field or a.resume_state else -a.warm)
     while model.t_h<-1e-9:
         model.step(float(I[0]),min(a.dt,-model.t_h))
         if conditioned and abs(model.t_h/24-round(model.t_h/24))<1e-9:print('initializing',case,offset,model.t_h,float(model.hy.mean_theta_mask(probe)),flush=True)
     trials.append(dict(prehistory_theta_offset=offset,issue_theta=float(model.hy.mean_theta_mask(probe)),issue_sheath_C=sheath(model)))
-    if conditioned and a.initial_field is None:
+    if conditioned and a.initial_field is None and a.resume_state is None:
         model.th.fixed=original;del model.th.fixed_T['issue_only_initializer'];X._assemble(model.th)
     model.transport=True;model.hy.temperature=model.th.T_field().copy();model._set_boundaries()
     if a.initial_field:
@@ -75,22 +75,33 @@ for case in a.cases.split(','):
  m=None;status='ok';error=None;rows=[];maxenergy=maxmass=0.;fit_offset=a.initial_offset if a.initial_field else 0.
  try:
     m,probe=build(a.initial_offset if a.initial_field else 0.)
-    if conditioned and a.initial_field is None:
+    if conditioned and a.initial_field is None and a.resume_state is None:
         discrepancy=float(vm[0]-m.hy.mean_theta_mask(probe))
         if abs(discrepancy)>1e-4:
             step=.01 if discrepancy>0 else -.01;trial,pr=build(step);slope=(trial.hy.mean_theta_mask(pr)-trials[0]['issue_theta'])/step
             if slope<=0:raise RuntimeError('Initial-state moisture response is not monotone in the bracket')
             fit_offset=float(np.clip(discrepancy/slope,-.03,.03));m,probe=build(fit_offset)
-    rows=[record(m,probe)];save_checkpoint(m,a.out/(case+'_issue_state.npz'),context=dict(case=case,sources=sources,initial_state_trials=trials))
+    resume_provenance=None
+    if a.resume_state:
+        if not a.resume_sha or not a.resume_records or not a.resume_issue:raise ValueError('Resume requires state SHA, prefix records and original issue-state checkpoint')
+        from soilsens.experiments.darmstadt.resume_support import restore_prefix
+        rows,metadata,resume_provenance=restore_prefix(m,a.resume_state,a.resume_sha,a.resume_records,lambda:record(m,probe))
+        shutil_source=a.resume_issue
+        import shutil
+        shutil.copy2(shutil_source,a.out/(case+'_issue_state.npz'))
+        maxenergy=metadata.get('accumulators',{}).get('max_energy',0.);maxmass=metadata.get('accumulators',{}).get('max_mass',0.)
+        trials=metadata.get('context',{}).get('initial_state_trials',[])
+    else:
+        rows=[record(m,probe)];save_checkpoint(m,a.out/(case+'_issue_state.npz'),context=dict(case=case,sources=sources,initial_state_trials=trials))
     while m.t_h<a.end-1e-9:
         end=min(m.t_h+a.dt,a.end);current=rms(m.t_h,end);m.step(current,end-m.t_h);rows.append(record(m,probe));d=m.last_diagnostics
         maxenergy=max(maxenergy,abs(d['energy_residual_J_per_m']));maxmass=max(maxmass,d['mass_residual'])
         if abs(end/24-round(end/24))<1e-9:
-            pd.DataFrame(rows).to_csv(a.out/(case+'_progress.csv'),index=False);save_checkpoint(m,a.out/(case+'_accepted_state.npz'),context=dict(case=case,source_sha256=sources));print(case,end,rows[-1]['T_sheath_C'],rows[-1]['theta_probe'],flush=True)
+            pd.DataFrame(rows).to_csv(a.out/(case+'_progress.csv'),index=False);save_checkpoint(m,a.out/(case+'_accepted_state.npz'),context=dict(case=case,source_sha256=sources,initial_state_trials=trials),accumulators=dict(max_energy=maxenergy,max_mass=maxmass));print(case,end,rows[-1]['T_sheath_C'],rows[-1]['theta_probe'],flush=True)
  except Exception as exc:status='failed';error=repr(exc)
  frame=pd.DataFrame(rows);frame.to_csv(a.out/(case+'.csv'),index=False)
  done=float(frame.t_h.max()) if len(frame) else None
- result=dict(case=case,status=status,error=error,completed_end_h=done,requested_end_h=a.end,source_sha256=sources,formulation=C.FORMULATION_VERSION,physical_options=getattr(m,'physical_options',{}) if m is not None else {},initial_state_conditioning=conditioned,warm_mode=a.warm_mode,warm_h=a.warm,dt_h=a.dt,h_fine_m=a.h_fine,initial_field_provenance=getattr(m,'initial_field_provenance',None) if m is not None else None,initial_state_trials=trials,prehistory_theta_offset=fit_offset,property_reference_C=a.reference,thermal_liquid='tl' in case,clay_fraction=a.bed_clay if not case.startswith('base') else None,elapsed_s=time.time()-began,max_step_energy_defect_J_m=maxenergy,max_mass_relative=maxmass,surface_counters=m.surface.snapshot() if m is not None and m.surface else None,evaporation_Ra_MJ_m2_day=a.evap_ra,evaporation_scope='FAO56 Hargreaves reference-grass demand used as an explicit bare-soil demand scenario; calendar/radiation unavailable; no calibration against cable/moisture targets' if a.evap_ra is not None else None,surface_assumptions=('Measured hour-ending rainfall, no ponding; estimated reference demand scenario' if a.evap_ra is not None else 'Measured hour-ending rainfall, no ponding, Epot=0 (unmeasured)')+'; rain temperature=air' if 'rain' in case else 'Closed water boundaries',scope='Electrical current drives every t>0 step. Only issue-time sheath/moisture inform conditioned initial states; all conditioning removed at t=0. Reference 20 C decomposition is an explicit measurement-temperature scenario, not a fitted multiplier.')
+ result=dict(resume_provenance=locals().get('resume_provenance'),numerical_budget_scope='Resumed segment plus saved prefix accumulators where available' if a.resume_state else 'Complete run',case=case,status=status,error=error,completed_end_h=done,requested_end_h=a.end,source_sha256=sources,formulation=C.FORMULATION_VERSION,physical_options=getattr(m,'physical_options',{}) if m is not None else {},initial_state_conditioning=conditioned,warm_mode=a.warm_mode,warm_h=a.warm,dt_h=a.dt,h_fine_m=a.h_fine,initial_field_provenance=getattr(m,'initial_field_provenance',None) if m is not None else None,initial_state_trials=trials,prehistory_theta_offset=fit_offset,property_reference_C=a.reference,thermal_liquid=bool('tl' in case or 'gain' in case),legacy_thermal_liquid_flag='tl' in case,clay_fraction=a.bed_clay if not case.startswith('base') else None,elapsed_s=time.time()-began,max_step_energy_defect_J_m=maxenergy,max_mass_relative=maxmass,surface_counters=m.surface.snapshot() if m is not None and m.surface else None,evaporation_Ra_MJ_m2_day=a.evap_ra,evaporation_scope='FAO56 Hargreaves reference-grass demand used as an explicit bare-soil demand scenario; calendar/radiation unavailable; no calibration against cable/moisture targets' if a.evap_ra is not None else None,surface_assumptions=('Measured hour-ending rainfall, no ponding; estimated reference demand scenario' if a.evap_ra is not None else 'Measured hour-ending rainfall, no ponding, Epot=0 (unmeasured)')+'; rain temperature=air' if 'rain' in case else 'Closed water boundaries',scope='Electrical current drives every t>0 step. Only issue-time sheath/moisture inform conditioned initial states; all conditioning removed at t=0. Reference 20 C decomposition is an explicit measurement-temperature scenario, not a fitted multiplier.')
  if len(frame):
     result.update(temperature=errors(ts,vs,frame.t_h,frame.T_sheath_C,24.,min(a.end,done)),moisture=errors(tm,vm,frame.t_h,frame.theta_probe,24.,min(a.end,done)),model_drying_drop=float(frame.theta_probe.iloc[0]-frame.theta_probe.iloc[-1]),observed_drying_drop=float(vm[0]-np.interp(done,tm,vm)),initial_sheath_error_C=float(frame.T_sheath_C.iloc[0]-vs[0]),initial_theta_error=float(frame.theta_probe.iloc[0]-vm[0]))
     save_checkpoint(m,a.out/(case+'_final_state.npz'),context=dict(case=case,status=status,source_sha256=sources))

@@ -1,3 +1,9 @@
+# Active resumed implementation checkpoint
+
+**189 tests pass.** Battery recovery and per-candidate engineering persistence are verified. See [RESUME_CURRENT.md](results/darmstadt/continuation_20261217/RESUME_CURRENT.md). Completed cases are skipped; remaining physical, fine-convergence and engineering jobs are active. Earlier pause/status entries below are historical. Main is unchanged.
+
+---
+
 # Battery pause checkpoint
 
 All experiment queues/workers stopped at the user request. **182 tests pass.** Resume from [RESUME_AFTER_BATTERY.md](results/darmstadt/continuation_20261217/RESUME_AFTER_BATTERY.md), RESUME_QUEUE.json and BATTERY_PAUSE_MANIFEST.json. Saved physical states have recorded SHA256/time; completed cases must be skipped. Unpersisted in-memory engineering searches may require rebuilding only their unfinished case. Do not restart all experiments. Earlier active-status entries below are historical.

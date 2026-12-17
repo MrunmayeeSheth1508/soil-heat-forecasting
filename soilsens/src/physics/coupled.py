@@ -418,7 +418,7 @@ class CoupledModel:
             near |= np.hypot(g.X-cx, g.Y-cy) <= radius_m
         return self.ground & near
 
-    def run(self, I_fn, t_start, t_end, dt_h=1.0, record=True, fields_every_h=None, stop_above=None):
+    def run(self, I_fn, t_start, t_end, dt_h=1.0, record=True, fields_every_h=None, stop_above=None, step_callback=None):
         """Advance from the current state. I_fn(t_mid_h) -> A. Returns list of records (and 2D field snapshots)."""
         rows, fields = [], []
         if dt_h <= 0 or t_end < t_start:
@@ -435,6 +435,7 @@ class CoupledModel:
             self.step(I_fn(0.5*(start+end)), end-start)
             if record:
                 rows.extend(self.accepted_records)
+                if step_callback is not None:step_callback(self,rows)
                 if stop_above is not None and max(r["T_conductor_max_C"] for r in self.accepted_records)>stop_above:
                     break
             if self.t_h >= next_field-1e-10:
@@ -459,7 +460,7 @@ def peak_for(model: CoupledModel, snap: Snapshot, I_fn, horizon_h=72.0, dt_h=1.0
 
 def find_current_limit(model: CoupledModel, T_limit_C, prior_A, *, shape_fn=None, I_guess=400.0, tol_A=0.5,
                        tol_multiplier=0.001, horizon_h=72.0, pre_h=96.0, dt_h=1.0, verify_dt_h=0.25,
-                       max_expand=8, n_bisect=24):
+                       max_expand=8, n_bisect=24, checkpoint_store=None):
     """Resolve feasible AND thermally exceeded brackets at both timesteps.
 
     Numerical failures never establish a thermal upper bound. Values marked
@@ -470,6 +471,12 @@ def find_current_limit(model: CoupledModel, T_limit_C, prior_A, *, shape_fn=None
                status="solver_failure", evaluations=0, scope=COUPLED_SCOPE)
     if min(dt_h, verify_dt_h, pre_h, horizon_h, I_guess, tol_A, tol_multiplier) <= 0:
         raise ValueError("Search durations, increments, initial guess and tolerances must be positive")
+    if checkpoint_store is not None:
+        if shape_fn is not None and not getattr(shape_fn,"spec",None):raise ValueError("Persistent search needs an explicit load-shape spec")
+        checkpoint_store.bind(model,dict(T_limit_C=T_limit_C,prior_A=prior_A,shape=getattr(shape_fn,"spec",None),I_guess=I_guess,
+            tol_A=tol_A,tol_multiplier=tol_multiplier,horizon_h=horizon_h,pre_h=pre_h,dt_h=dt_h,verify_dt_h=verify_dt_h,max_expand=max_expand,n_bisect=n_bisect))
+    execute_peak=peak_for if checkpoint_store is None else checkpoint_store.peak_for
+    execute_warm=warm_up if checkpoint_store is None else checkpoint_store.warm_up
     tolerance = tol_multiplier if shape_fn else tol_A
     def scale(x):
         def current(t):
@@ -477,12 +484,13 @@ def find_current_limit(model: CoupledModel, T_limit_C, prior_A, *, shape_fn=None
             if not np.isfinite(value) or value < 0:
                 raise ValueError("Load shape must be finite and nonnegative")
             return value
+        current.search_multiplier = x
         current.events_h = getattr(shape_fn, "events_h", ())
         return current
     cache, snapshots, warm_rows = {}, {}, {}
     try:
         for dt in dict.fromkeys([dt_h, verify_dt_h]):
-            snapshots[dt], warm_rows[dt] = warm_up(model, prior_A, t0=-float(pre_h), dt_h=dt)
+            snapshots[dt], warm_rows[dt] = execute_warm(model, prior_A, t0=-float(pre_h), dt_h=dt)
             initial = warm_rows[dt][-1]["T_conductor_max_C"]
             if initial > T_limit_C:
                 return {**out, "status": "infeasible_initial_state_exceeds_limit", "T_conductor_at_issue_C": initial}
@@ -498,7 +506,7 @@ def find_current_limit(model: CoupledModel, T_limit_C, prior_A, *, shape_fn=None
         if key not in cache:
             out["evaluations"] += 1
             try:
-                cache[key] = peak_for(model, snapshots[dt], scale(x), horizon_h, dt,
+                cache[key] = execute_peak(model, snapshots[dt], scale(x), horizon_h, dt,
                                       stop_above=T_limit_C + 0.5)
             except (RuntimeError, ArithmeticError, ValueError) as e:
                 cache[key] = ("dry" if isinstance(e, DryRangeUnsupported) else "fail", repr(e))
@@ -559,12 +567,12 @@ def find_current_limit(model: CoupledModel, T_limit_C, prior_A, *, shape_fn=None
             return {**out,"status":"coarse_candidate_unresolved_or_infeasible"}
         plus_coarse=peak(candidate+1./max(max_shape,1e-12),dt_h)
         # Replay the accepted trajectory LAST so counters/state belong to it, not a probe.
-        pk, rows = peak_for(model, snapshots[verify_dt_h], scale(candidate), horizon_h, verify_dt_h, record=True)
+        pk, rows = execute_peak(model, snapshots[verify_dt_h], scale(candidate), horizon_h, verify_dt_h, record=True)
         if not np.isfinite(pk) or pk > T_limit_C + 1e-6:
             return {**out, "status": "refined_limit_violation", "peak_refined_C": pk}
         max_shape = max(float(shape_fn(t)) for t in np.unique(np.r_[np.linspace(0,horizon_h,289),[t for t in getattr(shape_fn,"events_h",()) if 0<=t<=horizon_h]])) if shape_fn else 1.0
         if coarse_peak>pk and dt_h!=verify_dt_h:
-            pk,rows=peak_for(model,snapshots[dt_h],scale(candidate),horizon_h,dt_h,record=True)
+            pk,rows=execute_peak(model,snapshots[dt_h],scale(candidate),horizon_h,dt_h,record=True)
             accepted_dt=dt_h
         else:accepted_dt=verify_dt_h
         index = int(np.argmax([r["T_conductor_max_C"] for r in rows]))

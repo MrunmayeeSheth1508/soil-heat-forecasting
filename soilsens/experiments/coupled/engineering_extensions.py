@@ -7,8 +7,10 @@ import sys
 import numpy as np
 import pandas as pd
 
-p=argparse.ArgumentParser();p.add_argument('--root',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--case',required=True);a=p.parse_args()
-r=a.root.resolve();a.out.mkdir(parents=True,exist_ok=False);sys.path[:0]=[str(r),str(r/'proposal/code/07_local_ground_model')]
+p=argparse.ArgumentParser();p.add_argument('--resume',action='store_true');p.add_argument('--root',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--case',required=True);a=p.parse_args()
+r=a.root.resolve();a.out.mkdir(parents=True,exist_ok=a.resume);sys.path[:0]=[str(r),str(r/'proposal/code/07_local_ground_model')]
+if a.resume and (a.out/'result.json').exists():
+ print('SKIP_COMPLETED',a.case,flush=True);sys.exit(0)
 import torch;torch.set_num_threads(1)
 from soilsens.src.assessment import coupled_service as S
 from soilsens.src.forecasting.inference import forecast_issue
@@ -42,7 +44,7 @@ sources={str(f.relative_to(r)):hashlib.sha256(f.read_bytes()).hexdigest() for fo
 sources[str(Path(__file__).resolve().relative_to(r))]=hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
 (a.out/'request.json').write_text(json.dumps(dict(case=a.case,pre_h=pre,model=model,options=kw,residual=metadata,source_sha256=sources),indent=2))
 result=S.assess_coupled(station,issue,'trained_forecast',model,env_override=env,prior_A=250.,
-    proposed_A=750.,search=True,save=True,I_guess=500.,dt_h=1.,pre_h=pre,tag=a.case,**kw)
+    proposed_A=750.,search=True,save=True,I_guess=500.,dt_h=1.,pre_h=pre,tag=a.case,search_checkpoint_dir=a.out/'search_checkpoints',**kw)
 result.update(extension=a.case,residual_provenance=metadata,source_sha256=sources,
     scope_extension='One fixed issue. Whole-horizon conductor hotspot search with coupled prehistory; residual trajectories drawn before outcomes using purged 2016-2017 development data. Material perturbations and balanced source are separate sensitivities, not probabilities. No coverage or safety certification from this small ensemble.')
 (a.out/'result.json').write_text(json.dumps(result,indent=2,default=str));print(result['status'],result.get('I_star_A'),result.get('search',{}).get('error'),flush=True)

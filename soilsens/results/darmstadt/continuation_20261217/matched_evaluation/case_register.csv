@@ -1,4 +1,9 @@
 path,status,end_h,requested_h,error
+soilsens\results\darmstadt\continuation_20261217\continued_mfiv_angular_harmonic_CL_retry1_fbf\mfiv_CL_fbf_corr.json,ok,935.833333333314,935.833333333314,
+soilsens\results\darmstadt\continuation_20261217\continued_mfiv_angular_harmonic_CL_retry1_loam\mfiv_CL_loam_corr.json,ok,935.833333333314,935.833333333314,
+soilsens\results\darmstadt\continuation_20261217\continued_mfiv_angular_harmonic_CL_retry1_silt\mfiv_CL_silt_corr.json,ok,935.833333333314,935.833333333314,
+soilsens\results\darmstadt\continuation_20261217\continued_mfiv_angular_harmonic_PV_retry1_fbf\mfiv_PV_fbf_corr.json,ok,120.0,120.0,
+soilsens\results\darmstadt\continuation_20261217\continued_mfiv_angular_harmonic_PV_retry1_loam\mfiv_PV_loam_corr.json,ok,120.0,120.0,
 soilsens\results\darmstadt\continuation_20261217\engineering_angular_modes_retry1\fixed_reference_single_direct_corr.json,ok,,,
 soilsens\results\darmstadt\continuation_20261217\engineering_persistence_fixed_retry1\persistence_single_direct_base.json,ok,,,
 soilsens\results\darmstadt\continuation_20261217\extensions_residual1001\result.json,ok,,,

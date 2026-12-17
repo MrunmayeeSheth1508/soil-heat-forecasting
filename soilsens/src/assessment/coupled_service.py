@@ -131,7 +131,7 @@ def make_model(env, cfg, hmap, *, transport=True, vapour=True, vapour_storage=Tr
 
 
 def assess_coupled(station, issue, mode, model="GRU_V3", *, T_limit_C=90.0, prior_A=250.0, proposed_A=None, search=True, save=True, shape_fn=None,
-                   env_override=None, tag="", I_guess=500.0, dt_h=1.0, pre_h=PRE_H, horizon_h=HORIZON_H, **kw):
+                   env_override=None, tag="", search_checkpoint_dir=None, I_guess=500.0, dt_h=1.0, pre_h=PRE_H, horizon_h=HORIZON_H, **kw):
     t0 = time.time()
     case_kw = {k: kw.pop(k) for k in list(kw) if k in ("arrangement", "cable_id", "burial_m", "backfill_material", "backfill_width_m", "h_fine_m", "h_max_m",
                                                       "native_proxy", "x_half_m", "depth_m", "circuit_spacing_m")}
@@ -170,7 +170,13 @@ def assess_coupled(station, issue, mode, model="GRU_V3", *, T_limit_C=90.0, prio
         out["measured_property_policy"]={name:material["conductivity"] for name,material in mdl.cfg["materials"].items() if material.get("conductivity",{}).get("type")=="measured_curve"}
         out["grid"] = dict(Nx=mdl.g.Nx, Ny=mdl.g.Ny, cells=mdl.g.N)
         if search:
-            res = C.find_current_limit(mdl, T_limit_C, prior_A, shape_fn=shape_fn, I_guess=I_guess, dt_h=dt_h, pre_h=pre_h, horizon_h=horizon_h)
+            store=None
+            if search_checkpoint_dir is not None:
+                from .search_checkpoint import SearchCheckpointStore
+                store=SearchCheckpointStore(search_checkpoint_dir,dict(case=case_kw,physics=model_kw,scenario=scen,environment_sha256=out["environment_sha256"],
+                    physics_sha256=out["physics_source_sha256"],assessment_sha256=out["assessment_source_sha256"]))
+            res = C.find_current_limit(mdl, T_limit_C, prior_A, shape_fn=shape_fn, I_guess=I_guess, dt_h=dt_h, pre_h=pre_h, horizon_h=horizon_h, checkpoint_store=store)
+            if store is not None:out["search_checkpoint_reused"]=store.reused
             traj = res.pop("trajectory", None); warm = res.pop("warm_up_rows", None)
             out["search"] = res
             for k in ("I_star_A", "multiplier", "peak_C", "t_peak_h", "min_margin_C"):

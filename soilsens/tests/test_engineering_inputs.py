@@ -32,3 +32,11 @@ def test_retrospective_inputs_are_not_requested_as_learned_forecast():
     assert selected=='persistence' and calls==['persistence']
     assert np.all(env.T[:,env.t_h>0]==21.)
     assert 'RETROSPECTIVE' in env.provenance['temperature']
+
+
+def test_installation_filter_runs_selected_geometry_once():
+    from soilsens.experiments.coupled.corrected_engineering import installation_selection
+    specs=[('trained_forecast',arr,None,None) for arr in ['trefoil_direct','single_ducted','two_circuits']]
+    selected=installation_selection(specs,'single_ducted','installations')
+    assert selected==[('trained_forecast','single_ducted',None,None)]
+    assert len(installation_selection(specs,'single_ducted','modes'))==3

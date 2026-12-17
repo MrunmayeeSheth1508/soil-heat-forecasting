@@ -1,0 +1,212 @@
+[
+  {
+    "id": "persistence_previous_corr",
+    "args": [
+      "soilsens/experiments/coupled/corrected_engineering.py",
+      "--root",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting",
+      "--out",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\darmstadt\\continuation_20261217\\resumed_engineering_persistence_previous_corr",
+      "--set",
+      "modes",
+      "--mode",
+      "persistence",
+      "--variants",
+      "corr"
+    ]
+  },
+  {
+    "id": "angular_trained_forecast",
+    "args": [
+      "soilsens/experiments/coupled/corrected_engineering.py",
+      "--root",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting",
+      "--out",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\darmstadt\\continuation_20261217\\resumed_engineering_angular_trained_forecast",
+      "--set",
+      "modes",
+      "--mode",
+      "trained_forecast",
+      "--variants",
+      "corr",
+      "--angular",
+      "8",
+      "--liquid-face",
+      "integral"
+    ]
+  },
+  {
+    "id": "angular_observed_future",
+    "args": [
+      "soilsens/experiments/coupled/corrected_engineering.py",
+      "--root",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting",
+      "--out",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\darmstadt\\continuation_20261217\\resumed_engineering_angular_observed_future",
+      "--set",
+      "modes",
+      "--mode",
+      "observed_future",
+      "--variants",
+      "corr",
+      "--angular",
+      "8",
+      "--liquid-face",
+      "integral"
+    ]
+  },
+  {
+    "id": "angular_persistence",
+    "args": [
+      "soilsens/experiments/coupled/corrected_engineering.py",
+      "--root",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting",
+      "--out",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\darmstadt\\continuation_20261217\\resumed_engineering_angular_persistence",
+      "--set",
+      "modes",
+      "--mode",
+      "persistence",
+      "--variants",
+      "corr",
+      "--angular",
+      "8",
+      "--liquid-face",
+      "integral"
+    ]
+  },
+  {
+    "id": "angular_ducted",
+    "args": [
+      "soilsens/experiments/coupled/corrected_engineering.py",
+      "--root",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting",
+      "--out",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\darmstadt\\continuation_20261217\\resumed_engineering_angular_ducted",
+      "--set",
+      "installations",
+      "--arrangement",
+      "single_ducted",
+      "--variants",
+      "corr",
+      "--angular",
+      "8",
+      "--liquid-face",
+      "integral"
+    ]
+  },
+  {
+    "id": "residual1003",
+    "args": [
+      "soilsens/experiments/coupled/engineering_extensions.py",
+      "--root",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting",
+      "--out",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\darmstadt\\continuation_20261217\\resumed_extensions_residual1003",
+      "--case",
+      "residual1003"
+    ]
+  },
+  {
+    "id": "warm48",
+    "args": [
+      "soilsens/experiments/coupled/engineering_extensions.py",
+      "--root",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting",
+      "--out",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\darmstadt\\continuation_20261217\\resumed_extensions_warm48",
+      "--case",
+      "warm48"
+    ]
+  },
+  {
+    "id": "warm144",
+    "args": [
+      "soilsens/experiments/coupled/engineering_extensions.py",
+      "--root",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting",
+      "--out",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\darmstadt\\continuation_20261217\\resumed_extensions_warm144",
+      "--case",
+      "warm144"
+    ]
+  },
+  {
+    "id": "pm",
+    "args": [
+      "soilsens/experiments/coupled/engineering_extensions.py",
+      "--root",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting",
+      "--out",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\darmstadt\\continuation_20261217\\resumed_extensions_pm",
+      "--case",
+      "pm"
+    ]
+  },
+  {
+    "id": "trefoil",
+    "args": [
+      "soilsens/experiments/coupled/engineering_extensions.py",
+      "--root",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting",
+      "--out",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\darmstadt\\continuation_20261217\\resumed_extensions_trefoil",
+      "--case",
+      "trefoil"
+    ]
+  },
+  {
+    "id": "balanced",
+    "args": [
+      "soilsens/experiments/coupled/engineering_extensions.py",
+      "--root",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting",
+      "--out",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\darmstadt\\continuation_20261217\\resumed_extensions_balanced",
+      "--case",
+      "balanced"
+    ]
+  },
+  {
+    "id": "kminus15",
+    "args": [
+      "soilsens/experiments/coupled/engineering_extensions.py",
+      "--root",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting",
+      "--out",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\darmstadt\\continuation_20261217\\resumed_extensions_kminus15",
+      "--case",
+      "kminus15"
+    ]
+  },
+  {
+    "id": "kplus15",
+    "args": [
+      "soilsens/experiments/coupled/engineering_extensions.py",
+      "--root",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting",
+      "--out",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\darmstadt\\continuation_20261217\\resumed_extensions_kplus15",
+      "--case",
+      "kplus15"
+    ]
+  },
+  {
+    "id": "angular_stress",
+    "args": [
+      "soilsens/experiments/coupled/corrected_engineering.py",
+      "--root",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting",
+      "--out",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\darmstadt\\continuation_20261217\\resumed_engineering_angular_stress",
+      "--set",
+      "stress",
+      "--variants",
+      "corr",
+      "--angular",
+      "8",
+      "--liquid-face",
+      "integral"
+    ]
+  }
+]

@@ -58,8 +58,16 @@ def environment_audit(environments):
     return records
 
 
+
+def installation_selection(specs, arrangement, experiment_set):
+    if not arrangement:return specs
+    if experiment_set=='installations':return [row for row in specs if row[1]==arrangement]
+    return [(mode,arrangement,scenario,shape) for mode,_,scenario,shape in specs]
+
+
 def main():
     p = argparse.ArgumentParser()
+    p.add_argument('--resume', action='store_true')
     p.add_argument('--root', type=Path, required=True)
     p.add_argument('--out', type=Path, required=True)
     p.add_argument('--set', choices=['preflight', 'modes', 'installations', 'stress'], default='preflight')
@@ -77,7 +85,8 @@ def main():
     p.add_argument('--proposed', type=float, default=750.)
     a = p.parse_args()
     r = a.root.resolve()
-    a.out.mkdir(parents=True, exist_ok=False)
+    if a.resume and not a.out.exists():raise ValueError('Resume directory does not exist')
+    a.out.mkdir(parents=True, exist_ok=a.resume)
     sys.path[:0] = [str(r), str(r / 'proposal/code/07_local_ground_model')]
     import torch
     torch.set_num_threads(1)
@@ -104,7 +113,7 @@ def main():
     if a.mode:
         specs = [x for x in specs if x[0] == a.mode]
     if a.arrangement:
-        specs = [(mode, a.arrangement, scenario, shape) for mode, _, scenario, shape in specs]
+        specs = installation_selection(specs,a.arrangement,a.set)
     if not specs:
         raise ValueError('No experiment selected')
     variants = a.variants.split(',')
@@ -145,6 +154,9 @@ def main():
         selected_model = input_model(mode, model)
         for variant in variants:
             tag = f'{mode}_{arr}_{variant}' + ('_stress' if scenario else '') + ('_pulsed' if shape else '')
+            if a.resume and (a.out/(tag+'.json')).exists():
+                completed=json.loads((a.out/(tag+'.json')).read_text(encoding='utf8'))
+                rows.append(completed);print('SKIP_COMPLETED',tag,flush=True);continue
             kw = dict(arrangement=arr, backfill_material='sand_bed', h_fine_m=a.h_fine,
                 balanced=False, transport=True, dry_endpoint_head_m=-1e5, measured_gap_policy='interpolate_labelled',
                 angular_sectors=a.angular, liquid_face=a.liquid_face)
@@ -155,7 +167,7 @@ def main():
                 kw['scenario'] = scenario
             result = S.assess_coupled(station, issue, mode, selected_model, env_override=env,
                 prior_A=250., proposed_A=a.proposed, search=not a.no_search, save=True, I_guess=500.,
-                dt_h=1., pre_h=a.pre_h, shape_fn=shape, tag=tag, **kw)
+                dt_h=1., pre_h=a.pre_h, shape_fn=shape, tag=tag, search_checkpoint_dir=a.out/'search_checkpoints'/tag, **kw)
             result.update(variant=variant, forecast_input_model=selected_model,
                 forecast_family=checkpoint_family(selected_model),
                 evaluation_scope='Causal modes use no future measured environment or local cable/moisture targets. Observed_future is retrospective. Climate stress is a scenario. Angular geometry and liquid face law apply to BOTH variants when selected; base/corr distinguishes constitutive physics. Full 72 h conductor hotspot constraint.')

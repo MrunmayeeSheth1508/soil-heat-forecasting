@@ -1,0 +1,62 @@
+[
+  {
+    "id": "sand_angular32_h1",
+    "args": [
+      "soilsens/experiments/darmstadt/electrical_correction_screen.py",
+      "--root",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting",
+      "--out",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\darmstadt\\continuation_20261217\\sand_angular32_h1",
+      "--angular",
+      "32",
+      "--h-fine",
+      "0.001",
+      "--dt",
+      "0.5",
+      "--cases",
+      "cass_cond_gain7_integral",
+      "--end",
+      "840"
+    ]
+  },
+  {
+    "id": "sand_angular64_h1",
+    "args": [
+      "soilsens/experiments/darmstadt/electrical_correction_screen.py",
+      "--root",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting",
+      "--out",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\darmstadt\\continuation_20261217\\sand_angular64_h1",
+      "--angular",
+      "64",
+      "--h-fine",
+      "0.001",
+      "--dt",
+      "0.5",
+      "--cases",
+      "cass_cond_gain7_integral",
+      "--end",
+      "840"
+    ]
+  },
+  {
+    "id": "sand_angular32_h2_dt025",
+    "args": [
+      "soilsens/experiments/darmstadt/electrical_correction_screen.py",
+      "--root",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting",
+      "--out",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\darmstadt\\continuation_20261217\\sand_angular32_h2_dt025",
+      "--angular",
+      "32",
+      "--h-fine",
+      "0.002",
+      "--dt",
+      "0.25",
+      "--cases",
+      "cass_cond_gain7_integral",
+      "--end",
+      "840"
+    ]
+  }
+]
