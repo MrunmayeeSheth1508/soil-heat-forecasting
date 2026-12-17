@@ -27,6 +27,8 @@ def main():
  eq=pd.read_csv(B/'Final_Matched_Equivalence.csv');pair=eq[eq.comparison=='48h final thermal and water start; unused buffer invariance'];assert len(pair)==4 and pair.max_abs_difference.max()==0.
  for model in ['persistence','GRUr_V4']:
   p=B/'engineering'/('reference_rain_'+model+'_observed_replay')/'COMPLETED.json';assert json.loads(p.read_text())['status']=='ok'
+ for name in ['observed_with_rain','GRU_unavailable_future_rain']:
+  p=B/'engineering'/('surface_reference_'+name)/'COMPLETED.json';d=json.loads(p.read_text());assert d['status']=='ok' and d['design']['profile_id']=='sand_surface_reference_v2'
  field=json.loads((B/'FINAL_FIELD_PROVENANCE.json').read_text());assert field['signatures_verified'] and field['t_h']==840.
  physical=json.loads((B/'PHYSICAL_COMPLETED.json').read_text());assert physical['status']=='ok' and physical['completed_end_h']==840.
  detail=json.loads((R/physical['folder']/'cass_cond_gain7_integral_rain.json').read_text())

@@ -53,10 +53,13 @@ def main():
  if all(name in receipts for name in ['initialization48_full_buffer','initialization48_cropped']):matched+=compare('Diagnosed residual thermal-buffer offset before final correction',receipts['initialization48_full_buffer'],receipts['initialization48_cropped'])
  if all(name in receipts for name in ['initialization48_thermal_corrected_full_buffer','initialization48_thermal_corrected_cropped']):matched+=compare('48h final thermal and water start; unused buffer invariance',receipts['initialization48_thermal_corrected_full_buffer'],receipts['initialization48_thermal_corrected_cropped'])
  pd.DataFrame(matched).to_csv(B/'Final_Matched_Equivalence.csv',index=False)
+ if all(name in receipts for name in ['surface_reference_observed_with_rain','surface_reference_GRU_unavailable_future_rain']):
+  pd.DataFrame(compare('Fine surface profile: GRU minus observed-environment model',receipts['surface_reference_observed_with_rain'],receipts['surface_reference_GRU_unavailable_future_rain'])).to_csv(B/'Final_Surface_Reference_Matched.csv',index=False)
  if frames:
   fig,axes=plt.subplots(2,1,figsize=(10,7),layout='constrained')
   for name,f in frames.items():
-   if name.startswith('surface_screening_'):axes[1].plot(f.t_h,f.T_conductor_max_C,label=name.removeprefix('surface_screening_'))
+   if name.startswith('surface_screening_'):axes[1].plot(f.t_h,f.T_conductor_max_C,label='screen: '+name.removeprefix('surface_screening_'))
+   elif name.startswith('surface_reference_'):axes[1].plot(f.t_h,f.T_conductor_max_C,'--',label='reference: '+name.removeprefix('surface_reference_'))
    elif name in ['closed_screening_dry_GRU','closed_reference_dry_GRU','operational_closed_screening_dry_GRU']:axes[0].plot(f.t_h,f.T_conductor_max_C,label=name)
   for ax in axes:ax.set(xlabel='Assessment time (h)',ylabel='Conductor hotspot (°C)',xlim=(0,72));ax.grid(alpha=.2);ax.legend(fontsize=7)
   fig.suptitle('Final public implementation: complete 72 h checks; specified sand study')

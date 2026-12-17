@@ -17,7 +17,7 @@ def md(frame):
 
 def main():
  verification=json.loads((B/'CURRENT_VERIFICATION.json').read_text());register=pd.read_csv(B/'Final_Engineering_Register.csv');equivalence=pd.read_csv(B/'Final_Matched_Equivalence.csv')
- main_complete=(B/'ENGINEERING_COMPLETED.json').exists();physical_complete=json.loads((B/'FINAL_RESULTS_SCOPE.json').read_text())['physical_reference840h_complete'];replays_complete=(B/'REFERENCE_REPLAYS_COMPLETED.json').exists();initialization_complete=(B/'INITIALIZATION_REVALIDATION_COMPLETED.json').exists();complete=main_complete and physical_complete and replays_complete and initialization_complete
+ main_complete=(B/'ENGINEERING_COMPLETED.json').exists();physical_complete=json.loads((B/'FINAL_RESULTS_SCOPE.json').read_text())['physical_reference840h_complete'];replays_complete=(B/'REFERENCE_REPLAYS_COMPLETED.json').exists();initialization_complete=(B/'INITIALIZATION_REVALIDATION_COMPLETED.json').exists();surface_complete=(B/'SURFACE_REFERENCE_COMPLETED.json').exists();complete=main_complete and physical_complete and replays_complete and initialization_complete and surface_complete
  now=datetime.datetime.now(datetime.timezone.utc).isoformat();status='Targeted adoption/revalidation stage completed' if complete else 'Targeted adoption/revalidation is still running'
  adopted=pd.read_csv(B/'DESIGN_ADOPTION_REGISTER.csv')
  forecasts=pd.read_csv(OLD/'Forecast_Overall.csv');forecast=forecasts[(forecasts.split=='eval_all')&(forecasts.stratum=='all')&forecasts.model.isin(['persistence','LGBMp_V3','GRUr_V4','GRUr_V4+PM','GRUr_V4+VM'])]
@@ -27,6 +27,7 @@ def main():
  for name,f in [('Final_Compatible_Screening_Fixed',fixed),('Final_Compatible_Screening_Ratings',ratings),('Final_Compatible_Screening_Replays',replays)]:
   f=f.copy();f['physical_profile']='sand_closed_screening_v2 compatible';f['evidence_status']='Reused unchanged operators/input windows, with production equivalence';f.to_csv(B/(name+'.csv'),index=False)
  newratings=register[register.case.str.endswith('_rating')].copy();newreplays=register[register.case.str.endswith('_observed_replay')].copy()
+ surface_text=md(pd.read_csv(B/'Final_Surface_Reference_Matched.csv')[['observable','n','MAE','RMSE','bias','peak_difference']]) if (B/'Final_Surface_Reference_Matched.csv').exists() else 'Fine surface engineering pair is not complete yet.'
  physical_text='The final reference840h run is not complete and is not scored. Historical full840h controls remain explicitly versioned.'
  if physical_complete:
   p=pd.read_csv(B/'Final_Darmstadt_Matched_Metrics.csv');physical_text=md(p[p.window=='full'][['case','temperature_n','temperature_MAE','temperature_RMSE','temperature_bias','temperature_peak_error','moisture_MAE','moisture_RMSE','drying_recovery_pct','rewetting_delta']])
@@ -74,6 +75,10 @@ The final-reference matched rain-case searches and subsequent observed-environme
 
 {md(newreplays[['case','status','peak_C']])}
 
+The exact recommended surface-reference engineering profile is checked separately at750A using observed and GRU environmental inputs. Both runs retain identical past forcing and the explicit zero-demand scenario. The following are modeled-state differences, not measured cable/moisture errors; future rain is unavailable in the GRU mode, so differences are not attributed solely to temperature forecasting.
+
+{surface_text}
+
 ## Darmstadt: measured experiments and material transfer
 
 The final production weather-forced comparison below uses all24–840h measured observation times, with separate original thermal-only96h experimental initialization. Measured electrical current drives every future step. Hargreaves/Ra25is an explicit demand scenario using the experimental weather; it is not an operational future-weather product or a parameter fitted to temperature MAE. Earlier4mm/8sector results and final2mm/32sector/.25h results are named separately; changes are not attributed solely to evaporation. Primary24–648h drying and648–840h rewetting metrics are in Final_Darmstadt_Matched_Metrics.csv.
@@ -115,7 +120,7 @@ The prior two-circuit523.548A/conductor, installation/spacing controls, transpor
 Use REPRODUCE_FINAL.md for exact commands and resume procedures, API_UI_HANDOVER.md for the request/status/units/provenance contract, and FINAL_V4_TRACEABILITY.csv for implemented/executed/unresolved scope. Figures are generated from the cited complete tables and state signatures. UI files are unchanged. Verified commits are pushed only to codex/physics-audit-corrections; main is not merged.
 '''
  (B/'FINAL_DESIGN_RESULTS.md').write_text(report,encoding='utf8')
- state=dict(generated_utc=now,targeted_stage_complete=complete,main_engineering_complete=main_complete,physical_reference_complete=physical_complete,reference_replays_complete=replays_complete,initialization_revalidation_complete=initialization_complete,full_V4_or_field_validation_complete=False)
+ state=dict(generated_utc=now,targeted_stage_complete=complete,main_engineering_complete=main_complete,physical_reference_complete=physical_complete,reference_replays_complete=replays_complete,initialization_revalidation_complete=initialization_complete,surface_reference_engineering_complete=surface_complete,full_V4_or_field_validation_complete=False)
  (B/'FINAL_DELIVERY_STATUS.json').write_text(json.dumps(state,indent=2))
  print(json.dumps(state))
 

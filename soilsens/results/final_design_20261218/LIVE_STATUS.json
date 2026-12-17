@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-17T20:46:38.378280+00:00",
+  "updated_utc": "2026-12-17T21:15:48.668456+00:00",
   "active": {
     "pid": 2400,
     "checkpoint_pause": true
@@ -53,8 +53,8 @@
   "physical": [
     {
       "attempt": "attempt01",
-      "accepted_h": 504.0,
-      "state_sha256": "980c7efce8dc73a1a9422998b0ba612b2c0c3f540f68b766ebebad29c5cc8027"
+      "accepted_h": 672.0,
+      "state_sha256": "dd47e0f1c23d8d78ae6d8fe0caac42bf42a420c8ce6a6dd394efb4d84c12d5d2"
     }
   ],
   "scope": "Sequential gated revalidation. A completed refusal is retained, never interpreted as a current. Partial physical prefixes are checkpoints only, never full-period scores."

@@ -1,6 +1,6 @@
 """Finish sequential reference replays and publish verified complete-only deliverables."""
 from pathlib import Path
-import sys,subprocess,json,datetime,time,shutil,argparse,hashlib,os
+import sys,subprocess,json,datetime,time,shutil,argparse,hashlib,os,tempfile
 import psutil
 R=Path(r'C:/Users/jtani/.codex/worktrees/soilsens-physics/soil-heat-forecasting')
 if not R.exists():R=Path(__file__).resolve().parents[4]
@@ -29,9 +29,9 @@ def main():
    except psutil.NoSuchProcess:break
    time.sleep(15.)
  if not (B/'ENGINEERING_COMPLETED.json').exists():raise RuntimeError('Main targeted stage interrupted; no completion is declared. Resume final_design_campaign.py first.')
- checked();execute('final_initialization_revalidation');execute('final_reference_replays');checked()
+ checked();execute('final_initialization_revalidation');execute('final_reference_replays');execute('final_surface_reference');checked()
  for name in ['consolidate_final_design','verify_final_evidence_reuse','final_design_v4','final_physical_fields','final_design_report']:execute(name)
- for name in ['final_freeze_validation.py','finish_final_design.py','final_design_report.py','final_design_v4.py','final_initialization_revalidation.py','final_reference_replays.py','consolidate_final_design.py','verify_final_evidence_reuse.py','final_physical_fields.py','REPRODUCE_FINAL.md']:
+ for name in ['final_surface_reference.py','final_freeze_validation.py','finish_final_design.py','final_design_report.py','final_design_v4.py','final_initialization_revalidation.py','final_reference_replays.py','consolidate_final_design.py','verify_final_evidence_reuse.py','final_physical_fields.py','REPRODUCE_FINAL.md']:
   source=W/name;dest=B/'control_sources'/name
   if source.resolve()!=dest.resolve():shutil.copy2(source,dest)
  shutil.copy2(W/'REPRODUCE_FINAL.md',B/'REPRODUCE_FINAL.md')
@@ -52,6 +52,11 @@ Pointwise evaporation and actual top-cell materials are integrated in production
  execute('final_freeze_validation')
  with (B/'final_checkpoint.log').open('w') as stream:out=subprocess.run([sys.executable,str(W/'checkpoint_final_design.py'),'--message',message],stdout=stream,stderr=subprocess.STDOUT)
  if out.returncode:raise RuntimeError('Final checkpoint/push failed; inspect final_checkpoint.log')
+ # Close/archive the first push log, then commit it with all output directed
+ # outside the checkout so a completed freeze does not dirty its own log.
+ with (Path(tempfile.gettempdir())/'soilsens_final_freeze_push.log').open('w') as stream:
+  out=subprocess.run([sys.executable,str(W/'checkpoint_final_design.py'),'--message','Freeze final research evidence and closed execution logs'],stdout=stream,stderr=subprocess.STDOUT)
+ if out.returncode:raise RuntimeError('Final log freeze/push failed; inspect temporary soilsens_final_freeze_push.log')
  print(json.dumps(state),flush=True)
 
 
