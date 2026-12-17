@@ -1,5 +1,5 @@
 {
-  "time_utc": "20261217T180834Z",
+  "time_utc": "20261217T180940Z",
   "ratings_completed": 39,
   "ratings_successful": 30,
   "workers": [
@@ -44,10 +44,10 @@
       ]
     },
     {
-      "pid": 16316,
+      "pid": 4196,
       "command": [
         "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
-        "soilsens/scripts/consolidate_execution_followup.py"
+        "soilsens/scripts/consolidate_surface_variants.py"
       ]
     },
     {
@@ -56,14 +56,6 @@
         "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
         "-u",
         "C:/Users/jtani/.codex/worktrees/soilsens-physics/soil-heat-forecasting/soilsens/scripts/watch_followup_results.py"
-      ]
-    },
-    {
-      "pid": 5496,
-      "command": [
-        "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
-        "-u",
-        "soilsens/experiments/coupled/engineering_resolution_rating.py"
       ]
     },
     {

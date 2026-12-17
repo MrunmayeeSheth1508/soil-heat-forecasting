@@ -1,0 +1,46 @@
+{
+  "status": "ok",
+  "I_star_A": 776.3025760650635,
+  "peak_C": 89.86117813537336,
+  "coarser_reference_I_star_A": 776.3025760650635,
+  "current_resolution_difference_A": 0.0,
+  "search": {
+    "T_limit_C": 90.0,
+    "mode": "constant_current",
+    "status": "ok",
+    "evaluations": 29,
+    "scope": "reduced coupled heat-liquid-vapour model on the 2D cross-section; first-order sequential coupling; surface is closed unless a surface model is enabled; no shrinkage or moisture-dependent contact resistance; native-soil hydraulic parameters are a declared proxy; calculated under stated assumptions, not a measured or certified rating",
+    "T_conductor_at_issue_C": 22.750579901199323,
+    "I_star_A": 776.3025760650635,
+    "multiplier": null,
+    "peak_C": 89.86117813537336,
+    "peak_refined_C": 89.86117813537336,
+    "peak_coarse_C": 89.61903499689937,
+    "min_margin_C": 0.13882186462663526,
+    "t_peak_h": 72.0,
+    "thermal_bracket": [
+      776.3025760650635,
+      776.682186126709
+    ],
+    "refined_thermal_bracket": [
+      776.3025760650635,
+      776.682186126709
+    ],
+    "coarse_thermal_bracket": [
+      777.1484375,
+      777.44140625
+    ],
+    "current_timestep_difference": -0.8458614349365234,
+    "verified_dt_h": 0.25,
+    "accepted_trajectory_dt_h": 0.25,
+    "verification": {
+      "satisfies_limit_refined": true,
+      "resolved_thermal_upper_bracket": true,
+      "plus_1_exceeds": true,
+      "peak_plus_1_C": 90.23906510151467,
+      "refinement_shrinks": 0
+    },
+    "runtime_s": 1902.9
+  },
+  "scope": "One-case current-resolution control, not a universal error bound. Fixed-current mesh/sector effects are reported separately to expose cancellation."
+}
