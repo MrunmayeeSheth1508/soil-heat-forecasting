@@ -1,5 +1,6 @@
 {
   "folder": "soilsens\\results\\final_design_20261218\\physical\\attempt01",
   "status": "ok",
-  "completed_end_h": 840.0
+  "completed_end_h": 840.0,
+  "source": "Production surface law without monkeypatch; final reference2mm32sector/10mmvertical/.25h profile physics with reconstructed experimental geometry and original thermal-only96h prehistory."
 }
