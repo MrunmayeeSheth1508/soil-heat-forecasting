@@ -86,7 +86,7 @@ def physical_results(final):
  T,L,W,M=D.load();ts,vs=D.ser_of(T,'MF_III_CL_sheath_sand','temperature_C')
  w=M[(M.sensor_id=='MF_III_CL_VWC_sand')&(M.volumetric_water_content_pct>0)&(M.volumetric_water_content_pct<100)].sort_values('elapsed_time_h');tm=w.elapsed_time_h.to_numpy();vm=w.volumetric_water_content_pct.to_numpy()/100
  case='cass_cond_gain7_integral_rain';folder,receipt,data=final
- cases=[('Historical20mm row-mean/4mm8sector/.5h',OLD/'physical_surface_v2/rain_ra25_y20mm'),('Verified pointwise10mm/4mm8sector/.5h',OLD/'local_surface_10mm_full'),('Final production10mm/2mm32sector/.25h',folder)]
+ cases=[('Historical: 20 mm surface, 4 mm cable, 8 sectors, 0.5 h',OLD/'physical_surface_v2/rain_ra25_y20mm'),('Pointwise: 10 mm surface, 4 mm cable, 8 sectors, 0.5 h',OLD/'local_surface_10mm_full'),('Final: 10 mm surface, 2 mm cable, 32 sectors, 0.25 h',folder)]
  fig,axes=plt.subplots(2,1,figsize=(11,7),sharex=True,layout='constrained');axes[0].plot(ts,vs,'k.',ms=.8,label='Measured sheath');axes[1].plot(tm,vm,'k.',ms=1,label='Measured probe');rows=[]
  for name,path in cases:
   d=json.loads((path/(case+'.json')).read_text());assert d['status']=='ok' and d['completed_end_h']==840.
@@ -101,7 +101,7 @@ def physical_results(final):
    rows.append(row)
  axes[0].set_ylabel('Sheath temperature (°C)');axes[1].set(ylabel='Probe VWC (m³/m³)',xlabel='Time (h)',xlim=(0,840))
  for ax in axes:ax.grid(alpha=.2);ax.axvline(648,color='gray',ls=':')
- axes[0].legend(fontsize=7);fig.suptitle('MFIII sand: complete840h electrical reconstruction, original initialization\nNumerical fidelities named; differences are not attributed solely to evaporation')
+ axes[0].legend(fontsize=7);fig.suptitle('MF III sand: complete 840 h electrical reconstruction, original initialization\nNumerical settings differ as labelled; differences are not attributed solely to evaporation')
  fig.savefig(B/'Final_Darmstadt_Comparison.png',dpi=170);fig.savefig(B/'Final_Darmstadt_Comparison.pdf');plt.close(fig)
  pd.DataFrame(rows).to_csv(B/'Final_Darmstadt_Matched_Metrics.csv',index=False)
 

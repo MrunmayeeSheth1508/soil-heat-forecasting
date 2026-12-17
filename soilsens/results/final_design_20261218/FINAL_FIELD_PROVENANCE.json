@@ -1,0 +1,43 @@
+{
+  "state": "soilsens\\results\\final_design_20261218\\physical\\attempt01\\cass_cond_gain7_integral_rain_final_state.npz",
+  "state_sha256": "e93f4f7a6bfeb81f8b394b89d8ad9fd2a7cc2aff7ac22a59835a558ed013c4ec",
+  "t_h": 840.0,
+  "signatures_verified": true,
+  "signatures": {
+    "config": "531821079da3e91d061e1ca682b2d2d80a855597ab23812ea4432a906839e181",
+    "grid": {
+      "dx": "a5117d49b8b6ef1bf770eed9f87d8801e299cf8980f95e2a1fed2a6c58f43f3f",
+      "dy": "276f7d9dc41e918503d0c52ab948e01d94fccf260888907d1633214c0ac0859c",
+      "y_edges": "b7285b2d7442ac846b2e8153349702e63ba8d30df37bb092a2a2d8a48e4e10ee",
+      "active": "41bad1b461e8571749bce428db44f5efe22dbf826dbb2118039509f747f5154b"
+    },
+    "materials": {
+      "sand": {
+        "type": "soilsens.src.physics.hydro.CassSaitoMaterial",
+        "theta": "2f88cc674b183fe8bfb66bf5af6241ce0325867ecfb9fc0abafbd654e00e1ee1",
+        "head": "1bc9558f7efb5aac0f244ccd49d26972e61846204a44db8e1895825638f48952",
+        "K": "ac283886fd8206cd25871b32ca61eb94df9a780b9f2e25f900730f367b3edc7c",
+        "beta": 4.0,
+        "tortuosity": 0.66,
+        "clay": 0.01
+      }
+    },
+    "water_options": {
+      "vapour": true,
+      "vapour_storage": true,
+      "gravity": true,
+      "thermal_liquid": false
+    },
+    "physical_options": {
+      "conductivity_convention": "conductive_reference",
+      "property_reference_C": 20.0,
+      "thermal_liquid_gain": 7.0,
+      "liquid_face": "integral",
+      "cable_angular_sectors": 32,
+      "surface_water_exchange": "cellwise_lagged_surface_stress_v1"
+    }
+  },
+  "conductor_hotspot_C": 55.99057609677957,
+  "script_sha256": "7f60ebc33a534f68c1942bc33924c41ec3f7385d75025436e72eb9bd16680fec",
+  "scope": "Soil fields exclude cable/void cells; conductor hotspot is reported separately. No state interpolation, retuning or additional simulation was used."
+}

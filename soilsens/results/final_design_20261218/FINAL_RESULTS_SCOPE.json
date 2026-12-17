@@ -1,8 +1,8 @@
 {
-  "generated_utc": "2026-12-17T19:52:14.868876+00:00",
+  "generated_utc": "2026-12-17T21:50:17.250926+00:00",
   "engineering_complete_receipts": 10,
   "engineering_successful": 10,
-  "physical_reference840h_complete": false,
+  "physical_reference840h_complete": true,
   "sources": [
     {
       "path": "soilsens\\results\\final_design_20261218\\engineering\\closed_reference_dry_GRU\\COMPLETED.json",

@@ -50,7 +50,7 @@ def main():
  for ax,field,title,label in zip(axes,fields,['Soil temperature','Local liquid water'],['°C','m³/m³']):
   image=ax.pcolormesh(model.g.xe,model.g.ye,field,shading='flat');fig.colorbar(image,ax=ax,label=label);ax.set(title=title,xlabel='Horizontal position (m)',ylabel='Depth (m)',xlim=(-.6,.6),ylim=(1.2,.1));ax.set_aspect('equal')
  hotspot=max(model.th.conductor_hotspot_temperatures().values())
- fig.suptitle(f'Final production MFIII sand state,840h; conductor hotspot {hotspot:.2f}°C\nExact grid/material/state signatures verified; original initialization and Ra25 demand scenario')
+ fig.suptitle(f'Final production MF III sand state at 840 h; conductor hotspot {hotspot:.2f}°C\nExact grid/material/state signatures verified; original initialization and Ra25 demand scenario')
  fig.savefig(B/'Final_Physical_Fields_840h.png',dpi=190);fig.savefig(B/'Final_Physical_Fields_840h.pdf');plt.close(fig)
  (B/'FINAL_FIELD_PROVENANCE.json').write_text(json.dumps(dict(state=str(state.relative_to(R)),state_sha256=state_sha,t_h=model.t_h,signatures_verified=True,signatures=signatures(model),conductor_hotspot_C=hotspot,script_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),scope='Soil fields exclude cable/void cells; conductor hotspot is reported separately. No state interpolation, retuning or additional simulation was used.'),indent=2))
  print('FINAL840H_FIELDS_AND_EXACT_CONFIG_VERIFIED')

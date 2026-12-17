@@ -336,3 +336,18 @@ To github.com:Tanishi1/soil-heat-forecasting.git
 
 ## codex/physics-audit-corrections...origin/codex/physics-audit-corrections
 
+
+
+[codex/physics-audit-corrections 6d5ecc6] Checkpoint final production840h surface reconstruction
+ 10 files changed, 4129 insertions(+), 7 deletions(-)
+ create mode 100644 soilsens/results/final_design_20261218/PHYSICAL_COMPLETED.json
+ create mode 100644 soilsens/results/final_design_20261218/physical/attempt01/cass_cond_gain7_integral_rain.csv
+ create mode 100644 soilsens/results/final_design_20261218/physical/attempt01/cass_cond_gain7_integral_rain.json
+ create mode 100644 soilsens/results/final_design_20261218/physical/attempt01/cass_cond_gain7_integral_rain_final_state.npz
+ create mode 100644 soilsens/results/final_design_20261218/physical/attempt01/summary.csv
+
+To github.com:Tanishi1/soil-heat-forecasting.git
+   34879f0..6d5ecc6  HEAD -> codex/physics-audit-corrections
+
+## codex/physics-audit-corrections...origin/codex/physics-audit-corrections
+

@@ -28,9 +28,11 @@ def main():
   f=f.copy();f['physical_profile']='sand_closed_screening_v2 compatible';f['evidence_status']='Reused unchanged operators/input windows, with production equivalence';f.to_csv(B/(name+'.csv'),index=False)
  newratings=register[register.case.str.endswith('_rating')].copy();newreplays=register[register.case.str.endswith('_observed_replay')].copy()
  surface_text=md(pd.read_csv(B/'Final_Surface_Reference_Matched.csv')[['observable','n','MAE','RMSE','bias','peak_difference']]) if (B/'Final_Surface_Reference_Matched.csv').exists() else 'Fine surface engineering pair is not complete yet.'
- physical_text='The final reference840h run is not complete and is not scored. Historical full840h controls remain explicitly versioned.'
+ physical_text='The final reference840h run is not complete and is not scored. Historical full840h controls remain explicitly versioned.';physical_caveat=''
  if physical_complete:
   p=pd.read_csv(B/'Final_Darmstadt_Matched_Metrics.csv');physical_text=md(p[p.window=='full'][['case','temperature_n','temperature_MAE','temperature_RMSE','temperature_bias','temperature_peak_error','moisture_MAE','moisture_RMSE','drying_recovery_pct','rewetting_delta']])
+  final=p[(p.window=='full')&p['case'].str.startswith('Final')].iloc[0]
+  physical_caveat=f"The final weather-forced run has sheath bias {final.temperature_bias:.2f} C and peak error {final.temperature_peak_error:.2f} C over the matched full window. Drying recovery of {final.drying_recovery_pct:.1f}% describes the amount at 648 h; it does not establish accurate onset or trajectory. Drying remains delayed, modeled moisture is biased high, and rewetting timing/overshoot are imperfect. The numerical correction and measured-error improvement therefore do not constitute complete physical validation."
  fig,axes=plt.subplots(1,3,figsize=(13,4.8),layout='constrained')
  for ax,var,label in [(axes[0],'T','Temperature MAE (°C)'),(axes[1],'M','Moisture MAE (m³/m³)')]:
   f=forecast[forecast.variable==var];ax.bar(f.model,f.MAE);ax.set_ylabel(label);ax.set_title('Environmental forecasts',fontsize=10);ax.tick_params(axis='x',rotation=55,labelsize=9);ax.grid(axis='y',alpha=.2)
@@ -84,6 +86,8 @@ The exact recommended surface-reference engineering profile is checked separatel
 The final production weather-forced comparison below uses all24–840h measured observation times, with separate original thermal-only96h experimental initialization. Measured electrical current drives every future step. Hargreaves/Ra25is an explicit demand scenario using the experimental weather; it is not an operational future-weather product or a parameter fitted to temperature MAE. Earlier4mm/8sector results and final2mm/32sector/.25h results are named separately; changes are not attributed solely to evaporation. Primary24–648h drying and648–840h rewetting metrics are in Final_Darmstadt_Matched_Metrics.csv.
 
 {physical_text}
+
+{physical_caveat}
 
 The closed-water1mm64sector5.78C/76.5%drying result remains same-formulation numerical/measured evidence under its original initialization, not the score of the weather-forced profile. Full840h32sector2→1mm and1mm32→64sector sheath differences were at most0.26C and0.23C. Surface10/20mm fronts remain moisture-sensitive. Brief conductor transients are less uniformly converged than global peaks, partly because exact-RMS electrical bins change with timestep. No universal convergence claim follows.
 

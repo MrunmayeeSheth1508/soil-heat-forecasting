@@ -1,6 +1,6 @@
 # SoilSens consolidated design and verified results
 
-Generated UTC: 2026-12-17T19:58:36.353815+00:00. **Targeted adoption/revalidation is still running.** The full original V4 scope and field validation remain incomplete; see FINAL_V4_SCOPE.json. This report distinguishes experimental cable reconstruction, environmental forecasting, scenario studies and retrospective model-reference ampacity.
+Generated UTC: 2026-12-17T21:50:30.226228+00:00. **Targeted adoption/revalidation is still running.** The full original V4 scope and field validation remain incomplete; see FINAL_V4_SCOPE.json. This report distinguishes experimental cable reconstruction, environmental forecasting, scenario studies and retrospective model-reference ampacity.
 
 ## Implemented final design
 
@@ -16,7 +16,7 @@ Constant-current reference search uses1h/.25h verification; waveform verificatio
 
 ## Adoption, evidence and numerical verification
 
-DESIGN_ADOPTION_REGISTER.csv contains 33 decisions with separate diagnosed/implemented/verified/integrated/enabled/rejected/unresolved fields. EVIDENCE_IMPACT_REGISTER.csv distinguishes retained, superseded, invalidated, diagnostic and unresolved evidence. CURRENT_VERIFICATION.json binds the **233 passing tests** to exact source bytes; the 223-, 230- and 231-test checkpoints remain archived. VERIFIED_SOURCE_ARCHIVE.json preserves byte-exact sources for strict replay, including line endings. No convergence or conservation guard was relaxed.
+DESIGN_ADOPTION_REGISTER.csv contains 34 decisions with separate diagnosed/implemented/verified/integrated/enabled/rejected/unresolved fields. EVIDENCE_IMPACT_REGISTER.csv distinguishes retained, superseded, invalidated, diagnostic and unresolved evidence. CURRENT_VERIFICATION.json binds the **233 passing tests** to exact source bytes; the 223-, 230- and 231-test checkpoints remain archived. VERIFIED_SOURCE_ARCHIVE.json preserves byte-exact sources for strict replay, including line endings. No convergence or conservation guard was relaxed.
 
 EVIDENCE_REUSE_VERIFICATION.json establishes unchanged closed operators, identical hydraulic AST outside the top-flux branch, exact96h input windows, unchanged selected model/scaler, and full72h output equivalence. Thus the old closed matched campaign is final-compatible **screening** evidence, not newly executed fine-reference/field validation. Old row-mean evaporation results are controls; affected unused-buffer, ignored-waveform and shared-GRU-mode results are not final predictions. Contact/temperature/dry-zone interventions remain conditional or rejected defaults.
 
@@ -59,20 +59,20 @@ The following complete-run differences use identical output times and0–72h win
 
 ## Final public implementation: executed engineering cases
 
-| case | status | profile | peak_C | I_star_A | multiplier | max_mass_relative | max_energy_defect_J_m |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| closed_reference_dry_GRU | ok | sand_closed_reference_v2 | 80.5195 | nan | nan | 6.35495e-13 | 2.12605e-06 |
-| closed_screening_dry_GRU | ok | sand_closed_screening_v2 | 80.5301 | nan | nan | 6.3699e-13 | 2.10863e-06 |
-| initialization48_cropped | ok | sand_closed_screening_v2 | 76.9515 | nan | nan | 3.31128e-12 | 2.12701e-06 |
-| initialization48_full_buffer | ok | sand_closed_screening_v2 | 77.1605 | nan | nan | 3.18453e-12 | 2.08754e-06 |
-| initialization48_thermal_corrected_cropped | ok | sand_closed_screening_v2 | 76.9515 | nan | nan | 3.31128e-12 | 2.12701e-06 |
-| initialization48_thermal_corrected_full_buffer | ok | sand_closed_screening_v2 | 76.9515 | nan | nan | 3.31128e-12 | 2.12701e-06 |
-| operational_closed_screening_dry_GRU | ok | sand_closed_screening_v2 | 80.5301 | nan | nan | 6.3699e-13 | 2.10863e-06 |
-| surface_screening_GRU_unavailable_future_rain | ok | sand_surface_screening_v2 | 89.1084 | nan | nan | 9.08801e-12 | 2.08502e-06 |
-| surface_screening_observed_with_rain | ok | sand_surface_screening_v2 | 89.3918 | nan | nan | 9.08801e-12 | 2.11816e-06 |
-| surface_screening_observed_without_future_rain | ok | sand_surface_screening_v2 | 89.4555 | nan | nan | 9.08801e-12 | 2.14632e-06 |
+| case | status | evidence_status | profile | peak_C | I_star_A | multiplier | max_mass_relative | max_energy_defect_J_m |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| closed_reference_dry_GRU | ok | verified_equivalent_exact_window | sand_closed_reference_v2 | 80.5195 | nan | nan | 6.35495e-13 | 2.12605e-06 |
+| closed_screening_dry_GRU | ok | verified_equivalent_exact_window | sand_closed_screening_v2 | 80.5301 | nan | nan | 6.3699e-13 | 2.10863e-06 |
+| initialization48_cropped | ok | superseded_thermal_buffer_diagnostic | sand_closed_screening_v2 | 76.9515 | nan | nan | 3.31128e-12 | 2.12701e-06 |
+| initialization48_full_buffer | ok | superseded_thermal_buffer_diagnostic | sand_closed_screening_v2 | 77.1605 | nan | nan | 3.18453e-12 | 2.08754e-06 |
+| initialization48_thermal_corrected_cropped | ok | final_source | sand_closed_screening_v2 | 76.9515 | nan | nan | 3.31128e-12 | 2.12701e-06 |
+| initialization48_thermal_corrected_full_buffer | ok | final_source | sand_closed_screening_v2 | 76.9515 | nan | nan | 3.31128e-12 | 2.12701e-06 |
+| operational_closed_screening_dry_GRU | ok | verified_equivalent_exact_window | sand_closed_screening_v2 | 80.5301 | nan | nan | 6.3699e-13 | 2.10863e-06 |
+| surface_screening_GRU_unavailable_future_rain | ok | verified_equivalent_exact_window | sand_surface_screening_v2 | 89.1084 | nan | nan | 9.08801e-12 | 2.08502e-06 |
+| surface_screening_observed_with_rain | ok | verified_equivalent_exact_window | sand_surface_screening_v2 | 89.3918 | nan | nan | 9.08801e-12 | 2.11816e-06 |
+| surface_screening_observed_without_future_rain | ok | verified_equivalent_exact_window | sand_surface_screening_v2 | 89.4555 | nan | nan | 9.08801e-12 | 2.14632e-06 |
 
-Only complete72h trajectories are scored. Positive current or multiplier is usable only when the numerical search verification flags pass. Refusals/errors remain in the register; a failed candidate never becomes a rating. Fixed proposed-load temperatures above90C are diagnostics of excessive loading, not permissible limits.
+Only complete72h trajectories are scored. Rows marked superseded thermal-buffer diagnostics are preserved before-correction controls and are excluded as final-model predictions. Earlier exact-window source revisions are retained only with the explicit equivalence proof. Positive current or multiplier is usable only when the numerical search verification flags pass. Refusals/errors remain in the register; a failed candidate never becomes a rating. Fixed proposed-load temperatures above90C are diagnostics of excessive loading, not permissible limits.
 
 The final-reference matched rain-case searches and subsequent observed-environment replays are below. Their environmental inputs differ by information mode, while physical settings and observed prehistory are matched. Small current differences must be interpreted against the thermal brackets and numerical sensitivity.
 
@@ -80,11 +80,19 @@ No complete records yet.
 
 No complete records yet.
 
+The exact recommended surface-reference engineering profile is checked separately at750A using observed and GRU environmental inputs. Both runs retain identical past forcing and the explicit zero-demand scenario. The following are modeled-state differences, not measured cable/moisture errors; future rain is unavailable in the GRU mode, so differences are not attributed solely to temperature forecasting.
+
+Fine surface engineering pair is not complete yet.
+
 ## Darmstadt: measured experiments and material transfer
 
 The final production weather-forced comparison below uses all24–840h measured observation times, with separate original thermal-only96h experimental initialization. Measured electrical current drives every future step. Hargreaves/Ra25is an explicit demand scenario using the experimental weather; it is not an operational future-weather product or a parameter fitted to temperature MAE. Earlier4mm/8sector results and final2mm/32sector/.25h results are named separately; changes are not attributed solely to evaporation. Primary24–648h drying and648–840h rewetting metrics are in Final_Darmstadt_Matched_Metrics.csv.
 
-The final reference840h run is not complete and is not scored. Historical full840h controls remain explicitly versioned.
+| case | temperature_n | temperature_MAE | temperature_RMSE | temperature_bias | temperature_peak_error | moisture_MAE | moisture_RMSE | drying_recovery_pct | rewetting_delta |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Historical20mm row-mean/4mm8sector/.5h | 4865 | 7.43078 | 8.34848 | -7.19784 | -12.5854 | 0.0320099 | 0.0390761 | 79.573 | 0.102511 |
+| Verified pointwise10mm/4mm8sector/.5h | 4865 | 7.18926 | 8.09167 | -6.93532 | -12.1352 | 0.0334233 | 0.0402542 | 75.8545 | 0.100038 |
+| Final production10mm/2mm32sector/.25h | 4865 | 6.08659 | 7.04647 | -5.69036 | -10.8726 | 0.0324073 | 0.039156 | 77.1344 | 0.101237 |
 
 The closed-water1mm64sector5.78C/76.5%drying result remains same-formulation numerical/measured evidence under its original initialization, not the score of the weather-forced profile. Full840h32sector2→1mm and1mm32→64sector sheath differences were at most0.26C and0.23C. Surface10/20mm fronts remain moisture-sensitive. Brief conductor transients are less uniformly converged than global peaks, partly because exact-RMS electrical bins change with timestep. No universal convergence claim follows.
 

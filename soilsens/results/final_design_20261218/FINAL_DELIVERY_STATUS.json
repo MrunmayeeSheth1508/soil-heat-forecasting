@@ -1,9 +1,10 @@
 {
-  "generated_utc": "2026-12-17T19:58:36.353815+00:00",
+  "generated_utc": "2026-12-17T21:50:30.226228+00:00",
   "targeted_stage_complete": false,
   "main_engineering_complete": false,
-  "physical_reference_complete": false,
+  "physical_reference_complete": true,
   "reference_replays_complete": false,
   "initialization_revalidation_complete": true,
+  "surface_reference_engineering_complete": false,
   "full_V4_or_field_validation_complete": false
 }
