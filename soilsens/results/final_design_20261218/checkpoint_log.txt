@@ -1158,3 +1158,13 @@ To github.com:Tanishi1/soil-heat-forecasting.git
 ## codex/physics-audit-corrections...origin/codex/physics-audit-corrections
  M soilsens/results/final_design_20261218/checkpoint_log.txt
 
+
+
+[codex/physics-audit-corrections f3aef24] Checkpoint final-design revalidation surface_screening_GRU_unavailable_future_rain
+ 2 files changed, 1 insertion(+), 1 deletion(-)
+
+To github.com:Tanishi1/soil-heat-forecasting.git
+   b708a76..f3aef24  HEAD -> codex/physics-audit-corrections
+
+## codex/physics-audit-corrections...origin/codex/physics-audit-corrections
+
