@@ -1,7 +1,7 @@
 {
-  "generated_utc": "2026-12-17T21:50:17.250926+00:00",
-  "engineering_complete_receipts": 10,
-  "engineering_successful": 10,
+  "generated_utc": "2026-12-17T23:31:52.045620+00:00",
+  "engineering_complete_receipts": 18,
+  "engineering_successful": 18,
   "physical_reference840h_complete": true,
   "sources": [
     {
@@ -9,8 +9,24 @@
       "sha256": "348314026de7194fa4970261c5c6463faf2b91b53275b79c965c7e2eae108bd3"
     },
     {
+      "path": "soilsens\\results\\final_design_20261218\\engineering\\closed_reference_rain_GRUr_V4_rating\\COMPLETED.json",
+      "sha256": "1cffa2fe1bfb516cb3697bfd04ee9f069937bf2417bac475b60a28aceeeb90ef"
+    },
+    {
+      "path": "soilsens\\results\\final_design_20261218\\engineering\\closed_reference_rain_observed_future_rating\\COMPLETED.json",
+      "sha256": "8895d088bb3f7cb90469c807c732f5810a09b2511749ae3bcf89fbf9c07b6bc1"
+    },
+    {
+      "path": "soilsens\\results\\final_design_20261218\\engineering\\closed_reference_rain_persistence_rating\\COMPLETED.json",
+      "sha256": "ee229531c3b64ea8d9e5372912450ef52b099dd9fe3f1b438e76ffc2087af646"
+    },
+    {
       "path": "soilsens\\results\\final_design_20261218\\engineering\\closed_screening_dry_GRU\\COMPLETED.json",
       "sha256": "f5e3e04ef3efcdd19a68d45963005db210ab4082e0e6a5ee51a4e8eae904d695"
+    },
+    {
+      "path": "soilsens\\results\\final_design_20261218\\engineering\\cyclic_screening_fine_rating\\COMPLETED.json",
+      "sha256": "3ceec51c74c6318a61ff6944321ae4d0d0dd95728541f8d8152751df7786463c"
     },
     {
       "path": "soilsens\\results\\final_design_20261218\\engineering\\initialization48_cropped\\COMPLETED.json",
@@ -31,6 +47,22 @@
     {
       "path": "soilsens\\results\\final_design_20261218\\engineering\\operational_closed_screening_dry_GRU\\COMPLETED.json",
       "sha256": "5213464d496d0cc216033826c69147a86c12da6e929ada38d42e9ebcdd01e94d"
+    },
+    {
+      "path": "soilsens\\results\\final_design_20261218\\engineering\\reference_rain_GRUr_V4_observed_replay\\COMPLETED.json",
+      "sha256": "8b73110eb26d66a8239b63bd9035fd9f4c678aedfcc58563d05d7933c20996be"
+    },
+    {
+      "path": "soilsens\\results\\final_design_20261218\\engineering\\reference_rain_persistence_observed_replay\\COMPLETED.json",
+      "sha256": "ca0c450ff478b40615cfbc1f085a7c1ec638def02176a5b424556403bc02d22b"
+    },
+    {
+      "path": "soilsens\\results\\final_design_20261218\\engineering\\surface_reference_GRU_unavailable_future_rain\\COMPLETED.json",
+      "sha256": "b6ea171de5c3af5b68bb8f5318897610553a86778ca1f9fec9ebf2083106cab0"
+    },
+    {
+      "path": "soilsens\\results\\final_design_20261218\\engineering\\surface_reference_observed_with_rain\\COMPLETED.json",
+      "sha256": "8f6a9b9eb4df885242e3467e1864910f844f40228560a123d3f542dddb1d9692"
     },
     {
       "path": "soilsens\\results\\final_design_20261218\\engineering\\surface_screening_GRU_unavailable_future_rain\\COMPLETED.json",

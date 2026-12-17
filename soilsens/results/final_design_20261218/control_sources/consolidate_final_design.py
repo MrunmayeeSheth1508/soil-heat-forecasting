@@ -113,7 +113,7 @@ def refresh_adoption_registers():
  by_id['D30']['evidence']='Full 72 h/48 h warm-up controls diagnosed a 0.208961 C thermal-buffer offset. The 233-test gate covers varying/fractional starts; both corrected full 72 h runs peak at 76.9515038666 C and all 289 temperature/moisture samples match exactly. See Final_Matched_Equivalence.csv.'
  by_id['D30']['previous_result_impact']='Affected extra-buffer initializations are superseded diagnostics. Exact-window population and 48/96/144 h warm-up sensitivity remain unchanged; the independent Darmstadt initializer is unaffected. See INITIALIZATION_EVIDENCE_IMPACT_AUDIT.csv and COMPLETED_STAGE_REUSE.json.'
  if (B/'PHYSICAL_COMPLETED.json').exists():
-  by_id['D09']['evidence']='233-test production gate including dry/wet, unequal-area and mixed-material routing; complete production 840 h electrical/rainfall reference; exact full 72 h matches to all three earlier pointwise rainfall engineering trajectories. See Final_Darmstadt_Matched_Metrics.csv and Final_Matched_Equivalence.csv.'
+  by_id['D09']['evidence']='233-test production gate including dry/wet, unequal-area and mixed-material routing; complete production 840 h electrical/rainfall reference; exact full 72 h matches to all three earlier zero-demand pointwise rainfall engineering trajectories (routing/rain/initialization equivalence, not a nonzero-evaporation test). See Final_Darmstadt_Matched_Metrics.csv and Final_Matched_Equivalence.csv.'
   by_id['D09']['previous_result_impact']='Row-mean evaporation results remain superseded controls. Runtime-patched engineering outputs have complete production equivalence. The final full-duration physical rerun also refines cable, angular and timestep resolution, so its improvement is not assigned solely to evaporation.'
  if (B/'ENGINEERING_COMPLETED.json').exists():
   by_id['D13']['evidence']='45 retained screening requests/36 valid ratings/32 observed-environment replays; three new fine-reference constant-current searches and the final cyclic search, each with resolved refined thermal bracket and +1 A check. See Final_Engineering_Register.csv.'
@@ -128,7 +128,7 @@ def refresh_adoption_registers():
  for d in impact:
   if d['evidence_group']=='Runtime-patched pointwise full840h and rain engineering':
    d['status']='historical_controls_with_production_revalidation'
-   d['reason']='All three complete engineering trajectories match production exactly; final full 840 h physical production rerun is complete with explicitly finer cable/angular/time settings.'
+   d['reason']='All three zero-demand engineering trajectories match production exactly (routing/rain/initialization equivalence); nonzero evaporation has manufactured verification and a complete final 840 h production rerun with explicitly finer cable/angular/time settings.'
    d['final_use']='Reuse engineering equivalence with original provenance. Keep historical physical variants as controls; use the named final reference rerun for final-design physical metrics, without isolating evaporation from simultaneous numerical refinement.'
  (B/'EVIDENCE_IMPACT_REGISTER.json').write_text(json.dumps(impact,indent=2))
  pd.DataFrame(impact).to_csv(B/'EVIDENCE_IMPACT_REGISTER.csv',index=False)

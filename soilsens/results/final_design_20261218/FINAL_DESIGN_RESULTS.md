@@ -1,6 +1,6 @@
 # SoilSens consolidated design and verified results
 
-Generated UTC: 2026-12-17T21:50:30.226228+00:00. **Targeted adoption/revalidation is still running.** The full original V4 scope and field validation remain incomplete; see FINAL_V4_SCOPE.json. This report distinguishes experimental cable reconstruction, environmental forecasting, scenario studies and retrospective model-reference ampacity.
+Generated UTC: 2026-12-17T23:32:04.756634+00:00. **Targeted adoption/revalidation stage completed.** The full original V4 scope and field validation remain incomplete; see FINAL_V4_SCOPE.json. This report distinguishes experimental cable reconstruction, environmental forecasting, scenario studies and retrospective model-reference ampacity.
 
 ## Implemented final design
 
@@ -8,19 +8,19 @@ The production implementation retains conservative water/phase enthalpy accounti
 
 The existing moisture-limited evaporation law now uses the accepted moisture **at each actual top cell**, instead of the row mean. This prevents a moist neighbour from imposing evaporation on a locally dry cell. Local liquid/vapour boundary fluxes and their separate enthalpy remain local; scalar water counters integrate physical surface-face areas. The correction is production code, not a runtime patch. Manufactured dry/wet, unequal-area, mixed-material, conservation and regression checks passed. This reduced boundary is not an atmospheric energy-balance model.
 
-Native moisture and the local thermal reference initialize at the declared warm-up start rather than the earliest unused environment buffer. The expanded full72hcheck diagnosed a further0.208961Cthermal offset after the moisture-only correction; the earlier two runs remain diagnostic controls. Temperature-varying and fractional-start regression tests and new complete72hcorrected cases distinguish the final fix from that historical result. Absolute-amperes fixed waveforms and exact events reach the solver; a waveform search returns a dimensionless multiplier. Ambiguous loading is refused. Whole-horizon current searches retain refined thermal brackets, a+1Acheck and numerical-failure refusal. Default operational-hour normalization is verified through the registered forecaster and environment factory.
+Native moisture and the local thermal reference initialize at the declared warm-up start rather than the earliest unused environment buffer. The expanded full 72 h check diagnosed a further 0.208961°C thermal offset after the moisture-only correction; the earlier two runs remain diagnostic controls. Temperature-varying and fractional-start regression tests and new complete 72 h corrected cases distinguish the final fix from that historical result. Absolute-amperes fixed waveforms and exact events reach the solver; a waveform search returns a dimensionless multiplier. Ambiguous loading is refused. Whole-horizon current searches retain refined thermal brackets, a +1 A check and numerical-failure refusal. Default operational-hour normalization is verified through the registered forecaster and environment factory.
 
-The exact options are in RECOMMENDED_CONFIGURATIONS.json and DEFAULT_INSTALLATION_GEOMETRY.json. Four named profiles distinguish closed/surface and screening/reference:4mm/8sectors versus2mm/32sectors; surface vertical caps20mm versus10mm. Sand-specific Cass/Saito clay0.01, published gain7, conductive-reference20C, labelled curve gaps and dry continuation are explicit study assumptions. They are not assigned to silt/loam or inferred from station location. The measurement convention and native hydraulic proxy remain uncertain. The explicit gain7cross term is distinct from the disabled legacy head-scaling flag.
+The exact options are in RECOMMENDED_CONFIGURATIONS.json and DEFAULT_INSTALLATION_GEOMETRY.json. Four named profiles distinguish closed/surface and screening/reference: 4 mm/8 sectors versus 2 mm/32 sectors; surface vertical caps 20 mm versus 10 mm. Sand-specific Cass/Saito clay fraction 0.01, published gain7, conductive reference at 20°C, labelled curve gaps and dry continuation are explicit study assumptions. They are not assigned to silt/loam or inferred from station location. The measurement convention and native hydraulic proxy remain uncertain. The explicit gain 7 cross term is distinct from the disabled legacy head-scaling flag.
 
-Constant-current reference search uses1h/.25h verification; waveform verification uses.125h. Prior250A/96h is a declared comparable initialization scenario, not identified site history or guaranteed thermal equilibrium. Supported installations retain their actual cable construction and depth convention. The main engineering benchmark explicitly uses single_direct; omission of arrangement retains the builder's single_ducted default, documented in DEFAULT_INSTALLATION_GEOMETRY.json. Surface forcing requires explicit evaporation demand/source; future rain is unavailable in deployable forecast modes. Closed and weather-forced results are never combined as one configuration.
+Constant-current reference search uses 1 h/0.25 h verification; waveform verification uses 0.125 h. Prior 250 A/96 h is a declared comparable initialization scenario, not identified site history or guaranteed thermal equilibrium. Supported installations retain their actual cable construction and depth convention. The main engineering benchmark explicitly uses single_direct; omission of arrangement retains the builder's single_ducted default, documented in DEFAULT_INSTALLATION_GEOMETRY.json. Surface forcing requires explicit evaporation demand/source; future rain is unavailable in deployable forecast modes. Closed and weather-forced results are never combined as one configuration.
 
 ## Adoption, evidence and numerical verification
 
-DESIGN_ADOPTION_REGISTER.csv contains 34 decisions with separate diagnosed/implemented/verified/integrated/enabled/rejected/unresolved fields. EVIDENCE_IMPACT_REGISTER.csv distinguishes retained, superseded, invalidated, diagnostic and unresolved evidence. CURRENT_VERIFICATION.json binds the **233 passing tests** to exact source bytes; the 223-, 230- and 231-test checkpoints remain archived. VERIFIED_SOURCE_ARCHIVE.json preserves byte-exact sources for strict replay, including line endings. No convergence or conservation guard was relaxed.
+DESIGN_ADOPTION_REGISTER.csv contains 34 decisions with separate diagnosed/implemented/verified/integrated/enabled/rejected/unresolved fields. EVIDENCE_IMPACT_REGISTER.csv distinguishes retained, superseded, invalidated, diagnostic and unresolved evidence. CURRENT_VERIFICATION.json binds the **233 passing tests** to exact source bytes; the 223-, 230- and 231-test checkpoints remain archived. VERIFIED_SOURCE_ARCHIVE.json preserves byte-exact sources for strict replay, including line endings. No convergence or conservation guard was relaxed. Current searches choose the lower feasible current from coarse and refined brackets, requiring feasibility on both. The reported peak/trajectory uses the larger of their tested peaks; accepted_trajectory_dt_h records its timestep. The +1 A flag may be established by either member of this conservative envelope; peak_plus_1_C reports the finer probe alone. Distinct brackets and timesteps remain exported.
 
-EVIDENCE_REUSE_VERIFICATION.json establishes unchanged closed operators, identical hydraulic AST outside the top-flux branch, exact96h input windows, unchanged selected model/scaler, and full72h output equivalence. Thus the old closed matched campaign is final-compatible **screening** evidence, not newly executed fine-reference/field validation. Old row-mean evaporation results are controls; affected unused-buffer, ignored-waveform and shared-GRU-mode results are not final predictions. Contact/temperature/dry-zone interventions remain conditional or rejected defaults.
+EVIDENCE_REUSE_VERIFICATION.json establishes unchanged closed operators, identical hydraulic AST outside the top-flux branch, exact 96 h input windows, unchanged selected model/scaler, and full 72 h output equivalence. Thus the old closed matched campaign is final-compatible **screening** evidence, not newly executed fine-reference/field validation. Old row-mean evaporation results are controls; affected unused-buffer, ignored-waveform and shared-GRU-mode results are not final predictions. Contact/temperature/dry-zone interventions remain conditional or rejected defaults.
 
-The following complete-run differences use identical output times and0–72h windows. Temperature and moisture equality do not by themselves prove general physical accuracy.
+The following complete-run differences use identical output times and 0–72 h windows. Temperature and moisture equality do not by themselves prove general physical accuracy.
 
 | comparison | observable | n | max_abs_difference | RMSE | bias |
 | --- | --- | --- | --- | --- | --- |
@@ -61,42 +61,86 @@ The following complete-run differences use identical output times and0–72h win
 
 | case | status | evidence_status | profile | peak_C | I_star_A | multiplier | max_mass_relative | max_energy_defect_J_m |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| closed_reference_dry_GRU | ok | verified_equivalent_exact_window | sand_closed_reference_v2 | 80.5195 | nan | nan | 6.35495e-13 | 2.12605e-06 |
-| closed_screening_dry_GRU | ok | verified_equivalent_exact_window | sand_closed_screening_v2 | 80.5301 | nan | nan | 6.3699e-13 | 2.10863e-06 |
-| initialization48_cropped | ok | superseded_thermal_buffer_diagnostic | sand_closed_screening_v2 | 76.9515 | nan | nan | 3.31128e-12 | 2.12701e-06 |
-| initialization48_full_buffer | ok | superseded_thermal_buffer_diagnostic | sand_closed_screening_v2 | 77.1605 | nan | nan | 3.18453e-12 | 2.08754e-06 |
-| initialization48_thermal_corrected_cropped | ok | final_source | sand_closed_screening_v2 | 76.9515 | nan | nan | 3.31128e-12 | 2.12701e-06 |
-| initialization48_thermal_corrected_full_buffer | ok | final_source | sand_closed_screening_v2 | 76.9515 | nan | nan | 3.31128e-12 | 2.12701e-06 |
-| operational_closed_screening_dry_GRU | ok | verified_equivalent_exact_window | sand_closed_screening_v2 | 80.5301 | nan | nan | 6.3699e-13 | 2.10863e-06 |
-| surface_screening_GRU_unavailable_future_rain | ok | verified_equivalent_exact_window | sand_surface_screening_v2 | 89.1084 | nan | nan | 9.08801e-12 | 2.08502e-06 |
-| surface_screening_observed_with_rain | ok | verified_equivalent_exact_window | sand_surface_screening_v2 | 89.3918 | nan | nan | 9.08801e-12 | 2.11816e-06 |
-| surface_screening_observed_without_future_rain | ok | verified_equivalent_exact_window | sand_surface_screening_v2 | 89.4555 | nan | nan | 9.08801e-12 | 2.14632e-06 |
+| closed_reference_dry_GRU | ok | verified_equivalent_exact_window | sand_closed_reference_v2 | 80.5195 | — | — | 6.35495e-13 | 2.12605e-06 |
+| closed_reference_rain_GRUr_V4_rating | ok | final_source | sand_closed_reference_v2 | 89.9 | 752.022 | — | 2.01677e-12 | 2.17509e-06 |
+| closed_reference_rain_observed_future_rating | ok | final_source | sand_closed_reference_v2 | 89.9066 | 751.144 | — | 2.00964e-12 | 2.16816e-06 |
+| closed_reference_rain_persistence_rating | ok | final_source | sand_closed_reference_v2 | 89.9111 | 752.022 | — | 2.02875e-12 | 2.03686e-06 |
+| closed_screening_dry_GRU | ok | verified_equivalent_exact_window | sand_closed_screening_v2 | 80.5301 | — | — | 6.3699e-13 | 2.10863e-06 |
+| cyclic_screening_fine_rating | ok | final_source | sand_closed_screening_v2 | 89.8709 | — | 0.962017 | 1.86521e-13 | 1.16085e-06 |
+| initialization48_cropped | ok | superseded_thermal_buffer_diagnostic | sand_closed_screening_v2 | 76.9515 | — | — | 3.31128e-12 | 2.12701e-06 |
+| initialization48_full_buffer | ok | superseded_thermal_buffer_diagnostic | sand_closed_screening_v2 | 77.1605 | — | — | 3.18453e-12 | 2.08754e-06 |
+| initialization48_thermal_corrected_cropped | ok | final_source | sand_closed_screening_v2 | 76.9515 | — | — | 3.31128e-12 | 2.12701e-06 |
+| initialization48_thermal_corrected_full_buffer | ok | final_source | sand_closed_screening_v2 | 76.9515 | — | — | 3.31128e-12 | 2.12701e-06 |
+| operational_closed_screening_dry_GRU | ok | verified_equivalent_exact_window | sand_closed_screening_v2 | 80.5301 | — | — | 6.3699e-13 | 2.10863e-06 |
+| reference_rain_GRUr_V4_observed_replay | ok | final_source | sand_closed_reference_v2 | 90.2073 | — | — | 2.00964e-12 | 2.16373e-06 |
+| reference_rain_persistence_observed_replay | ok | final_source | sand_closed_reference_v2 | 90.2073 | — | — | 2.00964e-12 | 2.16373e-06 |
+| surface_reference_GRU_unavailable_future_rain | ok | final_source | sand_surface_reference_v2 | 89.4427 | — | — | 1.17086e-12 | 1.7077e-06 |
+| surface_reference_observed_with_rain | ok | final_source | sand_surface_reference_v2 | 89.7229 | — | — | 1.53563e-12 | 1.72501e-06 |
+| surface_screening_GRU_unavailable_future_rain | ok | verified_equivalent_exact_window | sand_surface_screening_v2 | 89.1084 | — | — | 9.08801e-12 | 2.08502e-06 |
+| surface_screening_observed_with_rain | ok | verified_equivalent_exact_window | sand_surface_screening_v2 | 89.3918 | — | — | 9.08801e-12 | 2.11816e-06 |
+| surface_screening_observed_without_future_rain | ok | verified_equivalent_exact_window | sand_surface_screening_v2 | 89.4555 | — | — | 9.08801e-12 | 2.14632e-06 |
 
-Only complete72h trajectories are scored. Rows marked superseded thermal-buffer diagnostics are preserved before-correction controls and are excluded as final-model predictions. Earlier exact-window source revisions are retained only with the explicit equivalence proof. Positive current or multiplier is usable only when the numerical search verification flags pass. Refusals/errors remain in the register; a failed candidate never becomes a rating. Fixed proposed-load temperatures above90C are diagnostics of excessive loading, not permissible limits.
+Only complete 72 h trajectories are scored. Rows marked superseded thermal-buffer diagnostics are preserved before-correction controls and are excluded as final-model predictions. Earlier exact-window source revisions are retained only with the explicit equivalence proof. Positive current or multiplier is usable only when the numerical search verification flags pass. Refusals/errors remain in the register; a failed candidate never becomes a rating. Fixed proposed-load temperatures above 90°C are diagnostics of excessive loading, not permissible limits.
 
 The final-reference matched rain-case searches and subsequent observed-environment replays are below. Their environmental inputs differ by information mode, while physical settings and observed prehistory are matched. Small current differences must be interpreted against the thermal brackets and numerical sensitivity.
 
-No complete records yet.
+| case | status | I_star_A | multiplier | waveform_rms_A | waveform_peak_A | peak_C |
+| --- | --- | --- | --- | --- | --- | --- |
+| closed_reference_rain_GRUr_V4_rating | ok | 752.022 | — | — | — | 89.9 |
+| closed_reference_rain_observed_future_rating | ok | 751.144 | — | — | — | 89.9066 |
+| closed_reference_rain_persistence_rating | ok | 752.022 | — | — | — | 89.9111 |
+| cyclic_screening_fine_rating | ok | — | 0.962017 | 721.513 | 806.317 | 89.8709 |
 
-No complete records yet.
+Waveform RMS is integrated exactly over its declared 0–72 h piecewise loading. Its RMS and peak amperes describe the scaled waveform; they do not imply thermal equivalence to a constant current.
 
-The exact recommended surface-reference engineering profile is checked separately at750A using observed and GRU environmental inputs. Both runs retain identical past forcing and the explicit zero-demand scenario. The following are modeled-state differences, not measured cable/moisture errors; future rain is unavailable in the GRU mode, so differences are not attributed solely to temperature forecasting.
+| case | status | peak_C |
+| --- | --- | --- |
+| reference_rain_GRUr_V4_observed_replay | ok | 90.2073 |
+| reference_rain_persistence_observed_replay | ok | 90.2073 |
 
-Fine surface engineering pair is not complete yet.
+| mode | current_A | current_error_A | refined_lower_A | refined_upper_A | observed_replay_peak_C | observed_replay_exceedance_C | observed_replay_time_above_limit_h |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| observed_future | 751.144 | 0 | 751.144 | 751.511 | 89.9066 | 0 | 0 |
+| persistence | 752.022 | 0.877619 | 752.022 | 752.39 | 90.2073 | 0.20728 | 0.857 |
+| GRUr_V4 | 752.022 | 0.877619 | 752.022 | 752.39 | 90.2073 | 0.20728 | 0.857 |
+
+Current errors above use the subsequently observed-environment rating as the model reference. The replay column applies each forecast-derived current to the identical observed environmental arrays over the complete 72 h. Equal forecast-derived currents produce coincident observed-environment replays by construction. The CSV also reports complete-trajectory temperature MAE/RMSE/bias/peak error for each forecast versus its replay at the identical current; these are model-reference errors, not instrumented cable errors. Time above the limit uses linear crossings between accepted 0.25 h output samples. These results cover one final-reference case; they supplement the broader screening population without establishing a general forecast ranking or field safety.
+
+The exact environmental inputs for this same issue are scored below at leads 1–72 h over five observed depths; depth-specific metrics remain in Final_Reference_Environmental_Metrics.csv. Past arrays are identical across modes, and this case has no filled moisture observations. These are one-issue environmental forecast errors, not measured cable errors or a new independent forecasting benchmark. Unavailable future rain is not scored as a predicted zero.
+
+| mode | variable | unit | n | MAE | RMSE | bias |
+| --- | --- | --- | --- | --- | --- | --- |
+| persistence | temperature | C | 360 | 0.735 | 0.842417 | -0.727778 |
+| persistence | moisture | m3/m3 | 360 | 0.0152444 | 0.0243439 | -0.0127833 |
+| GRUr_V4 | temperature | C | 360 | 0.771891 | 1.01518 | -0.763415 |
+| GRUr_V4 | moisture | m3/m3 | 360 | 0.0185401 | 0.0254715 | -0.00958734 |
+| observed_future | temperature | C | 360 | 0 | 0 | 0 |
+| observed_future | moisture | m3/m3 | 360 | 0 | 0 | 0 |
+
+The exact recommended surface-reference engineering profile is checked separately at 750 A using observed and GRU environmental inputs. Both runs retain identical past forcing and the explicit zero-demand scenario. These engineering equivalence runs test rainfall/routing/initialization; zero demand does not exercise the evaporation limiter. Nonzero evaporation is covered by the manufactured tests and the complete 840 h weather-forced reconstruction, whose numerical settings differ from historical controls. The following are modeled-state differences, not measured cable/moisture errors; future rain is unavailable in the GRU mode, so differences are not attributed solely to temperature forecasting.
+
+| observable | n | MAE | RMSE | bias | peak_difference |
+| --- | --- | --- | --- | --- | --- |
+| T_conductor_max_C | 289 | 0.0676023 | 0.108788 | -0.0673983 | -0.280172 |
+| theta_near_cable_mean | 289 | 2.96773e-06 | 6.06838e-06 | 1.87757e-06 | 0 |
+| theta_backfill_mean | 289 | 2.76284e-05 | 6.16785e-05 | -2.76034e-05 | 0 |
+| theta_native_mean | 289 | 0.00530599 | 0.0060498 | -0.00526278 | -0.00389715 |
 
 ## Darmstadt: measured experiments and material transfer
 
-The final production weather-forced comparison below uses all24–840h measured observation times, with separate original thermal-only96h experimental initialization. Measured electrical current drives every future step. Hargreaves/Ra25is an explicit demand scenario using the experimental weather; it is not an operational future-weather product or a parameter fitted to temperature MAE. Earlier4mm/8sector results and final2mm/32sector/.25h results are named separately; changes are not attributed solely to evaporation. Primary24–648h drying and648–840h rewetting metrics are in Final_Darmstadt_Matched_Metrics.csv.
+The final production weather-forced comparison below uses all 24–840 h measured observation times, with separate original thermal-only 96 h experimental initialization. Measured electrical current drives every future step. Hargreaves/Ra25 is an explicit demand scenario using the experimental weather; it is not an operational future-weather product or a parameter fitted to temperature MAE. Earlier 4 mm/8 sector results and final 2 mm/32 sector/0.25 h results are named separately; changes are not attributed solely to evaporation. Primary 24–648 h drying and 648–840 h rewetting metrics are in Final_Darmstadt_Matched_Metrics.csv.
 
 | case | temperature_n | temperature_MAE | temperature_RMSE | temperature_bias | temperature_peak_error | moisture_MAE | moisture_RMSE | drying_recovery_pct | rewetting_delta |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Historical20mm row-mean/4mm8sector/.5h | 4865 | 7.43078 | 8.34848 | -7.19784 | -12.5854 | 0.0320099 | 0.0390761 | 79.573 | 0.102511 |
-| Verified pointwise10mm/4mm8sector/.5h | 4865 | 7.18926 | 8.09167 | -6.93532 | -12.1352 | 0.0334233 | 0.0402542 | 75.8545 | 0.100038 |
-| Final production10mm/2mm32sector/.25h | 4865 | 6.08659 | 7.04647 | -5.69036 | -10.8726 | 0.0324073 | 0.039156 | 77.1344 | 0.101237 |
+| Historical: 20 mm surface, 4 mm cable, 8 sectors, 0.5 h | 4865 | 7.43078 | 8.34848 | -7.19784 | -12.5854 | 0.0320099 | 0.0390761 | 79.573 | 0.102511 |
+| Pointwise: 10 mm surface, 4 mm cable, 8 sectors, 0.5 h | 4865 | 7.18926 | 8.09167 | -6.93532 | -12.1352 | 0.0334233 | 0.0402542 | 75.8545 | 0.100038 |
+| Final: 10 mm surface, 2 mm cable, 32 sectors, 0.25 h | 4865 | 6.08659 | 7.04647 | -5.69036 | -10.8726 | 0.0324073 | 0.039156 | 77.1344 | 0.101237 |
 
-The closed-water1mm64sector5.78C/76.5%drying result remains same-formulation numerical/measured evidence under its original initialization, not the score of the weather-forced profile. Full840h32sector2→1mm and1mm32→64sector sheath differences were at most0.26C and0.23C. Surface10/20mm fronts remain moisture-sensitive. Brief conductor transients are less uniformly converged than global peaks, partly because exact-RMS electrical bins change with timestep. No universal convergence claim follows.
+The final weather-forced run has sheath bias -5.69 C and peak error -10.87 C over the matched full window. Drying recovery of 77.1% describes the amount at 648 h; it does not establish accurate onset or trajectory. Drying remains delayed, modeled moisture is biased high, and rewetting timing/overshoot are imperfect. The numerical correction and measured-error improvement therefore do not constitute complete physical validation.
 
-All12MFIV integral-reference transfers remain visible in the original matched table; no per-case selection by lower MAE was made.
+The closed-water 1 mm/64 sector result (5.78°C MAE, 76.5% drying) result remains same-formulation numerical/measured evidence under its original initialization, not the score of the weather-forced profile. Full 840 h checks at 32 sectors (2→1 mm) and 1 mm (32→64 sectors) sheath differences were at most 0.26°C and 0.23°C. Surface 10/20 mm fronts remain moisture-sensitive. Brief conductor transients are less uniformly converged than global peaks, partly because exact-RMS electrical bins change with timestep. No universal convergence claim follows.
+
+All 12 MF IV integral-reference transfers remain visible in the original matched table; no per-case selection by lower MAE was made.
 
 | bed | loading | conductor_n | conductor_MAE | conductor_RMSE | conductor_bias |
 | --- | --- | --- | --- | --- | --- |
@@ -113,11 +157,11 @@ All12MFIV integral-reference transfers remain visible in the original matched ta
 | fbf | PV | 574 | 2.39886 | 2.65559 | -1.87512 |
 | loam | PV | 574 | 14.4127 | 17.0149 | -14.4127 |
 
-Constant-load sand/silt and loam remain inaccurate. SF V/VI full thermal conductor MAEs are8.49/6.65C and pipe MAEs3.91/2.32C; those reconstructions specify cross-run moisture. Conditional measured-pipe results are not predictive electrical validation. These configurations are not silently assigned the sand feedback coefficients. The final design is material-scoped rather than a claim of solved cohesive-soil physics.
+Constant-load sand/silt and loam remain inaccurate. SF V/VI full thermal conductor MAEs are 8.49/6.65°C and pipe MAEs 3.91/2.32°C; those reconstructions specify cross-run moisture. Conditional measured-pipe results are not predictive electrical validation. These configurations are not silently assigned the sand feedback coefficients. The final design is material-scoped rather than a claim of solved cohesive-soil physics.
 
 ## Environmental forecasts retained without retraining
 
-No adopted change alters forecast inputs, features, targets, loss or training. The selected GRUr_V4seed20260003checkpoint/scaler and2012–2015training/2016–2017internal-validation protocol are unchanged. Twelve primary GRUV1–V4/three-seed fits, blocked temporal and six-station exclusion evaluations remain preserved. The original-mask/age alternative is not promoted after worse development evidence. Static site features, capped-run convergence and an all-development refit remain gaps; retrospective evaluation is not fresh prospective confirmation.
+No adopted change alters forecast inputs, features, targets, loss or training. The selected GRUr_V4 seed 20260003 checkpoint/scaler and 2012–2015 training/2016–2017 internal-validation protocol are unchanged. Twelve primary GRUV1–V4/three-seed fits, blocked temporal and six-station exclusion evaluations remain preserved. The original-mask/age alternative is not promoted after worse development evidence. Static site features, capped-run convergence and an all-development refit remain gaps; retrospective evaluation is not fresh prospective confirmation.
 
 | model | variable | issues | n | MAE | RMSE | bias |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -132,11 +176,11 @@ No adopted change alters forecast inputs, features, targets, loss or training. T
 | GRUr_V4+VM | T | 17999 | 6264754 | 0.632986 | 1.08122 | 0.0377543 |
 | GRUr_V4+VM | M | 17999 | 5619314 | 0.0100074 | 0.0230454 | -0.00182595 |
 
-These pool valid depth/hour targets across17999retrospective issues; they are not the original716-event statistic. Original716events/99clusters retain20cm72h mean eventMAE0.5855C versus operational environmental conduction0.9412C, and50cm0.2966C versus persistence0.3951C. Those reduced environmental baselines are distinct from the local cable solver and physical laws. Learned moisture does not consistently beat persistence; PM/VM products remain explicit.
+These pool valid depth/hour targets across 17,999 retrospective issues; they are not the original 716-event statistic. Original 716 events/99 clusters retain a 20 cm/72 h mean event MAE of 0.5855°C versus operational environmental conduction at 0.9412°C, and 50 cm MAE of 0.2966°C versus persistence at 0.3951°C. Those reduced environmental baselines are distinct from the local cable solver and physical laws. Learned moisture does not consistently beat persistence; PM/VM products remain explicit.
 
 ## Integrated engineering value: preserved matched screening population
 
-The126fixed750Arequests yielded108successes/18wet-property refusals, leaving12complete nine-mode cases. All45rating requests are terminal:36valid and9wet-end measured-property refusals, giving4complete nine-mode cases and32observed-environment replays. No observations or porosity were clipped to force Montrose/Pierre through a sand proxy.
+The 126 fixed 750 A requests yielded 108 successes/18 wet-property refusals, leaving 12 complete nine-mode cases. All 45 rating requests are terminal: 36 valid and 9 wet-end measured-property refusals, giving 4 complete nine-mode cases and 32 observed-environment replays. No observations or porosity were clipped to force Montrose/Pierre through a sand proxy.
 
 | mode | cases | trajectory_MAE_C | trajectory_RMSE_C | peak_MAE_C | peak_bias_C | exceeding_cases |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -173,9 +217,9 @@ The126fixed750Arequests yielded108successes/18wet-property refusals, leaving12co
 | fixed_reference | 4 | 90.7624 | 91.0692 | 4 |
 | persistence | 4 | 90.5084 | 91.1077 | 4 |
 
-These temperature/current errors compare forecast-driven outputs with the same model under subsequently observed boundaries. They are not measured cable/ampacity errors or certified safety margins. GRUcurrent MAE0.806A versus persistence1.506A is a small scenario-dependent model-reference improvement, alongside much larger material/model/prehistory uncertainties. All12paired forecast-residual paths remain complete, with750Apeak79.947–80.829C; that spread excludes physical uncertainty and is not an ampacity confidence interval.48/96/144hprehistory effects are reported separately rather than pooled into an unsupported confidence interval.
+These temperature/current errors compare forecast-driven outputs with the same model under subsequently observed boundaries. They are not measured cable/ampacity errors or certified safety margins. GRU current MAE of 0.806 A versus persistence at 1.506 A is a small scenario-dependent model-reference improvement, alongside much larger material/model/prehistory uncertainties. All 12 paired forecast-residual paths remain complete, with 750 A peaks of 79.947–80.829°C; that spread excludes physical uncertainty and is not an ampacity confidence interval. The 48/96/144 h prehistory effects are reported separately rather than pooled into an unsupported confidence interval.
 
-The prior two-circuit523.548A/conductor, installation/spacing controls, transport ablations and cyclic sensitivity remain versioned closed-operator evidence. Full-factorial material/climate/installation uncertainty is not complete. Similar8sector4mm and32sector2mm currents at.5Asearch resolution can include error cancellation; separate16sector and full840hcontrols remain necessary.
+The prior two-circuit 523.548 A/conductor, installation/spacing controls, transport ablations and cyclic sensitivity remain versioned closed-operator evidence. Full-factorial material/climate/installation uncertainty is not complete. Similar 8 sector/4 mm and 32 sector/2 mm currents at 0.5 A search resolution can include error cancellation; separate 16 sector and full 840 h controls remain necessary.
 
 ## Reproduce and integrate
 

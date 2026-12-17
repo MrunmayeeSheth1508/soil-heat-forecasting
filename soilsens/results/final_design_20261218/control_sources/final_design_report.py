@@ -94,7 +94,7 @@ The exact environmental inputs for this same issue are scored below at leads 1â€
 
 {environmental_text}
 
-The exact recommended surface-reference engineering profile is checked separately at750A using observed and GRU environmental inputs. Both runs retain identical past forcing and the explicit zero-demand scenario. The following are modeled-state differences, not measured cable/moisture errors; future rain is unavailable in the GRU mode, so differences are not attributed solely to temperature forecasting.
+The exact recommended surface-reference engineering profile is checked separately at750A using observed and GRU environmental inputs. Both runs retain identical past forcing and the explicit zero-demand scenario. These engineering equivalence runs test rainfall/routing/initialization; zero demand does not exercise the evaporation limiter. Nonzero evaporation is covered by the manufactured tests and the complete 840 h weather-forced reconstruction, whose numerical settings differ from historical controls. The following are modeled-state differences, not measured cable/moisture errors; future rain is unavailable in the GRU mode, so differences are not attributed solely to temperature forecasting.
 
 {surface_text}
 

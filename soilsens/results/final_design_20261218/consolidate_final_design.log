@@ -1,0 +1,19 @@
+                                          case status    peak_C   I_star_A  multiplier
+                      closed_reference_dry_GRU     ok 80.519532        NaN         NaN
+          closed_reference_rain_GRUr_V4_rating     ok 89.900005 752.021790         NaN
+  closed_reference_rain_observed_future_rating     ok 89.906618 751.144171         NaN
+      closed_reference_rain_persistence_rating     ok 89.911113 752.021790         NaN
+                      closed_screening_dry_GRU     ok 80.530084        NaN         NaN
+                  cyclic_screening_fine_rating     ok 89.870899        NaN    0.962017
+                      initialization48_cropped     ok 76.951504        NaN         NaN
+                  initialization48_full_buffer     ok 77.160465        NaN         NaN
+    initialization48_thermal_corrected_cropped     ok 76.951504        NaN         NaN
+initialization48_thermal_corrected_full_buffer     ok 76.951504        NaN         NaN
+          operational_closed_screening_dry_GRU     ok 80.530084        NaN         NaN
+        reference_rain_GRUr_V4_observed_replay     ok 90.207280        NaN         NaN
+    reference_rain_persistence_observed_replay     ok 90.207280        NaN         NaN
+ surface_reference_GRU_unavailable_future_rain     ok 89.442732        NaN         NaN
+          surface_reference_observed_with_rain     ok 89.722904        NaN         NaN
+ surface_screening_GRU_unavailable_future_rain     ok 89.108393        NaN         NaN
+          surface_screening_observed_with_rain     ok 89.391827        NaN         NaN
+surface_screening_observed_without_future_rain     ok 89.455505        NaN         NaN

@@ -38,6 +38,6 @@
     }
   },
   "conductor_hotspot_C": 55.99057609677957,
-  "script_sha256": "7f60ebc33a534f68c1942bc33924c41ec3f7385d75025436e72eb9bd16680fec",
+  "script_sha256": "ea7a8ec43f0b5dead1082fa7eff2ba7ba487eb0c651e6a44416d18bb5b93d540",
   "scope": "Soil fields exclude cable/void cells; conductor hotspot is reported separately. No state interpolation, retuning or additional simulation was used."
 }

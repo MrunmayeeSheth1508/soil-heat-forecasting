@@ -43,9 +43,9 @@
   },
   {
     "evidence_group":"Runtime-patched pointwise full840h and rain engineering",
-    "status":"requires_production_equivalence",
-    "reason":"Production promotes the same local stress law and area accounting. Actual top-material routing is now explicit; heterogeneous cases can change.",
-    "final_use":"Compare full matched production trajectories and original masks; do not migrate old journal signatures.",
+    "status":"historical_controls_with_production_revalidation",
+    "reason":"All three zero-demand engineering trajectories match production exactly (routing\/rain\/initialization equivalence); nonzero evaporation has manufactured verification and a complete final 840 h production rerun with explicitly finer cable\/angular\/time settings.",
+    "final_use":"Reuse engineering equivalence with original provenance. Keep historical physical variants as controls; use the named final reference rerun for final-design physical metrics, without isolating evaporation from simultaneous numerical refinement.",
     "paths":"framework_20261217\/local_surface_10mm_full; local_surface_20mm_full; local_surface_20mm_quarter; rainfall_engineering"
   },
   {

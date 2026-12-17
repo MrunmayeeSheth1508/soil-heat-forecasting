@@ -2558,3 +2558,14 @@ To github.com:Tanishi1/soil-heat-forecasting.git
 ## codex/physics-audit-corrections...origin/codex/physics-audit-corrections
  M soilsens/results/final_design_20261218/checkpoint_log.txt
 
+
+
+[codex/physics-audit-corrections 7b5c431] Preserve completed final-design targeted experiment stage
+ 3 files changed, 5 insertions(+), 1 deletion(-)
+ create mode 100644 soilsens/results/final_design_20261218/ENGINEERING_COMPLETED.json
+
+To github.com:Tanishi1/soil-heat-forecasting.git
+   ea5980c..7b5c431  HEAD -> codex/physics-audit-corrections
+
+## codex/physics-audit-corrections...origin/codex/physics-audit-corrections
+

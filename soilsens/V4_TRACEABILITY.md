@@ -1,3 +1,11 @@
+# Final design consolidation status
+
+The consolidated production solver/API passes 233 tests. The final adoption stage status is **complete**. See [final design and results](results/final_design_20261218/FINAL_DESIGN_RESULTS.md), [exact recommended settings](results/final_design_20261218/RECOMMENDED_CONFIGURATIONS.json), [adoption register](results/final_design_20261218/DESIGN_ADOPTION_REGISTER.csv), [current V4 traceability](results/final_design_20261218/FINAL_V4_TRACEABILITY.csv), [reproducibility](results/final_design_20261218/REPRODUCE_FINAL.md) and [API/UI handover](results/final_design_20261218/API_UI_HANDOVER.md).
+
+Pointwise evaporation and actual top-cell materials are integrated in production, native moisture uses the declared warm-up start, waveforms and full-horizon search verification remain applied, and forecast checkpoints/features/training are unchanged. Earlier sources/results remain separately versioned, including the 45-request screening campaign and 32 replays. Silt/loam accuracy, station-specific native materials, atmospheric demand, wetting-front convergence and full V4/field validation remain unresolved scope. UI remains unchanged; main is not merged.
+
+---
+
 # Final production adoption verified; targeted revalidation in progress
 
 The final production gate passes **233 tests**, including the original thermal-solver tests. The pointwise evaporation law, actual top-cell material routing, declared native-moisture start, applied waveforms, explicit verification timestep and versioned research profiles are integrated. [Recommended configurations](results/final_design_20261218/RECOMMENDED_CONFIGURATIONS.json), [adoption register](results/final_design_20261218/DESIGN_ADOPTION_REGISTER.csv), and [historical evidence impact](results/final_design_20261218/EVIDENCE_IMPACT_REGISTER.csv) distinguish adoption from unresolved accuracy.

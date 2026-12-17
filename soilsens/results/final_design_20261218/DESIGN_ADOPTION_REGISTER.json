@@ -122,8 +122,8 @@
     "rejected": false,
     "unresolved": false,
     "final_adoption_decision": "Adopted from runtime patch into production surface/hydraulic modules and every supported surface caller.",
-    "evidence": "Manufactured dry/wet tests; full840h10/20mm and15minute controls; final_design_20261218/full_verification.txt and test_final_design.py (production/operator/API verification; long revalidation separately tracked); final_design_20261218/full_verification.txt and test_final_design.py (production/operator/API verification; long revalidation separately tracked); final_design_20261218/full_verification.txt and test_final_design.py (production/operator/API verification; long revalidation separately tracked)",
-    "previous_result_impact": "Row-mean surface predictions superseded as final design; isolated pointwise results require implementation-equivalence/revalidation before reuse."
+    "evidence": "233-test production gate including dry/wet, unequal-area and mixed-material routing; complete production 840 h electrical/rainfall reference; exact full 72 h matches to all three earlier zero-demand pointwise rainfall engineering trajectories (routing/rain/initialization equivalence, not a nonzero-evaporation test). See Final_Darmstadt_Matched_Metrics.csv and Final_Matched_Equivalence.csv.",
+    "previous_result_impact": "Row-mean evaporation results remain superseded controls. Runtime-patched engineering outputs have complete production equivalence. The final full-duration physical rerun also refines cable, angular and timestep resolution, so its improvement is not assigned solely to evaporation."
   },
   {
     "id": "D10",
@@ -136,7 +136,7 @@
     "rejected": false,
     "unresolved": true,
     "final_adoption_decision": "Use actual top-cell hydraulic materials and explicit resolved vertical cap for surface-forced profiles; verify mixed/material routing.",
-    "evidence": "Row-mean failure at510.5h;10/20mm front sensitivity; final_design_20261218/full_verification.txt and test_final_design.py (production/operator/API verification; long revalidation separately tracked); final_design_20261218/full_verification.txt and test_final_design.py (production/operator/API verification; long revalidation separately tracked); final_design_20261218/full_verification.txt and test_final_design.py (production/operator/API verification; long revalidation separately tracked)",
+    "evidence": "Row-mean failure at510.5h;10/20mm front sensitivity; final_design_20261218/full_verification.txt and test_final_design.py (production/operator/API verification; long revalidation separately tracked)",
     "previous_result_impact": "Native/bedding surface mismatch, if present, affects corresponding heterogeneous surface runs; no claim of fully converged wetting fronts."
   },
   {
@@ -178,7 +178,7 @@
     "rejected": false,
     "unresolved": false,
     "final_adoption_decision": "Retain resolved thermal bounds and+1Achecks; expose verification timestep in final assessment API.",
-    "evidence": "45processed requests,36valid ratings;32observed-environment replays",
+    "evidence": "45 retained screening requests/36 valid ratings/32 observed-environment replays; three new fine-reference constant-current searches and the final cyclic search, each with resolved refined thermal bracket and +1 A check. See Final_Engineering_Register.csv.",
     "previous_result_impact": "Failures never become ampacity. Final variable-load reference uses the finer timestep evidence."
   },
   {
@@ -192,7 +192,7 @@
     "rejected": false,
     "unresolved": false,
     "final_adoption_decision": "Use.125hverification for final variable-waveform reference, .25hfor constant-current reference; record exact settings.",
-    "evidence": "Cyclic multiplier.962017passes.125hwith89.8709Cpeak",
+    "evidence": "Final complete 72 h cyclic multiplier 0.962017059; accepted peak 89.8708991 C, verified at 0.125 h with accepted trajectory at 0.125 h. Resolved refined bracket and conservative-envelope +1 A check; historical coarse/fine controls remain separately versioned.",
     "previous_result_impact": "Do not claim uniform transient convergence from small global peak differences; measured-current RMS bins change with dt."
   },
   {
@@ -388,7 +388,7 @@
     "rejected": false,
     "unresolved": false,
     "final_adoption_decision": "Implemented one recommended API with exact versioned profiles, selected forecast, explicit boundary/forcing and fidelity semantics; no UI modification.",
-    "evidence": "New consolidation requirement; current low-level service defaults are legacy; final_design_20261218/full_verification.txt and test_final_design.py (production/operator/API verification; long revalidation separately tracked); final_design_20261218/full_verification.txt and test_final_design.py (production/operator/API verification; long revalidation separately tracked); final_design_20261218/full_verification.txt and test_final_design.py (production/operator/API verification; long revalidation separately tracked)",
+    "evidence": "233-test gate; actual registered forecaster through final API; complete corrected initialization pair; reference constant/cyclic searches and matched surface engineering. See Final_Engineering_Register.csv and Final_Matched_Equivalence.csv.",
     "previous_result_impact": "Paper tables must identify final-compatible reused evidence versus targeted new results."
   },
   {
@@ -416,8 +416,8 @@
     "rejected": false,
     "unresolved": false,
     "final_adoption_decision": "Bind backfill/native thermal references and declared loading window to actual warm-up start, consistently with native water initialization. Preserve explicit research scenario temperatures outside this forecast factory.",
-    "evidence": "Full72h48hwarmup buffer controls diagnosed0.208961Cpeak offset;233-test gate includes varying-temperature/fractional-start numerical checks. New complete72hcorrected pair separately queued.",
-    "previous_result_impact": "Affected extra-buffer thermal initializations superseded; all exact96hpopulation inputs have first-profile time=-96h and are unchanged. Darmstadt runner does not call this assessment factory and its ongoing run is unaffected."
+    "evidence": "Full 72 h/48 h warm-up controls diagnosed a 0.208961 C thermal-buffer offset. The 233-test gate covers varying/fractional starts; both corrected full 72 h runs peak at 76.9515038666 C and all 289 temperature/moisture samples match exactly. See Final_Matched_Equivalence.csv.",
+    "previous_result_impact": "Affected extra-buffer initializations are superseded diagnostics. Exact-window population and 48/96/144 h warm-up sensitivity remain unchanged; the independent Darmstadt initializer is unaffected. See INITIALIZATION_EVIDENCE_IMPACT_AUDIT.csv and COMPLETED_STAGE_REUSE.json."
   },
   {
     "id": "D31",

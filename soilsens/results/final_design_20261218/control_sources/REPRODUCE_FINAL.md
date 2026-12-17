@@ -70,3 +70,11 @@ For a fresh independent numerical repeat, use new output/journal directories and
 Verified research checkpoints can be committed/pushed using `checkpoint_final_design.py --message "..."`. It checks branch and exact regression-verified source/test hashes before staging final-stage evidence. The scheduler temporarily pauses its own numerical worker for consistent physical partial-state checkpoints and resumes it afterward. It pushes only `HEAD:codex/physics-audit-corrections`, never main. Raw process logs are preserved byte-for-byte; blank log lines are not numerical failures.
 
 FINAL_DELIVERY_STATUS.json distinguishes completion of this targeted adoption stage from completion of every original V4 experiment or field validation. Failed experiments and unresolved material/convergence/atmospheric/prehistory findings remain in the registers.
+
+After the final checkpoint, verify both working evidence and actual committed Git blob bytes (including recorded line endings):
+
+```powershell
+python soilsens/results/final_design_20261218/control_sources/verify_final_blob_audit.py
+```
+
+This read-only audit requires a clean correction-branch checkout, exact restored verified sources and the completed freeze. It does not rerun or replace the regression suite.
