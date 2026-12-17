@@ -1,0 +1,14 @@
+{
+  "id": "19_RI_Kingston_1_W_20180818__GRUr_V4+PM",
+  "case_id": "19_RI_Kingston_1_W_20180818",
+  "station": "RI_Kingston_1_W",
+  "issue": "2018-08-18 08:00:00",
+  "stratum": "rain",
+  "mode": "trained_forecast",
+  "model": "GRUr_V4+PM",
+  "environment": "soilsens\\results\\framework_20261217\\engineering_population\\19_RI_Kingston_1_W_20180818\\GRUr_V4+PM.npz",
+  "environment_sha256": "1da8311375ce74f9e2b12f8866065a8407e0f2d9fb4b1100b0ccf824506a4016",
+  "label": "GRUr_V4+PM",
+  "kind": "fixed",
+  "job_id": "19_RI_Kingston_1_W_20180818__GRUr_V4+PM__fixed"
+}

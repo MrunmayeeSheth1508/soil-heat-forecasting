@@ -8,9 +8,16 @@
     "05_TX_Muleshoe_19_S_20200521",
     "07_AZ_Elgin_5_S_20210508",
     "13_ND_Northgate_5_ESE_20200522",
-    "14_CO_Dinosaur_2_E_20180913"
+    "14_CO_Dinosaur_2_E_20180913",
+    "15_CO_Cortez_8_SE_20201121",
+    "18_AL_Fairhope_3_NE_20201126",
+    "19_RI_Kingston_1_W_20180818"
   ],
-  "not_final_population": true,
-  "complete_assessments": 105,
-  "requested": 171
+  "all_fixed_assessments_processed": true,
+  "fixed_completed": 126,
+  "fixed_requested": 126,
+  "ampacity_population_still_in_progress": true,
+  "complete_assessments": 135,
+  "requested": 171,
+  "attrition_scope": "Original20cases ->14input-admissible cases ->12complete nine-mode physical comparisons. Port Aransas and Montrose are refused for wet thermal-curve support; observations and porosity are not clipped. Stored legacy exception name dry_range_unsupported is retained but does not describe the direction of this wet-range failure."
 }

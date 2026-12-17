@@ -1,0 +1,14 @@
+{
+  "id": "19_RI_Kingston_1_W_20180818__observed_future",
+  "case_id": "19_RI_Kingston_1_W_20180818",
+  "station": "RI_Kingston_1_W",
+  "issue": "2018-08-18 08:00:00",
+  "stratum": "rain",
+  "mode": "observed_future",
+  "model": "persistence",
+  "environment": "soilsens\\results\\framework_20261217\\engineering_population\\19_RI_Kingston_1_W_20180818\\observed_future.npz",
+  "environment_sha256": "de37f46d8780b5eb3236da483f9a6a6cd68b0d8d85fc6e58cc0d8406650030a3",
+  "label": "observed_future",
+  "kind": "fixed",
+  "job_id": "19_RI_Kingston_1_W_20180818__observed_future__fixed"
+}

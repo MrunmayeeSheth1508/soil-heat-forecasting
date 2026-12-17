@@ -1,0 +1,12 @@
+{
+  "id": "19_RI_Kingston_1_W_20180818__GRUr_V4__fixed",
+  "command": [
+    "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "soilsens/experiments/coupled/framework_engineering.py",
+    "--job",
+    "19_RI_Kingston_1_W_20180818__GRUr_V4__fixed"
+  ],
+  "exit_code": 0,
+  "runtime_s": 110.61653423309326,
+  "finished_utc": "2026-12-17T16:10:52.025213+00:00"
+}

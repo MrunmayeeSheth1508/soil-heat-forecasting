@@ -1,0 +1,14 @@
+{
+  "id": "19_RI_Kingston_1_W_20180818__fixed_reference",
+  "case_id": "19_RI_Kingston_1_W_20180818",
+  "station": "RI_Kingston_1_W",
+  "issue": "2018-08-18 08:00:00",
+  "stratum": "rain",
+  "mode": "fixed_reference",
+  "model": "persistence",
+  "environment": "soilsens\\results\\framework_20261217\\engineering_population\\19_RI_Kingston_1_W_20180818\\fixed_reference.npz",
+  "environment_sha256": "29cfce989aec026748b6d56d717f0cdb0ce0345ba7712af52e7d51e72bfaee7d",
+  "label": "fixed_reference",
+  "kind": "fixed",
+  "job_id": "19_RI_Kingston_1_W_20180818__fixed_reference__fixed"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "04_CO_La_Junta_17_WSW_20200812__persistence",
+  "case_id": "04_CO_La_Junta_17_WSW_20200812",
+  "station": "CO_La_Junta_17_WSW",
+  "issue": "2020-08-12 08:00:00",
+  "stratum": "hot",
+  "mode": "persistence",
+  "model": "persistence",
+  "environment": "soilsens\\results\\framework_20261217\\engineering_population\\04_CO_La_Junta_17_WSW_20200812\\persistence.npz",
+  "environment_sha256": "5182c73e288260db8d58c9f39c588c869acb437703e731cd02e4130db1249ab0",
+  "label": "persistence",
+  "kind": "rating",
+  "job_id": "04_CO_La_Junta_17_WSW_20200812__persistence__rating"
+}

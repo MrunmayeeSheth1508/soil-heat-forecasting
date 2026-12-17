@@ -1,10 +1,7 @@
 {
-  "completed": 117,
+  "completed": 135,
   "requested": 171,
   "pending_ids": [
-    "00_ND_Northgate_5_ESE_20210817__GRUr_V4__rating",
-    "00_ND_Northgate_5_ESE_20210817__GRUr_V4+VM__rating",
-    "00_ND_Northgate_5_ESE_20210817__observed_future__rating",
     "04_CO_La_Junta_17_WSW_20200812__fixed_reference__rating",
     "04_CO_La_Junta_17_WSW_20200812__persistence__rating",
     "04_CO_La_Junta_17_WSW_20200812__STAT_DIURNAL__rating",
@@ -35,27 +32,12 @@
     "18_AL_Fairhope_3_NE_20201126__fixed_reference__rating",
     "18_AL_Fairhope_3_NE_20201126__persistence__rating",
     "18_AL_Fairhope_3_NE_20201126__STAT_DIURNAL__rating",
-    "18_AL_Fairhope_3_NE_20201126__COND_GLOBAL__fixed",
     "18_AL_Fairhope_3_NE_20201126__COND_GLOBAL__rating",
-    "18_AL_Fairhope_3_NE_20201126__LGBMp_V3__fixed",
     "18_AL_Fairhope_3_NE_20201126__LGBMp_V3__rating",
-    "18_AL_Fairhope_3_NE_20201126__GRUr_V4+PM__fixed",
     "18_AL_Fairhope_3_NE_20201126__GRUr_V4+PM__rating",
-    "18_AL_Fairhope_3_NE_20201126__GRUr_V4__fixed",
     "18_AL_Fairhope_3_NE_20201126__GRUr_V4__rating",
-    "18_AL_Fairhope_3_NE_20201126__GRUr_V4+VM__fixed",
     "18_AL_Fairhope_3_NE_20201126__GRUr_V4+VM__rating",
-    "18_AL_Fairhope_3_NE_20201126__observed_future__fixed",
-    "18_AL_Fairhope_3_NE_20201126__observed_future__rating",
-    "19_RI_Kingston_1_W_20180818__fixed_reference__fixed",
-    "19_RI_Kingston_1_W_20180818__persistence__fixed",
-    "19_RI_Kingston_1_W_20180818__STAT_DIURNAL__fixed",
-    "19_RI_Kingston_1_W_20180818__COND_GLOBAL__fixed",
-    "19_RI_Kingston_1_W_20180818__LGBMp_V3__fixed",
-    "19_RI_Kingston_1_W_20180818__GRUr_V4+PM__fixed",
-    "19_RI_Kingston_1_W_20180818__GRUr_V4__fixed",
-    "19_RI_Kingston_1_W_20180818__GRUr_V4+VM__fixed",
-    "19_RI_Kingston_1_W_20180818__observed_future__fixed"
+    "18_AL_Fairhope_3_NE_20201126__observed_future__rating"
   ],
   "scope": "Complete records include explicit failures; success requires result.status==ok"
 }

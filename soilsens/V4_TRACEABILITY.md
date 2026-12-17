@@ -1,3 +1,9 @@
+# Current primary engineering execution
+
+See [MAIN_QUEUES_CURRENT.md](results/framework_20261217/MAIN_QUEUES_CURRENT.md).126fixed assessments processed;45rating queue active with3workers. First9ratings verified. Numerical/source and experimental caveats remain explicit. Earlier entries below are historical.
+
+---
+
 # Active verified follow-up
 
 211tests pass. See [FOLLOWUP_CURRENT.md](results/framework_20261217/FOLLOWUP_CURRENT.md):45rating queue active, matched fixed-load evidence, completed isolated mask/age study, surface-flux diagnosis and full-period alternatives running. Earlier checkpoint states below are historical.

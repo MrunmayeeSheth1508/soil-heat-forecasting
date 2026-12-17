@@ -1,0 +1,23 @@
+{
+  "protocol": "purged",
+  "model": "GRUr_V4+VM",
+  "development_years": [
+    2016,
+    2017
+  ],
+  "n_target_rows": 6674,
+  "n_complete": 4131,
+  "removed_boundary_rows": 37,
+  "target_source": "Raw original validation targets with the identical strict 72 h end-before-2018 mask; no historical predictions used",
+  "source_sha256": {
+    "soilsens\\models\\cache\\val.npz": "a4be95f0a2b09830e1e7703b4331c90e618734d3ec2977fad778bf6539bb066c",
+    "soilsens\\results\\framework_20261217\\training\\V4_s20260003\\pred_val.npz": "1bec642c523256edb7e8d9d70179faca386735e5c9fba3384312eb3b41d33ac3",
+    "soilsens\\models\\verified\\registry.json": "3f286a4a15cec2480f8d735286b91fd6618026cdbe43509d24a63e1d8bf3fbb1"
+  },
+  "first_issue": "2016-01-01 08:00:00",
+  "last_issue": "2017-12-25 08:00:00",
+  "draw_scope": "Complete paired observed-minus-predicted temperature and moisture trajectory; empirical scenarios, not a certified safety distribution",
+  "checkpoint_sha256": "b6ceb4533ccbda3c74ef6ce8fc5b3f7a3f6b2867c5fd8afb50e9aad9f2135e1a",
+  "selected_seed": 20260003,
+  "checkpoint_protocol": "purged_replicated_v2"
+}

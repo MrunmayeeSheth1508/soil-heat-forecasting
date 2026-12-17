@@ -1,0 +1,14 @@
+{
+  "id": "19_RI_Kingston_1_W_20180818__STAT_DIURNAL",
+  "case_id": "19_RI_Kingston_1_W_20180818",
+  "station": "RI_Kingston_1_W",
+  "issue": "2018-08-18 08:00:00",
+  "stratum": "rain",
+  "mode": "trained_forecast",
+  "model": "STAT_DIURNAL",
+  "environment": "soilsens\\results\\framework_20261217\\engineering_population\\19_RI_Kingston_1_W_20180818\\STAT_DIURNAL.npz",
+  "environment_sha256": "d68d7833e6c7960ef04851eddcca5c86cbfa46ba9c04e1486c4c4037ff5df4a0",
+  "label": "STAT_DIURNAL",
+  "kind": "fixed",
+  "job_id": "19_RI_Kingston_1_W_20180818__STAT_DIURNAL__fixed"
+}

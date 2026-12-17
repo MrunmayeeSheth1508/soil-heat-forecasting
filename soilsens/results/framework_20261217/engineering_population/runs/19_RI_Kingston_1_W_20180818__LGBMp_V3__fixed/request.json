@@ -1,0 +1,14 @@
+{
+  "id": "19_RI_Kingston_1_W_20180818__LGBMp_V3",
+  "case_id": "19_RI_Kingston_1_W_20180818",
+  "station": "RI_Kingston_1_W",
+  "issue": "2018-08-18 08:00:00",
+  "stratum": "rain",
+  "mode": "trained_forecast",
+  "model": "LGBMp_V3",
+  "environment": "soilsens\\results\\framework_20261217\\engineering_population\\19_RI_Kingston_1_W_20180818\\LGBMp_V3.npz",
+  "environment_sha256": "272eed50db61598a18ee3a49f645a20bf089f503653590e0235861d228f05442",
+  "label": "LGBMp_V3",
+  "kind": "fixed",
+  "job_id": "19_RI_Kingston_1_W_20180818__LGBMp_V3__fixed"
+}

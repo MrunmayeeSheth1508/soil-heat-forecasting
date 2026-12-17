@@ -37,6 +37,9 @@ def main():
     source=str(p.relative_to(R)),scope='750A modeled conductor response versus subsequently observed environment under identical physical installation; not cable measurement error'))
   if len(histories)!=1:raise ValueError('Unmatched observed histories')
  df=pd.DataFrame(rows);df.to_csv(O/'Fixed_Current_Matched_Complete_Cases.csv',index=False);pd.DataFrame(allrows).to_csv(O/'Engineering_Completed_Register.csv',index=False)
+ fixed=[s for s in json.loads((P/'specs.json').read_text()) if s['kind']=='fixed']
+ fixed_finished=sum((P/'runs'/s['job_id']/'COMPLETED.json').exists() for s in fixed)
+ all_fixed_processed=fixed_finished==len(fixed)
  if not df.empty:
   summary=df.groupby('mode').agg(cases=('case_id','nunique'),trajectory_MAE_C=('trajectory_MAE_C','mean'),trajectory_RMSE_C=('trajectory_RMSE_C','mean'),peak_MAE_C=('peak_error_C',lambda x:float(abs(x).mean())),peak_bias_C=('peak_error_C','mean'),exceeding_cases=('exceeds90C','sum'))
   summary.to_csv(O/'Fixed_Current_Matched_Summary.csv')
@@ -44,10 +47,11 @@ def main():
   axes[0].barh(shown.index,shown.trajectory_MAE_C);axes[0].set_xlabel('Mean trajectory MAE vs model reference (°C)')
   for mode,q in df[df['mode']!='observed_future'].groupby('mode'):axes[1].scatter(q.model_reference_peak_C,q.peak_error_C,label=mode,s=22)
   axes[1].axhline(0,color='k',lw=.8);axes[1].set_xlabel('Observed-environment model peak at750A (°C)');axes[1].set_ylabel('Predicted minus model-reference peak (°C)');axes[1].legend(fontsize=7)
-  fig.suptitle(f'Matched750A full72h cases: {len(fullcases)} complete of14 admissible; provisional population subset')
+  fig.suptitle(f'Matched750A full72h comparison: {len(fullcases)} supported cases; '+('all126assessments processed' if all_fixed_processed else 'population still running'))
   fig.savefig(O/'Fixed_Current_Matched_Progress.png',dpi=150,bbox_inches='tight');fig.savefig(O/'Fixed_Current_Matched_Progress.pdf',bbox_inches='tight');plt.close(fig)
   print(summary.to_string())
- (O/'PROGRESS_SCOPE.json').write_text(json.dumps(dict(complete_nine_mode_case_ids=fullcases,not_final_population=True,complete_assessments=len(allrows),requested=171),indent=2))
+ (O/'PROGRESS_SCOPE.json').write_text(json.dumps(dict(complete_nine_mode_case_ids=fullcases,all_fixed_assessments_processed=all_fixed_processed,fixed_completed=fixed_finished,fixed_requested=len(fixed),ampacity_population_still_in_progress=sum(r['kind']=='rating' for r in allrows)<45,complete_assessments=len(allrows),requested=171,
+  attrition_scope='Original20cases ->14input-admissible cases ->12complete nine-mode physical comparisons. Port Aransas and Montrose are refused for wet thermal-curve support; observations and porosity are not clipped. Stored legacy exception name dry_range_unsupported is retained but does not describe the direction of this wet-range failure.'),indent=2))
  print('FULL_NINE_MODE_CASES',len(fullcases))
 
 

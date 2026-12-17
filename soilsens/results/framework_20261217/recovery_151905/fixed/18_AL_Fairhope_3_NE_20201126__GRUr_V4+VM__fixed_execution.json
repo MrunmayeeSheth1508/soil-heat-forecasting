@@ -1,0 +1,12 @@
+{
+  "id": "18_AL_Fairhope_3_NE_20201126__GRUr_V4+VM__fixed",
+  "command": [
+    "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "soilsens/experiments/coupled/framework_engineering.py",
+    "--job",
+    "18_AL_Fairhope_3_NE_20201126__GRUr_V4+VM__fixed"
+  ],
+  "exit_code": 0,
+  "runtime_s": 108.08995461463928,
+  "finished_utc": "2026-12-17T16:05:18.796577+00:00"
+}

@@ -1,0 +1,7 @@
+{'case': 'reference450', 'status': 'ok', 'peak_C': 36.35909927939766, 'I_star_A': None, 'runtime_s': 96.5}
+{'case': 'trefoil450', 'status': 'ok', 'peak_C': 53.31332229987755, 'I_star_A': None, 'runtime_s': 128.3}
+{'case': 'ducted450', 'status': 'ok', 'peak_C': 63.22688320782828, 'I_star_A': None, 'runtime_s': 148.9}
+{'case': 'two_circuits450', 'status': 'ok', 'peak_C': 60.71375927699808, 'I_star_A': None, 'runtime_s': 207.1}
+{'case': 'burial05', 'status': 'ok', 'peak_C': 37.207944931463686, 'I_star_A': None, 'runtime_s': 88.7}
+{'case': 'burial10', 'status': 'ok', 'peak_C': 35.97935806846228, 'I_star_A': None, 'runtime_s': 101.7}
+{'case': 'trench12', 'status': 'ok', 'peak_C': 36.26017875599747, 'I_star_A': None, 'runtime_s': 100.5}
