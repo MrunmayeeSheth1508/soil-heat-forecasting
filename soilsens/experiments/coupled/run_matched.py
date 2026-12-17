@@ -40,25 +40,7 @@ def residual_pool(variant="V3", seed=20260001, *, protocol="purged", model=None)
     return _RES[key]
 
 
-class UnsupportedLoadShape(ValueError):
-    pass
-
-
-def load_shape(spec):
-    """Explicit waveform only: historical named shapes have no stored definition."""
-    if spec is None:return None
-    if not isinstance(spec,dict):
-        raise UnsupportedLoadShape(f"No authoritative waveform is supplied for {spec!r}; provide t_h, values_A and interpolation")
-    import numpy as np
-    times=np.asarray(spec["t_h"],float);values=np.asarray(spec["values_A"],float)
-    kind=spec.get("interpolation","hold")
-    if len(times)!=len(values) or len(times)<2 or not np.isfinite(times).all() or not np.isfinite(values).all() or np.any(np.diff(times)<=0) or np.any(values<0) or kind not in ("hold","linear"):
-        raise UnsupportedLoadShape("Invalid explicit loading waveform")
-    def current(t):
-        if t<times[0] or t>times[-1]:raise UnsupportedLoadShape("Load shape does not cover requested horizon")
-        return float(np.interp(t,times,values)) if kind=="linear" else float(values[max(0,np.searchsorted(times,t,side="right")-1)])
-    current.events_h=times.tolist();current.spec=spec
-    return current
+from soilsens.src.physics.loading import UnsupportedLoadShape,load_shape
 
 
 def work(spec):

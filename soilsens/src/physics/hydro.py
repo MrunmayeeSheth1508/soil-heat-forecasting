@@ -562,8 +562,11 @@ class HydroGrid:
                     inf,ev=owner.exchange(t_h)
                     ql,qv=inf*A,-ev*A
                     Tin=owner.water_temperature(t_h,Tr[cells])
+                    # Local fluxes stay local; scalar depth ledgers integrate physical face areas.
+                    def area_mean(value):
+                        return float(np.dot(np.broadcast_to(np.asarray(value,float),A.shape),A)/A.sum())
                     info[side]=dict(kind="surface",cells=cells,ql=ql,qv=qv,Tin=Tin,
-                                    infiltration_m_s=inf,evaporation_m_s=ev,runoff_m_s=owner.runoff_rate(t_h))
+                                    infiltration_m_s=area_mean(inf),evaporation_m_s=area_mean(ev),runoff_m_s=area_mean(owner.runoff_rate(t_h)))
                     rhs[cells]+=ql+qv
                 else:
                     ql=float(spec[1](t_h))*A

@@ -1,3 +1,11 @@
+# Final production adoption verified; targeted revalidation in progress
+
+The final production gate passes **230 tests**, including the original thermal-solver tests. The pointwise evaporation law, actual top-cell material routing, declared native-moisture start, applied waveforms, explicit verification timestep and versioned research profiles are integrated. [Recommended configurations](results/final_design_20261218/RECOMMENDED_CONFIGURATIONS.json), [adoption register](results/final_design_20261218/DESIGN_ADOPTION_REGISTER.csv), and [historical evidence impact](results/final_design_20261218/EVIDENCE_IMPACT_REGISTER.csv) distinguish adoption from unresolved accuracy.
+
+The completed baseline is45requests/36successful ratings/9explicit wet-property refusals, with32retrospective replays. No workers remain in that campaign. New full-duration production revalidation uses separate source-bound journals; previous checkpoints are preserved. Forecast data/features/training are unchanged; no retraining is required. Sand-specific coefficients remain scoped to the characterized study, and UI is unchanged. Final research completion is not claimed while targeted reruns remain open.
+
+---
+
 # Final design consolidation in progress
 
 The completed baseline contains45processed ampacity requests,36successful ratings,9explicit refusals and32retrospective replays. The223-test baseline is frozen. Research completion now requires the additional [design adoption and targeted revalidation stage](results/final_design_20261218/PLAN_AND_GATES.md), with the [adoption register](results/final_design_20261218/DESIGN_ADOPTION_REGISTER.csv). Pointwise evaporation promotion is pending; UI remains untouched.

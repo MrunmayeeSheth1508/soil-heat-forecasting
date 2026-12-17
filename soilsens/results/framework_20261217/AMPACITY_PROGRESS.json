@@ -3,20 +3,7 @@
   "requested": 45,
   "completed": 45,
   "successful": 36,
-  "active_workers": [
-    {
-      "pid": 26392,
-      "job": "13_ND_Northgate_5_ESE_20200522__GRUr_V4__rating"
-    },
-    {
-      "pid": 27528,
-      "job": "09_CO_Montrose_11_ENE_20200501__GRUr_V4+VM__rating"
-    },
-    {
-      "pid": 28812,
-      "job": "09_CO_Montrose_11_ENE_20200501__GRUr_V4__rating"
-    }
-  ],
+  "active_workers": [],
   "records": [
     {
       "id": "00_ND_Northgate_5_ESE_20210817__fixed_reference__rating",
@@ -506,5 +493,21 @@
     }
   ],
   "unreadable_receipts": [],
-  "scope": "Only parsed completed records count. Explicit physical/numerical refusals are retained; no current is inferred from an unreadable receipt. Status write uses fsync, unique temporary file and bounded Windows-lock retries."
+  "scope": "Only parsed completed records count. Explicit physical/numerical refusals are retained; no current is inferred from an unreadable receipt. Status write uses fsync, unique temporary file and bounded Windows-lock retries. Final reconciliation: all45receipt files parsed,36successes/9refusals; listed historical workers have exited.",
+  "historical_active_workers_at_last_write": [
+    {
+      "pid": 26392,
+      "job": "13_ND_Northgate_5_ESE_20200522__GRUr_V4__rating"
+    },
+    {
+      "pid": 27528,
+      "job": "09_CO_Montrose_11_ENE_20200501__GRUr_V4+VM__rating"
+    },
+    {
+      "pid": 28812,
+      "job": "09_CO_Montrose_11_ENE_20200501__GRUr_V4__rating"
+    }
+  ],
+  "terminal": true,
+  "status_reconciled_utc": "2026-12-17T18:56:19.063778+00:00"
 }

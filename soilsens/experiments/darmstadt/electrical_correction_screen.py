@@ -67,7 +67,7 @@ for case in a.cases.split(','):
         model.initial_field_provenance=import_issue_field(model,a.initial_field,a.initial_sha)
         trials[-1].update(issue_theta=float(model.hy.mean_theta_mask(probe)),issue_sheath_C=sheath(model),state_source='Imported shared t=0 field; this row supersedes the pre-import placeholder')
     if 'rain' in case:
-        from soilsens.src.physics.surface import SurfaceWater
+        from soilsens.src.physics.surface import attach_surface
         tr,rain=D.weather(W,'MF_III_CL','precipitation_mm_per_h');ta,air=D.weather(W,'MF_III_CL','air_temperature_C')
         demand=0.
         if a.evap_ra is not None:
@@ -79,7 +79,7 @@ for case in a.cases.split(','):
                 lookup[day]=float(hargreaves_reference_mm_day(values.mean(),values.min(),values.max(),a.evap_ra))/24.
             demand=np.array([lookup[min(max(int(np.floor((t-1e-9)/24.)),0),max(lookup))] for t in tr])
             pd.DataFrame(dict(t_h=tr,potential_reference_mm_h=demand)).to_csv(a.out/(case+'_evaporation_demand.csv'),index=False)
-        sf=SurfaceWater(tr,rain,model.hmat[a.bed],lambda:float(model.hy.theta[0,model.hy.active[0]].mean()),e_pot_mm_h=demand,water_temperature_fn=lambda t:float(np.interp(t,ta,air)))
+        sf=attach_surface(model,tr,rain,e_pot_mm_h=demand,water_temperature_fn=lambda t:float(np.interp(t,ta,air)))
         model.surface=sf;model.top_flux=sf.flux;model._set_boundaries()
     return model,probe
  m=None;status='ok';error=None;rows=[];maxenergy=maxmass=0.;fit_offset=a.initial_offset if a.initial_field else 0.

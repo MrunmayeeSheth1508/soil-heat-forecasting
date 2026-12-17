@@ -1,0 +1,93 @@
+[
+  {
+    "evidence_group": "Environmental forecasting: all seeds, folds, baselines, original716events",
+    "status": "valid_unchanged",
+    "reason": "No forecast input, target, feature, chronology, scaler, model or loss changed in adoption.",
+    "final_use": "Reuse with original retrospective/development scope; no retraining.",
+    "paths": "framework_20261217/training; blocked_generalization; forecast_evaluation; Forecast_Overall.csv; Original716_Updated_Baseline_Comparison.csv"
+  },
+  {
+    "evidence_group": "Original inverse-soil research",
+    "status": "valid_historical_negative_evidence",
+    "reason": "Final surface/API corrections do not identify inverse properties.",
+    "final_use": "Preserve identifiability and causal limitations.",
+    "paths": "proposal; research; framework_20261217/consolidated/V4_Current_Requirement_Register.csv"
+  },
+  {
+    "evidence_group": "Closed-water MFIII fine spatial/angular controls and material transfers",
+    "status": "valid_operator_unchanged",
+    "reason": "Coupled heat, angular and integral constitutive operators unchanged. Hydro change is confined to surface-flux accounting; no surface attached in these cases.",
+    "final_use": "Reuse versioned measured-experiment evidence; original and issue-conditioned initialization remain distinct.",
+    "paths": "framework_20261217/MFIV_All_Material_Results.csv; darmstadt/resumed_20261217; darmstadt/continuation_20261217"
+  },
+  {
+    "evidence_group": "SF conductor/pipe reconstructions",
+    "status": "valid_conditional_scope",
+    "reason": "Thermal cable/layer operators unchanged; these are thermal/declared-moisture or measured-pipe-conditioned configurations.",
+    "final_use": "Reuse as transfer/conditional evidence, never relabel as final coupled weather prediction.",
+    "paths": "framework_20261217/SF_Angular_Observable_Results.csv"
+  },
+  {
+    "evidence_group": "45-request closed-surface rating population /126fixed /32replays",
+    "status": "requires_representative_equivalence",
+    "reason": "No surface flux; declared exact96h history unaffected by native time fix. New API changes source identity and provenance, not these closed operators.",
+    "final_use": "Retain as final-compatible screening benchmark only after new complete trajectory equivalence. Do not relabel32sector reference or field ampacity.",
+    "paths": "framework_20261217/engineering_population"
+  },
+  {
+    "evidence_group": "Surface row-mean evaporation results",
+    "status": "superseded_for_final_design",
+    "reason": "Row mean imposes evaporation on dry cells beside moist cells; production now uses local accepted state.",
+    "final_use": "Historical controls only; retain failed and negative results.",
+    "paths": "framework_20261217/physical_surface; physical_surface_v2; surface_timestep_screen"
+  },
+  {
+    "evidence_group": "Runtime-patched pointwise full840h and rain engineering",
+    "status": "requires_production_equivalence",
+    "reason": "Production promotes the same local stress law and area accounting. Actual top-material routing is now explicit; heterogeneous cases can change.",
+    "final_use": "Compare full matched production trajectories and original masks; do not migrate old journal signatures.",
+    "paths": "framework_20261217/local_surface_10mm_full; local_surface_20mm_full; local_surface_20mm_quarter; rainfall_engineering"
+  },
+  {
+    "evidence_group": "Unused extra-history native initialization",
+    "status": "invalidated_affected_initialization",
+    "reason": "Old code used earliest buffer time rather than declared -pre_h. Exact-window cases unaffected.",
+    "final_use": "Corrected full-buffer/cropped full72h tests plus saved old0.643429C diagnostic.",
+    "paths": "framework_20261217/INITIALIZATION_CORRECTION_COMPLETED.json; final_design_20261218/engineering/initialization48_*"
+  },
+  {
+    "evidence_group": "Historical fixed waveform ignoring declared shape",
+    "status": "invalidated_runner_defect",
+    "reason": "Identical constant loading is not the declared variable loading.",
+    "final_use": "Retain invalidation audit; use corrected complete waveform cases and finer verification.",
+    "paths": "framework_20261217/Fixed_Waveform_Historical_Audit.csv; fixed_waveform_engineering; waveform_current_search; waveform_fine_postverification"
+  },
+  {
+    "evidence_group": "Historical persistence/GRU sharing forecasts",
+    "status": "invalidated_runner_defect",
+    "reason": "Forecast labels did not identify distinct environmental arrays.",
+    "final_use": "Use corrected checksummed matched-input campaign; preserve historical comparisons as superseded.",
+    "paths": "framework_20261217/engineering_population; corrected_engineering legacy results"
+  },
+  {
+    "evidence_group": "Contact resistance, prescribed layers/temperatures, balanced water",
+    "status": "diagnostic_or_rejected_default",
+    "reason": "Static contact failed independent transfer; measured-future fields are conditional; maintained water is not a prediction.",
+    "final_use": "No final defaults or calibration selected from evaluation MAE.",
+    "paths": "darmstadt investigation/mechanism results; DESIGN_ADOPTION_REGISTER.csv D16-D18"
+  },
+  {
+    "evidence_group": "Material/climate/installation and uncertainty scenarios",
+    "status": "valid_declared_scenario_scope",
+    "reason": "Unchanged closed operators and original parameter perturbations remain scenarios. Surface/extra-buffer cases follow affected rules above.",
+    "final_use": "Reuse explicit configurations; residual range is not physical or ampacity CI; incomplete factorial remains incomplete.",
+    "paths": "framework_20261217/additional_engineering; controlled_spacing; engineering_transport_ablations; latest_forecast_uncertainty"
+  },
+  {
+    "evidence_group": "Silt/loam/Pierre/Montrose failures",
+    "status": "valid_unresolved_or_refused",
+    "reason": "No newly identified material curves, porosity or transferable correction.",
+    "final_use": "Retain failures and limitations. Never silently assign sand coefficients or clip wet observations.",
+    "paths": "framework_20261217/MFIV_All_Material_Results.csv; AMPACITY_PROGRESS.json; station audit"
+  }
+]

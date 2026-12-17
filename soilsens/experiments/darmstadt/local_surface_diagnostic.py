@@ -14,6 +14,8 @@ VERSION='cellwise_lagged_surface_stress_v1'
 def install():
  from soilsens.src.physics import coupled as C,hydro as H,surface as S
  original_model=C.CoupledModel.__init__;original_surface=S.SurfaceWater.__init__;original_bc=H.HydroGrid._bc_terms
+ if getattr(S,'SURFACE_EXCHANGE_VERSION',None)==VERSION:
+  return original_model,original_surface,original_bc
  def model_init(self,*a,**kw):
   original_model(self,*a,**kw);self.physical_options['surface_water_exchange']=VERSION
  def surface_init(self,t_h,rain,material,theta_top_fn,*a,**kw):

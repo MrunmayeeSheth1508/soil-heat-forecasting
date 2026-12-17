@@ -129,15 +129,13 @@ def make_model(env, cfg, hmap, *, transport=True, vapour=True, vapour_storage=Tr
                        gravity=gravity, far_head=far, theta_native0=th0, backfill_init=backfill_init, balanced=balanced, k_scale=k_scale, footprint_correction=footprint_correction,
                        conductivity_convention=conductivity_convention,property_reference_C=property_reference_C,thermal_liquid_gain=thermal_liquid_gain,liquid_face=liquid_face,angular_sectors=angular_sectors)
     if use_surface and transport:
-        top_row_mean = lambda: float(m.hy.theta[0][m.hy.active[0]].mean())
-        sf = SF.SurfaceWater(env.t_h, env.rain_mm_h, native, top_row_mean, e_pot_mm_h=e_pot_mm_h)
-        m.surface = sf; m.top_flux=sf.flux; m.hy.bnd["top"] = ("flux", sf.flux)
+        sf = SF.attach_surface(m,env.t_h,env.rain_mm_h,e_pot_mm_h=e_pot_mm_h)
     # initial native moisture clipped into the valid range, counted
     return m, flags, sf
 
 
 def assess_coupled(station, issue, mode, model="GRU_V3", *, T_limit_C=90.0, prior_A=250.0, proposed_A=None, search=True, save=True, shape_fn=None,
-                   env_override=None, tag="", physics_profile=None, search_checkpoint_dir=None, I_guess=500.0, dt_h=1.0, pre_h=PRE_H, horizon_h=HORIZON_H, **kw):
+                   env_override=None, tag="", physics_profile=None, search_checkpoint_dir=None, I_guess=500.0, dt_h=1.0, pre_h=PRE_H, horizon_h=HORIZON_H, verification_dt_h=.25, design_metadata=None, **kw):
     """Assess constant loading or an explicit absolute-ampere waveform.
 
     With search=False, shape_fn is applied at its supplied ampere values;
@@ -145,6 +143,9 @@ def assess_coupled(station, issue, mode, model="GRU_V3", *, T_limit_C=90.0, prio
     """
     t0 = time.time()
     profile_metadata=None
+    if "e_pot_mm_h" in kw:
+        demand=np.asarray(kw["e_pot_mm_h"],float)
+        kw["e_pot_mm_h"]=float(demand) if demand.ndim==0 else demand.tolist()
     if physics_profile is not None:
         from .physics_profiles import resolve_physics_profile
         kw,profile_metadata=resolve_physics_profile(physics_profile,kw)
@@ -159,8 +160,11 @@ def assess_coupled(station, issue, mode, model="GRU_V3", *, T_limit_C=90.0, prio
         raise ValueError(f"Unsupported assessment options: {sorted(kw)}")
     out = dict(station=station, issue=str(pd.Timestamp(issue)), mode=mode, model=model if mode == "trained_forecast" else None, T_limit_C=T_limit_C,
                physics_version=C.FORMULATION_VERSION, prior_A=prior_A, pre_h=pre_h, horizon_h=horizon_h, load_shape=getattr(shape_fn,"spec",None), case=case_kw, physics=model_kw, scenario=scen, tag=tag, status="ok", scope=C.COUPLED_SCOPE)
+    out["dt_h"]=dt_h;out["verification_dt_h"]=verification_dt_h if search else None
     if profile_metadata is not None:out["physical_profile"]=profile_metadata
+    if design_metadata is not None:out["design"]=copy.deepcopy(design_metadata)
     try:
+        if search and (not np.isfinite(verification_dt_h) or not 0<verification_dt_h<=dt_h):raise ValueError("Verification timestep must be positive and no larger than search timestep")
         if shape_fn is not None and not search:
             if proposed_A is not None:
                 raise ValueError("Fixed waveform uses absolute amperes; omit proposed_A to avoid ambiguous loading")
@@ -205,8 +209,8 @@ def assess_coupled(station, issue, mode, model="GRU_V3", *, T_limit_C=90.0, prio
             if search_checkpoint_dir is not None:
                 from .search_checkpoint import SearchCheckpointStore
                 store=SearchCheckpointStore(search_checkpoint_dir,dict(case=case_kw,physics=model_kw,scenario=scen,environment_sha256=out["environment_sha256"],
-                    physics_sha256=out["physics_source_sha256"],assessment_sha256=out["assessment_source_sha256"]))
-            res = C.find_current_limit(mdl, T_limit_C, prior_A, shape_fn=shape_fn, I_guess=I_guess, dt_h=dt_h, pre_h=pre_h, horizon_h=horizon_h, checkpoint_store=store)
+                    physics_sha256=out["physics_source_sha256"],assessment_sha256=out["assessment_source_sha256"],design_metadata=design_metadata,waveform_source_sha256=getattr(shape_fn,"implementation_sha256",None)))
+            res = C.find_current_limit(mdl, T_limit_C, prior_A, shape_fn=shape_fn, I_guess=I_guess, dt_h=dt_h, pre_h=pre_h, horizon_h=horizon_h, verify_dt_h=verification_dt_h, checkpoint_store=store)
             if store is not None:out["search_checkpoint_reused"]=store.reused
             traj = res.pop("trajectory", None); warm = res.pop("warm_up_rows", None)
             out["search"] = res
@@ -220,7 +224,7 @@ def assess_coupled(station, issue, mode, model="GRU_V3", *, T_limit_C=90.0, prio
             if search_checkpoint_dir is not None:
                 from .search_checkpoint import SearchCheckpointStore
                 store=SearchCheckpointStore(search_checkpoint_dir,dict(case=case_kw,physics=model_kw,scenario=scen,environment_sha256=out["environment_sha256"],
-                    physics_sha256=out["physics_source_sha256"],assessment_sha256=out["assessment_source_sha256"]))
+                    physics_sha256=out["physics_source_sha256"],assessment_sha256=out["assessment_source_sha256"],design_metadata=design_metadata,waveform_source_sha256=getattr(shape_fn,"implementation_sha256",None)))
                 store.bind(mdl,dict(kind="fixed_current",prior_A=prior_A,proposed_A=proposed_A,pre_h=pre_h,horizon_h=horizon_h,dt_h=dt_h,load_shape=out["load_shape"]))
             execute_warm=C.warm_up if store is None else store.warm_up
             execute_peak=C.peak_for if store is None else store.peak_for
@@ -230,7 +234,7 @@ def assess_coupled(station, issue, mode, model="GRU_V3", *, T_limit_C=90.0, prio
             if store is not None:out["search_checkpoint_reused"]=store.reused
             out["peak_C_at_proposed"] = pk
         if sf is not None:
-            out["surface"] = dict(infiltrated_m=sf.infiltrated_m, runoff_m=sf.runoff_m, evaporated_m=sf.evaporated_m)
+            out["surface"] = dict(infiltrated_m=sf.infiltrated_m, runoff_m=sf.runoff_m, evaporated_m=sf.evaporated_m,exchange_version=sf.exchange_version,top_hydraulic_materials=sorted(set(sf.material_names)),counter_window_h=[-float(pre_h),float(horizon_h)])
         out["balance_total_m3_per_s"] = mdl.hy.balance_total_m3_per_s()
         out["balance_gross_m3_per_s"] = mdl.hy.balance_gross_m3_per_s()
     except E.MaterialEnvironmentIncompatible as e:
@@ -242,7 +246,7 @@ def assess_coupled(station, issue, mode, model="GRU_V3", *, T_limit_C=90.0, prio
     except (ValueError, INS.UnsupportedInstallation, H.HydroError) as e:
         out.update(status="unsupported_or_failed", error=f"{type(e).__name__}: {e}"); traj = warm = None
     out["runtime_s"] = round(time.time() - t0, 1)
-    out["config_hash"] = hashlib.sha1(json.dumps([out["station"], out["issue"], mode, model, case_kw, model_kw, scen, T_limit_C, prior_A, proposed_A, pre_h, horizon_h, out["load_shape"], dt_h, C.FORMULATION_VERSION, out.get("physics_source_sha256"), out.get("environment_sha256"), tag],
+    out["config_hash"] = hashlib.sha1(json.dumps([out["station"], out["issue"], mode, model, case_kw, model_kw, scen, T_limit_C, prior_A, proposed_A, pre_h, horizon_h, out["load_shape"], dt_h, C.FORMULATION_VERSION, out.get("physics_source_sha256"), out.get("environment_sha256"), verification_dt_h if search else None, design_metadata, getattr(shape_fn,"implementation_sha256",None), tag],
                                                  sort_keys=True, default=str).encode()).hexdigest()[:12]
     if save:
         _save(out, locals().get("cfg"), traj, warm)

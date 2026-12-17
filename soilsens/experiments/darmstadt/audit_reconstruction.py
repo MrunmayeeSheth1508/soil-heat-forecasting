@@ -154,7 +154,7 @@ def main(a):
                 if rain_only and model.t_h>=-1e-10 and not surface_attached:
                     tr,rain=D.weather(W,'MF_III_CL','precipitation_mm_per_h');ta,air=D.weather(W,'MF_III_CL','air_temperature_C')
                     # Attach after thermal-only prehistory: no unobserved pre-issue rain is invented.
-                    sf=SF.SurfaceWater(tr,rain,model.hmat[bed],lambda:float(model.hy.theta[0,model.hy.active[0]].mean()),e_pot_mm_h=0.,water_temperature_fn=lambda t:float(np.interp(t,ta,air)))
+                    sf=SF.attach_surface(model,tr,rain,e_pot_mm_h=0.,water_temperature_fn=lambda t:float(np.interp(t,ta,air)))
                     model.surface=sf;model.top_flux=sf.flux;model._set_boundaries();surface_attached=True
                 end=min(model.t_h+a.dt,a.end,0. if model.t_h<0 else a.end)
                 start=model.t_h

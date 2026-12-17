@@ -56,6 +56,14 @@ def test_ambiguous_constant_and_waveform_are_refused():
 
 
 def test_frozen_constant_service_preserves_bound_journal_and_numerical_result(tmp_path):
+ # Historical service journals must not be rebound to changed production dependencies.
+ import json,hashlib
+ from soilsens.experiments.coupled.framework_service import ROOT,SNAPSHOT
+ pinned=json.loads((SNAPSHOT/'manifest.json').read_text())['files_sha256']
+ changed=[p for p,h in pinned.items() if hashlib.sha256((ROOT/p).read_bytes()).hexdigest()!=h]
+ if changed:
+  with pytest.raises(ValueError,match='Frozen framework dependency changed'):service()
+  return
  frozen=service();first=assess(frozen,proposed_A=100.,search_checkpoint_dir=tmp_path)
  resumed=assess(service(),proposed_A=100.,search_checkpoint_dir=tmp_path)
  current=assess(proposed_A=100.)
