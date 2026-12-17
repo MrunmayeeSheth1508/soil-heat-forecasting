@@ -87,8 +87,12 @@ class HydraulicMaterial:
     """
 
     def __init__(self, name, dataset_id, theta_s, theta_r=0.001, K_s=None, tortuosity=0.66, beta_thermal=4.0, n_tab=600,
-                 psi_sat_m=-0.01, specific_storage=1e-4, psi_max_pos=20.0, K_scale=1.0, dry_endpoint_head_m=None):
+                 psi_sat_m=-0.01, specific_storage=1e-4, psi_max_pos=20.0, K_scale=1.0, dry_endpoint_head_m=None, liquid_viscosity=False, stefan=False, pressure_Pa=101325., mobility_reference_C=20.):
         from scipy.optimize import least_squares
+        self.liquid_viscosity=bool(liquid_viscosity);self.stefan=bool(stefan)
+        self.pressure_Pa=float(pressure_Pa);self.mobility_reference_C=float(mobility_reference_C)
+        if not np.isfinite(self.pressure_Pa) or self.pressure_Pa<=0.:raise ValueError("Positive gas pressure required")
+        if not 0.<=self.mobility_reference_C<=60.:raise ValueError("Invalid hydraulic measurement reference temperature")
         self.name, self.dataset_id = name, dataset_id
         self.theta_s, self.theta_r = float(theta_s), float(theta_r)
         self.phi = self.theta_s
@@ -189,6 +193,8 @@ class HydraulicMaterial:
             "tortuosity": "assumed 0.66 (De Vries)", "beta_thermal": "assumed 4 (thermal vapour enhancement), not fitted",
             "pore_connectivity": "0.5 (Mualem), assumed"}
 
+        if self.liquid_viscosity:self.assumptions["liquid_viscosity"]="Incompressible viscosity-only K(T)/K(Tref), mu=2.414e-5*10**(247.8/(T_C+133.15)); reference="+str(self.mobility_reference_C)+" C"
+        if self.stefan:self.assumptions["stefan"]="Stagnant noncondensable air correction p/(p-pv), gas pressure="+str(self.pressure_Pa)+" Pa"
         if self.dry_endpoint_head_m is not None:
             self.assumptions["dry_endpoint"] = f"Unmeasured log-head adsorptive continuation below original endpoint to theta=1e-8 at h={self.dry_endpoint_head_m} m; original capillary K floor retained; not a film-flow fit"
 
@@ -234,7 +240,21 @@ class HydraulicMaterial:
 
     def D_air(self, T_C, theta):
         TK = np.asarray(T_C, float) + 273.15
-        return D_A0 * (TK / 273.15) ** 1.75 * self.tortuosity * np.maximum(self.phi - theta, 0.0)
+        diffusivity=D_A0 * (TK / 273.15) ** 1.75 * self.tortuosity * np.maximum(self.phi - theta, 0.0)
+        if self.stefan:
+            pv=self.rho_v(theta,T_C)*R_V*TK
+            if np.any(pv>=self.pressure_Pa):raise InvalidMoistureState("Vapour pressure reaches prescribed gas pressure")
+            diffusivity=diffusivity/(1.-pv/self.pressure_Pa)
+        return diffusivity
+
+    def liquid_mobility(self,T_C):
+        """Viscosity-only incompressible-water K(T)/K(Tref), not a fitted scale.
+
+        mu=2.414e-5*10**(247.8/(T_C+133.15)) Pa s; constant density
+        is retained consistently with the conserved water-equivalent storage.
+        """
+        if not self.liquid_viscosity:return np.ones_like(np.asarray(T_C,float))
+        return 10.**(247.8/(self.mobility_reference_C+133.15)-247.8/(np.asarray(T_C,float)+133.15))
 
     def K_vapour_iso(self, theta, T_C):
         """isothermal vapour flux expressed as a conductivity on the pressure-head gradient (m/s)."""
@@ -254,6 +274,26 @@ class HydraulicMaterial:
     def rho_v(self, theta, T_C):
         TK = np.asarray(T_C, float) + 273.15
         return np.exp(self.psi_of(theta) * G / (R_V * TK)) * rho_vs(T_C)
+
+
+class CassSaitoMaterial(HydraulicMaterial):
+    """Cass et al. 1984 / Saito et al. 2006 Eq.19; clay is an explicit input.
+
+    doi:10.2136/sssaj1984.03615995004800010005x
+    doi:10.2136/vzj2006.0007. No coefficient is fitted to cable temperatures.
+    """
+    def __init__(self,*args,clay_fraction,**kwargs):
+        if not np.isfinite(clay_fraction) or not 0.<clay_fraction<=1.:raise ValueError('Clay mass fraction must lie in (0,1]')
+        self.clay_fraction=float(clay_fraction)
+        super().__init__(*args,**kwargs)
+        self.assumptions['thermal_enhancement']=f'Cass/Saito Eq.19; clay fraction={self.clay_fraction}; supplied scenario/property, not inferred from temperature error'
+    def enhancement(self,theta):
+        saturation=np.clip(np.asarray(theta,float)/self.phi,0.,1.)
+        return 9.5+3*saturation-8.5*np.exp(-((1+2.6/np.sqrt(self.clay_fraction))*saturation)**4)
+    def D_vT(self,theta,T_C):
+        TK=np.asarray(T_C,float)+273.15;psi=self.psi_of(theta)
+        humidity=np.exp(psi*G/(R_V*TK));derivative=humidity*(-psi*G/(R_V*TK**2))
+        return self.enhancement(theta)*self.D_air(T_C,theta)*(rho_vs(T_C)*derivative+humidity*drho_vs_dT(T_C))
 
 
 # ---------------------------------------------------------------------------------------------- grid solver
@@ -278,7 +318,10 @@ class HydroGrid:
     """
 
     def __init__(self, dx, dy, y_edges, mat_names, materials: dict, theta_init, boundaries=None,
-                 vapour=True, vapour_storage=True, thermal_liquid=False, gravity=True, max_dtheta_iter=0.01):
+                 vapour=True, vapour_storage=True, thermal_liquid=False, gravity=True, max_dtheta_iter=0.01, thermal_liquid_gain=None):
+        if thermal_liquid_gain is not None and (not np.isfinite(thermal_liquid_gain) or thermal_liquid_gain < 0.):
+            raise ValueError("Thermal liquid gain must be finite and nonnegative")
+        self.thermal_liquid_gain=thermal_liquid_gain
         self.max_dtheta_iter = float(max_dtheta_iter)
         self.dx, self.dy = np.asarray(dx, float), np.asarray(dy, float)
         self.Nx, self.Ny = len(self.dx), len(self.dy)
@@ -348,7 +391,7 @@ class HydroGrid:
 
     # --- constitutive fields at the current iterate
     def _fields(self, theta, u, T):
-        K_l = self._by_mat(lambda M, m: M.K_of(theta[m]))
+        K_l = self._by_mat(lambda M, m: M.K_of(theta[m])*(M.liquid_mobility(T[m]) if M.liquid_viscosity else 1.))
         C_th = self._by_mat(lambda M, m: M.C_of(u[m]))
         TK = T + 273.15
         # u is already the pressure-head iterate and theta=theta_of(u).
@@ -375,8 +418,23 @@ class HydroGrid:
             Cm = (1 - np.where(theta < self.phi, rv/RHO_W, 0.)) * C_th + air * (rv/RHO_W) * G/(R_V*TK)
         else:
             m_tot, Cm = theta.copy(), C_th
-        f = surface_tension_ratio(T) if self.thermal_liquid else np.ones_like(T)
+        f = surface_tension_ratio(T) if self.thermal_liquid and self.thermal_liquid_gain is None else np.ones_like(T)
         return K_l, K_v, Cm, m_tot, f
+
+    def _liquid_factors(self, T_a, T_b, f_a, f_b):
+        """Face integral of grad(h)+h*GwT/gamma25*dgamma/dT*grad(T).
+
+        Saito 2006 Eq10/11; gain 7 is published for sand, not fitted here.
+        Head is the reference-temperature retention potential. The cross term
+        uses centred face head and the exact quadratic surface-tension change.
+        No gain multiplies the ordinary head gradient. Old option is preserved.
+        """
+        if self.thermal_liquid_gain is None:return f_a,f_b
+        def gamma(T):return 75.6-.1425*T-2.38e-4*T*T
+        tau=self.thermal_liquid_gain*(gamma(T_b)-gamma(T_a))/gamma(25.)
+        if np.any(np.abs(tau)>=2.):
+            raise HydroError("Thermal liquid cross gradient requires finer spatial resolution")
+        return 1.-tau/2.,1.+tau/2.
 
     def _face_G(self, K, kind):
         Kf = K.ravel()
@@ -422,9 +480,13 @@ class HydroGrid:
     def _phase_coefficients(self, theta, u, T):
         Kl, Kv, Cm, mass, f = self._fields(theta,u,T)
         C = self._by_mat(lambda M,m: M.C_of(u[m]))
-        dKl = self._by_mat(lambda M,m: M.dK_of(theta[m]))*C
+        dKl = self._by_mat(lambda M,m: M.dK_of(theta[m])*(M.liquid_mobility(T[m]) if M.liquid_viscosity else 1.))*C
         air = np.maximum(self.phi-theta,0.)
         dKv = np.where(air>0., Kv*(G/(R_V*(T+273.15))-C/np.maximum(air,1e-30)),0.)
+        if self.vapour and any(M.stefan for M in self.materials.values()):
+            pv=rho_vs(T)*np.exp(u*G/(R_V*(T+273.15)))*R_V*(T+273.15)
+            correction=self._by_mat(lambda M,m: pv[m]/(M.pressure_Pa-pv[m])*G/(R_V*(T[m]+273.15)) if M.stefan else np.zeros(np.count_nonzero(m)))
+            dKv+=Kv*correction
         return Kl,Kv,Cm,mass,f,dKl,dKv
 
     def _bc_terms(self, t_h, K_l, f, K_v=None, T=None):
@@ -450,11 +512,12 @@ class HydroGrid:
                 temp_fn=getattr(spec[1],"temperature",None)
                 Tb=np.broadcast_to(np.asarray(temp_fn(yb,t_h),float),cells.shape) if temp_fn else Tr[cells]
                 fb=(ff[cells] if T is None and temp_fn is None else surface_tension_ratio(Tb)) if self.thermal_liquid else np.ones_like(Tb)
+                fa,fb=self._liquid_factors(Tr[cells],Tb,ff[cells],fb)
                 Gl,Gv=2*kl[cells]*A/d,2*kv[cells]*A/d
                 dy=(yb-self.Y.ravel()[cells])*(1. if self.gravity else 0.)
-                diag[cells]+=Gl*ff[cells]+Gv
+                diag[cells]+=Gl*fa+Gv
                 rhs[cells]+=Gl*(fb*ub-dy)+Gv*ub
-                info[side]=dict(kind="head",cells=cells,Gl=Gl,Gv=Gv,ub=ub,fb=fb,dy=dy,
+                info[side]=dict(kind="head",cells=cells,Gl=Gl,Gv=Gv,ub=ub,fa=fa,fb=fb,dy=dy,
                                 Tin=Tb,assumed_temperature=temp_fn is None)
             elif spec[0]=="flux" and side=="top":
                 owner=getattr(spec[1],"__self__",None)
@@ -501,16 +564,17 @@ class HydroGrid:
         for kind in ("x","y"):
             a,b,d1,d2,A=self._face_geometry(kind)
             dy=self.y_dy if kind=="y" and self.gravity else np.zeros(len(a))
-            for K,dK,fac,gravity in [(Kl,dKl,ff,dy),(Kv,dKv,np.ones(self.N),np.zeros(len(a)))]:
+            la,lb=self._liquid_factors(T.ravel()[a],T.ravel()[b],ff[a],ff[b])
+            for K,dK,fa,fb,gravity in [(Kl,dKl,la,lb,dy),(Kv,dKv,np.ones(len(a)),np.ones(len(a)),np.zeros(len(a)))]:
                 Gf=self._face_G(K,kind);kf=K.ravel();dk=dK.ravel()
-                head=fac[b]*ur[b]-fac[a]*ur[a]-gravity;q=Gf*head
+                head=fb*ur[b]-fa*ur[a]-gravity;q=Gf*head
                 np.add.at(residual,a,-q);np.add.at(residual,b,q)
                 np.add.at(absflux,a,np.abs(q));np.add.at(absflux,b,np.abs(q))
                 if jac:
                     da=Gf**2*d1/(2*A*np.maximum(kf[a],1e-30)**2)*dk[a]
                     db=Gf**2*d2/(2*A*np.maximum(kf[b],1e-30)**2)*dk[b]
-                    np.add.at(diag,a,Gf*fac[a]-da*head);np.add.at(diag,b,Gf*fac[b]+db*head)
-                    rows.extend([a,b]);cols.extend([b,a]);vals.extend([-db*head-Gf*fac[b],da*head-Gf*fac[a]])
+                    np.add.at(diag,a,Gf*fa-da*head);np.add.at(diag,b,Gf*fb+db*head)
+                    rows.extend([a,b]);cols.extend([b,a]);vals.extend([-db*head-Gf*fb,da*head-Gf*fa])
         bd,br,info=self._bc_terms(t_h,Kl,f,Kv,T)
         residual+=bd*ur-br
         if jac:
@@ -518,7 +582,7 @@ class HydroGrid:
             for inf in info.values():
                 if inf["kind"]!="head":continue
                 cells=inf["cells"]
-                hl=inf["fb"]*inf["ub"]-ff[cells]*ur[cells]-inf["dy"]
+                hl=inf["fb"]*inf["ub"]-inf["fa"]*ur[cells]-inf["dy"]
                 hv=inf["ub"]-ur[cells]
                 diag[cells]-=inf["Gl"]*dKl.ravel()[cells]/np.maximum(Kl.ravel()[cells],1e-30)*hl
                 diag[cells]-=inf["Gv"]*dKv.ravel()[cells]/np.maximum(Kv.ravel()[cells],1e-30)*hv
@@ -577,7 +641,8 @@ class HydroGrid:
         for kind in ("x","y"):
             a,b,*_=self._face_geometry(kind)
             dy=self.y_dy if kind=="y" and self.gravity else np.zeros(len(a))
-            ql=self._face_G(Kl,kind)*(ff[b]*ur[b]-ff[a]*ur[a]-dy)
+            fa,fb=self._liquid_factors(Tr[a],Tr[b],ff[a],ff[b])
+            ql=self._face_G(Kl,kind)*(fb*ur[b]-fa*ur[a]-dy)
             qv=self._face_G(Kv,kind)*(ur[b]-ur[a])+self._vapour_face_flux(theta_n,T,kind)
             enthalpy=RHO_W*(C_W*np.where(ql>0,Tr[b],Tr[a])*ql
                             +vapour_specific_enthalpy(np.where(qv>0,Tr[b],Tr[a]))*qv)
@@ -589,7 +654,7 @@ class HydroGrid:
         for inf in info.values():
             cells=inf["cells"]
             if inf["kind"]=="head":
-                ql=inf["Gl"]*(inf["fb"]*inf["ub"]-ff[cells]*ur[cells]-inf["dy"])
+                ql=inf["Gl"]*(inf["fb"]*inf["ub"]-inf["fa"]*ur[cells]-inf["dy"])
                 qv=inf["Gv"]*(inf["ub"]-ur[cells])
             else:ql,qv=inf["ql"],inf["qv"]
             Tin=inf["Tin"]

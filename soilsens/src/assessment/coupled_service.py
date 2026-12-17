@@ -35,11 +35,15 @@ BED = {"sand_bed": ("DARM_SAND", 1620.0, 740.0, 860.0, "sand"), "silt_bed": ("DA
        "loam_bed": ("DARM_LOAM", 1750.0, 800.0, 890.0, "loam")}
 
 
-def hyd(name, **kw):
-    key = (name, tuple(sorted(kw.items())))
+def hyd(name, *, vapour_model="constant", clay_fraction=None, **kw):
+    if vapour_model not in ("constant","cass_saito"):raise ValueError("Unknown vapour model")
+    if vapour_model=="cass_saito" and clay_fraction is None:raise ValueError("Cass/Saito requires an explicit clay mass fraction")
+    key = (name, vapour_model, clay_fraction, tuple(sorted(kw.items())))
     if key not in _HCACHE:
         ds, ths = _DS[name]
-        _HCACHE[key] = H.HydraulicMaterial(name, ds, ths, **kw)
+        factory=H.CassSaitoMaterial if vapour_model=="cass_saito" else H.HydraulicMaterial
+        if vapour_model=="cass_saito":kw["clay_fraction"]=clay_fraction
+        _HCACHE[key] = factory(name, ds, ths, **kw)
     return _HCACHE[key]
 
 
@@ -79,9 +83,20 @@ def build_case(env: E.Environment, *, arrangement="single_ducted", cable_id=None
 
 
 def make_model(env, cfg, hmap, *, transport=True, vapour=True, vapour_storage=True, thermal_liquid=False, use_surface=False, backfill_init="equilibrium",
-               native_proxy="sand", gravity=True, balanced=True, refine=1.0, native_init="background", e_pot_mm_h=0.0, k_scale=1.0, K_scale=1.0, footprint_correction=True):
+               native_proxy="sand", gravity=True, balanced=True, refine=1.0, native_init="background", e_pot_mm_h=0.0, k_scale=1.0, K_scale=1.0, footprint_correction=True,
+               vapour_model="constant", clay_fraction=None, conductivity_convention="as_measured", property_reference_C=20.,
+               liquid_viscosity=False, stefan=False, thermal_liquid_gain=None, dry_endpoint_head_m=None):
     names = set(hmap.values())
-    mats = {n: hyd(n, K_scale=K_scale) if K_scale != 1.0 else hyd(n) for n in names}
+    mats = {n: hyd(n, K_scale=K_scale, vapour_model=vapour_model,
+                   clay_fraction=clay_fraction.get(n) if isinstance(clay_fraction,dict) else clay_fraction,
+                   liquid_viscosity=liquid_viscosity,stefan=stefan,dry_endpoint_head_m=dry_endpoint_head_m) for n in names}
+    if dry_endpoint_head_m is not None:
+        cfg=copy.deepcopy(cfg)
+        for name in hmap:
+            conductivity=cfg["materials"][name]["conductivity"]
+            if conductivity["type"]=="measured_curve":
+                conductivity["dry_extension"]="constant_to_zero"
+                conductivity["dry_extension_source"]="Explicit unmeasured dry limit at lowest measured matrix conductivity; paired with adsorptive dry retention tail"
     native = mats[native_proxy]
     flags = {}
     far = E.far_head_function(env, native, flags) if transport else None
@@ -93,11 +108,12 @@ def make_model(env, cfg, hmap, *, transport=True, vapour=True, vapour_storage=Tr
     th0 = _clip_init if native_init == "background" else None
     sf = None
     m = C.CoupledModel(cfg, hmap, mats, refine=refine, transport=transport, vapour=vapour, vapour_storage=vapour_storage, thermal_liquid=thermal_liquid,
-                       gravity=gravity, far_head=far, theta_native0=th0, backfill_init=backfill_init, balanced=balanced, k_scale=k_scale, footprint_correction=footprint_correction)
+                       gravity=gravity, far_head=far, theta_native0=th0, backfill_init=backfill_init, balanced=balanced, k_scale=k_scale, footprint_correction=footprint_correction,
+                       conductivity_convention=conductivity_convention,property_reference_C=property_reference_C,thermal_liquid_gain=thermal_liquid_gain)
     if use_surface and transport:
         top_row_mean = lambda: float(m.hy.theta[0][m.hy.active[0]].mean())
         sf = SF.SurfaceWater(env.t_h, env.rain_mm_h, native, top_row_mean, e_pot_mm_h=e_pot_mm_h)
-        m.surface = sf; m.hy.bnd["top"] = ("flux", sf.flux)
+        m.surface = sf; m.top_flux=sf.flux; m.hy.bnd["top"] = ("flux", sf.flux)
     # initial native moisture clipped into the valid range, counted
     return m, flags, sf
 
@@ -108,7 +124,9 @@ def assess_coupled(station, issue, mode, model="GRU_V3", *, T_limit_C=90.0, prio
     case_kw = {k: kw.pop(k) for k in list(kw) if k in ("arrangement", "cable_id", "burial_m", "backfill_material", "backfill_width_m", "h_fine_m", "h_max_m",
                                                       "native_proxy", "x_half_m", "depth_m", "circuit_spacing_m")}
     model_kw = {k: kw.pop(k) for k in list(kw) if k in ("transport", "vapour", "vapour_storage", "thermal_liquid", "use_surface", "backfill_init", "gravity",
-                                                      "balanced", "refine", "native_init", "e_pot_mm_h", "k_scale", "K_scale", "footprint_correction")}
+                                                      "balanced", "refine", "native_init", "e_pot_mm_h", "k_scale", "K_scale", "footprint_correction",
+                                                      "vapour_model", "clay_fraction", "conductivity_convention", "property_reference_C",
+                                                      "liquid_viscosity", "stefan", "thermal_liquid_gain", "dry_endpoint_head_m")}
     scen = kw.pop("scenario", None)
     if kw:
         raise ValueError(f"Unsupported assessment options: {sorted(kw)}")
@@ -132,7 +150,8 @@ def assess_coupled(station, issue, mode, model="GRU_V3", *, T_limit_C=90.0, prio
         cfg, hmap = build_case(env, prior_A=prior_A, future_A=prior_A if proposed_A is None else proposed_A, T_limit_C=T_limit_C, **case_kw)
         mdl, flags, sf = make_model(env, cfg, hmap, native_proxy=native_proxy, **model_kw)
         out["environment"]["hydraulic_boundary_flags"] = flags
-        out["hydraulic_assumptions"] = {n: m.assumptions for n, m in {k: hyd(k) for k in set(hmap.values())}.items()}
+        out["hydraulic_assumptions"] = {n: m.assumptions for n, m in mdl.hmat.items()}
+        out["active_physical_options"]=mdl.physical_options
         out["grid"] = dict(Nx=mdl.g.Nx, Ny=mdl.g.Ny, cells=mdl.g.N)
         if search:
             res = C.find_current_limit(mdl, T_limit_C, prior_A, shape_fn=shape_fn, I_guess=I_guess, dt_h=dt_h, pre_h=pre_h, horizon_h=horizon_h)

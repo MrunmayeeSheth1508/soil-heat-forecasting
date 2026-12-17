@@ -90,12 +90,20 @@ class Snapshot:
 class CoupledModel:
     def __init__(self, cfg: dict, hydraulic_map: dict, hydraulic_materials: dict, *, refine=1.0, transport=True, vapour=True,
                  vapour_storage=True, thermal_liquid=False, gravity=True, far_head=None, top_flux=None, theta0=None,
-                 theta_native0=None, backfill_init="scenario", surface=None, balanced=True, k_scale=1.0, footprint_correction=True):
+                 theta_native0=None, backfill_init="scenario", surface=None, balanced=True, k_scale=1.0, footprint_correction=True, conductivity_convention="as_measured", property_reference_C=20., thermal_liquid_gain=None):
         """hydraulic_map: config material id -> name in hydraulic_materials (HydraulicMaterial).
         surface: optional physics.surface.SurfaceWater; None keeps the top boundary CLOSED (the V4 reduced baseline)."""
         # Own mutable constitutive state: cached material factories may be shared
         # by callers, while experiment-specific coefficients belong to one model.
         hydraulic_materials=copy.deepcopy(hydraulic_materials)
+        if conductivity_convention not in ("as_measured","conductive_reference"):
+            raise ValueError("Unknown conductivity measurement convention")
+        if not np.isfinite(property_reference_C) or not 0.<=property_reference_C<=60.:
+            raise ValueError("Property measurement reference must be between 0 and 60 C")
+        self.conductivity_convention=conductivity_convention
+        self.property_reference_C=float(property_reference_C)
+        self.physical_options={} if conductivity_convention=="as_measured" else dict(conductivity_convention=conductivity_convention,property_reference_C=self.property_reference_C)
+        if thermal_liquid_gain is not None:self.physical_options["thermal_liquid_gain"]=float(thermal_liquid_gain)
         self.surface = surface
         self.balanced = balanced
         if surface is not None:
@@ -146,7 +154,7 @@ class CoupledModel:
             th0[bf] = th_bf
         self.theta0 = th0
         self.hy = H.HydroGrid(g.dx, g.dy, g.ye, names, hydraulic_materials, th0, boundaries=None, vapour=vapour,
-                              vapour_storage=vapour_storage, thermal_liquid=thermal_liquid, gravity=gravity)
+                              vapour_storage=vapour_storage, thermal_liquid=thermal_liquid, gravity=gravity, thermal_liquid_gain=thermal_liquid_gain)
         self.far_head = far_head
         self.top_flux = top_flux
         self._set_boundaries()
@@ -169,6 +177,14 @@ class CoupledModel:
                 raise DryRangeUnsupported(f"material {nm}: theta in [{th_eval[bad].min():.4f}, {th_eval[bad].max():.4f}] is outside "
                                           f"the measured conductivity curve or inside an unsampled gap (not interpolated)")
             cc += H.RHO_W*H.C_W*np.maximum(theta[sel]-self.hy.phi[sel],0.)
+            if self.conductivity_convention=="conductive_reference" and mats[nm].get("conductivity",{}).get("type")=="measured_curve":
+                material=self.hmat[self.hy.mat_names[sel][0]]
+                ref=self.property_reference_C
+                latent=H.vapour_specific_enthalpy(ref)-H.C_W*ref
+                correction=latent*material.D_vT(th_eval,np.full_like(th_eval,ref))
+                if np.any(kk-correction<=0.):
+                    raise DryRangeUnsupported("Measured apparent conductivity cannot support the specified vapour decomposition")
+                kk=kk-correction
             k[sel], Cv[sel] = kk, cc
         k[self.ground] = k[self.ground] * self.k_scale
         if getattr(self, "k_field_mult", None) is not None:      # diagnostic hypothesis tests: spatially varying conductivity multiplier (e.g. a dry crust)

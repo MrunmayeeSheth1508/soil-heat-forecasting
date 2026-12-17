@@ -1,0 +1,54 @@
+{
+  "case": "cass_cond_tl_retention",
+  "status": "ok",
+  "error": null,
+  "completed_end_h": 840.0,
+  "requested_end_h": 840.0,
+  "source_sha256": {
+    "soilsens/src/physics/coupled.py": "83ffe5c4418d68e233427337dd2afe1583712c37cf04ceb0f0eada6820d2e24f",
+    "soilsens/src/physics/hydro.py": "9b6e47febc85fd739da262ac01ea92cd5c00d61ff040500c418ded2ecf5d6998",
+    "proposal/code/07_local_ground_model/cross_section_thermal_solver.py": "2f6c5f4428a90f3462959b064a36c42b07b660bbd128a38cc20654b6336a4cc4",
+    "soilsens/experiments/darmstadt/radial_hydraulic_diagnostic.py": "cf41d77a503d81404fc3de37650868d3c50adde2622d1479bb754359f7873c36",
+    "soilsens/experiments/darmstadt/electrical_correction_screen.py": "27dd5aa28312fa6fd27b77cded20c62262d7eefc724263ab3552a9d11cda02bc"
+  },
+  "formulation": "conservative_phase_enthalpy_v5_owned_materials",
+  "physical_options": {
+    "conductivity_convention": "conductive_reference",
+    "property_reference_C": 20.0
+  },
+  "initial_state_conditioning": false,
+  "initial_field_provenance": null,
+  "initial_state_trials": [
+    {
+      "prehistory_theta_offset": 0.0,
+      "issue_theta": 0.11228527999999999,
+      "issue_sheath_C": 38.42152114152764
+    }
+  ],
+  "prehistory_theta_offset": 0.0,
+  "property_reference_C": 20.0,
+  "thermal_liquid": true,
+  "clay_fraction": 0.01,
+  "elapsed_s": 306.8862910270691,
+  "max_step_energy_defect_J_m": 1.0310090146958828e-05,
+  "max_mass_relative": 1.7471897717521927e-15,
+  "scope": "Electrical current drives every t>0 step. Only issue-time sheath/moisture inform conditioned initial states; all conditioning removed at t=0. Reference 20 C decomposition is an explicit measurement-temperature scenario, not a fitted multiplier.",
+  "temperature": {
+    "n": 4865,
+    "MAE": 12.380327282893578,
+    "RMSE": 13.7973211868783,
+    "bias": -12.358111938332845,
+    "peak_error": -18.553626219726844
+  },
+  "moisture": {
+    "n": 1474,
+    "MAE": 0.05996962713519324,
+    "RMSE": 0.06826398794446999,
+    "bias": 0.04714011227652335,
+    "peak_error": -0.009309383214047978
+  },
+  "model_drying_drop": 0.04718403950269599,
+  "observed_drying_drop": 0.0008516800000000074,
+  "initial_sheath_error_C": -8.554478858472358,
+  "initial_theta_error": -1.3877787807814457e-17
+}

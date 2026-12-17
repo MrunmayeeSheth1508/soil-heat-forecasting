@@ -17,10 +17,16 @@ def _array_sha(value):
     return _sha_bytes(str(value.shape).encode()+value.dtype.str.encode()+value.tobytes())
 
 def signatures(model):
-    return dict(config=_sha_bytes(_json(model.cfg).encode()),
+    result=dict(config=_sha_bytes(_json(model.cfg).encode()),
                 grid={k:_array_sha(v) for k,v in dict(dx=model.g.dx,dy=model.g.dy,y_edges=model.g.ye,active=model.hy.active).items()},
                 materials={name:dict(type=type(m).__module__+'.'+type(m).__qualname__,theta=_array_sha(m.th_tab),head=_array_sha(m.psi_tab),K=_array_sha(m.K_tab),beta=m.beta,tortuosity=m.tortuosity,clay=getattr(m,'clay_fraction',None)) for name,m in model.hmat.items()},
                 water_options={key:bool(getattr(model.hy,key)) for key in ['vapour','vapour_storage','gravity','thermal_liquid']})
+
+    for name,material in model.hmat.items():
+        if getattr(material,"stefan",False) or getattr(material,"liquid_viscosity",False):
+            result['materials'][name]['transport_options']={key:getattr(material,key) for key in ['stefan','liquid_viscosity','pressure_Pa','mobility_reference_C']}
+    if getattr(model,"physical_options",{}):result["physical_options"]=model.physical_options
+    return result
 
 def save_checkpoint(model,path,*,context=None,accumulators=None):
     path=Path(path);path.parent.mkdir(parents=True,exist_ok=True)

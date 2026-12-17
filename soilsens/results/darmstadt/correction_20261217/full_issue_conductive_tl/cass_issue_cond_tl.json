@@ -1,0 +1,87 @@
+{
+  "case": "cass_issue_cond_tl",
+  "status": "ok",
+  "error": null,
+  "completed_end_h": 840.0,
+  "requested_end_h": 840.0,
+  "source_sha256": {
+    "soilsens/src/physics/coupled.py": "a62e53c4a292cbf167093e89c32c07a440d5c645777451a44aca6730184885cc",
+    "soilsens/src/physics/hydro.py": "7a3a5b4beaca7cd94a82c48c472c83348c4a9f43785c137d682eae9a84d5dc90",
+    "proposal/code/07_local_ground_model/cross_section_thermal_solver.py": "2f6c5f4428a90f3462959b064a36c42b07b660bbd128a38cc20654b6336a4cc4",
+    "soilsens/experiments/darmstadt/radial_hydraulic_diagnostic.py": "cf41d77a503d81404fc3de37650868d3c50adde2622d1479bb754359f7873c36",
+    "soilsens/experiments/darmstadt/electrical_correction_screen.py": "a56b1c29ac2fade50670ff1396f38c3291dff2242b31080e66715c3fc85cbdab"
+  },
+  "formulation": "conservative_phase_enthalpy_v5_owned_materials",
+  "physical_options": {
+    "conductivity_convention": "conductive_reference",
+    "property_reference_C": 20.0
+  },
+  "initial_state_conditioning": true,
+  "initial_field_provenance": {
+    "source": "soilsens\\results\\darmstadt\\correction_20261217\\preflight\\cass_issue_issue_state.npz",
+    "sha256": "b2515bc2601c80943047ec5f5e25c475e628fc5744afc2e905432aa191808174",
+    "source_context": {
+      "case": "cass_issue",
+      "initial_state_trials": [
+        {
+          "issue_sheath_C": 47.00046338417523,
+          "issue_theta": 0.109048737762904,
+          "prehistory_theta_offset": 0.0
+        },
+        {
+          "issue_sheath_C": 46.99907232010878,
+          "issue_theta": 0.11930362448390808,
+          "prehistory_theta_offset": 0.01
+        },
+        {
+          "issue_sheath_C": 47.00032048227674,
+          "issue_theta": 0.11193386395941367,
+          "prehistory_theta_offset": 0.0031560975027319534
+        }
+      ],
+      "sources": {
+        "proposal/code/07_local_ground_model/cross_section_thermal_solver.py": "2f6c5f4428a90f3462959b064a36c42b07b660bbd128a38cc20654b6336a4cc4",
+        "soilsens/experiments/darmstadt/electrical_correction_screen.py": "5e9475134dc884d180b24a9184dc0b2fe32184fe8669db519c88b312b6fa51d0",
+        "soilsens/experiments/darmstadt/radial_hydraulic_diagnostic.py": "cf41d77a503d81404fc3de37650868d3c50adde2622d1479bb754359f7873c36",
+        "soilsens/src/physics/coupled.py": "83ffe5c4418d68e233427337dd2afe1583712c37cf04ceb0f0eada6820d2e24f",
+        "soilsens/src/physics/hydro.py": "a01a6f9ef0bf8d805f119e4059c990517ebd22f451f60ea3c8f5131feb8883a1"
+      }
+    },
+    "source_time_h": 0.0,
+    "scope": "Shared observation-initialized issue field; different future flux laws explicitly allowed; not identical-physics checkpoint resume",
+    "total_initial_water_m3_m": 2.112015580806719
+  },
+  "initial_state_trials": [
+    {
+      "prehistory_theta_offset": 0.0031560975027319534,
+      "issue_theta": 0.11544137750273195,
+      "issue_sheath_C": 9.490567276312131
+    }
+  ],
+  "prehistory_theta_offset": 0.0031560975027319534,
+  "property_reference_C": 20.0,
+  "thermal_liquid": true,
+  "clay_fraction": 0.01,
+  "elapsed_s": 300.32304096221924,
+  "max_step_energy_defect_J_m": 1.1117663234472275e-05,
+  "max_mass_relative": 5.144465482185277e-16,
+  "scope": "Electrical current drives every t>0 step. Only issue-time sheath/moisture inform conditioned initial states; all conditioning removed at t=0. Reference 20 C decomposition is an explicit measurement-temperature scenario, not a fitted multiplier.",
+  "temperature": {
+    "n": 4865,
+    "MAE": 10.953549817703207,
+    "RMSE": 12.730400589605505,
+    "bias": -10.902776902894312,
+    "peak_error": -18.241997284860552
+  },
+  "moisture": {
+    "n": 1474,
+    "MAE": 0.05953201401859962,
+    "RMSE": 0.0675350322787391,
+    "bias": 0.04584050186383603,
+    "peak_error": -0.010383891423156141
+  },
+  "model_drying_drop": 0.0490473423932002,
+  "observed_drying_drop": 0.0008516800000000074,
+  "initial_sheath_error_C": 0.025126756188676325,
+  "initial_theta_error": -0.00035141604058633313
+}

@@ -1,0 +1,41 @@
+{
+  "case": "cass_cond_tl",
+  "status": "ok",
+  "error": null,
+  "completed_end_h": 1.0,
+  "requested_end_h": 1.0,
+  "source_sha256": {
+    "soilsens/src/physics/coupled.py": "83ffe5c4418d68e233427337dd2afe1583712c37cf04ceb0f0eada6820d2e24f",
+    "soilsens/src/physics/hydro.py": "a01a6f9ef0bf8d805f119e4059c990517ebd22f451f60ea3c8f5131feb8883a1",
+    "proposal/code/07_local_ground_model/cross_section_thermal_solver.py": "2f6c5f4428a90f3462959b064a36c42b07b660bbd128a38cc20654b6336a4cc4",
+    "soilsens/experiments/darmstadt/radial_hydraulic_diagnostic.py": "cf41d77a503d81404fc3de37650868d3c50adde2622d1479bb754359f7873c36",
+    "soilsens/experiments/darmstadt/electrical_correction_screen.py": "5e9475134dc884d180b24a9184dc0b2fe32184fe8669db519c88b312b6fa51d0"
+  },
+  "formulation": "conservative_phase_enthalpy_v5_owned_materials",
+  "physical_options": {
+    "conductivity_convention": "conductive_reference",
+    "property_reference_C": 20.0
+  },
+  "initial_state_conditioning": false,
+  "initial_state_trials": [
+    {
+      "prehistory_theta_offset": 0.0,
+      "issue_theta": 0.11228527999999999,
+      "issue_sheath_C": 38.42152114152764
+    }
+  ],
+  "prehistory_theta_offset": 0.0,
+  "property_reference_C": 20.0,
+  "thermal_liquid": true,
+  "clay_fraction": 0.01,
+  "elapsed_s": 2.7069668769836426,
+  "max_step_energy_defect_J_m": 1.194654032588005e-06,
+  "max_mass_relative": 9.085103549632574e-16,
+  "scope": "Electrical current drives every t>0 step. Only issue-time sheath/moisture inform conditioned initial states; all conditioning removed at t=0. Reference 20 C decomposition is an explicit measurement-temperature scenario, not a fitted multiplier.",
+  "temperature": null,
+  "moisture": null,
+  "model_drying_drop": -8.843724438861722e-05,
+  "observed_drying_drop": 0.0009772200000180004,
+  "initial_sheath_error_C": -8.554478858472358,
+  "initial_theta_error": -1.3877787807814457e-17
+}

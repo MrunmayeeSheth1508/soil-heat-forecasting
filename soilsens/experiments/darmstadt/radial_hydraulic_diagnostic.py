@@ -67,7 +67,8 @@ class RadialWaterGrid(H.HydroGrid):
         before=self.water_content(old,prev)*self.V
         result=super()._substep(dt,T,t_h,tol,max_iter,T_previous)
         kl,kv,_,mass,f=self._fields(self.theta,self.u,T);u=self.u.ravel();ff=f.ravel()
-        ql=self._face_G(kl,'x')*(ff[self.xb]*u[self.xb]-ff[self.xa]*u[self.xa])
+        fa,fb=self._liquid_factors(T.ravel()[self.xa],T.ravel()[self.xb],ff[self.xa],ff[self.xb])
+        ql=self._face_G(kl,'x')*(fb*u[self.xb]-fa*u[self.xa])
         qv=self._face_G(kv,'x')*(u[self.xb]-u[self.xa])+self._vapour_face_flux(old,T,'x')
         weight=self.probe[self.xa].astype(int)-self.probe[self.xb].astype(int)
         liq=float((ql*weight).sum())*dt;vap=float((qv*weight).sum())*dt
