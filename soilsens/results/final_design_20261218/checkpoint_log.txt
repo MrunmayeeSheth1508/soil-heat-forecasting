@@ -1,0 +1,70 @@
+
+
+[codex/physics-audit-corrections 6fd8e58] Checkpoint final-design revalidation operational_closed_screening_dry_GRU
+ 46 files changed, 2782 insertions(+), 25 deletions(-)
+ create mode 100644 soilsens/results/final_design_20261218/checkpoint_log.txt
+ create mode 100644 soilsens/results/final_design_20261218/engineering/operational_closed_screening_dry_GRU/COMPLETED.json
+ create mode 100644 soilsens/results/final_design_20261218/engineering/operational_closed_screening_dry_GRU/PROTOCOL.json
+ create mode 100644 soilsens/results/final_design_20261218/engineering/operational_closed_screening_dry_GRU/details/20261218_003719_0cddb6416dc4/config.json
+ create mode 100644 soilsens/results/final_design_20261218/engineering/operational_closed_screening_dry_GRU/details/20261218_003719_0cddb6416dc4/result.json
+ create mode 100644 soilsens/results/final_design_20261218/engineering/operational_closed_screening_dry_GRU/details/20261218_003719_0cddb6416dc4/trajectory_at_limit.csv
+ create mode 100644 soilsens/results/final_design_20261218/engineering/operational_closed_screening_dry_GRU/details/20261218_003719_0cddb6416dc4/warm_up.csv
+ create mode 100644 soilsens/results/final_design_20261218/engineering/operational_closed_screening_dry_GRU/details/registry.sqlite
+ create mode 100644 soilsens/results/final_design_20261218/engineering/operational_closed_screening_dry_GRU/journal/candidate_6567f7a5a968668ed0e4a2d6/latest.json
+ create mode 100644 soilsens/results/final_design_20261218/engineering/operational_closed_screening_dry_GRU/journal/candidate_6567f7a5a968668ed0e4a2d6/t_0x1_0000000000000pm2_d5bd5bf0ab40.json
+ create mode 100644 soilsens/results/final_design_20261218/engineering/operational_closed_screening_dry_GRU/journal/candidate_6567f7a5a968668ed0e4a2d6/t_0x1_0000000000000pm2_d5bd5bf0ab40.npz
+ create mode 100644 soilsens/results/final_design_20261218/engineering/operational_closed_screening_dry_GRU/journal/candidate_6567f7a5a968668ed0e4a2d6/t_0x1_2000000000000pp6_1b7cf4aba4a0.json
+ create mode 100644 soilsens/results/final_design_20261218/engineering/operational_closed_screening_dry_GRU/journal/candidate_6567f7a5a968668ed0e4a2d6/t_0x1_2000000000000pp6_1b7cf4aba4a0.npz
+ create mode 100644 soilsens/results/final_design_20261218/engineering/operational_closed_screening_dry_GRU/journal/candidate_6567f7a5a968668ed0e4a2d6/t_0x1_2200000000000pp5_ae1d4ac43b7d.json
+ create mode 100644 soilsens/results/final_design_20261218/engineering/operational_closed_screening_dry_GRU/journal/candidate_6567f7a5a968668ed0e4a2d6/t_0x1_2200000000000pp5_ae1d4ac43b7d.npz
+ create mode 100644 soilsens/results/final_design_20261218/engineering/operational_closed_screening_dry_GRU/journal/candidate_6567f7a5a968668ed0e4a2d6/t_0x1_8200000000000pp5_ecedc11422b8.json
+ create mode 100644 soilsens/results/final_design_20261218/engineering/operational_closed_screening_dry_GRU/journal/candidate_6567f7a5a968668ed0e4a2d6/t_0x1_8200000000000pp5_ecedc11422b8.npz
+ create mode 100644 soilsens/results/final_design_20261218/engineering/operational_closed_screening_dry_GRU/journal/candidate_6567f7a5a968668ed0e4a2d6/t_0x1_8400000000000pp4_2de5679c3fdc.json
+ create mode 100644 soilsens/results/final_design_20261218/engineering/operational_closed_screening_dry_GRU/journal/candidate_6567f7a5a968668ed0e4a2d6/t_0x1_8400000000000pp4_2de5679c3fdc.npz
+ create mode 100644 soilsens/results/final_design_20261218/engineering/operational_closed_screening_dry_GRU/journal/candidate_6567f7a5a968668ed0e4a2d6/t_0x1_8800000000000pp3_735baba30156.json
+ create mode 100644 soilsens/results/final_design_20261218/engineering/operational_closed_screening_dry_GRU/journal/candidate_6567f7a5a968668ed0e4a2d6/t_0x1_8800000000000pp3_735baba30156.npz
+ create mode 100644 soilsens/results/final_design_20261218/engineering/operational_closed_screening_dry_GRU/journal/candidate_6567f7a5a968668ed0e4a2d6/t_0x1_e200000000000pp5_1a20fc11e953.json
+ create mode 100644 soilsens/results/final_design_20261218/engineering/operational_closed_screening_dry_GRU/journal/candidate_6567f7a5a968668ed0e4a2d6/t_0x1_e200000000000pp5_1a20fc11e953.npz
+ create mode 100644 soilsens/results/final_design_20261218/engineering/operational_closed_screening_dry_GRU/journal/identity.json
+ create mode 100644 soilsens/results/final_design_20261218/engineering/operational_closed_screening_dry_GRU/journal/warm_0x1.0000000000000p-2/latest.json
+ create mode 100644 soilsens/results/final_design_20261218/engineering/operational_closed_screening_dry_GRU/journal/warm_0x1.0000000000000p-2/t_0x0_0pp0_573693d71774.json
+ create mode 100644 soilsens/results/final_design_20261218/engineering/operational_closed_screening_dry_GRU/journal/warm_0x1.0000000000000p-2/t_0x0_0pp0_573693d71774.npz
+ create mode 100644 soilsens/results/final_design_20261218/engineering/operational_closed_screening_dry_GRU/journal/warm_0x1.0000000000000p-2/t_m0x1_1e00000000000pp5_e50e00632c05.json
+ create mode 100644 soilsens/results/final_design_20261218/engineering/operational_closed_screening_dry_GRU/journal/warm_0x1.0000000000000p-2/t_m0x1_1e00000000000pp5_e50e00632c05.npz
+ create mode 100644 soilsens/results/final_design_20261218/engineering/operational_closed_screening_dry_GRU/journal/warm_0x1.0000000000000p-2/t_m0x1_1f00000000000pp6_322c2add6855.json
+ create mode 100644 soilsens/results/final_design_20261218/engineering/operational_closed_screening_dry_GRU/journal/warm_0x1.0000000000000p-2/t_m0x1_1f00000000000pp6_322c2add6855.npz
+ create mode 100644 soilsens/results/final_design_20261218/engineering/operational_closed_screening_dry_GRU/journal/warm_0x1.0000000000000p-2/t_m0x1_4f00000000000pp6_acdc024d0d7b.json
+ create mode 100644 soilsens/results/final_design_20261218/engineering/operational_closed_screening_dry_GRU/journal/warm_0x1.0000000000000p-2/t_m0x1_4f00000000000pp6_acdc024d0d7b.npz
+ create mode 100644 soilsens/results/final_design_20261218/engineering/operational_closed_screening_dry_GRU/journal/warm_0x1.0000000000000p-2/t_m0x1_7800000000000pp3_c8974f961395.json
+ create mode 100644 soilsens/results/final_design_20261218/engineering/operational_closed_screening_dry_GRU/journal/warm_0x1.0000000000000p-2/t_m0x1_7800000000000pp3_c8974f961395.npz
+ create mode 100644 soilsens/results/final_design_20261218/engineering/operational_closed_screening_dry_GRU/journal/warm_0x1.0000000000000p-2/t_m0x1_7c00000000000pp4_6324d3024adb.json
+ create mode 100644 soilsens/results/final_design_20261218/engineering/operational_closed_screening_dry_GRU/journal/warm_0x1.0000000000000p-2/t_m0x1_7c00000000000pp4_6324d3024adb.npz
+ create mode 100644 soilsens/results/final_design_20261218/engineering/operational_closed_screening_dry_GRU/journal/warm_0x1.0000000000000p-2/t_m0x1_7e00000000000pp5_db9e49a0372a.json
+ create mode 100644 soilsens/results/final_design_20261218/engineering/operational_closed_screening_dry_GRU/journal/warm_0x1.0000000000000p-2/t_m0x1_7e00000000000pp5_db9e49a0372a.npz
+ create mode 100644 soilsens/results/final_design_20261218/engineering/operational_closed_screening_dry_GRU/journal/warm_0x1.0000000000000p-2/t_m0x1_7f00000000000pp6_07adeee18c00.json
+ create mode 100644 soilsens/results/final_design_20261218/engineering/operational_closed_screening_dry_GRU/journal/warm_0x1.0000000000000p-2/t_m0x1_7f00000000000pp6_07adeee18c00.npz
+ create mode 100644 soilsens/results/final_design_20261218/engineering/operational_closed_screening_dry_GRU/journal/warm_0x1.0000000000000p-2/t_m0x1_de00000000000pp5_49201679a1b1.json
+ create mode 100644 soilsens/results/final_design_20261218/engineering/operational_closed_screening_dry_GRU/journal/warm_0x1.0000000000000p-2/t_m0x1_de00000000000pp5_49201679a1b1.npz
+ create mode 100644 soilsens/results/final_design_20261218/logs/operational_closed_screening_dry_GRU.log
+
+To github.com:Tanishi1/soil-heat-forecasting.git
+   adde641..6fd8e58  HEAD -> codex/physics-audit-corrections
+
+## codex/physics-audit-corrections...origin/codex/physics-audit-corrections
+
+Traceback (most recent call last):
+  File "C:\Users\jtani\Documents\Codex\2026-12-17\c-users-jtani-gemini-antigravity-scratch\work\framework\checkpoint_final_design.py", line 37, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "C:\Users\jtani\Documents\Codex\2026-12-17\c-users-jtani-gemini-antigravity-scratch\work\framework\checkpoint_final_design.py", line 30, in main
+    print(git('diff','--check'))
+          ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jtani\Documents\Codex\2026-12-17\c-users-jtani-gemini-antigravity-scratch\work\framework\checkpoint_final_design.py", line 12, in git
+    def git(*args):return subprocess.check_output(['git','-c','gc.auto=0','-c','maintenance.auto=false',*args],cwd=R,text=True,stderr=subprocess.STDOUT)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jtani\AppData\Local\Programs\Python\Python312\Lib\subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jtani\AppData\Local\Programs\Python\Python312\Lib\subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', '-c', 'gc.auto=0', '-c', 'maintenance.auto=false', 'diff', '--check']' returned non-zero exit status 2.

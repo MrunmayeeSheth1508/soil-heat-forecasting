@@ -1,0 +1,16 @@
+{
+  "updated_utc": "2026-12-17T19:08:53.771254+00:00",
+  "requirements": 37,
+  "retraining_required": false,
+  "reason": "No adopted input/feature/target/training change. Selected checkpoint/scaler retained.",
+  "remaining": [
+    "Cohesive-soil temperature accuracy and experimentally unknown prehistory",
+    "Station-specific native hydraulic/thermal descriptors; Pierre unsupported",
+    "Wet-end measured-property support refusals at Montrose",
+    "Fully converged wetting fronts and atmospheric-demand forcing",
+    "Prospective field cable/ampacity validation",
+    "Complete V4 material/climate/installation factorial and probabilistic physical uncertainty",
+    "Full direct LightGBM720-regressor representation, static site descriptors, capped-run convergence and all-development refit"
+  ],
+  "scope": "Final design consolidation does not erase incomplete original V4 scope or scientific accuracy limits."
+}

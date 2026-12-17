@@ -1,8 +1,8 @@
 {
-  "updated_utc": "2026-12-17T19:07:27.635762+00:00",
+  "updated_utc": "2026-12-17T19:15:48.915364+00:00",
   "active": null,
   "engineering_requested": 10,
-  "engineering_completed": 1,
+  "engineering_completed": 4,
   "engineering": [
     {
       "id": "operational_closed_screening_dry_GRU",
@@ -10,6 +10,27 @@
       "I_star_A": null,
       "multiplier": null,
       "peak_C": 80.53008363602153
+    },
+    {
+      "id": "surface_screening_observed_with_rain",
+      "status": "ok",
+      "I_star_A": null,
+      "multiplier": null,
+      "peak_C": 89.3918270115746
+    },
+    {
+      "id": "surface_screening_observed_without_future_rain",
+      "status": "ok",
+      "I_star_A": null,
+      "multiplier": null,
+      "peak_C": 89.45550460826257
+    },
+    {
+      "id": "surface_screening_GRU_unavailable_future_rain",
+      "status": "ok",
+      "I_star_A": null,
+      "multiplier": null,
+      "peak_C": 89.10839283487643
     }
   ],
   "physical": [],

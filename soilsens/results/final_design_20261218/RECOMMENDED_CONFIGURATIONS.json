@@ -122,5 +122,36 @@
   "constant_verification_dt_h": 0.25,
   "waveform_verification_dt_h": 0.125,
   "surface_exchange": "cellwise_lagged_surface_stress_v1",
-  "scope": "Numerically verified, material-scoped research design; station native hydraulics remain a declared proxy. No universal soil or field-certified ampacity claim."
+  "scope": "Numerically verified, material-scoped research design; station native hydraulics remain a declared proxy. No universal soil or field-certified ampacity claim.",
+  "api_default_arguments": {
+    "fidelity": "reference",
+    "model": null,
+    "evaporation_mm_h": null,
+    "evaporation_source": null,
+    "load_shape_spec": null,
+    "search": true,
+    "proposed_A": null,
+    "prior_A": 250.0,
+    "pre_h": 96.0,
+    "horizon_h": 72.0,
+    "T_limit_C": 90.0,
+    "I_guess": null,
+    "dt_h": null,
+    "verification_dt_h": null,
+    "env_override": null,
+    "save": true,
+    "search_checkpoint_dir": null,
+    "tag": ""
+  },
+  "effective_numerical_defaults": {
+    "constant_search_dt_h": 1.0,
+    "constant_verification_dt_h": 0.25,
+    "waveform_search_dt_h": 1.0,
+    "waveform_verification_dt_h": 0.125,
+    "fixed_constant_dt_h": 0.25,
+    "fixed_waveform_dt_h": 0.125
+  },
+  "geometry_definition": "DEFAULT_INSTALLATION_GEOMETRY.json",
+  "recommended_evaluation_installation": "Explicit single_direct in the matched engineering benchmark; other supported arrangements have separately labelled representative results.",
+  "recommended_api_source_sha256": "deffa67af8873ec00e5dab3995c337f7b044d436c3769dbec354463ce7cb90a2"
 }
