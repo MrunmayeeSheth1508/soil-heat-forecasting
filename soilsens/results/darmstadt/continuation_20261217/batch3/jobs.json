@@ -1,0 +1,102 @@
+[
+  {
+    "id": "silt_thermal",
+    "args": [
+      "soilsens/experiments/darmstadt/electrical_correction_screen.py",
+      "--root",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting",
+      "--out",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\darmstadt\\continuation_20261217\\mfiii_silt_thermal",
+      "--bed",
+      "silt",
+      "--angular",
+      "8",
+      "--cases",
+      "base_cond_gain1_integral",
+      "--warm-mode",
+      "thermal",
+      "--end",
+      "840"
+    ]
+  },
+  {
+    "id": "silt_coupled",
+    "args": [
+      "soilsens/experiments/darmstadt/electrical_correction_screen.py",
+      "--root",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting",
+      "--out",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\darmstadt\\continuation_20261217\\mfiii_silt_coupled",
+      "--bed",
+      "silt",
+      "--angular",
+      "8",
+      "--cases",
+      "base_cond_gain1_integral",
+      "--warm-mode",
+      "coupled",
+      "--end",
+      "840"
+    ]
+  },
+  {
+    "id": "loam_thermal",
+    "args": [
+      "soilsens/experiments/darmstadt/electrical_correction_screen.py",
+      "--root",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting",
+      "--out",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\darmstadt\\continuation_20261217\\mfiii_loam_thermal",
+      "--bed",
+      "loam",
+      "--angular",
+      "8",
+      "--cases",
+      "base_cond_gain1_integral",
+      "--warm-mode",
+      "thermal",
+      "--end",
+      "840"
+    ]
+  },
+  {
+    "id": "loam_coupled",
+    "args": [
+      "soilsens/experiments/darmstadt/electrical_correction_screen.py",
+      "--root",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting",
+      "--out",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\darmstadt\\continuation_20261217\\mfiii_loam_coupled",
+      "--bed",
+      "loam",
+      "--angular",
+      "8",
+      "--cases",
+      "base_cond_gain1_integral",
+      "--warm-mode",
+      "coupled",
+      "--end",
+      "840"
+    ]
+  },
+  {
+    "id": "sand_rain_h2",
+    "args": [
+      "soilsens/experiments/darmstadt/electrical_correction_screen.py",
+      "--root",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting",
+      "--out",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\darmstadt\\continuation_20261217\\sand_rain_h2",
+      "--angular",
+      "8",
+      "--h-fine",
+      ".002",
+      "--cases",
+      "cass_cond_gain7_integral_rain",
+      "--evap-ra",
+      "25",
+      "--end",
+      "840"
+    ]
+  }
+]

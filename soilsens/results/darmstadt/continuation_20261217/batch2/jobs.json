@@ -1,0 +1,122 @@
+[
+  {
+    "id": "residual1001",
+    "args": [
+      "soilsens/experiments/coupled/engineering_extensions.py",
+      "--root",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting",
+      "--out",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\darmstadt\\continuation_20261217\\extensions_residual1001",
+      "--case",
+      "residual1001"
+    ]
+  },
+  {
+    "id": "residual1002",
+    "args": [
+      "soilsens/experiments/coupled/engineering_extensions.py",
+      "--root",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting",
+      "--out",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\darmstadt\\continuation_20261217\\extensions_residual1002",
+      "--case",
+      "residual1002"
+    ]
+  },
+  {
+    "id": "residual1003",
+    "args": [
+      "soilsens/experiments/coupled/engineering_extensions.py",
+      "--root",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting",
+      "--out",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\darmstadt\\continuation_20261217\\extensions_residual1003",
+      "--case",
+      "residual1003"
+    ]
+  },
+  {
+    "id": "warm48",
+    "args": [
+      "soilsens/experiments/coupled/engineering_extensions.py",
+      "--root",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting",
+      "--out",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\darmstadt\\continuation_20261217\\extensions_warm48",
+      "--case",
+      "warm48"
+    ]
+  },
+  {
+    "id": "warm144",
+    "args": [
+      "soilsens/experiments/coupled/engineering_extensions.py",
+      "--root",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting",
+      "--out",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\darmstadt\\continuation_20261217\\extensions_warm144",
+      "--case",
+      "warm144"
+    ]
+  },
+  {
+    "id": "pm",
+    "args": [
+      "soilsens/experiments/coupled/engineering_extensions.py",
+      "--root",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting",
+      "--out",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\darmstadt\\continuation_20261217\\extensions_pm",
+      "--case",
+      "pm"
+    ]
+  },
+  {
+    "id": "trefoil",
+    "args": [
+      "soilsens/experiments/coupled/engineering_extensions.py",
+      "--root",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting",
+      "--out",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\darmstadt\\continuation_20261217\\extensions_trefoil",
+      "--case",
+      "trefoil"
+    ]
+  },
+  {
+    "id": "balanced",
+    "args": [
+      "soilsens/experiments/coupled/engineering_extensions.py",
+      "--root",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting",
+      "--out",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\darmstadt\\continuation_20261217\\extensions_balanced",
+      "--case",
+      "balanced"
+    ]
+  },
+  {
+    "id": "kminus15",
+    "args": [
+      "soilsens/experiments/coupled/engineering_extensions.py",
+      "--root",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting",
+      "--out",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\darmstadt\\continuation_20261217\\extensions_kminus15",
+      "--case",
+      "kminus15"
+    ]
+  },
+  {
+    "id": "kplus15",
+    "args": [
+      "soilsens/experiments/coupled/engineering_extensions.py",
+      "--root",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting",
+      "--out",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\darmstadt\\continuation_20261217\\extensions_kplus15",
+      "--case",
+      "kplus15"
+    ]
+  }
+]

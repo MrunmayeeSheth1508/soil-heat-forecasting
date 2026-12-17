@@ -27,19 +27,16 @@ PHYSICS = {
 _RES = {}
 
 
-def residual_pool(variant="V3", seed=20260001):
-    """Development (2016-2017 validation) residual trajectories: observed minus forecast (what must be ADDED to a forecast to give the
-    recorded outcome), complete 72 h x 5 depth temperature AND moisture trajectories only (temporal and cross-depth dependence kept)."""
-    import numpy as np
-    key = (variant, seed)
+def residual_pool(variant="V3", seed=20260001, *, protocol="purged", model=None):
+    """Explicitly matched purged development pool; historical mixing is refused."""
+    from soilsens.src.forecasting.development_residuals import development_residuals
+    if seed != 20260001:
+        raise ValueError("Only the saved purged single-seed model has matching residual predictions")
+    selected = model or "GRUp_" + variant
+    key = (selected, protocol)
     if key not in _RES:
-        cache = ROOT / "soilsens" / "models" / "cache"
-        v = np.load(cache / "val.npz", allow_pickle=True)
-        yT, yM, mT, mM, T0 = v["yT"], v["yM"], v["mT"], v["mM"], v["T0"]
-        pr = np.load(ROOT / "soilsens" / "results" / "forecast" / "multiseed" / f"pred_gru_{variant}_s{seed}_val.npz")
-        complete = mT.all((1, 2)) & mM.all((1, 2))
-        idx = np.where(complete)[0]
-        _RES[key] = (yT[idx] - pr["dT"][idx], yM[idx] - pr["M"][idx], idx, int(complete.sum()), len(yT))
+        t, m, idx, data, metadata = development_residuals(selected, protocol=protocol, root=ROOT)
+        _RES[key] = (t, m, idx, len(idx), metadata["n_target_rows"])
     return _RES[key]
 
 
@@ -71,6 +68,7 @@ def work(spec):
     kw = dict(PHYSICS[spec.get("physics", "liquid_vapour")])
     kw.update(spec.get("kw", {}))
     t0 = time.time()
+    residual_metadata = None
     try:
         env_override = None
         shape_fn=load_shape(spec.get("shape"))
@@ -78,9 +76,21 @@ def work(spec):
             import numpy as np
             from soilsens.src.forecasting.inference import forecast_issue
             from soilsens.src.physics import environment as E
-            rT, rM, _, _, _ = residual_pool()
-            j = int(np.random.default_rng(spec["residual"]["seed"]).integers(len(rT)))
-            env_override = E.with_residual(E.build_environment(forecast_issue(spec["station"], spec["issue"], spec.get("model", "GRUens_V3")), "trained_forecast"), rT[j], rM[j])
+            from soilsens.src.forecasting.development_residuals import development_residuals
+            model = spec.get("model", "GRUp_V3")
+            residual = spec["residual"]
+            if residual.get("variant") and ("_" + residual["variant"]) not in model:
+                raise ValueError("Requested residual variant differs from assessment model")
+            rT, rM, indices, development, residual_metadata = development_residuals(
+                model, protocol=residual.get("protocol", "purged"), root=ROOT)
+            j = int(np.random.default_rng(residual["seed"]).integers(len(rT)))
+            original = int(indices[j])
+            residual_metadata = dict(residual_metadata, draw_seed=residual["seed"], pool_index=j,
+                target_row=original, source_station=str(development["station"][original]),
+                source_issue=str(development["time"][original]))
+            env_override = E.with_residual(E.build_environment(forecast_issue(spec["station"], spec["issue"], model),
+                "trained_forecast", pre_h=spec.get("pre_h", 96)), rT[j], rM[j])
+            env_override.provenance["residual_source"] = residual_metadata
         o = assess_coupled(spec["station"], spec["issue"], spec["mode"], spec.get("model", "GRUens_V3"), T_limit_C=spec.get("T_limit_C", 90.0),
                            prior_A=spec.get("prior_A", 250.0), proposed_A=spec.get("prior_A", 250.0), search=True, save=False, I_guess=spec.get("I_guess", 550.0),
                            dt_h=spec.get("dt_h", 1.0), pre_h=spec.get("pre_h",96), shape_fn=shape_fn, tag=spec["id"], env_override=env_override, **kw)
@@ -98,6 +108,7 @@ def work(spec):
         row=dict(id=spec["id"],status="unsupported_load_shape",error=str(e),group=spec.get("group"))
     except Exception as e:                       # keep the failure
         row = dict(id=spec["id"], status="exception", error=repr(e), runtime_s=round(time.time() - t0, 1), group=spec.get("group"))
+    row["residual_provenance"]=residual_metadata
     row["physics_version"]=FORMULATION_VERSION
     return row
 
