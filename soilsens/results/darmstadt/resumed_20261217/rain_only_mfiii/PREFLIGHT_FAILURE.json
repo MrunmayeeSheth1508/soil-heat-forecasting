@@ -1,0 +1,5 @@
+{
+  "status": "failed_preflight",
+  "error": "Relative root could not contain the absolute executed-runner path during source hashing; no physical timesteps executed",
+  "completed_end_h": null
+}

@@ -1,0 +1,19 @@
+{
+  "status": "verified",
+  "branch": "codex/physics-audit-corrections",
+  "tests_passed": 151,
+  "historical_files_unchanged": 501,
+  "historical_changes": [],
+  "executed_source_references_resolved": 4690,
+  "unique_executed_source_hashes": 68,
+  "missing_source_references": [],
+  "evidence_files": 400,
+  "evidence_manifest_sha256": "501cefe43b362dae3929016122e951f48c4e89a03562100d46c13c93ed8beeef",
+  "field_validation_claimed": false,
+  "transaction_contract": "all_exits_restore_v2",
+  "inadmissible_historical_failed_state": "cass_electrical_mfiii/sand_reconciled_liquid_vapour_final_state.npz; see FAILED_STATE_VALIDITY.json",
+  "merge_into_main": false,
+  "scope": "File bytes and source references verified before final commit; Git commit/push/clean-tree receipt is recorded after commit.",
+  "workspace_archive_files_verified": 75,
+  "workspace_archive_manifest_sha256": "61ea8b564010001beec98ecedc0a6faeb61ca59fdecc961ebfcb90bf3d94aada"
+}

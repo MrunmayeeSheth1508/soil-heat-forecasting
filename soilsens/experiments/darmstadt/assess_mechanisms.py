@@ -35,7 +35,7 @@ for folder in ['full_sf_v2','full_mfiv']:
     if d.get('status')!='ok':continue
     frame=pd.read_csv(f.with_suffix('.csv'))
     thermal.append(dict(experiment=d.get('experiment',d['name']),case=d['name'],end_h=float(frame.t_h.max()),theta_scenario=d['theta_scenario'],conductor_MAE_C=d.get('thermal',{}).get('MAE',d.get('conductor',{}).get('MAE_C')),pipe_MAE_C=d.get('pipe',{}).get('MAE_C'),max_step_energy_defect_J_m=d['max_energy_residual_J_m'],source=f.relative_to(ROOT).as_posix()))
-for folder in ['full_mfiii','rain_only_mfiii_v2','cass_electrical_mfiii','cass_electrical_4mm']:
+for folder in ['full_mfiii','rain_only_mfiii_v2','cass_electrical_mfiii','cass_electrical_4mm','full_mfiii_sand_4mm']:
  for bed in ['sand','silt','loam']:
     f=NEW/folder/(bed+'_reconciled_liquid_vapour.csv')
     if not f.exists():continue
@@ -44,7 +44,7 @@ for folder in ['full_mfiii','rain_only_mfiii_v2','cass_electrical_mfiii','cass_e
         for moist,col in [(False,'T_sheath_model_C'),(True,'theta_probe_model')]:
             t,y=targets('MF_III_CL_'+('VWC_' if moist else 'sheath_')+bed,moist)
             result=errors(t,y,frame.t_h,frame[col],lo,hi,strict)
-            window.append(dict(run=folder,bed=bed,observable='theta_fraction' if moist else 'sheath_C',window=label,completed_end_h=float(frame.t_h.max()),run_status=info['status'],**result))
+            window.append(dict(run=folder,bed=bed,observable='theta_fraction' if moist else 'sheath_C',window=label,window_complete=bool(float(frame.t_h.max())>=hi),scored_end_h=min(float(frame.t_h.max()),hi),completed_end_h=float(frame.t_h.max()),run_status=info['status'],**result))
 pd.DataFrame(thermal).to_csv(a.out/'Full_Thermal_Reconstruction.csv',index=False);windows=pd.DataFrame(window);windows.to_csv(a.out/'MFIII_Separate_Windows.csv',index=False)
 controls=[]
 for folder in ['locked_baseline_recovered','locked_background','locked_gravity_K','locked_phase','locked_vapour_ablations']:
@@ -86,7 +86,7 @@ for row,bed in enumerate(['sand','silt','loam']):
 ax[0,0].legend(fontsize=8);ax[0,1].legend(fontsize=8)
 for aa in ax[-1]:aa.set_xlabel('Elapsed hours')
 fig.suptitle('Full MF III reconstruction: numerical conservation does not imply field validation');fig.tight_layout();fig.savefig(a.out/'MFIII_Full_Record.png',dpi=160);plt.close(fig)
-fig,ax=plt.subplots(2,1,figsize=(11,7),sharex=True);t,v=targets('MF_III_CL_VWC_sand',True);ax[0].plot(t[t<=648],v[t<=648],color='black',lw=1.1,label='Observed FDR')
+fig,ax=plt.subplots(2,1,figsize=(14,7),sharex=True);t,v=targets('MF_III_CL_VWC_sand',True);ax[0].plot(t[t<=648],v[t<=648],color='black',lw=1.1,label='Observed FDR')
 ax[0].plot(coarse.t_h,coarse.theta_probe,color='#c54b36',label='Measured sheath, coupled soil T (4 mm)')
 ax[0].plot(fine.t_h,fine.theta_probe,color='#e18c37',ls='--',label='Measured sheath, coupled soil T (2 mm)')
 ax[0].plot(locked.t_h,locked.theta_probe,color='#26798e',label='Locked full soil T, baseline')
@@ -95,10 +95,13 @@ for folder in ['locked_background','locked_gravity_K','locked_phase','locked_vap
     d=load(f)
     if 'mode' in d and f.with_suffix('.csv').exists():
         df=pd.read_csv(f.with_suffix('.csv'));ax[0].plot(df.t_h,df.theta_probe,lw=.8,alpha=.75,label='Locked T: '+d['mode'])
+transfer=NEW/'cass_measured_sheath/sand_dry_endpoint_cass_0p01.csv'
+if transfer.exists():
+    d=pd.read_csv(transfer);ax[0].plot(d.t_h,d.theta_probe,color='#7540a2',ls='--',lw=1.3,label='Cass: measured sheath, evolving soil T')
 ax[1].plot(coarse.t_h,coarse.temperature_probe_C,color='#c54b36',label='Coupled probe-region T');ax[1].plot(locked.t_h,locked.temperature_probe_C,color='#26798e',label='Unmeasured locked probe-region T')
-ax[0].set_ylabel('Sand water fraction');ax[1].set_ylabel('Probe-region temperature (C)');ax[1].set_xlabel('Elapsed hours');ax[0].legend(ncol=2,fontsize=7);ax[1].legend(fontsize=8)
+ax[0].set_ylabel('Sand water fraction');ax[1].set_ylabel('Probe-region temperature (C)');ax[1].set_xlabel('Elapsed hours');ax[0].legend(loc='upper left',bbox_to_anchor=(1.015,1),ncol=1,fontsize=7,frameon=False);ax[1].legend(fontsize=8)
 for aa in ax:aa.grid(alpha=.2);aa.set_xlim(0,648)
-fig.suptitle('Hydraulic mechanisms under distinct temperature constraints — conditional diagnostics');fig.tight_layout();fig.savefig(a.out/'Hydraulic_Mechanisms.png',dpi=160);plt.close(fig)
+fig.suptitle('Hydraulic mechanisms under distinct temperature constraints — conditional diagnostics');fig.subplots_adjust(left=.075,right=.74,bottom=.10,top=.91,hspace=.12);fig.savefig(a.out/'Hydraulic_Mechanisms.png',dpi=160);plt.close(fig)
 observed_t,observed_y=targets('MF_III_CL_VWC_sand',True)
 drop=float(observed_y[0]-np.interp(648,observed_t,observed_y));summary=dict(observed_sand_drop_0_648=drop,locked_drop_from_initial=load(NEW/'locked_baseline_recovered/baseline.json')['model_drying_drop'],coupled_sheath_constrained_drop=load(OLD/'hydraulic_dry_endpoint/sand_dry_endpoint.json')['model_drying_drop'],full_thermal_runs=len(thermal),locked_modes_final_records=len(controls),mfiii_window_rows=len(windows),numerical=verification)
 dump('Assessment_Summary.json',summary)
@@ -107,5 +110,5 @@ if not a.allow_running:
     assert len(thermal)==16,('incomplete thermal set',len(thermal))
     assert len(controls)==11,('incomplete hydraulic set',len(controls))
     assert (NEW/'fine/sand_dry_endpoint.json').exists(),'fine-grid run is still active'
-    assert len(windows)==48,('incomplete MF III windows',len(windows))
+    assert len(windows)==54,('incomplete MF III windows',len(windows))
 print(json.dumps(summary,indent=2),flush=True)

@@ -1,0 +1,32 @@
+{
+  "formulation": "conservative_phase_enthalpy_v5_owned_materials",
+  "transaction_contract": "all_exits_restore_v2",
+  "replays": {
+    "transaction_verified_default4": {
+      "previous": "full_mfiii_sand_4mm",
+      "rows": 1681,
+      "end_h": 840.0,
+      "max_numeric_trajectory_difference": 0.0,
+      "csv_bytes_identical": true
+    },
+    "transaction_verified_cass4": {
+      "previous": "cass_electrical_4mm",
+      "rows": 1681,
+      "end_h": 840.0,
+      "max_numeric_trajectory_difference": 0.0,
+      "csv_bytes_identical": true
+    },
+    "transaction_verified_cass6": {
+      "previous": "cass_electrical_mfiii",
+      "rows": 351,
+      "end_h": 175.0,
+      "max_numeric_trajectory_difference": 0.0,
+      "csv_bytes_identical": true
+    }
+  },
+  "corrected_failed_run_final_state_restorable": true,
+  "original_inadmissible_failed_state_rejected": true,
+  "failed_restore_preserves_live_accepted_state": true,
+  "physical_equations_changed": false,
+  "acceptance_tolerances_relaxed": false
+}

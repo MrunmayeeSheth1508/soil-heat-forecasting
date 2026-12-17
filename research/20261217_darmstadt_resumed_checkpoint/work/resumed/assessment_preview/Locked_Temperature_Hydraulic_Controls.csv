@@ -1,0 +1,2 @@
+mode,status,end_h,dt_h,drying_drop,theta_end,moisture_MAE,water_mass_max_m3_m,water_local_max_m3_m,energy_max_J_m,thermostat_net_J_m,liquid_in_m3_m,vapour_in_m3_m,balance_in_m3_m,source
+baseline,ok_recovered_trajectory,648.0,1.0,0.07918583455419428,0.0330994454458057,0.05571345251495172,1.5409895581797173e-13,,,,,,,soilsens/results/darmstadt/resumed_20261217/locked_baseline_recovered/baseline.json

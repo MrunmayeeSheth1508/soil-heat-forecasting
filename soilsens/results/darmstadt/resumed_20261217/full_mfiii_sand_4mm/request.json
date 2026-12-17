@@ -1,0 +1,20 @@
+{
+  "root": "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting",
+  "out": "soilsens\\results\\darmstadt\\resumed_20261217\\full_mfiii_sand_4mm",
+  "beds": "sand",
+  "cases": "reconciled",
+  "modes": "liquid_vapour",
+  "end": 840.0,
+  "dt": 0.5,
+  "hfine": 0.004,
+  "depth_shift": 0.0,
+  "xhalf": null,
+  "domain_depth": null,
+  "sand_cass_clay": null,
+  "surface_rain_only": false,
+  "balanced": false,
+  "prescribed_policy": "refuse",
+  "warm_h": 96.0,
+  "warmup_water": "fixed",
+  "top_boundary": "dirichlet_profile"
+}

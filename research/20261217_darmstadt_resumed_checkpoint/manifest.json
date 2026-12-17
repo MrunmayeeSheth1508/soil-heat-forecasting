@@ -1,0 +1,377 @@
+[
+  {
+    "path": "research/20261217_darmstadt_resumed_checkpoint/.gitattributes",
+    "bytes": 27,
+    "sha256": "f28134967740c8f2afc82247977120613a2c4879cf74052768a9f561bf8816e9"
+  },
+  {
+    "path": "research/20261217_darmstadt_resumed_checkpoint/README.md",
+    "bytes": 950,
+    "sha256": "b6d5d4d6b8fc4d9a1dc60e63c6214346a7ad03f83d6d373f579ebfcf9346362f"
+  },
+  {
+    "path": "research/20261217_darmstadt_resumed_checkpoint/work/resumed/add_cass_evaluation.py",
+    "bytes": 3364,
+    "sha256": "550857e7c7ab4ce61c20d7aceab7ca11ac4d9b3e5b9ab9bd8f43cc37242a9e1d"
+  },
+  {
+    "path": "research/20261217_darmstadt_resumed_checkpoint/work/resumed/add_rain_reconstruction.py",
+    "bytes": 3450,
+    "sha256": "a777563d43fca9e7dc105269c81e85188cc02397844f078173e34ab56ec0e34d"
+  },
+  {
+    "path": "research/20261217_darmstadt_resumed_checkpoint/work/resumed/apply_resume.py",
+    "bytes": 9582,
+    "sha256": "52a4f57ab0899fa485302f972a0175e14742d36811ff8a36f60a38dd36229ee4"
+  },
+  {
+    "path": "research/20261217_darmstadt_resumed_checkpoint/work/resumed/archive_resumed_work.py",
+    "bytes": 1719,
+    "sha256": "79ae3c16bf8267ec8830d883ded179b7a6fa0c7a4fa6cc0c383cdf5fd58779eb"
+  },
+  {
+    "path": "research/20261217_darmstadt_resumed_checkpoint/work/resumed/assess_results.py",
+    "bytes": 9497,
+    "sha256": "8de305989f424ca4c2cfc0dde3588cf1af439b16801fa60f2a9a0d27842276f7"
+  },
+  {
+    "path": "research/20261217_darmstadt_resumed_checkpoint/work/resumed/assessment_preview/Assessment_Summary.json",
+    "bytes": 1196,
+    "sha256": "2410f44971834ca736db458e68d204490c6afd16778fb9b4242ff22193794677"
+  },
+  {
+    "path": "research/20261217_darmstadt_resumed_checkpoint/work/resumed/assessment_preview/assessment_tables.md",
+    "bytes": 4654,
+    "sha256": "8e463fbccc63a5135644d352461eb0a4d55a8a311c3926e2e84c00cad34aa4d6"
+  },
+  {
+    "path": "research/20261217_darmstadt_resumed_checkpoint/work/resumed/assessment_preview/Full_Thermal_Reconstruction.csv",
+    "bytes": 2855,
+    "sha256": "7030db0720bf10439849eb8ae48bb44415f99fbfc18adfe8ad12323c0040180b"
+  },
+  {
+    "path": "research/20261217_darmstadt_resumed_checkpoint/work/resumed/assessment_preview/Hydraulic_Mechanisms.png",
+    "bytes": 168958,
+    "sha256": "d23291c81cf3e87decb8200a04021b5602780c1d502125f491d5c49aba4921d2"
+  },
+  {
+    "path": "research/20261217_darmstadt_resumed_checkpoint/work/resumed/assessment_preview/Locked_Temperature_Hydraulic_Controls.csv",
+    "bytes": 403,
+    "sha256": "a346e3e3caa1e1f80d539ec3fb2e29ece481e56775ae5aeba998eea96f8d2003"
+  },
+  {
+    "path": "research/20261217_darmstadt_resumed_checkpoint/work/resumed/assessment_preview/MFIII_Full_Record.png",
+    "bytes": 272984,
+    "sha256": "a43b32d824bc245b0cd4c0dffd976e37a74b0f0e7573fe0347911db45ee4d076"
+  },
+  {
+    "path": "research/20261217_darmstadt_resumed_checkpoint/work/resumed/assessment_preview/MFIII_Separate_Windows.csv",
+    "bytes": 2888,
+    "sha256": "d10c5ea06e4e4ecf2159d02d1e5eee9fc2cb176ceefad0b16294213a9bbb65a2"
+  },
+  {
+    "path": "research/20261217_darmstadt_resumed_checkpoint/work/resumed/assessment_preview/Numerical_Comparisons.json",
+    "bytes": 829,
+    "sha256": "67c8ac5338386bd021de12ac50dd3ca7c311a77ed8c115b7130181c319449523"
+  },
+  {
+    "path": "research/20261217_darmstadt_resumed_checkpoint/work/resumed/assessment_preview2/Assessment_Summary.json",
+    "bytes": 1149,
+    "sha256": "0e902c4f3813652fc696877c1860619a2d1fcd395355af44ee2a576d9c8e2a64"
+  },
+  {
+    "path": "research/20261217_darmstadt_resumed_checkpoint/work/resumed/assessment_preview2/assessment_tables.md",
+    "bytes": 8065,
+    "sha256": "b184d9517c232f3ab714ae58b9af61626b552f3c6b28460c2f7eec28e0da3694"
+  },
+  {
+    "path": "research/20261217_darmstadt_resumed_checkpoint/work/resumed/assessment_preview2/Full_Thermal_Reconstruction.csv",
+    "bytes": 2855,
+    "sha256": "7030db0720bf10439849eb8ae48bb44415f99fbfc18adfe8ad12323c0040180b"
+  },
+  {
+    "path": "research/20261217_darmstadt_resumed_checkpoint/work/resumed/assessment_preview2/Hydraulic_Execution_Settings.csv",
+    "bytes": 3494,
+    "sha256": "5d5c528bb35d947b79a0280c40fc3750ba56fa606662d61d1946715099c3e597"
+  },
+  {
+    "path": "research/20261217_darmstadt_resumed_checkpoint/work/resumed/assessment_preview2/Hydraulic_Mechanisms.png",
+    "bytes": 239983,
+    "sha256": "41b2778e0b168b93d26b6571530c37a325b0ac86effa06ade81b20cd09f9b1c7"
+  },
+  {
+    "path": "research/20261217_darmstadt_resumed_checkpoint/work/resumed/assessment_preview2/Locked_Temperature_Hydraulic_Controls.csv",
+    "bytes": 3122,
+    "sha256": "85d9acdfdc985dda756728e433045a63520886353bf04c708c794285a9dca71b"
+  },
+  {
+    "path": "research/20261217_darmstadt_resumed_checkpoint/work/resumed/assessment_preview2/MFIII_Full_Record.png",
+    "bytes": 284716,
+    "sha256": "797494ab0991bec2f5a83f4636fb3da53ccb154befc77fddf58d6071ac64ae0a"
+  },
+  {
+    "path": "research/20261217_darmstadt_resumed_checkpoint/work/resumed/assessment_preview2/MFIII_Separate_Windows.csv",
+    "bytes": 5037,
+    "sha256": "4587ce2071b7b8c7e88c98dabb2035bc5a6a3c4e4c0f6d12b2d436f016390d0f"
+  },
+  {
+    "path": "research/20261217_darmstadt_resumed_checkpoint/work/resumed/assessment_preview2/Numerical_Comparisons.json",
+    "bytes": 828,
+    "sha256": "654f5e95a514a0981f1c7a7a3da496e6857bb436cc05615204f18c2af8f51c3d"
+  },
+  {
+    "path": "research/20261217_darmstadt_resumed_checkpoint/work/resumed/balanced.log",
+    "bytes": 4233,
+    "sha256": "1f47fbea67b955a138e2d80fc01caf6574b5ce6d3e665216ac33180ec077339d"
+  },
+  {
+    "path": "research/20261217_darmstadt_resumed_checkpoint/work/resumed/cass_electrical_4mm.log",
+    "bytes": 2827,
+    "sha256": "ab83a25b377629c772e055287e36174dff7ffddf483c7e250a81f033407ab6e6"
+  },
+  {
+    "path": "research/20261217_darmstadt_resumed_checkpoint/work/resumed/cass_electrical_mfiii.log",
+    "bytes": 2904,
+    "sha256": "aabd2819c9850adc681b6cd70ac6ae6c9e6c2a6ad58b699da6b5ff9997eeaee3"
+  },
+  {
+    "path": "research/20261217_darmstadt_resumed_checkpoint/work/resumed/cass_measured_sheath.log",
+    "bytes": 5114,
+    "sha256": "fba78106e14376ce102eebe0e0b0795012aadb7a74238f4518d03233812a5ec6"
+  },
+  {
+    "path": "research/20261217_darmstadt_resumed_checkpoint/work/resumed/checkpoint_full_records.py",
+    "bytes": 3544,
+    "sha256": "bbebab7aea4699732e4c5a647a166e8d7574104d1edc04d20105763ff3f03951"
+  },
+  {
+    "path": "research/20261217_darmstadt_resumed_checkpoint/work/resumed/checkpoint_io.py",
+    "bytes": 4725,
+    "sha256": "1ac02a6b8a20536746ca68a5829ded69211e9854b9fadecd3757ef8ab6e87980"
+  },
+  {
+    "path": "research/20261217_darmstadt_resumed_checkpoint/work/resumed/checkpoint_refinement.py",
+    "bytes": 2599,
+    "sha256": "3289a606e661da8854c294f845a79726c89c97e71f965429b3ed13e261f99b03"
+  },
+  {
+    "path": "research/20261217_darmstadt_resumed_checkpoint/work/resumed/diagnose_balanced_failure.py",
+    "bytes": 1571,
+    "sha256": "d4085bce17644f68fd0e52f81f8cde9e2aa523f4881fb149894392310283c6d6"
+  },
+  {
+    "path": "research/20261217_darmstadt_resumed_checkpoint/work/resumed/final_transaction_documents.py",
+    "bytes": 4851,
+    "sha256": "775c353032022920ef47fa97b44ef95fe98b920589fc69557950b5cd73176f82"
+  },
+  {
+    "path": "research/20261217_darmstadt_resumed_checkpoint/work/resumed/finalize_research.py",
+    "bytes": 14186,
+    "sha256": "35fdf1489f2cfa89a6e23c859f6a9d6ab891edd69ccb2e3697dc4ea397b8c5d7"
+  },
+  {
+    "path": "research/20261217_darmstadt_resumed_checkpoint/work/resumed/fine.log",
+    "bytes": 4923,
+    "sha256": "261966523518e2e35af8ebd45a277689b09d77d620c8fd317dbb26dbad2ba763"
+  },
+  {
+    "path": "research/20261217_darmstadt_resumed_checkpoint/work/resumed/fix_execution_identity.py",
+    "bytes": 2035,
+    "sha256": "4fa1ba371c41e0748042549ececa7a90315fb509fe0933d644499d627dc8d8a7"
+  },
+  {
+    "path": "research/20261217_darmstadt_resumed_checkpoint/work/resumed/fix_transaction_guards.py",
+    "bytes": 3670,
+    "sha256": "ef43823b2c22032eddd5a03c60c19e59fc436a5047d0df6f6d3f587a522a55dc"
+  },
+  {
+    "path": "research/20261217_darmstadt_resumed_checkpoint/work/resumed/full_mfiii.log",
+    "bytes": 6603,
+    "sha256": "75f37026a95cfaa6672c4d272f6e08858346bd5123a2c69998a58f69fc96c44d"
+  },
+  {
+    "path": "research/20261217_darmstadt_resumed_checkpoint/work/resumed/full_mfiii_sand_4mm.log",
+    "bytes": 2831,
+    "sha256": "3dfb58271fbaa3d9c912902d371ca199b24619b5ca7156a05515fb6f6d7e4077"
+  },
+  {
+    "path": "research/20261217_darmstadt_resumed_checkpoint/work/resumed/full_mfiv.log",
+    "bytes": 10341,
+    "sha256": "416085c876b97a2f223655fd6abd619db19434a356a5e38a571290cbb273144c"
+  },
+  {
+    "path": "research/20261217_darmstadt_resumed_checkpoint/work/resumed/full_sf.log",
+    "bytes": 11544,
+    "sha256": "5d47bd48d5df2e2b5bc0d912217a42d4c95b5b6da3e680fef7a41cab3d33c0b9"
+  },
+  {
+    "path": "research/20261217_darmstadt_resumed_checkpoint/work/resumed/full_sf_reconstruction.py",
+    "bytes": 5005,
+    "sha256": "451cd346f6494a251ebc6239004ac42c97e5d3255dd4e5461c638ea13c2daf60"
+  },
+  {
+    "path": "research/20261217_darmstadt_resumed_checkpoint/work/resumed/full_sf_v2.log",
+    "bytes": 13880,
+    "sha256": "de8e79785bc9afbb71e8885755bb66bbd481aeba01893eec6846433d1b2a0a0c"
+  },
+  {
+    "path": "research/20261217_darmstadt_resumed_checkpoint/work/resumed/harden_checkpoint_restore.py",
+    "bytes": 2060,
+    "sha256": "2e2fdfc714657e967b164f9f121ee16333fe65bd1625d1c0f1a521f3ecb08cfe"
+  },
+  {
+    "path": "research/20261217_darmstadt_resumed_checkpoint/work/resumed/install_transaction_regression.py",
+    "bytes": 2965,
+    "sha256": "0de9c44804d708e4920afa83191859c3479dd89380cb5f082f326a00f67b1719"
+  },
+  {
+    "path": "research/20261217_darmstadt_resumed_checkpoint/work/resumed/integrity_preview/MISSING_SOURCE_REFERENCES.json",
+    "bytes": 291,
+    "sha256": "9fedf8e6d85a1534630193077106cdd82fa23fd3513898ef97a85aa7c08c0664"
+  },
+  {
+    "path": "research/20261217_darmstadt_resumed_checkpoint/work/resumed/integrity_preview2/Darmstadt_Final_Case_Register.csv",
+    "bytes": 11219,
+    "sha256": "1098daa30ad52d9c6f1cd331875dafe7132038aaf6949c678fd71273bfc64d18"
+  },
+  {
+    "path": "research/20261217_darmstadt_resumed_checkpoint/work/resumed/integrity_preview2/Executed_Source_Catalogue.json",
+    "bytes": 20751,
+    "sha256": "550a7042a26094eaf3f6ad09d443b22b280aa2083991cfbc0b24618298ff0acd"
+  },
+  {
+    "path": "research/20261217_darmstadt_resumed_checkpoint/work/resumed/integrity_preview2/Executed_Source_References.csv",
+    "bytes": 453405,
+    "sha256": "b724a47616c8373aa4207e0a1e39029998acab61d33820d0766bf560f917593f"
+  },
+  {
+    "path": "research/20261217_darmstadt_resumed_checkpoint/work/resumed/integrity_preview2/Final_File_Manifest.json",
+    "bytes": 56518,
+    "sha256": "a75f9d34ee8a02236cfef782553bb37a6e9b3449c04a7ca5dede39d242f00e27"
+  },
+  {
+    "path": "research/20261217_darmstadt_resumed_checkpoint/work/resumed/integrity_preview2/FINAL_VERIFICATION.json",
+    "bytes": 622,
+    "sha256": "04fa39b57afdca4fb51c2c4d8b4baa4faf644f19783e319d18ecde9dc4e6d2d8"
+  },
+  {
+    "path": "research/20261217_darmstadt_resumed_checkpoint/work/resumed/integrity_preview2/Numerical_Environment.json",
+    "bytes": 387,
+    "sha256": "6a5519ee2717c753c348d7a2f0c31d7127062306d4b60b9b744e20e5a6739c8b"
+  },
+  {
+    "path": "research/20261217_darmstadt_resumed_checkpoint/work/resumed/locked_background.log",
+    "bytes": 5490,
+    "sha256": "ab24edf8f1eb4c06cd14406139c07d199622b88da867d32ec8471b6dece3f25b"
+  },
+  {
+    "path": "research/20261217_darmstadt_resumed_checkpoint/work/resumed/locked_gravity_K.log",
+    "bytes": 5489,
+    "sha256": "86acbfc1dbf6e0b161d218363d06bb79bee8b4d4747449bd54611e7ca7229f93"
+  },
+  {
+    "path": "research/20261217_darmstadt_resumed_checkpoint/work/resumed/locked_phase.log",
+    "bytes": 8349,
+    "sha256": "f60a627410c24750de48df69ef3ed60dd2f4c8cdcd577100034bdd83c21b117c"
+  },
+  {
+    "path": "research/20261217_darmstadt_resumed_checkpoint/work/resumed/locked_temperature.log",
+    "bytes": 2979,
+    "sha256": "effeb0f748b61e74563890408f81f39089d50dc8633354e7665235d44795752e"
+  },
+  {
+    "path": "research/20261217_darmstadt_resumed_checkpoint/work/resumed/locked_vapour_ablations.log",
+    "bytes": 8013,
+    "sha256": "e0604a59d73d8d0d4a092e666dbd0715b66990f01e81894f66793a991f3d7809"
+  },
+  {
+    "path": "research/20261217_darmstadt_resumed_checkpoint/work/resumed/prepare_full_reconstruction.py",
+    "bytes": 4359,
+    "sha256": "3fc1eb47bde2f5bfd427d0ef10447c586a593694b732e152fc82ef41eded2f9d"
+  },
+  {
+    "path": "research/20261217_darmstadt_resumed_checkpoint/work/resumed/rain_only_mfiii.log",
+    "bytes": 944,
+    "sha256": "d395a0a603f64560f4805d4dfa123e80fd9f722cf352267af0181215e407ac0b"
+  },
+  {
+    "path": "research/20261217_darmstadt_resumed_checkpoint/work/resumed/rain_only_mfiii_v2.log",
+    "bytes": 8636,
+    "sha256": "978ea34ffbea90462cdc8e77fe5064b28042c501f78ab136020cc92ef421319f"
+  },
+  {
+    "path": "research/20261217_darmstadt_resumed_checkpoint/work/resumed/recover_locked_baseline.py",
+    "bytes": 3784,
+    "sha256": "2a8983ca0794a38c73cd27cd4346918d05afbfbdfb3ed062f8cdd8ace90114c7"
+  },
+  {
+    "path": "research/20261217_darmstadt_resumed_checkpoint/work/resumed/test_diagnostic_checkpoint.py",
+    "bytes": 2118,
+    "sha256": "40d1a41b338dc8da2f05c4b550ff072853f52d684893d548b8ad676199972de6"
+  },
+  {
+    "path": "research/20261217_darmstadt_resumed_checkpoint/work/resumed/tests_final.log",
+    "bytes": 275,
+    "sha256": "2eb4f604bec256539d299258d5a434e1fe939278c65cd57260491d569b7e6e50"
+  },
+  {
+    "path": "research/20261217_darmstadt_resumed_checkpoint/work/resumed/tests_final_148.log",
+    "bytes": 276,
+    "sha256": "c3e4bfb2dde3a9d3c883696c0012c4402933c20f5e7a34c822bdf024c527c48c"
+  },
+  {
+    "path": "research/20261217_darmstadt_resumed_checkpoint/work/resumed/tests_final_151.log",
+    "bytes": 276,
+    "sha256": "1e4974d13748f454f829817ed234aafb83e35c28f724f8dbf44fe9df4ed5d56a"
+  },
+  {
+    "path": "research/20261217_darmstadt_resumed_checkpoint/work/resumed/tests_resume.log",
+    "bytes": 275,
+    "sha256": "c8856e08e432d38ab77e5ca3a49cd0b6aee6a0ffba256d535bc29214ce8c766e"
+  },
+  {
+    "path": "research/20261217_darmstadt_resumed_checkpoint/work/resumed/transaction_before.txt",
+    "bytes": 3862,
+    "sha256": "e5ade820eee945fafc1b7525825321069474045819df17d6f2b393b4a006cdf0"
+  },
+  {
+    "path": "research/20261217_darmstadt_resumed_checkpoint/work/resumed/transaction_cass4.log",
+    "bytes": 2875,
+    "sha256": "172105d3aea37890dbb9b936ab007f864747d12381b5d907a603109253636b53"
+  },
+  {
+    "path": "research/20261217_darmstadt_resumed_checkpoint/work/resumed/transaction_cass6.log",
+    "bytes": 2952,
+    "sha256": "f09cdc924f9b3ff0da370bf1d9d0ea724e60ae0a121fc08fcdba1283711b171d"
+  },
+  {
+    "path": "research/20261217_darmstadt_resumed_checkpoint/work/resumed/transaction_default4.log",
+    "bytes": 2880,
+    "sha256": "54b5df581eeaaa2ea54b4f7a65e2146aa49981d6472703e96c24a0fc601563a1"
+  },
+  {
+    "path": "research/20261217_darmstadt_resumed_checkpoint/work/resumed/verify_continuation.py",
+    "bytes": 2484,
+    "sha256": "d0088d1411787608140ad9e8b12a0538b1855af0b3ac3eef024a7dc5be29b09c"
+  },
+  {
+    "path": "research/20261217_darmstadt_resumed_checkpoint/work/resumed/verify_research_checkpoint.py",
+    "bytes": 6085,
+    "sha256": "22bb208a688e072769c8bf27adff34f6f8ef9a026255dc80722ed571a0c08fb9"
+  },
+  {
+    "path": "research/20261217_darmstadt_resumed_checkpoint/work/resumed/verify_transaction_replays.py",
+    "bytes": 2802,
+    "sha256": "ccb895ef613988badb9e798cedd1a6816dfedea93e45fb35ed179c6965518cbe"
+  },
+  {
+    "path": "research/20261217_darmstadt_resumed_checkpoint/work/resumed/write_investigation_report.py",
+    "bytes": 30557,
+    "sha256": "f1f3a27e64e2ed1d281fcfc315555a67647af32a4f2c9855d862aea38f830aae"
+  },
+  {
+    "path": "research/20261217_darmstadt_resumed_checkpoint/work/resumed/write_status_checkpoint.py",
+    "bytes": 3802,
+    "sha256": "66e6b52c185887421eae342b3ad511d88d1c24e6226bac93f7f306d68e2361fa"
+  }
+]

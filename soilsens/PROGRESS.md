@@ -1,3 +1,24 @@
+# Current physical investigation status
+
+## Completed Darmstadt mechanism investigation — 17 December 2026
+
+All declared calculations have finished or recorded their numerical refusal; no investigation process remains active. The final [investigation report](results/darmstadt/resumed_20261217/final_report/Darmstadt_Investigation_Report.md), [hypothesis register](results/darmstadt/resumed_20261217/final_report/Darmstadt_Hypothesis_Register.csv) and reproducibility instructions in `results/darmstadt/resumed_20261217/REPRODUCE.md` supersede the provisional checkpoint statuses below. Historical numerical values and invalidations remain preserved.
+
+The current complete numerical suite passes **151 tests**. All **501 historical result files** remain byte-for-byte unchanged. Source references, exact executed versions, configs, accepted states, diagnostics, failures and separate score windows accompany the final verification record. Current conservative formulation: `conservative_phase_enthalpy_v5_owned_materials`; no fitted contact, global heat factor, clay fraction or conductivity multiplier is adopted as a physical default.
+
+Completed: four complete SF V/VI scenarios (joint conductor/pipe targets, 1224 h); all 12 supplied MF IV CL/EVU/PV bed/record combinations; three-bed MF III through 840 h with closed water boundaries and separate rain-only/Epot=0 sensitivities; eleven common-temperature hydraulic controls; full 2 mm sand continuation; frozen independent contact evaluation; measured-K holdout; and the predeclared Cass/Saito transfer tests. The failed coarse Cass electrical run and failed balanced coupled continuation remain failures, not successful full-record evaluations.
+
+The two problems remain separate and interacting. Small electrical/current-processing errors do not explain the heat deficit; the contact calibration does not transfer reliably. At measured sheath, beta=4 sand drying is 0.01547 (4 mm) / 0.01799 (2 mm), versus measured 0.10899. The literature-shaped central Cass scenario gives 0.08065 with measured sheath and evolving soil temperature, and 0.11054 with the unmeasured locked full soil-temperature field. Under electrical heating, its matched 4 mm 0–648 h drying is only 0.01699 versus 0.01031 default; full-record sheath MAE remains 18.286 C versus 21.141 C default. These are mechanism/evaluation results, not field validation or an identified clay/contact parameter.
+
+The default full-record three-bed MF III sheath MAE is 21.145/11.362/29.886 C (6 mm); 24–648 h drying and subsequent rain/rewetting scores are preserved separately. Rain-only uses declared Epot=0 and incoming rain temperature=air, not a measured atmospheric energy balance. The balanced coupled case fails at 598.5 h near its assumed dry endpoint with a local maintained sink. The 6 mm Cass electrical case fails at 175 h for nonpositive footprint resistance; the same physics completes at 4 mm with the guard unchanged. No score from a failed/truncated run is promoted to complete evaluation.
+
+The user authorised checkpoint pushes **only to `codex/physics-audit-corrections`**, with no merge into main. This supersedes earlier manual-push restrictions in historical text. Checkpoints so far include `323a1e0`, `61c75ec`, `ed868c5` and `c7ff160`; the final receipt records the final commit/push. No operational rating or field validation is claimed.
+
+
+---
+
+# Preserved prior progress and checkpoint history
+
 # SoilSens progress and handoff (`soilsens/PROGRESS.md`)
 
 ## Paused investigation checkpoint — 17 December 2026
@@ -141,3 +162,10 @@ The 2 mm measured-sheath run completed all 648 h: drying 0.0179889 versus 0.0154
 Under the common unmeasured soil-temperature field, the predeclared clay=0.01 Cass/Saito scenario gives drying 0.1105357 and conditional moisture MAE 0.0136325. Its regional budget has vapour outflow and liquid inflow, unlike some baseline/probe regimes. This demonstrates conditional capability; it does not identify actual field clay or soil temperature. Other completed common-temperature controls include balanced background, gravity-off, retained-WRC K, thermal-liquid, beta=0/1, no vapour, and paired beta=1/no-liquid. No best-MAE parameter was selected.
 
 The same already-declared central Cass scenario is being evaluated with evolving coupled soil temperature and under electrical heating. The 6 mm electrical version was refused at 175 h for nonpositive footprint resistance. Its partial score is not a completed evaluation; a 4 mm run retains the same physics and guard. Measured-sheath Cass, refined electrical Cass and the far-head common-temperature control remain active with saved accepted states at this checkpoint. The current physical defaults remain unchanged.
+
+
+## Final transaction-contract correction
+
+The late footprint refusal exposed an additional rejected-state defect: `ConfigError` (a ValueError) and cancellation were not covered by the known retryable-exception cleanup. The issue was documented before correction, and both injected regressions failed before restore-and-rethrow cleanup was added. The physical formulation remains `conservative_phase_enthalpy_v5_owned_materials`; implementation contract is now **all_exits_restore_v2**. Three added regressions bring the complete passing suite to **151**. Accepted physical arithmetic/tolerances are unchanged. Full default/Cass trajectories and a corrected coarse refusal are replayed separately in the transaction-verification outputs.
+
+The old `cass_electrical_mfiii/..._final_state.npz` is preserved but explicitly inadmissible: it may contain a partially advanced failed step. `FAILED_STATE_VALIDITY.json` identifies its exact SHA. Its accepted CSV prefix remains valid. The corrected coarse rerun restores the prior accepted state before propagating the same geometry refusal. Do not use an exception's unvalidated final NPZ as an accepted checkpoint.

@@ -1,0 +1,5 @@
+{
+  "status": "failed_report_only",
+  "error": "Relative input path failed relative_to(ROOT) after completing all 648 h; trajectory/state recovered separately, unavailable accumulators not invented",
+  "completed_end_h": 648.0
+}

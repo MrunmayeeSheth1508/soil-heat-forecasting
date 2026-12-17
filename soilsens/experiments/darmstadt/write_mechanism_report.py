@@ -36,6 +36,7 @@ for key,(evidence,disposition) in changes.items():
 register=pd.concat([register,pd.DataFrame([
 dict(id='T08',hypothesis='Apparent thermal conductivity with explicit latent flux',evidence_so_far='The field thermal curves are effective measurements; the related tank paper distinguishes conductive from apparent conductivity. A source-only proxy was recorded earlier, not used as an exact subtraction.',disposition='Do not double count latent heat knowingly, but the field measurement decomposition and reference conditions are not identified sufficiently for an exact correction.'),
 dict(id='H09',hypothesis='FDR observable and uncertainty',evidence_so_far='The field paper identifies EC-5 FDR sensors and nominal +/-0.03 water-fraction accuracy; exact coordinates/orientation/calibration and coincident probe temperature are absent.',disposition='The assumed 3 cm-radius arithmetic/volume support is not the sensor sensitivity kernel. Preserve severe drying as observed evidence; do not correct observations using simulated temperatures.')])],ignore_index=True)
+register=pd.concat([register,pd.DataFrame([dict(id='N04',hypothesis='Rejected guard/cancellation state transaction',evidence_so_far='ConfigError and KeyboardInterrupt could escape after water advancement without rollback. Failing regressions were recorded before adding restore-and-rethrow cleanup. Three new regressions and complete default/Cass trajectory replays verify the correction.',disposition='Fixed under implementation contract all_exits_restore_v2 with unchanged physical formulation and accepted arithmetic. Original coarse failed final NPZ remains preserved but inadmissible; corrected rerun final state is restorable.')])],ignore_index=True)
 register.to_csv(a.out/'Darmstadt_Hypothesis_Register.csv',index=False)
 closed=W[(W.run=='full_mfiii')&(W.observable=='sheath_C')][['bed','window','n','MAE','bias']]
 rain=W[(W.run=='rain_only_mfiii_v2')&(W.observable=='theta_fraction')][['bed','window','n','MAE','bias']]
@@ -43,12 +44,17 @@ sf=F[F.case.str.startswith('SF_')][['case','theta_scenario','conductor_MAE_C','p
 mfiv=F[~F.case.str.startswith('SF_')][['case','end_h','conductor_MAE_C']]
 ct=C[['mode','status','end_h','drying_drop','theta_end','moisture_MAE']]
 follow=[]
-for folder,name in [('cass_measured_sheath','measured sheath / evolving soil T'),('cass_electrical_mfiii','electrical 6 mm'),('cass_electrical_4mm','electrical 4 mm')]:
+for folder,name in [('full_mfiii_sand_4mm','default electrical 4 mm'),('cass_measured_sheath','measured sheath / evolving soil T'),('cass_electrical_mfiii','electrical 6 mm'),('cass_electrical_4mm','electrical 4 mm')]:
     files=[f for f in (b/folder).glob('*.json') if '_config' not in f.name and f.name not in ['request.json']]
     for f in files:
         d=load(f)
         if d.get('status') not in ['ok','failed']:continue
-        follow.append(dict(evaluation=name,status=d['status'],end_h=d['completed_end_h'],drying_drop=d['model_drying_drop'],sheath_MAE_C=d.get('sheath_MAE_C',d.get('thermal',{}).get('MAE')),error=d.get('error')))
+        frame=pd.read_csv(f.with_suffix('.csv'));complete=d['status']=='ok' and d['completed_end_h']>=648
+        column='theta_probe' if 'theta_probe' in frame else 'theta_probe_model'
+        dry=float(np.interp(0.,frame.t_h,frame[column])-np.interp(648.,frame.t_h,frame[column])) if complete else None
+        heat=W[(W.run==folder)&(W.bed=='sand')&(W.window=='drying_24_648')&(W.observable=='sheath_C')]
+        heatmae=float(heat.MAE.iloc[0]) if complete and len(heat) and folder!='cass_measured_sheath' else None
+        follow.append(dict(evaluation=name,status=d['status'],end_h=d['completed_end_h'],drying_0_648=dry,sheath_MAE_24_648_C=heatmae,error=d.get('error')))
 follow=pd.DataFrame(follow)
 follow.to_csv(a.out/'Cass_Transfer_Evaluations.csv',index=False)
 register.loc[register.id=='H02','evidence_so_far']=register.loc[register.id=='H02','evidence_so_far'].iloc[0]+' The predeclared clay=0.01 locked-field scenario gives drying 0.1105357 and conditional moisture MAE 0.0136325. Transfer evaluations are recorded separately, including numerical refusals.'
@@ -91,7 +97,7 @@ The declared MF IV CL-silt calibration uses a heat-normalised mean discrepancy o
 
 With prescribed MF III measured moisture, a declared 20 mm dry zone gives sand/silt/loam sheath MAE about 5.82/6.88/21.71 C; a 1 mm air-gap equivalent gives 3.74/4.78/22.63 C. These interventions demonstrate possible thermal sensitivity. They supply a spatial moisture/contact state and therefore do not predict the dry zone or identify its true extent. The large loam deficit persists. No geometry, contact, conductivity or heat factor is chosen by minimum evaluation MAE.
 
-The new complete MF IV defaults give:
+The new complete supplied MF IV records cover 935.833 h for CL and 120 h each for EVU/PV; the paper's longer narrative is not synthetically extended beyond the supplied traces. Their defaults give:
 
 {table(mfiv)}
 
@@ -109,11 +115,17 @@ All declared identical-temperature controls, including any partial failures, are
 
 {table(ct)}
 
+![Conditional hydraulic mechanisms](Hydraulic_Mechanisms.png)
+
 The predeclared clay=0.01 Cass/Saito scenario produces drying **0.110536** under the locked full soil-temperature history, with conditional moisture MAE **0.013633**. This demonstrates that this hydraulic family can produce severe sensor-region drying under that imposed temperature field. The phase ledger switches to vapour outflow with liquid inflow, showing that the direction of the probe's phase fluxes is state dependent. The clay fraction remains unmeasured, and this is not a parameter identified from the experiment.
+
+With evolving coupled soil temperature but measured sheath, the same Cass scenario produces drying **0.0806465**, compared with **0.0154734** for beta=4 at the same 4 mm resolution. This independently shows that the hydraulic closure matters even after sheath temperature is constrained. It still misses the severe-drying trajectory.
 
 The same already-declared scenario was therefore transferred out of the full-temperature reservoir, with no clay-fraction search or new contact/geometry fit:
 
 {table(follow)}
+
+The table uses a matched 0–648 h moisture drop and 24–648 h temperature window whenever those intervals complete. Prescribed sheath is an input, so its tiny residual is not reported as predictive temperature skill. Failed/partial transfer runs have no full-window score. The refined electrical Cass run completes 840 h, with full-record sheath MAE 18.286 C and substantial remaining underprediction; this is improvement without validation.
 
 The 6 mm electrical case is a numerical footprint-resistance refusal, not a completed thermal or hydraulic evaluation. Its low partial MAE must not be compared against a full-record score. Refinement retains the physical scenario and the guard, without adding a contact resistance to hide an inadmissible subgrid connection. A conditional match under prescribed full soil temperature cannot be promoted to a self-consistent electrical reconstruction.
 
@@ -121,7 +133,7 @@ Some historical material `assumptions` strings describe the baseline beta=4 even
 
 The beta=1 reference is paired with beta=1/no-liquid so that suppressing liquid transport does not also silently change the vapour coefficient. At the nominal probe, suppressing liquid flow can produce net wetting, and ledgers can show liquid outflow with vapour inflow. This rules out the blanket interpretation that liquid replenishment always prevents the measured probe from drying. It does not imply liquid replenishment is absent immediately next to a hot cable.
 
-Gravity-off and thermal-liquid scenarios are transport sensitivities under an unmeasured imposed thermal field. A closer endpoint in one such scenario is not an independent calibration or evidence to disable gravity. The complete trajectory, declared thermostat heat, phase budgets and measurement support matter. The common-temperature results are conditional mechanism tests, not competing validated physical fits.
+Gravity-off and thermal-liquid scenarios are transport sensitivities under an unmeasured imposed thermal field. A closer endpoint in one such scenario is not an independent calibration or evidence to disable gravity. The far-head common-temperature run gives drying 0.0791896 versus baseline 0.0791858 despite net boundary loss 0.09324 m3/m; the distant boundary choice has little effect on this probe over this interval. The retained-WRC dry-K alternative gives 0.0794268. These bounded comparisons do not rule out nearer or different field replenishment. The complete trajectory, declared thermostat heat, phase budgets and measurement support matter. The common-temperature results are conditional mechanism tests, not competing validated physical fits.
 
 ## 5. Constitutive laws and primary literature
 
@@ -135,13 +147,17 @@ The measured sand K data cover theta approximately 0.0584–0.1325, whereas the 
 
 ## 6. Numerical verification and failure boundaries
 
-The full suite and focused checkpoint tests are recorded separately in the final receipt. No local/global acceptance tolerance was relaxed to obtain the reported field results. A failed numerical run remains failed, even when its partial score is attractive.
+The final complete suite passes **151 tests**; logs and source provenance accompany the final receipt. No local/global acceptance tolerance was relaxed to obtain the reported field results. A failed numerical run remains failed, even when its partial score is attractive.
 
 Old/current source processes take equivalent accepted next steps from both paused fields: max temperature difference below 5e-14 C, and identical water totals/balancing sources. Legacy restoration requires an externally recorded SHA256 and explicit migration opt-in. New checkpoints preserve settings signatures, balance arrays, thermal/moisture/head/time state and accepted accounting. Physical rejection restores the original live state. Prefix phase/energy maxima missing from legacy files are not manufactured; resumed cumulative diagnostics cover only the continued segment.
 
 The 2 mm measured-sheath run finishes with status **{fine['status']}** at **{fine['completed_end_h']:g} h**. Its maximum overlapping 2/4 mm probe-moisture difference is **{V['max_probe_theta_difference_2mm_4mm']:.6g}**. This is the measured scope of the comparison, not a general domain/constitutive convergence proof. Radial refinement and the locked-temperature 0.5/1 h check provide separate limiting checks; the latter differs by at most 1.82e-5 through 432 h.
 
 The clean balanced coupled run fails at 598.5 h after adaptive retries. Its last accepted head is -99930.98 m near the assumed -1e5 m endpoint, with a maintained local sink at the driest cell. The sink is an assumed distributed forcing, not measured recharge. Endpoint proximity and imposed withdrawal diagnose the failure context; they do not prove a unique numerical or constitutive cause. Neither endpoint clipping nor an arbitrary further tail was added to force completion.
+
+The old aliased balanced and subsequent controls in `mechanism_20261217/hydraulic_sand/INVALIDATED_SUBSET.json` remain invalid and excluded. They are preserved as execution evidence. Model ownership of mutable materials and dedicated regressions prevent that cross-case inheritance in the new controlled matrix.
+
+A final audit identified a separate transaction defect: `ConfigError` (a `ValueError`) and cancellation could escape after a hydraulic advance without cleanup. It was documented and reproduced before correction. The current implementation adds restore-and-rethrow cleanup for nonretryable exits, named **all_exits_restore_v2**; the physical formulation remains unchanged. The old coarse Cass failed final NPZ is explicitly **inadmissible** and preserved with `FAILED_STATE_VALIDITY.json`; its accepted CSV prefix remains valid. Complete default/Cass replays and a corrected coarse refusal are recorded in `Transaction_Contract_Verification.json`. This repair changes rejected-state handling, not the successful numerical equations or acceptance tolerances.
 
 The original common-temperature baseline completed 648 h, then report generation failed on a relative-path conversion. Its SHA-verified 648 h water state and complete scalar history recover that trajectory. Global water defect is about 1.54e-13 m3/m. Lost local/phase/thermostat accumulators remain unavailable. The code now resolves paths before execution; other common-temperature controls retain their full ledgers. SF metadata and rain-run path preflights are preserved separately from valid reruns.
 
@@ -150,6 +166,8 @@ The original common-temperature baseline completed 648 h, then report generation
 Separate closed-water temperature windows are:
 
 {table(closed)}
+
+![Complete MF III time histories](MFIII_Full_Record.png)
 
 The full 24–840 h MAEs are approximately 21.145/11.362/29.886 C. Large systematic deficits remain despite numerical conservation. The default closed-water model cannot claim to reconstruct rainfall-driven rewetting.
 

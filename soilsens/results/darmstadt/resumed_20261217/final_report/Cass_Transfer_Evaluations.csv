@@ -1,0 +1,5 @@
+evaluation,status,end_h,drying_0_648,sheath_MAE_24_648_C,error
+default electrical 4 mm,ok,840.0,0.010313121316824908,20.736862840845,
+measured sheath / evolving soil T,ok,648.0,0.08064645767937881,,
+electrical 6 mm,failed,175.0,,,ConfigError('Footprint correction gives nonpositive resistance; refine geometry')
+electrical 4 mm,ok,840.0,0.0169882496028175,19.03728171422746,

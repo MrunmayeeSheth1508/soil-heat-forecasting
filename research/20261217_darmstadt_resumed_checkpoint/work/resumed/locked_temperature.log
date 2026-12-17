@@ -1,0 +1,22 @@
+locked-field baseline 72 h theta=0.110950
+locked-field baseline 144 h theta=0.109933
+locked-field baseline 216 h theta=0.108538
+locked-field baseline 288 h theta=0.106906
+locked-field baseline 360 h theta=0.105753
+locked-field baseline 432 h theta=0.104571
+locked-field baseline 504 h theta=0.100741
+locked-field baseline 576 h theta=0.065137
+locked-field baseline 648 h theta=0.033099
+Traceback (most recent call last):
+  File "C:\Users\jtani\.codex\worktrees\soilsens-physics\soil-heat-forecasting\soilsens\experiments\darmstadt\locked_temperature_hydraulics.py", line 126, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "C:\Users\jtani\.codex\worktrees\soilsens-physics\soil-heat-forecasting\soilsens\experiments\darmstadt\locked_temperature_hydraulics.py", line 124, in main
+    rows.append(run(a.out,path,mode,a.dt));pd.json_normalize(rows).to_csv(a.out/'summary.csv',index=False)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jtani\.codex\worktrees\soilsens-physics\soil-heat-forecasting\soilsens\experiments\darmstadt\locked_temperature_hydraulics.py", line 111, in run
+    result=dict(mode=mode,status=status,error=error,completed_end_h=completed,requested_end_h=648.,dt_h=dt,formulation=C.FORMULATION_VERSION,temperature_field_sha256=hashlib.sha256(path.read_bytes()).hexdigest(),temperature_field_source=str(path.relative_to(ROOT)),scope='Same locked 2D temperature field for every hydraulic mode; observed sheath and unmeasured spatial thermal-field assumptions are inputs; no independent validation',model_drying_drop=initial_probe-float(frame.theta_probe.iloc[-1]) if len(frame) else None,theta_probe_end=float(frame.theta_probe.iloc[-1]) if len(frame) else None,theta_min_end=float(g.theta[g.active].min()),conditional_moisture_MAE=score,water_mass_defect_max_m3_m=massmax,water_local_defect_max_m3_m=localmax,thermostat_heat_net_J_m=thermostat,thermostat_heat_gross_J_m=thermostatgross,energy_ledger_defect_max_J_m=energydef,boundary_water_m3_m=boundary,balance_water_m3_m=balance_water,balance_gross_rate_m3_s=g.balance_gross_m3_per_s(),region_flux_ledger=phase,material_assumptions=material.assumptions,background_profile_source=str((path.parent/'temperature_field_config.json').relative_to(ROOT)),runtime_s=time.time()-began)
+                                                                                                                                                                                                                                                 ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jtani\AppData\Local\Programs\Python\Python312\Lib\pathlib.py", line 682, in relative_to
+    raise ValueError(f"{str(self)!r} is not in the subpath of {str(other)!r}")
+ValueError: 'soilsens\\results\\darmstadt\\mechanism_20261217\\locked_temperature\\temperature_field.npz' is not in the subpath of 'C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting'
