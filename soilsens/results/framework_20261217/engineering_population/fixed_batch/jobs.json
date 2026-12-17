@@ -1,0 +1,1010 @@
+[
+  {
+    "id": "00_ND_Northgate_5_ESE_20210817__fixed_reference__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "00_ND_Northgate_5_ESE_20210817__fixed_reference__fixed"
+    ]
+  },
+  {
+    "id": "00_ND_Northgate_5_ESE_20210817__persistence__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "00_ND_Northgate_5_ESE_20210817__persistence__fixed"
+    ]
+  },
+  {
+    "id": "00_ND_Northgate_5_ESE_20210817__STAT_DIURNAL__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "00_ND_Northgate_5_ESE_20210817__STAT_DIURNAL__fixed"
+    ]
+  },
+  {
+    "id": "00_ND_Northgate_5_ESE_20210817__COND_GLOBAL__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "00_ND_Northgate_5_ESE_20210817__COND_GLOBAL__fixed"
+    ]
+  },
+  {
+    "id": "00_ND_Northgate_5_ESE_20210817__LGBMp_V3__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "00_ND_Northgate_5_ESE_20210817__LGBMp_V3__fixed"
+    ]
+  },
+  {
+    "id": "00_ND_Northgate_5_ESE_20210817__GRUr_V4+PM__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "00_ND_Northgate_5_ESE_20210817__GRUr_V4+PM__fixed"
+    ]
+  },
+  {
+    "id": "00_ND_Northgate_5_ESE_20210817__GRUr_V4__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "00_ND_Northgate_5_ESE_20210817__GRUr_V4__fixed"
+    ]
+  },
+  {
+    "id": "00_ND_Northgate_5_ESE_20210817__GRUr_V4+VM__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "00_ND_Northgate_5_ESE_20210817__GRUr_V4+VM__fixed"
+    ]
+  },
+  {
+    "id": "00_ND_Northgate_5_ESE_20210817__observed_future__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "00_ND_Northgate_5_ESE_20210817__observed_future__fixed"
+    ]
+  },
+  {
+    "id": "01_RI_Kingston_1_W_20180830__fixed_reference__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "01_RI_Kingston_1_W_20180830__fixed_reference__fixed"
+    ]
+  },
+  {
+    "id": "01_RI_Kingston_1_W_20180830__persistence__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "01_RI_Kingston_1_W_20180830__persistence__fixed"
+    ]
+  },
+  {
+    "id": "01_RI_Kingston_1_W_20180830__STAT_DIURNAL__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "01_RI_Kingston_1_W_20180830__STAT_DIURNAL__fixed"
+    ]
+  },
+  {
+    "id": "01_RI_Kingston_1_W_20180830__COND_GLOBAL__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "01_RI_Kingston_1_W_20180830__COND_GLOBAL__fixed"
+    ]
+  },
+  {
+    "id": "01_RI_Kingston_1_W_20180830__LGBMp_V3__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "01_RI_Kingston_1_W_20180830__LGBMp_V3__fixed"
+    ]
+  },
+  {
+    "id": "01_RI_Kingston_1_W_20180830__GRUr_V4+PM__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "01_RI_Kingston_1_W_20180830__GRUr_V4+PM__fixed"
+    ]
+  },
+  {
+    "id": "01_RI_Kingston_1_W_20180830__GRUr_V4__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "01_RI_Kingston_1_W_20180830__GRUr_V4__fixed"
+    ]
+  },
+  {
+    "id": "01_RI_Kingston_1_W_20180830__GRUr_V4+VM__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "01_RI_Kingston_1_W_20180830__GRUr_V4+VM__fixed"
+    ]
+  },
+  {
+    "id": "01_RI_Kingston_1_W_20180830__observed_future__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "01_RI_Kingston_1_W_20180830__observed_future__fixed"
+    ]
+  },
+  {
+    "id": "02_CA_Yosemite_Village_12_W_20200306__fixed_reference__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "02_CA_Yosemite_Village_12_W_20200306__fixed_reference__fixed"
+    ]
+  },
+  {
+    "id": "02_CA_Yosemite_Village_12_W_20200306__persistence__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "02_CA_Yosemite_Village_12_W_20200306__persistence__fixed"
+    ]
+  },
+  {
+    "id": "02_CA_Yosemite_Village_12_W_20200306__STAT_DIURNAL__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "02_CA_Yosemite_Village_12_W_20200306__STAT_DIURNAL__fixed"
+    ]
+  },
+  {
+    "id": "02_CA_Yosemite_Village_12_W_20200306__COND_GLOBAL__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "02_CA_Yosemite_Village_12_W_20200306__COND_GLOBAL__fixed"
+    ]
+  },
+  {
+    "id": "02_CA_Yosemite_Village_12_W_20200306__LGBMp_V3__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "02_CA_Yosemite_Village_12_W_20200306__LGBMp_V3__fixed"
+    ]
+  },
+  {
+    "id": "02_CA_Yosemite_Village_12_W_20200306__GRUr_V4+PM__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "02_CA_Yosemite_Village_12_W_20200306__GRUr_V4+PM__fixed"
+    ]
+  },
+  {
+    "id": "02_CA_Yosemite_Village_12_W_20200306__GRUr_V4__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "02_CA_Yosemite_Village_12_W_20200306__GRUr_V4__fixed"
+    ]
+  },
+  {
+    "id": "02_CA_Yosemite_Village_12_W_20200306__GRUr_V4+VM__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "02_CA_Yosemite_Village_12_W_20200306__GRUr_V4+VM__fixed"
+    ]
+  },
+  {
+    "id": "02_CA_Yosemite_Village_12_W_20200306__observed_future__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "02_CA_Yosemite_Village_12_W_20200306__observed_future__fixed"
+    ]
+  },
+  {
+    "id": "03_WY_Sundance_8_NNW_20201008__fixed_reference__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "03_WY_Sundance_8_NNW_20201008__fixed_reference__fixed"
+    ]
+  },
+  {
+    "id": "03_WY_Sundance_8_NNW_20201008__persistence__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "03_WY_Sundance_8_NNW_20201008__persistence__fixed"
+    ]
+  },
+  {
+    "id": "03_WY_Sundance_8_NNW_20201008__STAT_DIURNAL__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "03_WY_Sundance_8_NNW_20201008__STAT_DIURNAL__fixed"
+    ]
+  },
+  {
+    "id": "03_WY_Sundance_8_NNW_20201008__COND_GLOBAL__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "03_WY_Sundance_8_NNW_20201008__COND_GLOBAL__fixed"
+    ]
+  },
+  {
+    "id": "03_WY_Sundance_8_NNW_20201008__LGBMp_V3__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "03_WY_Sundance_8_NNW_20201008__LGBMp_V3__fixed"
+    ]
+  },
+  {
+    "id": "03_WY_Sundance_8_NNW_20201008__GRUr_V4+PM__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "03_WY_Sundance_8_NNW_20201008__GRUr_V4+PM__fixed"
+    ]
+  },
+  {
+    "id": "03_WY_Sundance_8_NNW_20201008__GRUr_V4__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "03_WY_Sundance_8_NNW_20201008__GRUr_V4__fixed"
+    ]
+  },
+  {
+    "id": "03_WY_Sundance_8_NNW_20201008__GRUr_V4+VM__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "03_WY_Sundance_8_NNW_20201008__GRUr_V4+VM__fixed"
+    ]
+  },
+  {
+    "id": "03_WY_Sundance_8_NNW_20201008__observed_future__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "03_WY_Sundance_8_NNW_20201008__observed_future__fixed"
+    ]
+  },
+  {
+    "id": "04_CO_La_Junta_17_WSW_20200812__fixed_reference__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "04_CO_La_Junta_17_WSW_20200812__fixed_reference__fixed"
+    ]
+  },
+  {
+    "id": "04_CO_La_Junta_17_WSW_20200812__persistence__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "04_CO_La_Junta_17_WSW_20200812__persistence__fixed"
+    ]
+  },
+  {
+    "id": "04_CO_La_Junta_17_WSW_20200812__STAT_DIURNAL__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "04_CO_La_Junta_17_WSW_20200812__STAT_DIURNAL__fixed"
+    ]
+  },
+  {
+    "id": "04_CO_La_Junta_17_WSW_20200812__COND_GLOBAL__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "04_CO_La_Junta_17_WSW_20200812__COND_GLOBAL__fixed"
+    ]
+  },
+  {
+    "id": "04_CO_La_Junta_17_WSW_20200812__LGBMp_V3__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "04_CO_La_Junta_17_WSW_20200812__LGBMp_V3__fixed"
+    ]
+  },
+  {
+    "id": "04_CO_La_Junta_17_WSW_20200812__GRUr_V4+PM__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "04_CO_La_Junta_17_WSW_20200812__GRUr_V4+PM__fixed"
+    ]
+  },
+  {
+    "id": "04_CO_La_Junta_17_WSW_20200812__GRUr_V4__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "04_CO_La_Junta_17_WSW_20200812__GRUr_V4__fixed"
+    ]
+  },
+  {
+    "id": "04_CO_La_Junta_17_WSW_20200812__GRUr_V4+VM__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "04_CO_La_Junta_17_WSW_20200812__GRUr_V4+VM__fixed"
+    ]
+  },
+  {
+    "id": "04_CO_La_Junta_17_WSW_20200812__observed_future__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "04_CO_La_Junta_17_WSW_20200812__observed_future__fixed"
+    ]
+  },
+  {
+    "id": "05_TX_Muleshoe_19_S_20200521__fixed_reference__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "05_TX_Muleshoe_19_S_20200521__fixed_reference__fixed"
+    ]
+  },
+  {
+    "id": "05_TX_Muleshoe_19_S_20200521__persistence__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "05_TX_Muleshoe_19_S_20200521__persistence__fixed"
+    ]
+  },
+  {
+    "id": "05_TX_Muleshoe_19_S_20200521__STAT_DIURNAL__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "05_TX_Muleshoe_19_S_20200521__STAT_DIURNAL__fixed"
+    ]
+  },
+  {
+    "id": "05_TX_Muleshoe_19_S_20200521__COND_GLOBAL__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "05_TX_Muleshoe_19_S_20200521__COND_GLOBAL__fixed"
+    ]
+  },
+  {
+    "id": "05_TX_Muleshoe_19_S_20200521__LGBMp_V3__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "05_TX_Muleshoe_19_S_20200521__LGBMp_V3__fixed"
+    ]
+  },
+  {
+    "id": "05_TX_Muleshoe_19_S_20200521__GRUr_V4+PM__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "05_TX_Muleshoe_19_S_20200521__GRUr_V4+PM__fixed"
+    ]
+  },
+  {
+    "id": "05_TX_Muleshoe_19_S_20200521__GRUr_V4__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "05_TX_Muleshoe_19_S_20200521__GRUr_V4__fixed"
+    ]
+  },
+  {
+    "id": "05_TX_Muleshoe_19_S_20200521__GRUr_V4+VM__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "05_TX_Muleshoe_19_S_20200521__GRUr_V4+VM__fixed"
+    ]
+  },
+  {
+    "id": "05_TX_Muleshoe_19_S_20200521__observed_future__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "05_TX_Muleshoe_19_S_20200521__observed_future__fixed"
+    ]
+  },
+  {
+    "id": "06_TX_Port_Aransas_32_NNE_20190609__fixed_reference__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "06_TX_Port_Aransas_32_NNE_20190609__fixed_reference__fixed"
+    ]
+  },
+  {
+    "id": "06_TX_Port_Aransas_32_NNE_20190609__persistence__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "06_TX_Port_Aransas_32_NNE_20190609__persistence__fixed"
+    ]
+  },
+  {
+    "id": "06_TX_Port_Aransas_32_NNE_20190609__STAT_DIURNAL__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "06_TX_Port_Aransas_32_NNE_20190609__STAT_DIURNAL__fixed"
+    ]
+  },
+  {
+    "id": "06_TX_Port_Aransas_32_NNE_20190609__COND_GLOBAL__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "06_TX_Port_Aransas_32_NNE_20190609__COND_GLOBAL__fixed"
+    ]
+  },
+  {
+    "id": "06_TX_Port_Aransas_32_NNE_20190609__LGBMp_V3__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "06_TX_Port_Aransas_32_NNE_20190609__LGBMp_V3__fixed"
+    ]
+  },
+  {
+    "id": "06_TX_Port_Aransas_32_NNE_20190609__GRUr_V4+PM__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "06_TX_Port_Aransas_32_NNE_20190609__GRUr_V4+PM__fixed"
+    ]
+  },
+  {
+    "id": "06_TX_Port_Aransas_32_NNE_20190609__GRUr_V4__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "06_TX_Port_Aransas_32_NNE_20190609__GRUr_V4__fixed"
+    ]
+  },
+  {
+    "id": "06_TX_Port_Aransas_32_NNE_20190609__GRUr_V4+VM__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "06_TX_Port_Aransas_32_NNE_20190609__GRUr_V4+VM__fixed"
+    ]
+  },
+  {
+    "id": "06_TX_Port_Aransas_32_NNE_20190609__observed_future__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "06_TX_Port_Aransas_32_NNE_20190609__observed_future__fixed"
+    ]
+  },
+  {
+    "id": "07_AZ_Elgin_5_S_20210508__fixed_reference__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "07_AZ_Elgin_5_S_20210508__fixed_reference__fixed"
+    ]
+  },
+  {
+    "id": "07_AZ_Elgin_5_S_20210508__persistence__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "07_AZ_Elgin_5_S_20210508__persistence__fixed"
+    ]
+  },
+  {
+    "id": "07_AZ_Elgin_5_S_20210508__STAT_DIURNAL__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "07_AZ_Elgin_5_S_20210508__STAT_DIURNAL__fixed"
+    ]
+  },
+  {
+    "id": "07_AZ_Elgin_5_S_20210508__COND_GLOBAL__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "07_AZ_Elgin_5_S_20210508__COND_GLOBAL__fixed"
+    ]
+  },
+  {
+    "id": "07_AZ_Elgin_5_S_20210508__LGBMp_V3__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "07_AZ_Elgin_5_S_20210508__LGBMp_V3__fixed"
+    ]
+  },
+  {
+    "id": "07_AZ_Elgin_5_S_20210508__GRUr_V4+PM__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "07_AZ_Elgin_5_S_20210508__GRUr_V4+PM__fixed"
+    ]
+  },
+  {
+    "id": "07_AZ_Elgin_5_S_20210508__GRUr_V4__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "07_AZ_Elgin_5_S_20210508__GRUr_V4__fixed"
+    ]
+  },
+  {
+    "id": "07_AZ_Elgin_5_S_20210508__GRUr_V4+VM__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "07_AZ_Elgin_5_S_20210508__GRUr_V4+VM__fixed"
+    ]
+  },
+  {
+    "id": "07_AZ_Elgin_5_S_20210508__observed_future__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "07_AZ_Elgin_5_S_20210508__observed_future__fixed"
+    ]
+  },
+  {
+    "id": "09_CO_Montrose_11_ENE_20200501__fixed_reference__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "09_CO_Montrose_11_ENE_20200501__fixed_reference__fixed"
+    ]
+  },
+  {
+    "id": "09_CO_Montrose_11_ENE_20200501__persistence__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "09_CO_Montrose_11_ENE_20200501__persistence__fixed"
+    ]
+  },
+  {
+    "id": "09_CO_Montrose_11_ENE_20200501__STAT_DIURNAL__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "09_CO_Montrose_11_ENE_20200501__STAT_DIURNAL__fixed"
+    ]
+  },
+  {
+    "id": "09_CO_Montrose_11_ENE_20200501__COND_GLOBAL__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "09_CO_Montrose_11_ENE_20200501__COND_GLOBAL__fixed"
+    ]
+  },
+  {
+    "id": "09_CO_Montrose_11_ENE_20200501__LGBMp_V3__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "09_CO_Montrose_11_ENE_20200501__LGBMp_V3__fixed"
+    ]
+  },
+  {
+    "id": "09_CO_Montrose_11_ENE_20200501__GRUr_V4+PM__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "09_CO_Montrose_11_ENE_20200501__GRUr_V4+PM__fixed"
+    ]
+  },
+  {
+    "id": "09_CO_Montrose_11_ENE_20200501__GRUr_V4__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "09_CO_Montrose_11_ENE_20200501__GRUr_V4__fixed"
+    ]
+  },
+  {
+    "id": "09_CO_Montrose_11_ENE_20200501__GRUr_V4+VM__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "09_CO_Montrose_11_ENE_20200501__GRUr_V4+VM__fixed"
+    ]
+  },
+  {
+    "id": "09_CO_Montrose_11_ENE_20200501__observed_future__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "09_CO_Montrose_11_ENE_20200501__observed_future__fixed"
+    ]
+  },
+  {
+    "id": "13_ND_Northgate_5_ESE_20200522__fixed_reference__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "13_ND_Northgate_5_ESE_20200522__fixed_reference__fixed"
+    ]
+  },
+  {
+    "id": "13_ND_Northgate_5_ESE_20200522__persistence__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "13_ND_Northgate_5_ESE_20200522__persistence__fixed"
+    ]
+  },
+  {
+    "id": "13_ND_Northgate_5_ESE_20200522__STAT_DIURNAL__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "13_ND_Northgate_5_ESE_20200522__STAT_DIURNAL__fixed"
+    ]
+  },
+  {
+    "id": "13_ND_Northgate_5_ESE_20200522__COND_GLOBAL__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "13_ND_Northgate_5_ESE_20200522__COND_GLOBAL__fixed"
+    ]
+  },
+  {
+    "id": "13_ND_Northgate_5_ESE_20200522__LGBMp_V3__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "13_ND_Northgate_5_ESE_20200522__LGBMp_V3__fixed"
+    ]
+  },
+  {
+    "id": "13_ND_Northgate_5_ESE_20200522__GRUr_V4+PM__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "13_ND_Northgate_5_ESE_20200522__GRUr_V4+PM__fixed"
+    ]
+  },
+  {
+    "id": "13_ND_Northgate_5_ESE_20200522__GRUr_V4__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "13_ND_Northgate_5_ESE_20200522__GRUr_V4__fixed"
+    ]
+  },
+  {
+    "id": "13_ND_Northgate_5_ESE_20200522__GRUr_V4+VM__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "13_ND_Northgate_5_ESE_20200522__GRUr_V4+VM__fixed"
+    ]
+  },
+  {
+    "id": "13_ND_Northgate_5_ESE_20200522__observed_future__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "13_ND_Northgate_5_ESE_20200522__observed_future__fixed"
+    ]
+  },
+  {
+    "id": "14_CO_Dinosaur_2_E_20180913__fixed_reference__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "14_CO_Dinosaur_2_E_20180913__fixed_reference__fixed"
+    ]
+  },
+  {
+    "id": "14_CO_Dinosaur_2_E_20180913__persistence__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "14_CO_Dinosaur_2_E_20180913__persistence__fixed"
+    ]
+  },
+  {
+    "id": "14_CO_Dinosaur_2_E_20180913__STAT_DIURNAL__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "14_CO_Dinosaur_2_E_20180913__STAT_DIURNAL__fixed"
+    ]
+  },
+  {
+    "id": "14_CO_Dinosaur_2_E_20180913__COND_GLOBAL__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "14_CO_Dinosaur_2_E_20180913__COND_GLOBAL__fixed"
+    ]
+  },
+  {
+    "id": "14_CO_Dinosaur_2_E_20180913__LGBMp_V3__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "14_CO_Dinosaur_2_E_20180913__LGBMp_V3__fixed"
+    ]
+  },
+  {
+    "id": "14_CO_Dinosaur_2_E_20180913__GRUr_V4+PM__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "14_CO_Dinosaur_2_E_20180913__GRUr_V4+PM__fixed"
+    ]
+  },
+  {
+    "id": "14_CO_Dinosaur_2_E_20180913__GRUr_V4__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "14_CO_Dinosaur_2_E_20180913__GRUr_V4__fixed"
+    ]
+  },
+  {
+    "id": "14_CO_Dinosaur_2_E_20180913__GRUr_V4+VM__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "14_CO_Dinosaur_2_E_20180913__GRUr_V4+VM__fixed"
+    ]
+  },
+  {
+    "id": "14_CO_Dinosaur_2_E_20180913__observed_future__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "14_CO_Dinosaur_2_E_20180913__observed_future__fixed"
+    ]
+  },
+  {
+    "id": "15_CO_Cortez_8_SE_20201121__fixed_reference__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "15_CO_Cortez_8_SE_20201121__fixed_reference__fixed"
+    ]
+  },
+  {
+    "id": "15_CO_Cortez_8_SE_20201121__persistence__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "15_CO_Cortez_8_SE_20201121__persistence__fixed"
+    ]
+  },
+  {
+    "id": "15_CO_Cortez_8_SE_20201121__STAT_DIURNAL__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "15_CO_Cortez_8_SE_20201121__STAT_DIURNAL__fixed"
+    ]
+  },
+  {
+    "id": "15_CO_Cortez_8_SE_20201121__COND_GLOBAL__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "15_CO_Cortez_8_SE_20201121__COND_GLOBAL__fixed"
+    ]
+  },
+  {
+    "id": "15_CO_Cortez_8_SE_20201121__LGBMp_V3__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "15_CO_Cortez_8_SE_20201121__LGBMp_V3__fixed"
+    ]
+  },
+  {
+    "id": "15_CO_Cortez_8_SE_20201121__GRUr_V4+PM__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "15_CO_Cortez_8_SE_20201121__GRUr_V4+PM__fixed"
+    ]
+  },
+  {
+    "id": "15_CO_Cortez_8_SE_20201121__GRUr_V4__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "15_CO_Cortez_8_SE_20201121__GRUr_V4__fixed"
+    ]
+  },
+  {
+    "id": "15_CO_Cortez_8_SE_20201121__GRUr_V4+VM__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "15_CO_Cortez_8_SE_20201121__GRUr_V4+VM__fixed"
+    ]
+  },
+  {
+    "id": "15_CO_Cortez_8_SE_20201121__observed_future__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "15_CO_Cortez_8_SE_20201121__observed_future__fixed"
+    ]
+  },
+  {
+    "id": "18_AL_Fairhope_3_NE_20201126__fixed_reference__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "18_AL_Fairhope_3_NE_20201126__fixed_reference__fixed"
+    ]
+  },
+  {
+    "id": "18_AL_Fairhope_3_NE_20201126__persistence__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "18_AL_Fairhope_3_NE_20201126__persistence__fixed"
+    ]
+  },
+  {
+    "id": "18_AL_Fairhope_3_NE_20201126__STAT_DIURNAL__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "18_AL_Fairhope_3_NE_20201126__STAT_DIURNAL__fixed"
+    ]
+  },
+  {
+    "id": "18_AL_Fairhope_3_NE_20201126__COND_GLOBAL__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "18_AL_Fairhope_3_NE_20201126__COND_GLOBAL__fixed"
+    ]
+  },
+  {
+    "id": "18_AL_Fairhope_3_NE_20201126__LGBMp_V3__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "18_AL_Fairhope_3_NE_20201126__LGBMp_V3__fixed"
+    ]
+  },
+  {
+    "id": "18_AL_Fairhope_3_NE_20201126__GRUr_V4+PM__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "18_AL_Fairhope_3_NE_20201126__GRUr_V4+PM__fixed"
+    ]
+  },
+  {
+    "id": "18_AL_Fairhope_3_NE_20201126__GRUr_V4__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "18_AL_Fairhope_3_NE_20201126__GRUr_V4__fixed"
+    ]
+  },
+  {
+    "id": "18_AL_Fairhope_3_NE_20201126__GRUr_V4+VM__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "18_AL_Fairhope_3_NE_20201126__GRUr_V4+VM__fixed"
+    ]
+  },
+  {
+    "id": "18_AL_Fairhope_3_NE_20201126__observed_future__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "18_AL_Fairhope_3_NE_20201126__observed_future__fixed"
+    ]
+  },
+  {
+    "id": "19_RI_Kingston_1_W_20180818__fixed_reference__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "19_RI_Kingston_1_W_20180818__fixed_reference__fixed"
+    ]
+  },
+  {
+    "id": "19_RI_Kingston_1_W_20180818__persistence__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "19_RI_Kingston_1_W_20180818__persistence__fixed"
+    ]
+  },
+  {
+    "id": "19_RI_Kingston_1_W_20180818__STAT_DIURNAL__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "19_RI_Kingston_1_W_20180818__STAT_DIURNAL__fixed"
+    ]
+  },
+  {
+    "id": "19_RI_Kingston_1_W_20180818__COND_GLOBAL__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "19_RI_Kingston_1_W_20180818__COND_GLOBAL__fixed"
+    ]
+  },
+  {
+    "id": "19_RI_Kingston_1_W_20180818__LGBMp_V3__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "19_RI_Kingston_1_W_20180818__LGBMp_V3__fixed"
+    ]
+  },
+  {
+    "id": "19_RI_Kingston_1_W_20180818__GRUr_V4+PM__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "19_RI_Kingston_1_W_20180818__GRUr_V4+PM__fixed"
+    ]
+  },
+  {
+    "id": "19_RI_Kingston_1_W_20180818__GRUr_V4__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "19_RI_Kingston_1_W_20180818__GRUr_V4__fixed"
+    ]
+  },
+  {
+    "id": "19_RI_Kingston_1_W_20180818__GRUr_V4+VM__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "19_RI_Kingston_1_W_20180818__GRUr_V4+VM__fixed"
+    ]
+  },
+  {
+    "id": "19_RI_Kingston_1_W_20180818__observed_future__fixed",
+    "args": [
+      "soilsens/experiments/coupled/framework_engineering.py",
+      "--job",
+      "19_RI_Kingston_1_W_20180818__observed_future__fixed"
+    ]
+  }
+]

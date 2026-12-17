@@ -1,0 +1,14 @@
+{
+  "id": "01_RI_Kingston_1_W_20180830__COND_GLOBAL",
+  "case_id": "01_RI_Kingston_1_W_20180830",
+  "station": "RI_Kingston_1_W",
+  "issue": "2018-08-30 08:00:00",
+  "stratum": "dry",
+  "mode": "trained_forecast",
+  "model": "COND_GLOBAL",
+  "environment": "soilsens\\results\\framework_20261217\\engineering_population\\01_RI_Kingston_1_W_20180830\\COND_GLOBAL.npz",
+  "environment_sha256": "ba7d78ae425b36844427a509f3a0c73b0162b257cf38d598cd7ff7aee2d32991",
+  "label": "COND_GLOBAL",
+  "kind": "fixed",
+  "job_id": "01_RI_Kingston_1_W_20180830__COND_GLOBAL__fixed"
+}

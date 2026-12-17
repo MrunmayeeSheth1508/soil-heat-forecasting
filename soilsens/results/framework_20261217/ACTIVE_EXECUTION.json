@@ -1,0 +1,10 @@
+{
+  "created_utc": "2026-12-17T15:19:05.911777+00:00",
+  "recovery": "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\framework_20261217\\recovery_151905",
+  "processes": [
+    28364,
+    28372,
+    28392
+  ],
+  "scope": "Tool runtime terminated previous detached workers. Completed physical/training/results preserved. Engineering resumes identical journals;10mm field resumes accepted state. No completed cases rerun."
+}

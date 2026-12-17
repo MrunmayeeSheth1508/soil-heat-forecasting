@@ -1,0 +1,269 @@
+{
+  "events": [
+    {
+      "kind": "IO_only_source_migration",
+      "case": "00_ND_Northgate_5_ESE_20210817__COND_GLOBAL__fixed",
+      "old_sha": "ddbbbc5a96d4e0699b78eb6528ca19ce3ce2eb14ad741968d8327b3f5d04378c",
+      "new_sha": "8bf9efda8e159d9343b647a2be3717613a054bff68869e7148bb1ac4898731f3"
+    },
+    {
+      "kind": "IO_only_source_migration",
+      "case": "00_ND_Northgate_5_ESE_20210817__COND_GLOBAL__rating",
+      "old_sha": "ddbbbc5a96d4e0699b78eb6528ca19ce3ce2eb14ad741968d8327b3f5d04378c",
+      "new_sha": "8bf9efda8e159d9343b647a2be3717613a054bff68869e7148bb1ac4898731f3"
+    },
+    {
+      "kind": "IO_only_source_migration",
+      "case": "00_ND_Northgate_5_ESE_20210817__fixed_reference__fixed",
+      "old_sha": "ddbbbc5a96d4e0699b78eb6528ca19ce3ce2eb14ad741968d8327b3f5d04378c",
+      "new_sha": "8bf9efda8e159d9343b647a2be3717613a054bff68869e7148bb1ac4898731f3"
+    },
+    {
+      "kind": "IO_only_source_migration",
+      "case": "00_ND_Northgate_5_ESE_20210817__fixed_reference__rating",
+      "old_sha": "ddbbbc5a96d4e0699b78eb6528ca19ce3ce2eb14ad741968d8327b3f5d04378c",
+      "new_sha": "8bf9efda8e159d9343b647a2be3717613a054bff68869e7148bb1ac4898731f3"
+    },
+    {
+      "kind": "IO_only_source_migration",
+      "case": "00_ND_Northgate_5_ESE_20210817__GRUr_V4+PM__fixed",
+      "old_sha": "ddbbbc5a96d4e0699b78eb6528ca19ce3ce2eb14ad741968d8327b3f5d04378c",
+      "new_sha": "8bf9efda8e159d9343b647a2be3717613a054bff68869e7148bb1ac4898731f3"
+    },
+    {
+      "kind": "IO_only_source_migration",
+      "case": "00_ND_Northgate_5_ESE_20210817__GRUr_V4+PM__rating",
+      "old_sha": "ddbbbc5a96d4e0699b78eb6528ca19ce3ce2eb14ad741968d8327b3f5d04378c",
+      "new_sha": "8bf9efda8e159d9343b647a2be3717613a054bff68869e7148bb1ac4898731f3"
+    },
+    {
+      "kind": "IO_only_source_migration",
+      "case": "00_ND_Northgate_5_ESE_20210817__GRUr_V4+VM__fixed",
+      "old_sha": "ddbbbc5a96d4e0699b78eb6528ca19ce3ce2eb14ad741968d8327b3f5d04378c",
+      "new_sha": "8bf9efda8e159d9343b647a2be3717613a054bff68869e7148bb1ac4898731f3"
+    },
+    {
+      "kind": "IO_only_source_migration",
+      "case": "00_ND_Northgate_5_ESE_20210817__GRUr_V4__fixed",
+      "old_sha": "ddbbbc5a96d4e0699b78eb6528ca19ce3ce2eb14ad741968d8327b3f5d04378c",
+      "new_sha": "8bf9efda8e159d9343b647a2be3717613a054bff68869e7148bb1ac4898731f3"
+    },
+    {
+      "kind": "IO_only_source_migration",
+      "case": "00_ND_Northgate_5_ESE_20210817__LGBMp_V3__fixed",
+      "old_sha": "ddbbbc5a96d4e0699b78eb6528ca19ce3ce2eb14ad741968d8327b3f5d04378c",
+      "new_sha": "8bf9efda8e159d9343b647a2be3717613a054bff68869e7148bb1ac4898731f3"
+    },
+    {
+      "kind": "IO_only_source_migration",
+      "case": "00_ND_Northgate_5_ESE_20210817__LGBMp_V3__rating",
+      "old_sha": "ddbbbc5a96d4e0699b78eb6528ca19ce3ce2eb14ad741968d8327b3f5d04378c",
+      "new_sha": "8bf9efda8e159d9343b647a2be3717613a054bff68869e7148bb1ac4898731f3"
+    },
+    {
+      "kind": "IO_only_source_migration",
+      "case": "00_ND_Northgate_5_ESE_20210817__observed_future__fixed",
+      "old_sha": "ddbbbc5a96d4e0699b78eb6528ca19ce3ce2eb14ad741968d8327b3f5d04378c",
+      "new_sha": "8bf9efda8e159d9343b647a2be3717613a054bff68869e7148bb1ac4898731f3"
+    },
+    {
+      "kind": "IO_only_source_migration",
+      "case": "00_ND_Northgate_5_ESE_20210817__persistence__fixed",
+      "old_sha": "ddbbbc5a96d4e0699b78eb6528ca19ce3ce2eb14ad741968d8327b3f5d04378c",
+      "new_sha": "8bf9efda8e159d9343b647a2be3717613a054bff68869e7148bb1ac4898731f3"
+    },
+    {
+      "kind": "IO_only_source_migration",
+      "case": "00_ND_Northgate_5_ESE_20210817__persistence__rating",
+      "old_sha": "ddbbbc5a96d4e0699b78eb6528ca19ce3ce2eb14ad741968d8327b3f5d04378c",
+      "new_sha": "8bf9efda8e159d9343b647a2be3717613a054bff68869e7148bb1ac4898731f3"
+    },
+    {
+      "kind": "IO_only_source_migration",
+      "case": "00_ND_Northgate_5_ESE_20210817__STAT_DIURNAL__fixed",
+      "old_sha": "ddbbbc5a96d4e0699b78eb6528ca19ce3ce2eb14ad741968d8327b3f5d04378c",
+      "new_sha": "8bf9efda8e159d9343b647a2be3717613a054bff68869e7148bb1ac4898731f3"
+    },
+    {
+      "kind": "IO_only_source_migration",
+      "case": "00_ND_Northgate_5_ESE_20210817__STAT_DIURNAL__rating",
+      "old_sha": "ddbbbc5a96d4e0699b78eb6528ca19ce3ce2eb14ad741968d8327b3f5d04378c",
+      "new_sha": "8bf9efda8e159d9343b647a2be3717613a054bff68869e7148bb1ac4898731f3"
+    },
+    {
+      "kind": "IO_only_source_migration",
+      "case": "01_RI_Kingston_1_W_20180830__COND_GLOBAL__fixed",
+      "old_sha": "ddbbbc5a96d4e0699b78eb6528ca19ce3ce2eb14ad741968d8327b3f5d04378c",
+      "new_sha": "8bf9efda8e159d9343b647a2be3717613a054bff68869e7148bb1ac4898731f3"
+    },
+    {
+      "kind": "IO_only_source_migration",
+      "case": "01_RI_Kingston_1_W_20180830__fixed_reference__fixed",
+      "old_sha": "ddbbbc5a96d4e0699b78eb6528ca19ce3ce2eb14ad741968d8327b3f5d04378c",
+      "new_sha": "8bf9efda8e159d9343b647a2be3717613a054bff68869e7148bb1ac4898731f3"
+    },
+    {
+      "kind": "IO_only_source_migration",
+      "case": "01_RI_Kingston_1_W_20180830__GRUr_V4+PM__fixed",
+      "old_sha": "ddbbbc5a96d4e0699b78eb6528ca19ce3ce2eb14ad741968d8327b3f5d04378c",
+      "new_sha": "8bf9efda8e159d9343b647a2be3717613a054bff68869e7148bb1ac4898731f3"
+    },
+    {
+      "kind": "IO_only_source_migration",
+      "case": "01_RI_Kingston_1_W_20180830__GRUr_V4+VM__fixed",
+      "old_sha": "ddbbbc5a96d4e0699b78eb6528ca19ce3ce2eb14ad741968d8327b3f5d04378c",
+      "new_sha": "8bf9efda8e159d9343b647a2be3717613a054bff68869e7148bb1ac4898731f3"
+    },
+    {
+      "kind": "IO_only_source_migration",
+      "case": "01_RI_Kingston_1_W_20180830__GRUr_V4__fixed",
+      "old_sha": "ddbbbc5a96d4e0699b78eb6528ca19ce3ce2eb14ad741968d8327b3f5d04378c",
+      "new_sha": "8bf9efda8e159d9343b647a2be3717613a054bff68869e7148bb1ac4898731f3"
+    },
+    {
+      "kind": "IO_only_source_migration",
+      "case": "01_RI_Kingston_1_W_20180830__LGBMp_V3__fixed",
+      "old_sha": "ddbbbc5a96d4e0699b78eb6528ca19ce3ce2eb14ad741968d8327b3f5d04378c",
+      "new_sha": "8bf9efda8e159d9343b647a2be3717613a054bff68869e7148bb1ac4898731f3"
+    },
+    {
+      "kind": "IO_only_source_migration",
+      "case": "01_RI_Kingston_1_W_20180830__observed_future__fixed",
+      "old_sha": "ddbbbc5a96d4e0699b78eb6528ca19ce3ce2eb14ad741968d8327b3f5d04378c",
+      "new_sha": "8bf9efda8e159d9343b647a2be3717613a054bff68869e7148bb1ac4898731f3"
+    },
+    {
+      "kind": "IO_only_source_migration",
+      "case": "01_RI_Kingston_1_W_20180830__persistence__fixed",
+      "old_sha": "ddbbbc5a96d4e0699b78eb6528ca19ce3ce2eb14ad741968d8327b3f5d04378c",
+      "new_sha": "8bf9efda8e159d9343b647a2be3717613a054bff68869e7148bb1ac4898731f3"
+    },
+    {
+      "kind": "IO_only_source_migration",
+      "case": "01_RI_Kingston_1_W_20180830__STAT_DIURNAL__fixed",
+      "old_sha": "ddbbbc5a96d4e0699b78eb6528ca19ce3ce2eb14ad741968d8327b3f5d04378c",
+      "new_sha": "8bf9efda8e159d9343b647a2be3717613a054bff68869e7148bb1ac4898731f3"
+    },
+    {
+      "kind": "IO_only_source_migration",
+      "case": "02_CA_Yosemite_Village_12_W_20200306__COND_GLOBAL__fixed",
+      "old_sha": "ddbbbc5a96d4e0699b78eb6528ca19ce3ce2eb14ad741968d8327b3f5d04378c",
+      "new_sha": "8bf9efda8e159d9343b647a2be3717613a054bff68869e7148bb1ac4898731f3"
+    },
+    {
+      "kind": "IO_only_source_migration",
+      "case": "02_CA_Yosemite_Village_12_W_20200306__fixed_reference__fixed",
+      "old_sha": "ddbbbc5a96d4e0699b78eb6528ca19ce3ce2eb14ad741968d8327b3f5d04378c",
+      "new_sha": "8bf9efda8e159d9343b647a2be3717613a054bff68869e7148bb1ac4898731f3"
+    },
+    {
+      "kind": "IO_only_source_migration",
+      "case": "02_CA_Yosemite_Village_12_W_20200306__GRUr_V4+PM__fixed",
+      "old_sha": "ddbbbc5a96d4e0699b78eb6528ca19ce3ce2eb14ad741968d8327b3f5d04378c",
+      "new_sha": "8bf9efda8e159d9343b647a2be3717613a054bff68869e7148bb1ac4898731f3"
+    },
+    {
+      "kind": "IO_only_source_migration",
+      "case": "02_CA_Yosemite_Village_12_W_20200306__GRUr_V4+VM__fixed",
+      "old_sha": "ddbbbc5a96d4e0699b78eb6528ca19ce3ce2eb14ad741968d8327b3f5d04378c",
+      "new_sha": "8bf9efda8e159d9343b647a2be3717613a054bff68869e7148bb1ac4898731f3"
+    },
+    {
+      "kind": "IO_only_source_migration",
+      "case": "02_CA_Yosemite_Village_12_W_20200306__GRUr_V4__fixed",
+      "old_sha": "ddbbbc5a96d4e0699b78eb6528ca19ce3ce2eb14ad741968d8327b3f5d04378c",
+      "new_sha": "8bf9efda8e159d9343b647a2be3717613a054bff68869e7148bb1ac4898731f3"
+    },
+    {
+      "kind": "IO_only_source_migration",
+      "case": "02_CA_Yosemite_Village_12_W_20200306__LGBMp_V3__fixed",
+      "old_sha": "ddbbbc5a96d4e0699b78eb6528ca19ce3ce2eb14ad741968d8327b3f5d04378c",
+      "new_sha": "8bf9efda8e159d9343b647a2be3717613a054bff68869e7148bb1ac4898731f3"
+    },
+    {
+      "kind": "IO_only_source_migration",
+      "case": "02_CA_Yosemite_Village_12_W_20200306__observed_future__fixed",
+      "old_sha": "ddbbbc5a96d4e0699b78eb6528ca19ce3ce2eb14ad741968d8327b3f5d04378c",
+      "new_sha": "8bf9efda8e159d9343b647a2be3717613a054bff68869e7148bb1ac4898731f3"
+    },
+    {
+      "kind": "IO_only_source_migration",
+      "case": "02_CA_Yosemite_Village_12_W_20200306__persistence__fixed",
+      "old_sha": "ddbbbc5a96d4e0699b78eb6528ca19ce3ce2eb14ad741968d8327b3f5d04378c",
+      "new_sha": "8bf9efda8e159d9343b647a2be3717613a054bff68869e7148bb1ac4898731f3"
+    },
+    {
+      "kind": "IO_only_source_migration",
+      "case": "02_CA_Yosemite_Village_12_W_20200306__STAT_DIURNAL__fixed",
+      "old_sha": "ddbbbc5a96d4e0699b78eb6528ca19ce3ce2eb14ad741968d8327b3f5d04378c",
+      "new_sha": "8bf9efda8e159d9343b647a2be3717613a054bff68869e7148bb1ac4898731f3"
+    },
+    {
+      "kind": "pointer_recovered_from_verified_generation",
+      "path": "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\framework_20261217\\engineering_population\\runs\\00_ND_Northgate_5_ESE_20210817__fixed_reference__rating\\search_checkpoints\\candidate_3924f6a73e5c071b60c8cb65\\latest.json",
+      "reason": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')",
+      "t_h": 72.0
+    },
+    {
+      "kind": "pointer_recovered_from_verified_generation",
+      "path": "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\framework_20261217\\engineering_population\\runs\\00_ND_Northgate_5_ESE_20210817__fixed_reference__rating\\search_checkpoints\\candidate_b050bd67b74fbc406580c0f0\\latest.json",
+      "reason": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')",
+      "t_h": 37.0
+    },
+    {
+      "kind": "pointer_recovered_from_verified_generation",
+      "path": "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\framework_20261217\\engineering_population\\runs\\00_ND_Northgate_5_ESE_20210817__persistence__rating\\search_checkpoints\\candidate_3924f6a73e5c071b60c8cb65\\latest.json",
+      "reason": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')",
+      "t_h": 61.0
+    },
+    {
+      "kind": "pointer_recovered_from_verified_generation",
+      "path": "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\framework_20261217\\engineering_population\\runs\\00_ND_Northgate_5_ESE_20210817__STAT_DIURNAL__rating\\search_checkpoints\\candidate_725a62c9b81b669516d66a22\\latest.json",
+      "reason": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')",
+      "t_h": 37.0
+    },
+    {
+      "kind": "pointer_recovered_from_verified_generation",
+      "path": "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\framework_20261217\\engineering_population\\runs\\01_RI_Kingston_1_W_20180830__COND_GLOBAL__fixed\\search_checkpoints\\warm_0x1.0000000000000p-2\\latest.json",
+      "reason": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')",
+      "t_h": -11.75
+    },
+    {
+      "kind": "pointer_recovered_from_verified_generation",
+      "path": "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\framework_20261217\\engineering_population\\runs\\01_RI_Kingston_1_W_20180830__GRUr_V4+PM__fixed\\search_checkpoints\\warm_0x1.0000000000000p-2\\latest.json",
+      "reason": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')",
+      "t_h": -23.75
+    },
+    {
+      "kind": "pointer_recovered_from_verified_generation",
+      "path": "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\framework_20261217\\engineering_population\\runs\\01_RI_Kingston_1_W_20180830__LGBMp_V3__fixed\\search_checkpoints\\warm_0x1.0000000000000p-2\\latest.json",
+      "reason": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')",
+      "t_h": -23.75
+    },
+    {
+      "kind": "retry_artifact_failure",
+      "case": "00_ND_Northgate_5_ESE_20210817__fixed_reference__rating"
+    },
+    {
+      "kind": "retry_artifact_failure",
+      "case": "00_ND_Northgate_5_ESE_20210817__persistence__rating"
+    },
+    {
+      "kind": "retry_artifact_failure",
+      "case": "00_ND_Northgate_5_ESE_20210817__STAT_DIURNAL__rating"
+    },
+    {
+      "kind": "retry_artifact_failure",
+      "case": "01_RI_Kingston_1_W_20180830__COND_GLOBAL__fixed"
+    },
+    {
+      "kind": "retry_artifact_failure",
+      "case": "01_RI_Kingston_1_W_20180830__GRUr_V4+PM__fixed"
+    },
+    {
+      "kind": "retry_artifact_failure",
+      "case": "01_RI_Kingston_1_W_20180830__LGBMp_V3__fixed"
+    }
+  ],
+  "scope": "Explicit I/O-only migration: physical inputs, material/grid signatures, environment, solver source, tolerances and governing equations unchanged. Corrupt files and failed evaluations retained. State arrays/row times/checksums verified; normal strict physical restore still applies."
+}

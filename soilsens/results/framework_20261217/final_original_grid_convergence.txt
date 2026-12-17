@@ -1,0 +1,13 @@
+    kind     coarser        finer  max_abs_difference  time_mean_abs_difference
+    mesh 16s_2mm_05h  16s_1mm_05h            0.166877                  0.077279
+ sectors 16s_1mm_05h  32s_1mm_05h            0.436027                  0.390271
+ sectors  8s_4mm_05h  16s_4mm_05h            0.533606                  0.450630
+ sectors  8s_2mm_05h  16s_2mm_05h            0.682427                  0.620500
+ sectors 16s_2mm_05h  32s_2mm_05h            0.704443                  0.611215
+ sectors 32s_1mm_05h  64s_1mm_05h            0.229432                  0.203718
+    mesh  8s_4mm_05h   8s_2mm_05h            0.501653                  0.383746
+    mesh 16s_4mm_05h  16s_2mm_05h            0.336427                  0.213876
+    mesh 32s_2mm_05h  32s_1mm_05h            0.259470                  0.145218
+timestep  8s_4mm_05h  8s_4mm_025h            0.910113                  0.029113
+timestep 8s_4mm_025h 8s_4mm_0125h            0.564006                  0.013950
+timestep 32s_2mm_05h 32s_2mm_025h            0.920935                  0.029786

@@ -1,0 +1,14 @@
+{
+  "id": "00_ND_Northgate_5_ESE_20210817__STAT_DIURNAL",
+  "case_id": "00_ND_Northgate_5_ESE_20210817",
+  "station": "ND_Northgate_5_ESE",
+  "issue": "2021-08-17 08:00:00",
+  "stratum": "dry",
+  "mode": "trained_forecast",
+  "model": "STAT_DIURNAL",
+  "environment": "soilsens\\results\\framework_20261217\\engineering_population\\00_ND_Northgate_5_ESE_20210817\\STAT_DIURNAL.npz",
+  "environment_sha256": "6396de4d5273fa0c28da996fb667bc33e39e3a02f6d31806605a2b1f171b3b4d",
+  "label": "STAT_DIURNAL",
+  "kind": "fixed",
+  "job_id": "00_ND_Northgate_5_ESE_20210817__STAT_DIURNAL__fixed"
+}

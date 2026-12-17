@@ -1,0 +1,30 @@
+{
+  "environment": {
+    "temperature": "GRUr_V4+VM forecast issued 2020-08-12 08:00:00",
+    "moisture": "GRUr_V4+VM forecast issued 2020-08-12 08:00:00",
+    "rain": "past observed rain only; future rain UNAVAILABLE (no weather-forecast input) and set to 0, which is not a dry forecast",
+    "deeper_than_100cm": "held at the 100 cm value (declared boundary assumption, not a measurement)"
+  },
+  "flags": {
+    "moisture_hours_invalid_or_missing_in_window": 0,
+    "moisture_hours_causally_filled": 0
+  },
+  "history_sha256": "50d75b67167eaf271cd062bb3ecc3668fce46531f8c2e2c94582ae8d04086a7c",
+  "model": {
+    "model": "GRUr_V4+VM",
+    "protocol": "purged_replicated_v2",
+    "registry_sha256": "3f286a4a15cec2480f8d735286b91fd6618026cdbe43509d24a63e1d8bf3fbb1",
+    "checkpoint_sha256": "b6ceb4533ccbda3c74ef6ce8fc5b3f7a3f6b2867c5fd8afb50e9aad9f2135e1a",
+    "scaler_sha256": "1728398ca30adbaf9b3d4c2dba81db6af2c2fa667a1410f0c1ef7ac5d8da0e9c",
+    "selection": "minimum exact valid-count standardized joint validation MAE among three declared seeds",
+    "variant": "V4",
+    "seed": 20260003,
+    "moisture_treatment": "development-fitted convex blend with causal persistence, nonnegative"
+  },
+  "source_sha256": {
+    "soilsens/src/forecasting/inference.py": "dbd4395ba92d99cdb39b6f7084a7931e032534a9e6b2b49017c5ee3f3a967b28",
+    "soilsens/src/forecasting/registered_models.py": "b82c14cbda97cba787a63ffc2284ec86db0eb26089c6acb49dd3b1d7ae0c3bcd",
+    "soilsens/src/forecasting/operational_baselines.py": "1149589be59192dfb2f5e0dcd45743d59366a07439cbff3e6191136a9527849a",
+    "soilsens/src/physics/environment.py": "56f741d521afdb92d14030499fe6a41e0ad756988d74b796305357e8a73f9704"
+  }
+}

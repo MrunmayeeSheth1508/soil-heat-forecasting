@@ -70,6 +70,10 @@ def available_models():
             out.append(f"GRUens_{v}")
         if (MODELS / "lgbm" / f"lgbm_{v}.pkl").exists():
             out.append(f"LGBM_{v}")
+    out += [f"GRUp_{v}" for v in D.VARIANTS if (MODELS/"purged"/f"gru_{v}.pt").exists()]
+    out += [f"LGBMp_{v}" for v in D.VARIANTS if (MODELS/"purged"/f"lgbm_{v}.pkl").exists()]
+    if (MODELS/"verified/registry.json").exists():out += [f"GRUr_{v}" for v in D.VARIANTS]
+    out += ["STAT_DIURNAL","COND_GLOBAL"]
     return out
 
 
@@ -87,6 +91,8 @@ def _gru_purged(variant: str):
 def checkpoint_family(model: str) -> str:
     """Label used in every result table: 'purged_corrected' (strict chronological target windows) or 'unpurged_historical'."""
     base = model.split("+")[0]
+    if base.startswith("GRUr_"):return "purged_replicated_v2"
+    if base in ("STAT_DIURNAL","COND_GLOBAL"):return "development_only_operational_baseline"
     if base.startswith("GRUp_") or base.startswith("LGBMp_"):
         return "purged_corrected"
     if base == "persistence":
@@ -97,6 +103,12 @@ def checkpoint_family(model: str) -> str:
 def forecast_issue(station: str, issue, model: str = "GRU_V3") -> dict:
     """model ids: persistence | GRU_V<k> | GRUs_V<k>_s<seed> | GRUens_V<k> | LGBM_V<k> (historical, unpurged) | GRUp_V<k> | LGBMp_V<k> (purged,
     corrected) | any of the learned ids + '+PM' = learned TEMPERATURE forecast with PERSISTENCE moisture (controlled comparison)."""
+    if model.endswith("+VM"):
+        from .registered_models import moisture_blend,manifest
+        f=forecast_issue(station,issue,model[:-3]);p=forecast_issue(station,issue,"persistence")
+        f["fc_M"]=moisture_blend(model[:-3],f["fc_M"],p["fc_M"]);f["model"]=model
+        f["model_provenance"]=manifest(model)
+        return f
     if model.endswith("+PM"):
         f = forecast_issue(station, issue, model[:-3]); g = forecast_issue(station, issue, "persistence")
         f["fc_M"] = g["fc_M"]; f["model"] = model
@@ -107,13 +119,23 @@ def forecast_issue(station: str, issue, model: str = "GRU_V3") -> dict:
     if len(ii) != 1:
         raise ValueError(f"{station} {issue}: no complete 168 h history + 72 h horizon in the archive")
     i = int(ii[0])
-    sc = _scaler(purged=checkpoint_family(model)=="purged_corrected")
+    sc = _scaler(purged=checkpoint_family(model) in ("purged_corrected","purged_replicated_v2"))
     b = D.build(st, ii, sc, "V4")
     T0 = st.ST[i]
     if model == "persistence":
         dT = np.zeros((D.HORIZON, 5), np.float32)
         last_sm = pd.DataFrame(st.SM).ffill(limit=24).to_numpy()[i]
         M = np.repeat(last_sm[None, :], D.HORIZON, 0)
+    elif model in ("STAT_DIURNAL","COND_GLOBAL"):
+        from .operational_baselines import harmonic,conduction
+        if model=="STAT_DIURNAL":predicted=harmonic(st.ST[max(0,i-167):i+1])
+        else:predicted,baseline_metadata=conduction(st.ST[max(0,i-167):i+1])
+        dT=predicted-T0[None,:]
+        last_sm=pd.DataFrame(st.SM).ffill(limit=24).to_numpy()[i]
+        M=np.repeat(last_sm[None,:],D.HORIZON,0)
+    elif model.startswith("GRUr_"):
+        from .registered_models import replicated_forecast
+        dT,M=replicated_forecast(model,b,sc)
     elif model.startswith("GRU_"):
         import torch
         v = model.split("_")[1]
@@ -160,4 +182,4 @@ def forecast_issue(station: str, issue, model: str = "GRU_V3") -> dict:
     return dict(station=station, issue=issue, model=model, depths_cm=DEPTHS_CM,
                 hist_time=st.index[hist_idx], hist_T=st.ST[hist_idx], hist_M=st.SM[hist_idx], hist_P=st.P[hist_idx],
                 fut_time=st.index[fut_idx], fc_T=T.astype(float), fc_M=M.astype(float),
-                recorded_T=st.ST[fut_idx], recorded_M=st.SM[fut_idx], recorded_P=st.P[fut_idx])
+                recorded_T=st.ST[fut_idx], recorded_M=st.SM[fut_idx], recorded_P=st.P[fut_idx], baseline_metadata=locals().get("baseline_metadata"))

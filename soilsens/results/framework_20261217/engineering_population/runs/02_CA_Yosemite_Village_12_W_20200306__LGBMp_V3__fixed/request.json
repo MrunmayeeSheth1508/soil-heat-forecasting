@@ -1,0 +1,14 @@
+{
+  "id": "02_CA_Yosemite_Village_12_W_20200306__LGBMp_V3",
+  "case_id": "02_CA_Yosemite_Village_12_W_20200306",
+  "station": "CA_Yosemite_Village_12_W",
+  "issue": "2020-03-06 08:00:00",
+  "stratum": "dry",
+  "mode": "trained_forecast",
+  "model": "LGBMp_V3",
+  "environment": "soilsens\\results\\framework_20261217\\engineering_population\\02_CA_Yosemite_Village_12_W_20200306\\LGBMp_V3.npz",
+  "environment_sha256": "34435556f765d2851f663aaa0852cec0a823c963aa7249946211640e292b6a91",
+  "label": "LGBMp_V3",
+  "kind": "fixed",
+  "job_id": "02_CA_Yosemite_Village_12_W_20200306__LGBMp_V3__fixed"
+}

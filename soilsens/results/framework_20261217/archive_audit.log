@@ -1,0 +1,10 @@
+{
+  "rows": 3419208,
+  "columns": 8580,
+  "zero_moisture": 685,
+  "negative_moisture": 0,
+  "above_one_moisture": 0,
+  "negative_rain": 0,
+  "invalid_hours": 0,
+  "bad_solar_flags_retained": 0
+}

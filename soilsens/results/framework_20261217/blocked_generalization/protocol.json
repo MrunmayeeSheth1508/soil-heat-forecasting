@@ -1,0 +1,68 @@
+{
+  "folds": [
+    {
+      "name": "temporal_A",
+      "train_end": 2013,
+      "val_years": [
+        2014,
+        2014
+      ],
+      "test_years": [
+        2015,
+        2015
+      ],
+      "seeds": [
+        20260001
+      ]
+    },
+    {
+      "name": "temporal_B",
+      "train_end": 2014,
+      "val_years": [
+        2015,
+        2015
+      ],
+      "test_years": [
+        2016,
+        2017
+      ],
+      "seeds": [
+        20260001
+      ]
+    },
+    {
+      "name": "excluded_six",
+      "train_end": 2015,
+      "val_years": [
+        2016,
+        2017
+      ],
+      "test_years": [
+        2018,
+        2021
+      ],
+      "seeds": [
+        20260001,
+        20260002,
+        20260003
+      ]
+    }
+  ],
+  "heldout": [
+    "AL_Fairhope_3_NE",
+    "AZ_Elgin_5_S",
+    "CA_Merced_23_WSW",
+    "NE_Lincoln_8_ENE",
+    "RI_Kingston_1_W",
+    "TX_Muleshoe_19_S"
+  ],
+  "variants": [
+    "V3",
+    "V4"
+  ],
+  "epochs": 60,
+  "patience": 8,
+  "selection": "Validation only; chronological test windows never enter stopping/scaling. Geographic holdout excluded from both training and stopping.",
+  "scaling": "Recomputed from raw training-period/station observations, cached inputs restandardized and checked against direct causal rebuilding",
+  "distinction": "These are additional retrospective blocked evaluations. Main models remain trained2012-2015 with stopping2016-2017; no final full-development refit claimed."
+}

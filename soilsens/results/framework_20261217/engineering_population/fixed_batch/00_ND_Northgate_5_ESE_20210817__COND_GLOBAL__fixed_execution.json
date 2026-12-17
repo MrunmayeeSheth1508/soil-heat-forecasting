@@ -1,0 +1,12 @@
+{
+  "id": "00_ND_Northgate_5_ESE_20210817__COND_GLOBAL__fixed",
+  "command": [
+    "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "soilsens/experiments/coupled/framework_engineering.py",
+    "--job",
+    "00_ND_Northgate_5_ESE_20210817__COND_GLOBAL__fixed"
+  ],
+  "exit_code": 0,
+  "runtime_s": 106.83928203582764,
+  "finished_utc": "2026-12-17T15:03:48.964771+00:00"
+}

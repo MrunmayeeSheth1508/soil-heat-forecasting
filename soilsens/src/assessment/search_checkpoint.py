@@ -8,7 +8,9 @@ from soilsens.experiments.darmstadt.checkpoint_io import save_checkpoint,restore
 
 def atomic_json(path,value):
     tmp=path.with_suffix(path.suffix+'.tmp')
-    tmp.write_text(json.dumps(value,sort_keys=True,allow_nan=False,default=str),encoding='utf8');os.replace(tmp,path)
+    with tmp.open('w',encoding='utf8') as stream:
+        stream.write(json.dumps(value,sort_keys=True,allow_nan=False,default=str));stream.flush();os.fsync(stream.fileno())
+    os.replace(tmp,path)
 
 
 class SearchCheckpointStore:
@@ -33,6 +35,9 @@ class SearchCheckpointStore:
         folder=self.directory/key;folder.mkdir(exist_ok=True);pointer=folder/'latest.json'
         prefix=[];last_saved=None
         if pointer.exists():
+            # A newly constructed model has no thermal state until initialized.
+            # Establish the compatible destination before restoring all ledgers.
+            initialize()
             state=json.loads(pointer.read_text(encoding='utf8'))
             restore_checkpoint(model,folder/state['state'],expected_sha=state['state_sha256'])
             rows_path=folder/state['rows']

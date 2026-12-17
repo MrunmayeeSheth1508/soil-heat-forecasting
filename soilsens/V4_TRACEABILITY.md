@@ -1,3 +1,9 @@
+# Current complete-framework continuation
+
+See [CURRENT_STATE.md](results/framework_20261217/CURRENT_STATE.md) and [current results](results/framework_20261217/consolidated/RESULTS_CURRENT.md).207tests plus9durability/restart checks pass. Forecast replications and blocked/geographic studies are complete; expanded engineering and surface controls remain in progress. Historical statuses below are preserved.
+
+---
+
 # Current framework continuation
 
 See [framework checkpoint](results/framework_20261217/CHECKPOINT.md).204 tests pass;12 purged GRU replications and new matched forecast evaluation are saved. Material-specific physics, historical results and initialization distinctions remain explicit. Rainfall mesh controls are active; broader engineering and temporal/geographic evaluation continue. Earlier statuses below are historical.

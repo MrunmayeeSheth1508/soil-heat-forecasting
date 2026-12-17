@@ -1,0 +1,200 @@
+{
+  "time_utc": "2026-12-17T15:20:57.598939+00:00",
+  "accepted_states": [
+    {
+      "path": "soilsens\\results\\framework_20261217\\closed20mm_151132\\cass_cond_gain7_integral_accepted_state.npz",
+      "sha256": "8a2319168efb04949184c84d41d29bdc9343eb266b3e582f06e35467453efcc6"
+    },
+    {
+      "path": "soilsens\\results\\framework_20261217\\closed20mm_151905\\cass_cond_gain7_integral_accepted_state.npz",
+      "sha256": "2cec4baaca677b221d2d6a720362a2c5f4434d33b38f33494bca1df143e16978"
+    },
+    {
+      "path": "soilsens\\results\\framework_20261217\\physical_surface\\rain_ra25_y20mm\\cass_cond_gain7_integral_rain_accepted_state.npz",
+      "sha256": "f426865a53c47ae42c841e400fdd58eefe94eed022a97d4fc0edd69dd454e3c0"
+    },
+    {
+      "path": "soilsens\\results\\framework_20261217\\physical_surface_v2\\rain_ra25_y10mm\\cass_cond_gain7_integral_rain_accepted_state.npz",
+      "sha256": "0cd91127e9a6e8e318b0dbcf31373963de380a34c8a71fdf5c77a18de048400b"
+    },
+    {
+      "path": "soilsens\\results\\framework_20261217\\physical_surface_v2\\rain_ra25_y20mm\\cass_cond_gain7_integral_rain_accepted_state.npz",
+      "sha256": "3d88b01c227d82c9c2da5c9933e49c1be8ff202170915c8fb4663f1bafff3f9a"
+    }
+  ],
+  "resume": "Completed training/folds skipped. Pending engineering IDs in engineering_population/specs.json; run framework_engineering.py --job ID to resume exact journals. ACTIVE_EXECUTION.json records current queue supervisor. Surface follow-up uses recorded accepted-state SHA and original issue-state/prefix paths in recovery_*/physical/jobs.json.",
+  "workers": [
+    {
+      "pid": 28364,
+      "command": [
+        "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\jtani\\Documents\\Codex\\2026-12-17\\c-users-jtani-gemini-antigravity-scratch\\work\\run_continuation_batch.py",
+        "--root",
+        "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting",
+        "--jobs",
+        "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\framework_20261217\\recovery_151905\\fixed\\jobs.json",
+        "--workers",
+        "3"
+      ]
+    },
+    {
+      "pid": 28372,
+      "command": [
+        "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\jtani\\Documents\\Codex\\2026-12-17\\c-users-jtani-gemini-antigravity-scratch\\work\\run_continuation_batch.py",
+        "--root",
+        "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting",
+        "--jobs",
+        "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\framework_20261217\\recovery_151905\\rating\\jobs.json",
+        "--workers",
+        "3"
+      ]
+    },
+    {
+      "pid": 28392,
+      "command": [
+        "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:\\Users\\jtani\\Documents\\Codex\\2026-12-17\\c-users-jtani-gemini-antigravity-scratch\\work\\run_continuation_batch.py",
+        "--root",
+        "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting",
+        "--jobs",
+        "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\framework_20261217\\recovery_151905\\physical\\jobs.json",
+        "--workers",
+        "2"
+      ]
+    },
+    {
+      "pid": 28544,
+      "command": [
+        "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "soilsens/experiments/darmstadt/electrical_correction_screen.py",
+        "--root",
+        "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting",
+        "--out",
+        "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\framework_20261217\\fine10mm_continued_151905",
+        "--angular",
+        "8",
+        "--h-fine",
+        ".004",
+        "--h-max-y",
+        ".01",
+        "--dt",
+        ".5",
+        "--warm-mode",
+        "thermal",
+        "--cases",
+        "cass_cond_gain7_integral_rain",
+        "--evap-ra",
+        "25",
+        "--end",
+        "840",
+        "--resume-state",
+        "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\framework_20261217\\physical_surface_v2\\rain_ra25_y10mm\\cass_cond_gain7_integral_rain_accepted_state.npz",
+        "--resume-sha",
+        "0cd91127e9a6e8e318b0dbcf31373963de380a34c8a71fdf5c77a18de048400b",
+        "--resume-records",
+        "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\framework_20261217\\physical_surface_v2\\rain_ra25_y10mm\\cass_cond_gain7_integral_rain_progress.csv",
+        "--resume-issue",
+        "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\framework_20261217\\physical_surface_v2\\rain_ra25_y10mm\\cass_cond_gain7_integral_rain_issue_state.npz"
+      ]
+    },
+    {
+      "pid": 28552,
+      "command": [
+        "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "soilsens/experiments/darmstadt/electrical_correction_screen.py",
+        "--root",
+        "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting",
+        "--out",
+        "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\framework_20261217\\closed20mm_151905",
+        "--angular",
+        "8",
+        "--h-fine",
+        ".004",
+        "--h-max-y",
+        ".02",
+        "--dt",
+        ".5",
+        "--warm-mode",
+        "thermal",
+        "--cases",
+        "cass_cond_gain7_integral",
+        "--end",
+        "840",
+        "--resume-state",
+        "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\framework_20261217\\closed20mm_151132\\cass_cond_gain7_integral_accepted_state.npz",
+        "--resume-sha",
+        "8a2319168efb04949184c84d41d29bdc9343eb266b3e582f06e35467453efcc6",
+        "--resume-records",
+        "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\framework_20261217\\closed20mm_151132\\cass_cond_gain7_integral_progress.csv",
+        "--resume-issue",
+        "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\framework_20261217\\closed20mm_151132\\cass_cond_gain7_integral_issue_state.npz"
+      ]
+    },
+    {
+      "pid": 28560,
+      "command": [
+        "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "soilsens/experiments/coupled/framework_engineering.py",
+        "--job",
+        "00_ND_Northgate_5_ESE_20210817__fixed_reference__rating"
+      ]
+    },
+    {
+      "pid": 28568,
+      "command": [
+        "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "soilsens/experiments/coupled/framework_engineering.py",
+        "--job",
+        "00_ND_Northgate_5_ESE_20210817__persistence__rating"
+      ]
+    },
+    {
+      "pid": 28576,
+      "command": [
+        "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "soilsens/experiments/coupled/framework_engineering.py",
+        "--job",
+        "00_ND_Northgate_5_ESE_20210817__STAT_DIURNAL__rating"
+      ]
+    },
+    {
+      "pid": 27204,
+      "command": [
+        "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "soilsens/experiments/coupled/framework_engineering.py",
+        "--job",
+        "02_CA_Yosemite_Village_12_W_20200306__GRUr_V4__fixed"
+      ]
+    },
+    {
+      "pid": 26668,
+      "command": [
+        "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "soilsens/experiments/coupled/framework_engineering.py",
+        "--job",
+        "02_CA_Yosemite_Village_12_W_20200306__GRUr_V4+VM__fixed"
+      ]
+    },
+    {
+      "pid": 24640,
+      "command": [
+        "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "soilsens/experiments/coupled/framework_engineering.py",
+        "--job",
+        "02_CA_Yosemite_Village_12_W_20200306__observed_future__fixed"
+      ]
+    },
+    {
+      "pid": 28248,
+      "command": [
+        "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:/Users/jtani/Documents/Codex/2026-12-17/c-users-jtani-gemini-antigravity-scratch/work/framework/sustain_framework.py"
+      ]
+    }
+  ]
+}

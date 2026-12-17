@@ -1,0 +1,27 @@
+{
+  "epochs": 60,
+  "patience": 8,
+  "batch": 256,
+  "fold": {
+    "name": "excluded_six",
+    "train_end": 2015,
+    "val_years": [
+      2016,
+      2017
+    ],
+    "test_years": [
+      2018,
+      2021
+    ],
+    "seeds": [
+      20260001,
+      20260002,
+      20260003
+    ]
+  },
+  "variant": "V3",
+  "seed": 20260001,
+  "scaler_sha256": "be6f173dbe7931a94dd800317b6441b1a564c6c1d22b265499ce639c321ebbf5",
+  "implementation_sha256": "e7cc3b41aa29ca5649a22935ea52743c7e5148f1479a541f6d1d2484113fc082",
+  "training_implementation_sha256": "094dc439ac53667902c35877a2807d82b93a6971141054e4196eda92455f53d8"
+}

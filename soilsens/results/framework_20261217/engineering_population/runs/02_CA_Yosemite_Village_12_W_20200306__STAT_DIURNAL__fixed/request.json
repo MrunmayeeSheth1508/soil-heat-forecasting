@@ -1,0 +1,14 @@
+{
+  "id": "02_CA_Yosemite_Village_12_W_20200306__STAT_DIURNAL",
+  "case_id": "02_CA_Yosemite_Village_12_W_20200306",
+  "station": "CA_Yosemite_Village_12_W",
+  "issue": "2020-03-06 08:00:00",
+  "stratum": "dry",
+  "mode": "trained_forecast",
+  "model": "STAT_DIURNAL",
+  "environment": "soilsens\\results\\framework_20261217\\engineering_population\\02_CA_Yosemite_Village_12_W_20200306\\STAT_DIURNAL.npz",
+  "environment_sha256": "08d8c2af3064f7e1912d5a84f70a57d47947404b26741b0f021d2967fd752e0c",
+  "label": "STAT_DIURNAL",
+  "kind": "fixed",
+  "job_id": "02_CA_Yosemite_Village_12_W_20200306__STAT_DIURNAL__fixed"
+}

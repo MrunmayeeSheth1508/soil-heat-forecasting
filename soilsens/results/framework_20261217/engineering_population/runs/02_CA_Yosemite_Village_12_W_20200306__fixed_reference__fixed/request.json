@@ -1,0 +1,14 @@
+{
+  "id": "02_CA_Yosemite_Village_12_W_20200306__fixed_reference",
+  "case_id": "02_CA_Yosemite_Village_12_W_20200306",
+  "station": "CA_Yosemite_Village_12_W",
+  "issue": "2020-03-06 08:00:00",
+  "stratum": "dry",
+  "mode": "fixed_reference",
+  "model": "persistence",
+  "environment": "soilsens\\results\\framework_20261217\\engineering_population\\02_CA_Yosemite_Village_12_W_20200306\\fixed_reference.npz",
+  "environment_sha256": "c37e876496063f071fc3a3788ade922a1c23827c2d24bdc3481aba989f8de501",
+  "label": "fixed_reference",
+  "kind": "fixed",
+  "job_id": "02_CA_Yosemite_Village_12_W_20200306__fixed_reference__fixed"
+}

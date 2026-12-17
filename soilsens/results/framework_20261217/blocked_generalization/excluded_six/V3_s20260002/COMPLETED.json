@@ -1,0 +1,8 @@
+{
+  "selected_val_loss": 0.8035510144906343,
+  "val_T": 0.7011897104121249,
+  "val_M": 0.10236130407850945,
+  "epochs": 56,
+  "hit_epoch_cap": false,
+  "model_sha256": "299f30d446c1d839f3342aa380be80fd01f6e6b1cf30673fd91c9cce22380548"
+}

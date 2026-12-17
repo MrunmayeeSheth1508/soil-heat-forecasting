@@ -1,0 +1,21 @@
+case_id,station,issue,stratum,matched_admissible
+00_ND_Northgate_5_ESE_20210817,ND_Northgate_5_ESE,2021-08-17 08:00:00,dry,True
+01_RI_Kingston_1_W_20180830,RI_Kingston_1_W,2018-08-30 08:00:00,dry,True
+02_CA_Yosemite_Village_12_W_20200306,CA_Yosemite_Village_12_W,2020-03-06 08:00:00,dry,True
+03_WY_Sundance_8_NNW_20201008,WY_Sundance_8_NNW,2020-10-08 08:00:00,dry,True
+04_CO_La_Junta_17_WSW_20200812,CO_La_Junta_17_WSW,2020-08-12 08:00:00,hot,True
+05_TX_Muleshoe_19_S_20200521,TX_Muleshoe_19_S,2020-05-21 08:00:00,hot,True
+06_TX_Port_Aransas_32_NNE_20190609,TX_Port_Aransas_32_NNE,2019-06-09 08:00:00,hot,True
+07_AZ_Elgin_5_S_20210508,AZ_Elgin_5_S,2021-05-08 08:00:00,hot,True
+08_NE_Lincoln_8_ENE_20191224,NE_Lincoln_8_ENE,2019-12-24 08:00:00,moist,False
+09_CO_Montrose_11_ENE_20200501,CO_Montrose_11_ENE,2020-05-01 08:00:00,moist,True
+10_MO_Chillicothe_22_ENE_20201224,MO_Chillicothe_22_ENE,2020-12-24 08:00:00,moist,False
+11_SD_Pierre_24_S_20200823,SD_Pierre_24_S,2020-08-23 08:00:00,moist,False
+12_MO_Chillicothe_22_ENE_20201107,MO_Chillicothe_22_ENE,2020-11-07 08:00:00,ordinary,False
+13_ND_Northgate_5_ESE_20200522,ND_Northgate_5_ESE,2020-05-22 08:00:00,ordinary,True
+14_CO_Dinosaur_2_E_20180913,CO_Dinosaur_2_E,2018-09-13 08:00:00,ordinary,True
+15_CO_Cortez_8_SE_20201121,CO_Cortez_8_SE,2020-11-21 08:00:00,ordinary,True
+16_PA_Avondale_2_N_20210608,PA_Avondale_2_N,2021-06-08 08:00:00,rain,False
+17_NC_Asheville_8_SSW_20210813,NC_Asheville_8_SSW,2021-08-13 08:00:00,rain,False
+18_AL_Fairhope_3_NE_20201126,AL_Fairhope_3_NE,2020-11-26 08:00:00,rain,True
+19_RI_Kingston_1_W_20180818,RI_Kingston_1_W,2018-08-18 08:00:00,rain,True

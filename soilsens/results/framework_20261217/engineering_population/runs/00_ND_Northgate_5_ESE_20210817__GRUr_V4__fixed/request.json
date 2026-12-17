@@ -1,0 +1,14 @@
+{
+  "id": "00_ND_Northgate_5_ESE_20210817__GRUr_V4",
+  "case_id": "00_ND_Northgate_5_ESE_20210817",
+  "station": "ND_Northgate_5_ESE",
+  "issue": "2021-08-17 08:00:00",
+  "stratum": "dry",
+  "mode": "trained_forecast",
+  "model": "GRUr_V4",
+  "environment": "soilsens\\results\\framework_20261217\\engineering_population\\00_ND_Northgate_5_ESE_20210817\\GRUr_V4.npz",
+  "environment_sha256": "70d5e7d85e593e465d11be8f08b3397d97ab30cb8db22150e1b574cd99feecbb",
+  "label": "GRUr_V4",
+  "kind": "fixed",
+  "job_id": "00_ND_Northgate_5_ESE_20210817__GRUr_V4__fixed"
+}

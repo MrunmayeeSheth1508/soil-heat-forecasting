@@ -1,0 +1,38 @@
+{
+  "selected_model": "GRUr_V4",
+  "rating_case_ids": [
+    "00_ND_Northgate_5_ESE_20210817",
+    "04_CO_La_Junta_17_WSW_20200812",
+    "09_CO_Montrose_11_ENE_20200501",
+    "13_ND_Northgate_5_ESE_20200522",
+    "18_AL_Fairhope_3_NE_20201126"
+  ],
+  "matched_case_ids": [
+    "00_ND_Northgate_5_ESE_20210817",
+    "01_RI_Kingston_1_W_20180830",
+    "02_CA_Yosemite_Village_12_W_20200306",
+    "03_WY_Sundance_8_NNW_20201008",
+    "04_CO_La_Junta_17_WSW_20200812",
+    "05_TX_Muleshoe_19_S_20200521",
+    "06_TX_Port_Aransas_32_NNE_20190609",
+    "07_AZ_Elgin_5_S_20210508",
+    "09_CO_Montrose_11_ENE_20200501",
+    "13_ND_Northgate_5_ESE_20200522",
+    "14_CO_Dinosaur_2_E_20180913",
+    "15_CO_Cortez_8_SE_20201121",
+    "18_AL_Fairhope_3_NE_20201126",
+    "19_RI_Kingston_1_W_20180818"
+  ],
+  "physical_profile": "sand_study_angular_integral_v1",
+  "material_scope": "Identical specified sand installation scenario at station environments; not station soil-property identification",
+  "fixed_current_A": 750.0,
+  "prior_current_A": 250.0,
+  "pre_h": 96,
+  "horizon_h": 72,
+  "temperature_limit_C": 90.0,
+  "fixed_dt_h": 0.25,
+  "rating_dt_h": 1.0,
+  "rating_verification_dt_h": 0.25,
+  "selection": "Original20-case stratified list retained. Common admissibility across all9modes. First admissible case per stratum selected before physical outcomes.",
+  "historical_expanded": "Original expanded/expanded2 files remain historical, different physical configuration and execution defects; new population is their corrected matched continuation, not an append of incomparable scores."
+}

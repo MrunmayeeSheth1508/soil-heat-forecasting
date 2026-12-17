@@ -1,0 +1,25 @@
+{
+  "epochs": 60,
+  "patience": 8,
+  "batch": 256,
+  "fold": {
+    "name": "temporal_A",
+    "train_end": 2013,
+    "val_years": [
+      2014,
+      2014
+    ],
+    "test_years": [
+      2015,
+      2015
+    ],
+    "seeds": [
+      20260001
+    ]
+  },
+  "variant": "V4",
+  "seed": 20260001,
+  "scaler_sha256": "3cbe0e0fa625e3070f80b02bed512576a241147d04f552aea47839f9fb9eabd1",
+  "implementation_sha256": "e7cc3b41aa29ca5649a22935ea52743c7e5148f1479a541f6d1d2484113fc082",
+  "training_implementation_sha256": "094dc439ac53667902c35877a2807d82b93a6971141054e4196eda92455f53d8"
+}

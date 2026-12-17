@@ -1,0 +1,74 @@
+[
+  {
+    "id": "A01",
+    "component": "archive",
+    "status": "checked",
+    "finding": "390 source arrays hashed; complete hourly timeline, missingness, duplicates, physical moisture admissibility and retained solar flags quantified in companion tables"
+  },
+  {
+    "id": "A02",
+    "component": "features",
+    "status": "known limitation",
+    "finding": "ST/SM/context masks currently mark finite values after permitted forward fill, not original measurement validity. ST age is available; moisture/context ages are absent. This is causal but falls short of full V4 original-mask/age specification. All current checkpoints share this explicit feature definition; do not change their inputs silently."
+  },
+  {
+    "id": "A03",
+    "component": "features",
+    "status": "known limitation",
+    "finding": "Current models include weather-extended air/solar/RH context but omit site coordinates and static soil descriptors. Four variants are nested; V1/V2 exclude all moisture descendants."
+  },
+  {
+    "id": "A04",
+    "component": "targets",
+    "status": "quantified",
+    "finding": "Raw temperature issue validity and future target masks preserved. Raw zero moisture is retained in forecasting; impossible negative or above-one targets excluded from new physical-QC scoring, counted separately. Historical training target definitions remain exposed."
+  },
+  {
+    "id": "A05",
+    "component": "split",
+    "status": "corrected",
+    "finding": "Whole72h target-window purge enforced at2016/2018. Dataset/scaler identity bound. Historical unpurged models kept separately."
+  },
+  {
+    "id": "A06",
+    "component": "training",
+    "status": "corrected",
+    "finding": "Exact valid-count validation aggregation; epoch optimizer/RNG atomic restart; selected model state reconciled with min_delta rule. Some V1/V2 models hit60epoch cap."
+  },
+  {
+    "id": "A07",
+    "component": "architecture",
+    "status": "evaluated",
+    "finding": "One64-unit GRU with direct720-value heads, dropout.1, masked standardized head L1, Adam.002, gradclip1. No static descriptor or future weather product. No neural superiority over physical laws claim."
+  },
+  {
+    "id": "A08",
+    "component": "LightGBM",
+    "status": "explicit adaptation",
+    "finding": "Eight anchor leads with interpolated physical targets, same input groups summarized using last/means/change. This is80regressors, not720direct lead regressors; historical model retained. No double physical rescaling in operational inference."
+  },
+  {
+    "id": "A09",
+    "component": "moisture",
+    "status": "improved modestly",
+    "finding": "Absolute linear-head forecasts regress toward learned training distribution and miss unpredictable future rainfall. Persistence is strong over72h. Development-fitted bounded convex persistence blend improves delivered moisture without adding future weather or modifying temperature predictions."
+  },
+  {
+    "id": "A10",
+    "component": "integration",
+    "status": "corrected",
+    "finding": "New tests exposed fresh-object search-journal restore lacking thermal initialization. Destination initialized before strict full-state restore; fixed-current journals now exercised end to end."
+  },
+  {
+    "id": "A11",
+    "component": "evaluation",
+    "status": "retrospective",
+    "finding": "Familiar2018-2021 and event inventory remain retrospective. Original716-event clustered baselines and negative inverse-soil findings retained. New five-depth scores do not replace original target-specific conclusions."
+  },
+  {
+    "id": "A12",
+    "component": "material assignment",
+    "status": "guarded",
+    "finding": "Fixed engineering installation scenarios are distinct from measured station soils. Strict porosity/retention support prevents silent clipping, but does not identify a site hydraulic material. Unsupported population attrition retained."
+  }
+]

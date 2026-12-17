@@ -1,0 +1,14 @@
+{
+  "id": "01_RI_Kingston_1_W_20180830__persistence",
+  "case_id": "01_RI_Kingston_1_W_20180830",
+  "station": "RI_Kingston_1_W",
+  "issue": "2018-08-30 08:00:00",
+  "stratum": "dry",
+  "mode": "persistence",
+  "model": "persistence",
+  "environment": "soilsens\\results\\framework_20261217\\engineering_population\\01_RI_Kingston_1_W_20180830\\persistence.npz",
+  "environment_sha256": "99371610f7b49b2b5ede4c296a1191d7c4ba6a753e570825d93789d90fcf6c03",
+  "label": "persistence",
+  "kind": "fixed",
+  "job_id": "01_RI_Kingston_1_W_20180830__persistence__fixed"
+}

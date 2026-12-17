@@ -36,6 +36,7 @@ def save_checkpoint(model,path,*,context=None,accumulators=None):
     with tmp.open('wb') as stream:
         np.savez_compressed(stream,T=snapshot.T,theta=snapshot.theta,u=snapshot.u,t_h=snapshot.t_h,water_in=snapshot.water_in,
                             balance=model.hy.balance,balanced=model.hy.balanced,metadata_json=np.asarray(_json(metadata)))
+        stream.flush();os.fsync(stream.fileno())
     os.replace(tmp,path)
     return dict(path=str(path),sha256=file_sha(path),t_h=model.t_h)
 

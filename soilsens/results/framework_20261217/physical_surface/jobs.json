@@ -1,0 +1,54 @@
+[
+  {
+    "id": "rain_ra25_y20mm",
+    "args": [
+      "soilsens/experiments/darmstadt/electrical_correction_screen.py",
+      "--root",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting",
+      "--out",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\framework_20261217\\physical_surface\\rain_ra25_y20mm",
+      "--angular",
+      "8",
+      "--h-fine",
+      ".004",
+      "--h-max-y",
+      "0.02",
+      "--dt",
+      ".5",
+      "--warm-mode",
+      "thermal",
+      "--cases",
+      "cass_cond_gain7_integral_rain",
+      "--evap-ra",
+      "25",
+      "--end",
+      "840"
+    ]
+  },
+  {
+    "id": "rain_ra25_y10mm",
+    "args": [
+      "soilsens/experiments/darmstadt/electrical_correction_screen.py",
+      "--root",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting",
+      "--out",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\framework_20261217\\physical_surface\\rain_ra25_y10mm",
+      "--angular",
+      "8",
+      "--h-fine",
+      ".004",
+      "--h-max-y",
+      "0.01",
+      "--dt",
+      ".5",
+      "--warm-mode",
+      "thermal",
+      "--cases",
+      "cass_cond_gain7_integral_rain",
+      "--evap-ra",
+      "25",
+      "--end",
+      "840"
+    ]
+  }
+]
