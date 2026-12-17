@@ -1,0 +1,24 @@
+{
+  "id": "angular_ducted",
+  "command": [
+    "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "soilsens/experiments/coupled/corrected_engineering.py",
+    "--root",
+    "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting",
+    "--out",
+    "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\darmstadt\\continuation_20261217\\resumed_engineering_angular_ducted",
+    "--set",
+    "installations",
+    "--arrangement",
+    "single_ducted",
+    "--variants",
+    "corr",
+    "--angular",
+    "8",
+    "--liquid-face",
+    "integral"
+  ],
+  "exit_code": 0,
+  "runtime_s": 1649.9404182434082,
+  "finished_utc": "2026-12-17T12:33:01.303724+00:00"
+}

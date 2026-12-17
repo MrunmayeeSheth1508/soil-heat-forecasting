@@ -1,0 +1,16 @@
+{
+  "id": "balanced",
+  "command": [
+    "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "soilsens/experiments/coupled/engineering_extensions.py",
+    "--root",
+    "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting",
+    "--out",
+    "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\darmstadt\\continuation_20261217\\resumed_extensions_balanced",
+    "--case",
+    "balanced"
+  ],
+  "exit_code": 0,
+  "runtime_s": 1081.4742860794067,
+  "finished_utc": "2026-12-17T12:52:07.171428+00:00"
+}

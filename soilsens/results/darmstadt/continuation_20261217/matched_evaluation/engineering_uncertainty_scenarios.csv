@@ -1,0 +1,4 @@
+case,status,I_star_A,peak_C,error,plus_1_exceeds,source
+extensions_residual1001,ok,840.9538269042969,89.9886300143643,,True,soilsens\results\darmstadt\continuation_20261217\extensions_residual1001\result.json
+extensions_residual1002,ok,841.9461059570312,89.86719563331613,,True,soilsens\results\darmstadt\continuation_20261217\extensions_residual1002\result.json
+resumed_extensions_residual1003,ok,840.9538269042969,89.868153645136,,True,soilsens\results\darmstadt\continuation_20261217\resumed_extensions_residual1003\result.json

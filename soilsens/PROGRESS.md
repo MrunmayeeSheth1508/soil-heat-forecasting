@@ -1,3 +1,9 @@
+# Verified resumed engineering checkpoint
+
+See [ENGINEERING_CHECKPOINT.md](results/darmstadt/continuation_20261217/ENGINEERING_CHECKPOINT.md) and matched_evaluation for completed angular/integral forecast, ampacity and field-transfer results. **189-test suite passes**, with strengthened nonzero-surface restart verification. Remaining controls are active; completed cases were not rerun. Earlier entries are historical. Main is unchanged.
+
+---
+
 # Active resumed implementation checkpoint
 
 **189 tests pass.** Battery recovery and per-candidate engineering persistence are verified. See [RESUME_CURRENT.md](results/darmstadt/continuation_20261217/RESUME_CURRENT.md). Completed cases are skipped; remaining physical, fine-convergence and engineering jobs are active. Earlier pause/status entries below are historical. Main is unchanged.

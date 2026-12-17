@@ -1,0 +1,16 @@
+{
+  "id": "warm48",
+  "command": [
+    "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "soilsens/experiments/coupled/engineering_extensions.py",
+    "--root",
+    "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting",
+    "--out",
+    "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\darmstadt\\continuation_20261217\\resumed_extensions_warm48",
+    "--case",
+    "warm48"
+  ],
+  "exit_code": 0,
+  "runtime_s": 1172.9235231876373,
+  "finished_utc": "2026-12-17T12:52:34.245747+00:00"
+}

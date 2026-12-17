@@ -1,0 +1,26 @@
+[
+  {
+    "id": "persistence",
+    "args": [
+      "soilsens/experiments/coupled/fixed_load_comparison.py",
+      "--root",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting",
+      "--out",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\darmstadt\\continuation_20261217\\fixed_load_persistence",
+      "--mode",
+      "persistence"
+    ]
+  },
+  {
+    "id": "trained_forecast",
+    "args": [
+      "soilsens/experiments/coupled/fixed_load_comparison.py",
+      "--root",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting",
+      "--out",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\darmstadt\\continuation_20261217\\fixed_load_trained_forecast",
+      "--mode",
+      "trained_forecast"
+    ]
+  }
+]

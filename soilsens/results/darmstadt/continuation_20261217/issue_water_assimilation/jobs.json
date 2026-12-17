@@ -1,0 +1,71 @@
+[
+  {
+    "id": "sand_water_initial_w96_h4",
+    "args": [
+      "soilsens/experiments/darmstadt/electrical_correction_screen.py",
+      "--root",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting",
+      "--out",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\darmstadt\\continuation_20261217\\sand_water_initial_w96_h4",
+      "--cases",
+      "cass_cond_gain7_integral",
+      "--angular",
+      "8",
+      "--h-fine",
+      "0.004",
+      "--warm-mode",
+      "coupled",
+      "--warm",
+      "96",
+      "--match-issue-water",
+      "--end",
+      "840"
+    ]
+  },
+  {
+    "id": "sand_water_initial_w336_h4",
+    "args": [
+      "soilsens/experiments/darmstadt/electrical_correction_screen.py",
+      "--root",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting",
+      "--out",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\darmstadt\\continuation_20261217\\sand_water_initial_w336_h4",
+      "--cases",
+      "cass_cond_gain7_integral",
+      "--angular",
+      "8",
+      "--h-fine",
+      "0.004",
+      "--warm-mode",
+      "coupled",
+      "--warm",
+      "336",
+      "--match-issue-water",
+      "--end",
+      "840"
+    ]
+  },
+  {
+    "id": "sand_water_initial_w96_h2",
+    "args": [
+      "soilsens/experiments/darmstadt/electrical_correction_screen.py",
+      "--root",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting",
+      "--out",
+      "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\darmstadt\\continuation_20261217\\sand_water_initial_w96_h2",
+      "--cases",
+      "cass_cond_gain7_integral",
+      "--angular",
+      "8",
+      "--h-fine",
+      "0.002",
+      "--warm-mode",
+      "coupled",
+      "--warm",
+      "96",
+      "--match-issue-water",
+      "--end",
+      "840"
+    ]
+  }
+]

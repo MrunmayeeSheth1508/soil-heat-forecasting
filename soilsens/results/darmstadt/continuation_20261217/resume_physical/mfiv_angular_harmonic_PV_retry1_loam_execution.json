@@ -1,0 +1,24 @@
+{
+  "id": "mfiv_angular_harmonic_PV_retry1_loam",
+  "command": [
+    "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "soilsens/experiments/darmstadt/correction_transfer.py",
+    "--root",
+    "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting",
+    "--out",
+    "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\darmstadt\\continuation_20261217\\continued_mfiv_angular_harmonic_PV_retry1_loam",
+    "--group",
+    "mfiv",
+    "--loads",
+    "PV",
+    "--variants",
+    "corr",
+    "--angular",
+    "8",
+    "--beds",
+    "loam"
+  ],
+  "exit_code": 0,
+  "runtime_s": 41.23103952407837,
+  "finished_utc": "2026-12-17T12:00:20.265279+00:00"
+}

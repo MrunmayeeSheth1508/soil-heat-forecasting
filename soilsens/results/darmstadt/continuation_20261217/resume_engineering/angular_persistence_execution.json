@@ -1,0 +1,24 @@
+{
+  "id": "angular_persistence",
+  "command": [
+    "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "soilsens/experiments/coupled/corrected_engineering.py",
+    "--root",
+    "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting",
+    "--out",
+    "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\darmstadt\\continuation_20261217\\resumed_engineering_angular_persistence",
+    "--set",
+    "modes",
+    "--mode",
+    "persistence",
+    "--variants",
+    "corr",
+    "--angular",
+    "8",
+    "--liquid-face",
+    "integral"
+  ],
+  "exit_code": 0,
+  "runtime_s": 1710.2170579433441,
+  "finished_utc": "2026-12-17T12:34:01.579365+00:00"
+}

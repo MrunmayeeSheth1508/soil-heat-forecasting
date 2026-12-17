@@ -1,6 +1,6 @@
 """Controlled convergence increments, separating mesh, sector and timestep effects."""
 from pathlib import Path
-import argparse
+import argparse,json
 import numpy as np,pandas as pd
 
 p=argparse.ArgumentParser();p.add_argument('--root',type=Path,required=True);a=p.parse_args();r=a.root.resolve()
@@ -18,9 +18,14 @@ paths={
  '32s_2mm_025h':b/'sand_angular32_h2_dt025/cass_cond_gain7_integral.csv',
 }
 pairs=[('sectors','8s_4mm_05h','16s_4mm_05h'),('sectors','8s_2mm_05h','16s_2mm_05h'),('sectors','16s_2mm_05h','32s_2mm_05h'),('sectors','32s_1mm_05h','64s_1mm_05h'),('mesh','8s_4mm_05h','8s_2mm_05h'),('mesh','16s_4mm_05h','16s_2mm_05h'),('mesh','32s_2mm_05h','32s_1mm_05h'),('timestep','8s_4mm_05h','8s_4mm_025h'),('timestep','8s_4mm_025h','8s_4mm_0125h'),('timestep','32s_2mm_05h','32s_2mm_025h')]
+def complete(path):
+ if not path.exists() or not path.with_suffix('.json').exists():return False
+ data=json.loads(path.with_suffix('.json').read_text(encoding='utf8'))
+ return data.get('status')=='ok' and data.get('completed_end_h',-1)>=839.999 and data.get('requested_end_h',0)>=839.999
+
 rows=[]
 for kind,name1,name2 in pairs:
- if not paths[name1].exists() or not paths[name2].exists():continue
+ if not complete(paths[name1]) or not complete(paths[name2]):continue
  d1=pd.read_csv(paths[name1]);d2=pd.read_csv(paths[name2])
  if d1.t_h.min()!=0 or d2.t_h.min()!=0 or min(d1.t_h.max(),d2.t_h.max())<839.999:continue
  t=np.union1d(d1.t_h,d2.t_h)

@@ -1,0 +1,32 @@
+{
+  "id": "mfiv_angular_harmonic_CL_retry1_silt",
+  "command": [
+    "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "soilsens/experiments/darmstadt/correction_transfer.py",
+    "--root",
+    "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting",
+    "--out",
+    "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\darmstadt\\continuation_20261217\\continued_mfiv_angular_harmonic_CL_retry1_silt",
+    "--group",
+    "mfiv",
+    "--loads",
+    "CL",
+    "--variants",
+    "corr",
+    "--angular",
+    "8",
+    "--beds",
+    "silt",
+    "--resume-state",
+    "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\darmstadt\\continuation_20261217\\mfiv_angular_harmonic_CL_retry1\\mfiv_CL_silt_corr_accepted_state.npz",
+    "--resume-sha",
+    "1a7cbfb5c456626d9b2ea21eae6187a1482a4eaaf8b50f4cdbf0768528553536",
+    "--resume-records",
+    "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\darmstadt\\continuation_20261217\\mfiv_angular_harmonic_CL_retry1\\mfiv_CL_silt_corr_progress.csv",
+    "--resume-issue",
+    "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\darmstadt\\continuation_20261217\\mfiv_angular_harmonic_CL_retry1\\mfiv_CL_silt_corr_issue_state.npz"
+  ],
+  "exit_code": 0,
+  "runtime_s": 121.86996245384216,
+  "finished_utc": "2026-12-17T12:01:40.904202+00:00"
+}

@@ -1,0 +1,5 @@
+mode,variant,current_A,peak_C,source
+persistence,legacy,750.0,65.26561698496072,soilsens\results\darmstadt\continuation_20261217\fixed_load_persistence\legacy.json
+persistence,angular_integral,750.0,66.25636058318722,soilsens\results\darmstadt\continuation_20261217\fixed_load_persistence\angular_integral.json
+trained_forecast,legacy,750.0,65.87736314886115,soilsens\results\darmstadt\continuation_20261217\fixed_load_trained_forecast\legacy.json
+trained_forecast,angular_integral,750.0,66.84373251125466,soilsens\results\darmstadt\continuation_20261217\fixed_load_trained_forecast\angular_integral.json

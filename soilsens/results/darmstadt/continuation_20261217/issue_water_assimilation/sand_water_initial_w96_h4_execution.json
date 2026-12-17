@@ -1,0 +1,27 @@
+{
+  "id": "sand_water_initial_w96_h4",
+  "command": [
+    "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "soilsens/experiments/darmstadt/electrical_correction_screen.py",
+    "--root",
+    "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting",
+    "--out",
+    "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\darmstadt\\continuation_20261217\\sand_water_initial_w96_h4",
+    "--cases",
+    "cass_cond_gain7_integral",
+    "--angular",
+    "8",
+    "--h-fine",
+    "0.004",
+    "--warm-mode",
+    "coupled",
+    "--warm",
+    "96",
+    "--match-issue-water",
+    "--end",
+    "840"
+  ],
+  "exit_code": 0,
+  "runtime_s": 1271.4021985530853,
+  "finished_utc": "2026-12-17T12:38:41.967456+00:00"
+}

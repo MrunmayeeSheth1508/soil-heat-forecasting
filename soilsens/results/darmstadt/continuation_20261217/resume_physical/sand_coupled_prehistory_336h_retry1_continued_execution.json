@@ -1,0 +1,24 @@
+{
+  "id": "sand_coupled_prehistory_336h_retry1_continued",
+  "command": [
+    "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "soilsens/experiments/darmstadt/electrical_correction_screen.py",
+    "--root",
+    "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting",
+    "--out",
+    "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\darmstadt\\continuation_20261217\\continued_sand_coupled_prehistory_336h_retry1_continued",
+    "--angular",
+    "8",
+    "--warm",
+    "336",
+    "--warm-mode",
+    "coupled",
+    "--cases",
+    "cass_cond_gain7_integral",
+    "--end",
+    "840"
+  ],
+  "exit_code": 0,
+  "runtime_s": 873.1191046237946,
+  "finished_utc": "2026-12-17T12:16:14.057127+00:00"
+}

@@ -26,7 +26,7 @@ for path in b.glob('*/*.json'):
   bed=json.loads((path.parent/'request.json').read_text())['bed'];ts,ys=D.ser_of(T,'MF_III_CL_sheath_'+bed,'temperature_C');mo=M[(M.sensor_id=='MF_III_CL_VWC_'+bed)&(M.volumetric_water_content_pct>0)&(M.volumetric_water_content_pct<100)].sort_values('elapsed_time_h');tm=mo.elapsed_time_h.to_numpy();ym=mo.volumetric_water_content_pct.to_numpy()/100
   if df.t_h.max()<839.99:continue
   for window,lo,hi in [('primary',24,648),('rewetting',648,840),('full',24,840)]:
-   row=dict(source=str(dfpath.relative_to(r)),case=path.parent.name,bed=bed,window=window,numerical_budget_scope=d.get('numerical_budget_scope','Complete run'))
+   row=dict(source=str(dfpath.relative_to(r)),case=path.parent.name,bed=bed,window=window,numerical_budget_scope=d.get('numerical_budget_scope','Complete run'),evaluation_class='Issue-water-assimilated electrical hindcast' if d.get('initial_water_assimilated') else 'Electrical hindcast with declared initial state',initial_conditioned=d.get('initial_state_conditioning',False),warm_mode=d.get('warm_mode'),warm_h=d.get('warm_h'),h_fine_m=d.get('h_fine_m'),dt_h=d.get('dt_h'),angular_sectors=d.get('physical_options',{}).get('cable_angular_sectors'))
    row.update({'temperature_'+k:v for k,v in score(ts,ys,df,'T_sheath_C',lo,hi).items()});row.update({'moisture_'+k:v for k,v in score(tm,ym,df,'theta_probe',lo,hi).items()})
    row.update(drying_recovery_pct=100*(df.theta_probe.iloc[0]-np.interp(648,df.t_h,df.theta_probe))/(ym[0]-np.interp(648,tm,ym)),rewetting_648_840=float(df.theta_probe.iloc[-1]-np.interp(648,df.t_h,df.theta_probe)),observed_rewetting_648_840=float(np.interp(840,tm,ym)-np.interp(648,tm,ym)),max_mass_relative=d.get('max_mass_relative'),max_energy_defect_J_m=d.get('max_step_energy_defect_J_m'))
    rows.append(row)
@@ -73,7 +73,7 @@ if len(table):
 ref=old/'full_angular8_integral/cass_cond_gain7_integral.csv';convergence=[]
 if ref.exists():
  refdf=pd.read_csv(ref)
- for path in b.glob('sand_*/*.csv'):
+ for path in b.glob('sand_angular*/*.csv'):
   if path.stem!='cass_cond_gain7_integral' or 'prehistory'in path.parent.name:continue
   d=pd.read_csv(path)
   if d.t_h.max()<839.99:continue

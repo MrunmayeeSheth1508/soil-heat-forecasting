@@ -1,0 +1,20 @@
+{
+  "id": "persistence_previous_corr",
+  "command": [
+    "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "soilsens/experiments/coupled/corrected_engineering.py",
+    "--root",
+    "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting",
+    "--out",
+    "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\darmstadt\\continuation_20261217\\resumed_engineering_persistence_previous_corr",
+    "--set",
+    "modes",
+    "--mode",
+    "persistence",
+    "--variants",
+    "corr"
+  ],
+  "exit_code": 0,
+  "runtime_s": 2086.4161739349365,
+  "finished_utc": "2026-12-17T12:40:17.778480+00:00"
+}

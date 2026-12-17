@@ -8,9 +8,10 @@ from soilsens.experiments.darmstadt.resume_support import restore_prefix
 
 
 def build(surface):
- t=np.arange(-96.,73.);env=Environment(t,np.full((5,len(t)),20.),np.full((5,len(t)),.1),np.zeros(len(t)),'persistence')
+ t=np.arange(-96.,73.);env=Environment(t,np.full((5,len(t)),20.),np.full((5,len(t)),.1),np.full(len(t),.05 if surface else 0.),'persistence')
  cfg,hmap=S.build_case(env,backfill_material='sand_bed',arrangement='single_direct',h_fine_m=.004)
- m,_,_=S.make_model(env,cfg,hmap,balanced=False,angular_sectors=8,liquid_face='integral',use_surface=surface)
+ m,_,_=S.make_model(env,cfg,hmap,balanced=False,angular_sectors=8,liquid_face='integral',use_surface=surface,e_pot_mm_h=.02 if surface else 0.)
+ if surface:m.surface.water_temperature_fn=lambda t:18.
  m.initialise(0.)
  return m
 
@@ -31,7 +32,9 @@ def test_angular_integral_resume_is_identical_to_uninterrupted_run(tmp_path,surf
  np.testing.assert_allclose(a.th.T,b.th.T,atol=1e-11,rtol=0)
  np.testing.assert_allclose(a.hy.theta,b.hy.theta,atol=1e-13,rtol=0)
  assert a.snapshot().water_in==pytest.approx(b.snapshot().water_in,abs=1e-15)
- if surface:assert a.surface.snapshot()==b.surface.snapshot()
+ if surface:
+  assert a.surface.snapshot()==b.surface.snapshot()
+  assert b.surface.infiltrated_m>0 and b.surface.evaporated_m>0
 
 
 def test_resume_rejects_prefix_inconsistent_with_saved_state(tmp_path):

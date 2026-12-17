@@ -1,0 +1,32 @@
+{
+  "id": "sand_rain_h2_continued",
+  "command": [
+    "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "soilsens/experiments/darmstadt/electrical_correction_screen.py",
+    "--root",
+    "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting",
+    "--out",
+    "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\darmstadt\\continuation_20261217\\continued_sand_rain_h2_continued",
+    "--angular",
+    "8",
+    "--h-fine",
+    ".002",
+    "--cases",
+    "cass_cond_gain7_integral_rain",
+    "--evap-ra",
+    "25",
+    "--end",
+    "840",
+    "--resume-state",
+    "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\darmstadt\\continuation_20261217\\sand_rain_h2\\cass_cond_gain7_integral_rain_accepted_state.npz",
+    "--resume-sha",
+    "ef4117f1660012d8a0d8a501b4b299b14f69dd280b494259bfac4a638e212148",
+    "--resume-records",
+    "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\darmstadt\\continuation_20261217\\sand_rain_h2\\cass_cond_gain7_integral_rain_progress.csv",
+    "--resume-issue",
+    "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\darmstadt\\continuation_20261217\\sand_rain_h2\\cass_cond_gain7_integral_rain_issue_state.npz"
+  ],
+  "exit_code": 0,
+  "runtime_s": 1221.1094965934753,
+  "finished_utc": "2026-12-17T12:23:46.938054+00:00"
+}

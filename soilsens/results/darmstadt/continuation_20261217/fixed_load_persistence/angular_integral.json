@@ -1,0 +1,131 @@
+{
+  "station": "ND_Northgate_5_ESE",
+  "issue": "2018-05-25 08:00:00",
+  "mode": "persistence",
+  "model": null,
+  "T_limit_C": 90.0,
+  "physics_version": "conservative_phase_enthalpy_v5_owned_materials",
+  "prior_A": 250.0,
+  "pre_h": 96,
+  "horizon_h": 72,
+  "load_shape": null,
+  "case": {
+    "arrangement": "single_direct",
+    "backfill_material": "sand_bed",
+    "h_fine_m": 0.004
+  },
+  "physics": {
+    "balanced": false,
+    "transport": true,
+    "dry_endpoint_head_m": -100000.0,
+    "measured_gap_policy": "interpolate_labelled",
+    "vapour_model": "cass_saito",
+    "clay_fraction": 0.01,
+    "conductivity_convention": "conductive_reference",
+    "thermal_liquid_gain": 7.0,
+    "angular_sectors": 8,
+    "liquid_face": "integral"
+  },
+  "scenario": null,
+  "tag": "angular_integral",
+  "status": "ok",
+  "scope": "reduced coupled heat-liquid-vapour model on the 2D cross-section; first-order sequential coupling; surface is closed unless a surface model is enabled; no shrinkage or moisture-dependent contact resistance; native-soil hydraulic parameters are a declared proxy; calculated under stated assumptions, not a measured or certified rating",
+  "environment": {
+    "provenance": {
+      "temperature": "persistence forecast issued 2018-05-25 08:00:00",
+      "moisture": "persistence forecast issued 2018-05-25 08:00:00",
+      "rain": "past observed rain only; future rain UNAVAILABLE (no weather-forecast input) and set to 0, which is not a dry forecast",
+      "deeper_than_100cm": "held at the 100 cm value (declared boundary assumption, not a measurement)",
+      "input_model": "persistence",
+      "requested_mode": "persistence"
+    },
+    "flags": {
+      "moisture_hours_invalid_or_missing_in_window": 0,
+      "moisture_hours_causally_filled": 0
+    },
+    "hydraulic_boundary_flags": {
+      "initial_native_above_porosity_cells": 0,
+      "initial_native_below_residual_cells": 0,
+      "above_porosity": 0,
+      "below_residual": 0
+    }
+  },
+  "environment_sha256": "6a8f3eb1b5db3749b1c2ae569ff25721b6bee61ca0b81ebe73d0c5fbc25761f8",
+  "physics_source_sha256": {
+    "coupled.py": "de87bfbbe5815e3ee3a67d389ea2c29c46bbc763470502b5c245d75d6e553560",
+    "hydro.py": "956c902678892d42ede94eebce5170cad1c74f3bee532f193f58a9ac4ecda0b7",
+    "environment.py": "ef7e6c2099b7a28bbd384f07500e97aad0faaa1d6f135ce246ecf0ac3f00b7c4",
+    "installation.py": "769ee18a6a17acf77b8d396cb006abc84786afbeac6d60dbcad2831cd665bbc5",
+    "surface.py": "42ff6e5bde8f9d01910f2b2a2ead8b1b8c4e046b61e67aceefa6f459699ebe79",
+    "cross_section_thermal_solver.py": "cd2562649cb0bb7e5c57e002c7fa22cf099ee8745e9f2372b207fffbfb84503d",
+    "radial_thermal_solver.py": "93a2b049580ac7a03ec0acb8c2123e3f8fe20e01598034e52caaa0249f920385",
+    "integral_conductivity.py": "e91a36ebe2e2e51e81923eab8f4fc0cf7309aa89d2d904001c6fa2bd7f2fb652",
+    "angular_cable.py": "c886da942640b89c33912994f1418cbac7e10e75a9a18e9d65599c25b76b427e"
+  },
+  "assessment_source_sha256": "b21f894d94560eb7826defa765bb776517850b456e1ae364042fb49aa2a97e1f",
+  "source_fingerprint_scope": "Imported module versions captured at service import; later checkout edits do not change this execution identity",
+  "hydraulic_assumptions": {
+    "fbf": {
+      "theta_s": "published Darmstadt porosity (V4 section 16.7)",
+      "theta_r": "assumed 0.001 (explicit default)",
+      "retention": "measured Darmstadt curve used directly (monotone envelope); log-linear to psi_sat in any unsampled wet interval (psi_sat=-0.01 m, assumed)",
+      "K_range": "measured K interpolated in log units inside the measured range; Mualem-van Genuchten continuation anchored to the measured end points outside it (assumption)",
+      "tortuosity": "assumed 0.66 (De Vries)",
+      "beta_thermal": "assumed 4 (thermal vapour enhancement), not fitted",
+      "pore_connectivity": "0.5 (Mualem), assumed",
+      "dry_endpoint": "Unmeasured log-head adsorptive continuation below original endpoint to theta=1e-8 at h=-100000.0 m; original capillary K floor retained; not a film-flow fit",
+      "thermal_enhancement": "Cass/Saito Eq.19; clay fraction=0.01; supplied scenario/property, not inferred from temperature error"
+    },
+    "sand": {
+      "theta_s": "published Darmstadt porosity (V4 section 16.7)",
+      "theta_r": "assumed 0.001 (explicit default)",
+      "retention": "measured Darmstadt curve used directly (monotone envelope); log-linear to psi_sat in any unsampled wet interval (psi_sat=-0.01 m, assumed)",
+      "K_range": "measured K interpolated in log units inside the measured range; Mualem-van Genuchten continuation anchored to the measured end points outside it (assumption)",
+      "tortuosity": "assumed 0.66 (De Vries)",
+      "beta_thermal": "assumed 4 (thermal vapour enhancement), not fitted",
+      "pore_connectivity": "0.5 (Mualem), assumed",
+      "dry_endpoint": "Unmeasured log-head adsorptive continuation below original endpoint to theta=1e-8 at h=-100000.0 m; original capillary K floor retained; not a film-flow fit",
+      "thermal_enhancement": "Cass/Saito Eq.19; clay fraction=0.01; supplied scenario/property, not inferred from temperature error"
+    }
+  },
+  "active_physical_options": {
+    "conductivity_convention": "conductive_reference",
+    "property_reference_C": 20.0,
+    "thermal_liquid_gain": 7.0,
+    "liquid_face": "integral",
+    "cable_angular_sectors": 8
+  },
+  "limit_observable": "maximum physical conductor-node temperature",
+  "measured_property_policy": {
+    "backfill_FBF": {
+      "type": "measured_curve",
+      "dataset_material_id": "DARM_FBF",
+      "curve_type": "thermal_conductivity_dryout",
+      "gap_policy": "interpolate_labelled",
+      "dry_extension": "constant_to_zero",
+      "dry_extension_source": "Explicit unmeasured dry limit at lowest measured matrix conductivity; paired with adsorptive dry retention tail"
+    },
+    "sand_bed": {
+      "type": "measured_curve",
+      "dataset_material_id": "DARM_SAND",
+      "curve_type": "thermal_conductivity_dryout",
+      "gap_policy": "interpolate_labelled",
+      "dry_extension": "constant_to_zero",
+      "dry_extension_source": "Explicit unmeasured dry limit at lowest measured matrix conductivity; paired with adsorptive dry retention tail"
+    }
+  },
+  "grid": {
+    "Nx": 55,
+    "Ny": 47,
+    "cells": 2585
+  },
+  "peak_C_at_proposed": 66.25636058318722,
+  "balance_total_m3_per_s": 0.0,
+  "balance_gross_m3_per_s": 0.0,
+  "runtime_s": 129.2,
+  "config_hash": "93eff86a7c93",
+  "run_id": "20261217_180430_93eff86a7c93",
+  "physical_variant": "angular_integral",
+  "scope_comparison": "Same 250 A prior and 750 A future current, identical environmental history and future, quarter-hour integration. Initial states evolve under their respective physics. Forecast inputs never prescribe local cable/moisture targets.",
+  "runner_sha256": "806f08b683bbc675e7a369c64837907e82192b1daad92f7abdcd0a34f7c19e6b"
+}

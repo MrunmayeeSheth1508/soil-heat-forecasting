@@ -1,0 +1,30 @@
+{
+  "id": "sand_coupled_prehistory_retry1_continued",
+  "command": [
+    "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "soilsens/experiments/darmstadt/electrical_correction_screen.py",
+    "--root",
+    "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting",
+    "--out",
+    "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\darmstadt\\continuation_20261217\\continued_sand_coupled_prehistory_retry1_continued",
+    "--angular",
+    "8",
+    "--warm-mode",
+    "coupled",
+    "--cases",
+    "cass_cond_gain7_integral",
+    "--end",
+    "840",
+    "--resume-state",
+    "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\darmstadt\\continuation_20261217\\sand_coupled_prehistory_retry1\\cass_cond_gain7_integral_accepted_state.npz",
+    "--resume-sha",
+    "55d4617c7a698d6bcbff87b35948a5a07dd576fae99b4e2c3420115cd3be611d",
+    "--resume-records",
+    "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\darmstadt\\continuation_20261217\\sand_coupled_prehistory_retry1\\cass_cond_gain7_integral_progress.csv",
+    "--resume-issue",
+    "C:\\Users\\jtani\\.codex\\worktrees\\soilsens-physics\\soil-heat-forecasting\\soilsens\\results\\darmstadt\\continuation_20261217\\sand_coupled_prehistory_retry1\\cass_cond_gain7_integral_issue_state.npz"
+  ],
+  "exit_code": 0,
+  "runtime_s": 592.225421667099,
+  "finished_utc": "2026-12-17T12:11:02.045886+00:00"
+}

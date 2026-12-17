@@ -1,0 +1,22 @@
+{
+  "created_utc": "2026-12-17T12:56:32.685300+00:00",
+  "last_full_suite": "189 passed in204.68s; numerical_tests_resumed.txt",
+  "subsequent_nonzero_surface_replay": {
+    "command": "python -m pytest soilsens/tests/test_resume_support.py soilsens/tests/test_search_checkpoint.py -q -p no:cacheprovider",
+    "result": "6 passed in12.59s",
+    "exit_code": 0,
+    "source_sha256": {
+      "soilsens\\tests\\test_resume_support.py": "033a5bf73ac834e20538f9eaed28aedb53b1a9e4ca8dbe9170338b98e295f952",
+      "soilsens\\tests\\test_search_checkpoint.py": "b33c0aa9eea7cf3df7949e2749bbe63250834cb20fec9b6d0582f799130490ed"
+    }
+  },
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "packages": {
+    "numpy": "2.2.6",
+    "scipy": "1.17.1",
+    "pandas": "3.0.2",
+    "torch": "2.6.0+cu124",
+    "pytest": "9.0.3",
+    "matplotlib": "3.10.9"
+  }
+}
