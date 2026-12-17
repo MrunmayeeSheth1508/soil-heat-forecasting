@@ -1,19 +1,12 @@
 [
   {
-    "id": "closed_screening_dry_GRU",
+    "id": "operational_closed_screening_dry_GRU",
     "case": "00_ND_Northgate_5_ESE_20210817",
     "source": "GRUr_V4",
     "mode": "trained_forecast",
     "boundary": "closed",
-    "fidelity": "screening"
-  },
-  {
-    "id": "closed_reference_dry_GRU",
-    "case": "00_ND_Northgate_5_ESE_20210817",
-    "source": "GRUr_V4",
-    "mode": "trained_forecast",
-    "boundary": "closed",
-    "fidelity": "reference"
+    "fidelity": "screening",
+    "operational": true
   },
   {
     "id": "surface_screening_observed_with_rain",
