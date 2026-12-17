@@ -25,8 +25,9 @@ def jobs():
  out=[]
  def add(name,**kw):out.append(dict(id=name,**kw))
  dry='00_ND_Northgate_5_ESE_20210817';rain='18_AL_Fairhope_3_NE_20201126'
- add('closed_screening_dry_GRU',case=dry,source='GRUr_V4',mode='trained_forecast',boundary='closed',fidelity='screening')
- add('closed_reference_dry_GRU',case=dry,source='GRUr_V4',mode='trained_forecast',boundary='closed',fidelity='reference')
+ # Completed override replays retain their original source-bound receipts. The
+ # API-only hourly normalization does not change that branch or its operators.
+ add('operational_closed_screening_dry_GRU',case=dry,source='GRUr_V4',mode='trained_forecast',boundary='closed',fidelity='screening',operational=True)
  for name,source,mode,remove in [('observed_with_rain','observed_future','observed_future',False),('observed_without_future_rain','observed_future','observed_future',True),('GRU_unavailable_future_rain','GRUr_V4','trained_forecast',False)]:
   add('surface_screening_'+name,case=rain,source=source,mode=mode,boundary='surface',fidelity='screening',remove_future_rain=remove)
  for crop in [False,True]:add('initialization48_'+('cropped' if crop else 'full_buffer'),case=dry,source='GRUr_V4',mode='trained_forecast',boundary='closed',fidelity='screening',pre_h=48.,crop=crop)
@@ -58,6 +59,7 @@ def run(job):
  args=dict(material_profile='darmstadt_sand_study',water_boundary=job['boundary'],fidelity=job['fidelity'],
   arrangement='single_direct',env_override=env,pre_h=job.get('pre_h',96.),horizon_h=72.,prior_A=250.,save=True,
   search_checkpoint_dir=folder/'journal',tag=job['id'],search=job.get('search',False))
+ if job.get('operational'):args.pop('env_override')
  if not args['search']:args.update(proposed_A=750.,dt_h=.25)
  if 'shape' in job:args['load_shape_spec']=job['shape']
  if job['boundary']=='surface':args.update(evaporation_mm_h=0.,evaporation_source='Explicit zero-demand scenario; no future evaporative-demand product available')

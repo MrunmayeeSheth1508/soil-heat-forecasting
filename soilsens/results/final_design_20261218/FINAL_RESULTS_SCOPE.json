@@ -1,0 +1,49 @@
+{
+  "generated_utc": "2026-12-17T19:04:01.074442+00:00",
+  "engineering_complete_receipts": 2,
+  "engineering_successful": 2,
+  "physical_reference840h_complete": false,
+  "sources": [
+    {
+      "path": "soilsens\\results\\final_design_20261218\\engineering\\closed_reference_dry_GRU\\COMPLETED.json",
+      "sha256": "348314026de7194fa4970261c5c6463faf2b91b53275b79c965c7e2eae108bd3"
+    },
+    {
+      "path": "soilsens\\results\\final_design_20261218\\engineering\\closed_screening_dry_GRU\\COMPLETED.json",
+      "sha256": "f5e3e04ef3efcdd19a68d45963005db210ab4082e0e6a5ee51a4e8eae904d695"
+    }
+  ],
+  "reused_unchanged_sources": [
+    {
+      "path": "soilsens\\results\\framework_20261217\\consolidated\\MFIV_Integral_Reference_Results.csv",
+      "sha256": "d03195be6815d3be94138c935f9120a908dd8ab5c1d8662412cc5529afeac5f1",
+      "adoption_impact": "Unchanged operators/data; preserve original configuration/evidence level. Closed benchmark supported by production equivalence; not fine-reference or field validation."
+    },
+    {
+      "path": "soilsens\\results\\framework_20261217\\consolidated\\SF_Angular_Observable_Results.csv",
+      "sha256": "9da1d8c3ebc8c86e318a180500246e72f27d8f0d23b940b3c87cdd5b28eef35f",
+      "adoption_impact": "Unchanged operators/data; preserve original configuration/evidence level. Closed benchmark supported by production equivalence; not fine-reference or field validation."
+    },
+    {
+      "path": "soilsens\\results\\framework_20261217\\consolidated\\Forecast_Overall.csv",
+      "sha256": "2f9eb0acd020befbc19c90d21fc9b746b66fd33b27fd07bb05e5407631f0475c",
+      "adoption_impact": "Unchanged operators/data; preserve original configuration/evidence level. Closed benchmark supported by production equivalence; not fine-reference or field validation."
+    },
+    {
+      "path": "soilsens\\results\\framework_20261217\\consolidated\\Original716_Updated_Baseline_Comparison.csv",
+      "sha256": "45fde549f20d29e78c19383c56ed777e2fd9498bdabd780093d868492eb26a54",
+      "adoption_impact": "Unchanged operators/data; preserve original configuration/evidence level. Closed benchmark supported by production equivalence; not fine-reference or field validation."
+    },
+    {
+      "path": "soilsens\\results\\framework_20261217\\consolidated\\Ampacity_Matched_Complete_Case_Summary.csv",
+      "sha256": "e22ad2724b30e929f155ead28fbf8f47b64fb27b497eb868900a7770b486d98b",
+      "adoption_impact": "Unchanged operators/data; preserve original configuration/evidence level. Closed benchmark supported by production equivalence; not fine-reference or field validation."
+    },
+    {
+      "path": "soilsens\\results\\framework_20261217\\consolidated\\Ampacity_Matched_Replay_Summary.csv",
+      "sha256": "e39fe5112c95c3ca11a824461e5ffa78dda76771d4250bb795edee0b930b147a",
+      "adoption_impact": "Unchanged operators/data; preserve original configuration/evidence level. Closed benchmark supported by production equivalence; not fine-reference or field validation."
+    }
+  ],
+  "scope": "Only complete72h/840h records scored. Separate fidelity, boundary, material, initialization and information modes; no field validation or full V4 completion claim. Earlier override replay API differed only in operational-hour normalization; its override branch and physical operators are unchanged."
+}

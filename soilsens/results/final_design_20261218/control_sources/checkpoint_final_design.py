@@ -24,7 +24,7 @@ def main():
   subprocess.run([sys.executable,str(Path(__file__).parent/'final_design_documents.py')],check=True)
  verification=json.loads(record.read_text());assert verification['verified_sources']==sources(),'Current sources/tests differ from verified checkpoint'
  control=B/'control_sources';control.mkdir(exist_ok=True)
- for name in ['final_revalidation.py','checkpoint_final_design.py','final_design_documents.py','final_adoption_tests.py','install_production_surface.py','install_final_profiles_api.py','complete_final_api_identity.py','finalize_provenance_fields.py','final_surface_class.py','final_profile_extension.py','final_design_api.py','final_loading.py']:
+ for name in ['final_design_campaign.py','final_revalidation.py','checkpoint_final_design.py','final_design_documents.py','fix_final_operational_hours.py','final_adoption_tests.py','install_production_surface.py','install_final_profiles_api.py','complete_final_api_identity.py','finalize_provenance_fields.py','final_surface_class.py','final_profile_extension.py','final_design_api.py','final_loading.py']:
   source=Path(__file__).parent/name
   if source.exists() and source.resolve()!=(control/name).resolve():shutil.copy2(source,control/name)
  print(git('diff','--check'))

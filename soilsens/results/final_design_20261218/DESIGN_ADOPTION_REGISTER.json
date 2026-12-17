@@ -122,7 +122,7 @@
     "rejected": false,
     "unresolved": false,
     "final_adoption_decision": "Adopted from runtime patch into production surface/hydraulic modules and every supported surface caller.",
-    "evidence": "Manufactured dry/wet tests; full840h10/20mm and15minute controls; final_design_20261218/full_verification.txt and test_final_design.py (production/operator/API verification; long revalidation separately tracked)",
+    "evidence": "Manufactured dry/wet tests; full840h10/20mm and15minute controls; final_design_20261218/full_verification.txt and test_final_design.py (production/operator/API verification; long revalidation separately tracked); final_design_20261218/full_verification.txt and test_final_design.py (production/operator/API verification; long revalidation separately tracked)",
     "previous_result_impact": "Row-mean surface predictions superseded as final design; isolated pointwise results require implementation-equivalence/revalidation before reuse."
   },
   {
@@ -136,7 +136,7 @@
     "rejected": false,
     "unresolved": true,
     "final_adoption_decision": "Use actual top-cell hydraulic materials and explicit resolved vertical cap for surface-forced profiles; verify mixed/material routing.",
-    "evidence": "Row-mean failure at510.5h;10/20mm front sensitivity; final_design_20261218/full_verification.txt and test_final_design.py (production/operator/API verification; long revalidation separately tracked)",
+    "evidence": "Row-mean failure at510.5h;10/20mm front sensitivity; final_design_20261218/full_verification.txt and test_final_design.py (production/operator/API verification; long revalidation separately tracked); final_design_20261218/full_verification.txt and test_final_design.py (production/operator/API verification; long revalidation separately tracked)",
     "previous_result_impact": "Native/bedding surface mismatch, if present, affects corresponding heterogeneous surface runs; no claim of fully converged wetting fronts."
   },
   {
@@ -388,7 +388,7 @@
     "rejected": false,
     "unresolved": false,
     "final_adoption_decision": "Implemented one recommended API with exact versioned profiles, selected forecast, explicit boundary/forcing and fidelity semantics; no UI modification.",
-    "evidence": "New consolidation requirement; current low-level service defaults are legacy; final_design_20261218/full_verification.txt and test_final_design.py (production/operator/API verification; long revalidation separately tracked)",
+    "evidence": "New consolidation requirement; current low-level service defaults are legacy; final_design_20261218/full_verification.txt and test_final_design.py (production/operator/API verification; long revalidation separately tracked); final_design_20261218/full_verification.txt and test_final_design.py (production/operator/API verification; long revalidation separately tracked)",
     "previous_result_impact": "Paper tables must identify final-compatible reused evidence versus targeted new results."
   }
 ]

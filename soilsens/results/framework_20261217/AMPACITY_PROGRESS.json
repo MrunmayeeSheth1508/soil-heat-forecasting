@@ -493,21 +493,8 @@
     }
   ],
   "unreadable_receipts": [],
-  "scope": "Only parsed completed records count. Explicit physical/numerical refusals are retained; no current is inferred from an unreadable receipt. Status write uses fsync, unique temporary file and bounded Windows-lock retries. Final reconciliation: all45receipt files parsed,36successes/9refusals; listed historical workers have exited.",
-  "historical_active_workers_at_last_write": [
-    {
-      "pid": 26392,
-      "job": "13_ND_Northgate_5_ESE_20200522__GRUr_V4__rating"
-    },
-    {
-      "pid": 27528,
-      "job": "09_CO_Montrose_11_ENE_20200501__GRUr_V4+VM__rating"
-    },
-    {
-      "pid": 28812,
-      "job": "09_CO_Montrose_11_ENE_20200501__GRUr_V4__rating"
-    }
-  ],
+  "scope": "Only parsed completed records count. Explicit physical/numerical refusals are retained; no current is inferred from an unreadable receipt. Status write uses fsync, unique temporary file and bounded Windows-lock retries. Final reconciliation: all45receipt files parsed,36successes/9refusals; listed historical workers have exited. Final reconciliation: all45receipt files parsed,36successes/9refusals; listed historical workers have exited.",
+  "historical_active_workers_at_last_write": [],
   "terminal": true,
-  "status_reconciled_utc": "2026-12-17T18:56:19.063778+00:00"
+  "status_reconciled_utc": "2026-12-17T19:05:49.947566+00:00"
 }

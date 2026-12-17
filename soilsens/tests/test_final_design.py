@@ -91,3 +91,19 @@ def test_final_closed_api_matches_low_level_and_resumes_current_journal(tmp_path
  resumed=F.assess_final('test','2020-01-01','persistence',search_checkpoint_dir=tmp_path,**kwargs)
  assert resumed['status']=='ok' and resumed['peak_C_at_proposed']==a['peak_C_at_proposed']
  assert resumed['design']['profile_id']=='sand_closed_screening_v2'
+
+
+
+def test_final_operational_defaults_build_registered_environment(monkeypatch):
+ from soilsens.src.forecasting import inference as I
+ fc=I.forecast_issue('ND_Northgate_5_ESE','2021-08-17 08:00','GRUr_V4')
+ seen=[]
+ monkeypatch.setattr(F.S,'forecast_issue',lambda station,issue,model:seen.append(model) or fc)
+ monkeypatch.setattr(F.S.C,'warm_up',lambda *a,**kw:(object(),[]))
+ monkeypatch.setattr(F.S.C,'peak_for',lambda *a,**kw:(50.,[]))
+ result=F.assess_final('ND_Northgate_5_ESE','2021-08-17 08:00','trained_forecast',material_profile='darmstadt_sand_study',water_boundary='closed',fidelity='screening',arrangement='single_direct',search=False,proposed_A=750.,save=False)
+ assert result['status']=='ok' and seen==['GRUr_V4']
+ assert result['design']['input_contract']=='registered_forecasting_service'
+ assert result['initialization']['native_moisture_time_h']==-96.
+ refused=F.assess_final('test','2020-01-01','persistence',material_profile='darmstadt_sand_study',water_boundary='closed',pre_h=1.5,save=False)
+ assert refused['status']=='unsupported_final_design' and 'whole-hour' in refused['error']

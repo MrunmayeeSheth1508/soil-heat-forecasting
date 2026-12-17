@@ -1,0 +1,122 @@
+[
+  {
+    "id": "closed_screening_dry_GRU",
+    "case": "00_ND_Northgate_5_ESE_20210817",
+    "source": "GRUr_V4",
+    "mode": "trained_forecast",
+    "boundary": "closed",
+    "fidelity": "screening"
+  },
+  {
+    "id": "closed_reference_dry_GRU",
+    "case": "00_ND_Northgate_5_ESE_20210817",
+    "source": "GRUr_V4",
+    "mode": "trained_forecast",
+    "boundary": "closed",
+    "fidelity": "reference"
+  },
+  {
+    "id": "surface_screening_observed_with_rain",
+    "case": "18_AL_Fairhope_3_NE_20201126",
+    "source": "observed_future",
+    "mode": "observed_future",
+    "boundary": "surface",
+    "fidelity": "screening",
+    "remove_future_rain": false
+  },
+  {
+    "id": "surface_screening_observed_without_future_rain",
+    "case": "18_AL_Fairhope_3_NE_20201126",
+    "source": "observed_future",
+    "mode": "observed_future",
+    "boundary": "surface",
+    "fidelity": "screening",
+    "remove_future_rain": true
+  },
+  {
+    "id": "surface_screening_GRU_unavailable_future_rain",
+    "case": "18_AL_Fairhope_3_NE_20201126",
+    "source": "GRUr_V4",
+    "mode": "trained_forecast",
+    "boundary": "surface",
+    "fidelity": "screening",
+    "remove_future_rain": false
+  },
+  {
+    "id": "initialization48_full_buffer",
+    "case": "00_ND_Northgate_5_ESE_20210817",
+    "source": "GRUr_V4",
+    "mode": "trained_forecast",
+    "boundary": "closed",
+    "fidelity": "screening",
+    "pre_h": 48.0,
+    "crop": false
+  },
+  {
+    "id": "initialization48_cropped",
+    "case": "00_ND_Northgate_5_ESE_20210817",
+    "source": "GRUr_V4",
+    "mode": "trained_forecast",
+    "boundary": "closed",
+    "fidelity": "screening",
+    "pre_h": 48.0,
+    "crop": true
+  },
+  {
+    "id": "closed_reference_rain_persistence_rating",
+    "case": "18_AL_Fairhope_3_NE_20201126",
+    "source": "persistence",
+    "mode": "persistence",
+    "boundary": "closed",
+    "fidelity": "reference",
+    "search": true
+  },
+  {
+    "id": "closed_reference_rain_GRUr_V4_rating",
+    "case": "18_AL_Fairhope_3_NE_20201126",
+    "source": "GRUr_V4",
+    "mode": "trained_forecast",
+    "boundary": "closed",
+    "fidelity": "reference",
+    "search": true
+  },
+  {
+    "id": "closed_reference_rain_observed_future_rating",
+    "case": "18_AL_Fairhope_3_NE_20201126",
+    "source": "observed_future",
+    "mode": "observed_future",
+    "boundary": "closed",
+    "fidelity": "reference",
+    "search": true
+  },
+  {
+    "id": "cyclic_screening_fine_rating",
+    "case": "00_ND_Northgate_5_ESE_20210817",
+    "source": "GRUr_V4",
+    "mode": "trained_forecast",
+    "boundary": "closed",
+    "fidelity": "screening",
+    "search": true,
+    "shape": {
+      "t_h": [
+        0.0,
+        12.0,
+        24.0,
+        36.0,
+        48.0,
+        60.0,
+        72.0
+      ],
+      "values_A": [
+        650.0,
+        838.1527307120105,
+        650.0,
+        838.1527307120105,
+        650.0,
+        838.1527307120105,
+        838.1527307120105
+      ],
+      "interpolation": "hold"
+    }
+  }
+]

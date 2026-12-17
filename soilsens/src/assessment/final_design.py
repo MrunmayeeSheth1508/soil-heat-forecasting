@@ -35,6 +35,9 @@ def assess_final(station,issue,mode,*,material_profile,water_boundary,fidelity='
     """
     design=design_manifest()
     try:
+        if env_override is None:
+            if not float(pre_h).is_integer() or not float(horizon_h).is_integer():raise ValueError('Registered environmental forecasts require whole-hour warm-up and horizon values; fractional research windows need an explicit environment')
+            pre_h,horizon_h=int(pre_h),int(horizon_h)
         if material_profile!='darmstadt_sand_study':raise ValueError('Unsupported characterized material profile; do not substitute sand for silt, loam or a station-specific soil')
         if water_boundary not in ('closed','surface') or fidelity not in ('screening','reference'):raise ValueError('Choose explicit closed/surface boundary and screening/reference fidelity')
         if water_boundary=='surface' and (evaporation_mm_h is None or not evaporation_source):raise ValueError('Surface assessment requires explicit evaporation_mm_h and evaporation_source, including a declared zero-demand scenario')
