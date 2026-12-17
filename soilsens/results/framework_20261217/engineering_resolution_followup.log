@@ -1,0 +1,4 @@
+{'case': 'sectors16_mesh4', 'status': 'ok', 'peak_C': 81.18863543258894, 'source': 'soilsens\\results\\framework_20261217\\engineering_resolution\\sectors16_mesh4\\COMPLETED.json'}
+{'case': 'sectors32_mesh4', 'status': 'unsupported_or_failed', 'peak_C': None, 'source': 'soilsens\\results\\framework_20261217\\engineering_resolution\\sectors32_mesh4\\COMPLETED.json'}
+{'case': 'sectors32_mesh2', 'status': 'ok', 'peak_C': 80.51953235377003, 'source': 'soilsens\\results\\framework_20261217\\engineering_resolution\\sectors32_mesh2\\COMPLETED.json'}
+{'case': 'sectors16_mesh2', 'status': 'ok', 'peak_C': 80.28595981833651, 'source': 'soilsens\\results\\framework_20261217\\engineering_resolution\\sectors16_mesh2\\COMPLETED.json'}

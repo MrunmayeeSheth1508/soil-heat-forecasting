@@ -1,0 +1,20 @@
+{
+  "jobs": [
+    {
+      "id": "sectors16_mesh4",
+      "angular_sectors": 16,
+      "h_fine_m": 0.004
+    },
+    {
+      "id": "sectors32_mesh4",
+      "angular_sectors": 32,
+      "h_fine_m": 0.004
+    },
+    {
+      "id": "sectors32_mesh2",
+      "angular_sectors": 32,
+      "h_fine_m": 0.002
+    }
+  ],
+  "scope": "One representative72h engineering case,96h250A history and750A future,dt.25h. Only cable angular sectors and declared fine mesh vary; all physical parameters and environmental forecast held fixed. Not a substitute for the full840h Darmstadt controls."
+}

@@ -2,7 +2,9 @@
   "completed_fixed_waveforms": 3,
   "completed_resolution_cases": [
     "sectors8_mesh4",
-    "sectors16_mesh4"
+    "sectors16_mesh2",
+    "sectors16_mesh4",
+    "sectors32_mesh2"
   ],
   "waveform_rating_status": null,
   "sources": [

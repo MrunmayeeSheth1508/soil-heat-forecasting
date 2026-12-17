@@ -52,6 +52,7 @@ case_id,mode,kind,status,I_star_A,peak_C
 04_CO_La_Junta_17_WSW_20200812,GRUr_V4+PM,rating,ok,767.3163414001465,89.99060774651049
 04_CO_La_Junta_17_WSW_20200812,GRUr_V4+VM,fixed,ok,,84.70623843497137
 04_CO_La_Junta_17_WSW_20200812,GRUr_V4,fixed,ok,,84.7062476307867
+04_CO_La_Junta_17_WSW_20200812,GRUr_V4,rating,ok,767.3163414001465,89.99061827471753
 04_CO_La_Junta_17_WSW_20200812,LGBMp_V3,fixed,ok,,84.59558454718403
 04_CO_La_Junta_17_WSW_20200812,LGBMp_V3,rating,ok,767.3163414001465,89.88027458696016
 04_CO_La_Junta_17_WSW_20200812,observed_future,fixed,ok,,85.00942292031445
@@ -88,6 +89,7 @@ case_id,mode,kind,status,I_star_A,peak_C
 07_AZ_Elgin_5_S_20210508,STAT_DIURNAL,fixed,ok,,100.39437305457638
 09_CO_Montrose_11_ENE_20200501,COND_GLOBAL,fixed,dry_range_unsupported,,
 09_CO_Montrose_11_ENE_20200501,fixed_reference,fixed,dry_range_unsupported,,
+09_CO_Montrose_11_ENE_20200501,fixed_reference,rating,dry_range_unsupported,,
 09_CO_Montrose_11_ENE_20200501,GRUr_V4+PM,fixed,dry_range_unsupported,,
 09_CO_Montrose_11_ENE_20200501,GRUr_V4+VM,fixed,dry_range_unsupported,,
 09_CO_Montrose_11_ENE_20200501,GRUr_V4,fixed,dry_range_unsupported,,

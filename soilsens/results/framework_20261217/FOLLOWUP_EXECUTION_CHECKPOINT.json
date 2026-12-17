@@ -1,7 +1,7 @@
 {
-  "time_utc": "20261217T171916Z",
-  "ratings_completed": 17,
-  "ratings_successful": 17,
+  "time_utc": "20261217T172555Z",
+  "ratings_completed": 19,
+  "ratings_successful": 18,
   "workers": [
     {
       "pid": 6112,
@@ -49,6 +49,13 @@
         "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
         "-u",
         "C:/Users/jtani/.codex/worktrees/soilsens-physics/soil-heat-forecasting/soilsens/experiments/coupled/finalize_population.py"
+      ]
+    },
+    {
+      "pid": 29928,
+      "command": [
+        "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "soilsens/scripts/consolidate_surface_variants.py"
       ]
     },
     {
@@ -105,15 +112,6 @@
       ]
     },
     {
-      "pid": 27040,
-      "command": [
-        "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
-        "soilsens/experiments/coupled/framework_engineering.py",
-        "--job",
-        "04_CO_La_Junta_17_WSW_20200812__GRUr_V4__rating"
-      ]
-    },
-    {
       "pid": 16820,
       "command": [
         "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
@@ -132,19 +130,20 @@
       ]
     },
     {
+      "pid": 29472,
+      "command": [
+        "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "soilsens/experiments/coupled/framework_engineering.py",
+        "--job",
+        "09_CO_Montrose_11_ENE_20200501__persistence__rating"
+      ]
+    },
+    {
       "pid": 28248,
       "command": [
         "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
         "-u",
         "C:/Users/jtani/Documents/Codex/2026-12-17/c-users-jtani-gemini-antigravity-scratch/work/framework/sustain_framework.py"
-      ]
-    },
-    {
-      "pid": 28684,
-      "command": [
-        "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
-        "-u",
-        "soilsens/experiments/coupled/engineering_resolution.py"
       ]
     },
     {
@@ -190,8 +189,8 @@
     },
     {
       "name": "local_surface_20mm_quarter",
-      "hour": 408.0,
-      "state_sha256": "c459bca626661f81bbfd102d5cd314ae12af95bc896b6f5efe4b1380aeeb3522"
+      "hour": 504.0,
+      "state_sha256": "6c24de4b39569fb8560545f7bf18abb9c9ca35a28f804a1abe34e5e54d7c2ba3"
     }
   ]
 }

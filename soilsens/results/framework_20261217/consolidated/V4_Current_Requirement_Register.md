@@ -1,6 +1,6 @@
 # V4 current evidence register
 
-Generated UTC: 2026-12-17T17:19:29.286479+00:00. Completed experiments, physical accuracy and remaining scope are separate.
+Generated UTC: 2026-12-17T17:26:10.508367+00:00. Completed experiments, physical accuracy and remaining scope are separate.
 
 | Priority | V4 | Requirement | Current status | Limitation |
 |---|---|---|---|---|

@@ -1,0 +1,4 @@
+{
+  "reason": "32sectors at4mm is refused by the angular boundary resolution guard. Keep that failure; add16sectors at2mm to separate mesh refinement at16sectors from angular refinement at2mm.",
+  "unchanged": "Materials, forcing, loading, time integration and numerical guards remain unchanged. Completed controls are read from receipts, not recomputed."
+}

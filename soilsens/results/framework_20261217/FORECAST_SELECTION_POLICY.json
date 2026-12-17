@@ -1,0 +1,197 @@
+{
+  "recorded_utc": "2026-12-17T17:23:57.080510+00:00",
+  "selected_model": "GRUr_V4",
+  "selected_model_metadata": {
+    "model_path": "soilsens\\results\\framework_20261217\\training\\V4_s20260003\\model.pt",
+    "model_sha256": "b6ceb4533ccbda3c74ef6ce8fc5b3f7a3f6b2867c5fd8afb50e9aad9f2135e1a",
+    "scaler_path": "soilsens\\models\\cache_purged\\scaler.pkl",
+    "scaler_sha256": "1728398ca30adbaf9b3d4c2dba81db6af2c2fa667a1410f0c1ef7ac5d8da0e9c",
+    "variant": "V4",
+    "seed": 20260003,
+    "protocol": "purged_replicated_v2",
+    "selection": "minimum exact valid-count standardized joint validation MAE among three declared seeds",
+    "validation_loss": 0.7854198723493178,
+    "predictions": {
+      "val": "soilsens\\results\\framework_20261217\\training\\V4_s20260003\\pred_val.npz",
+      "eval_all": "soilsens\\results\\framework_20261217\\training\\V4_s20260003\\pred_eval_all.npz",
+      "eval_spell": "soilsens\\results\\framework_20261217\\training\\V4_s20260003\\pred_eval_spell.npz"
+    },
+    "moisture_blend": {
+      "weights": [
+        [
+          0.30000000000000004,
+          0.325,
+          0.2,
+          0.07500000000000001,
+          0.0
+        ],
+        [
+          0.6000000000000001,
+          0.55,
+          0.4,
+          0.225,
+          0.05
+        ],
+        [
+          0.7000000000000001,
+          0.65,
+          0.47500000000000003,
+          0.325,
+          0.1
+        ]
+      ],
+      "fit_period": "purged validation2016-2017 only",
+      "grid": "0:0.025:1; lower weight wins exact ties",
+      "prediction_sha256": "1bec642c523256edb7e8d9d70179faca386735e5c9fba3384312eb3b41d33ac3",
+      "target_cache_sha256": "a4be95f0a2b09830e1e7703b4331c90e618734d3ec2977fad778bf6539bb066c",
+      "n_parameters": 15,
+      "baseline": "last valid moisture within preceding24hours; no future moisture/rain supplied",
+      "records": [
+        {
+          "lead_start": 1,
+          "lead_end": 24,
+          "depth_cm": 5,
+          "learned_weight": 0.30000000000000004,
+          "n": 140979,
+          "development_MAE": 0.009404893855778185
+        },
+        {
+          "lead_start": 1,
+          "lead_end": 24,
+          "depth_cm": 10,
+          "learned_weight": 0.325,
+          "n": 145284,
+          "development_MAE": 0.0067955841042548785
+        },
+        {
+          "lead_start": 1,
+          "lead_end": 24,
+          "depth_cm": 20,
+          "learned_weight": 0.2,
+          "n": 143609,
+          "development_MAE": 0.004970432962222235
+        },
+        {
+          "lead_start": 1,
+          "lead_end": 24,
+          "depth_cm": 50,
+          "learned_weight": 0.07500000000000001,
+          "n": 132551,
+          "development_MAE": 0.004124949183734783
+        },
+        {
+          "lead_start": 1,
+          "lead_end": 24,
+          "depth_cm": 100,
+          "learned_weight": 0.0,
+          "n": 134491,
+          "development_MAE": 0.004077752552533046
+        },
+        {
+          "lead_start": 25,
+          "lead_end": 48,
+          "depth_cm": 5,
+          "learned_weight": 0.6000000000000001,
+          "n": 140456,
+          "development_MAE": 0.017607953655994494
+        },
+        {
+          "lead_start": 25,
+          "lead_end": 48,
+          "depth_cm": 10,
+          "learned_weight": 0.55,
+          "n": 144778,
+          "development_MAE": 0.012693297972131342
+        },
+        {
+          "lead_start": 25,
+          "lead_end": 48,
+          "depth_cm": 20,
+          "learned_weight": 0.4,
+          "n": 143285,
+          "development_MAE": 0.009100828031423442
+        },
+        {
+          "lead_start": 25,
+          "lead_end": 48,
+          "depth_cm": 50,
+          "learned_weight": 0.225,
+          "n": 132286,
+          "development_MAE": 0.006975147328148624
+        },
+        {
+          "lead_start": 25,
+          "lead_end": 48,
+          "depth_cm": 100,
+          "learned_weight": 0.05,
+          "n": 134420,
+          "development_MAE": 0.006007923195835573
+        },
+        {
+          "lead_start": 49,
+          "lead_end": 72,
+          "depth_cm": 5,
+          "learned_weight": 0.7000000000000001,
+          "n": 139850,
+          "development_MAE": 0.023136933002542947
+        },
+        {
+          "lead_start": 49,
+          "lead_end": 72,
+          "depth_cm": 10,
+          "learned_weight": 0.65,
+          "n": 144386,
+          "development_MAE": 0.01689395174137744
+        },
+        {
+          "lead_start": 49,
+          "lead_end": 72,
+          "depth_cm": 20,
+          "learned_weight": 0.47500000000000003,
+          "n": 142958,
+          "development_MAE": 0.012067184656248592
+        },
+        {
+          "lead_start": 49,
+          "lead_end": 72,
+          "depth_cm": 50,
+          "learned_weight": 0.325,
+          "n": 132014,
+          "development_MAE": 0.008923172614840566
+        },
+        {
+          "lead_start": 49,
+          "lead_end": 72,
+          "depth_cm": 100,
+          "learned_weight": 0.1,
+          "n": 134245,
+          "development_MAE": 0.007369726318693272
+        }
+      ]
+    }
+  },
+  "registry_sha256": "3f286a4a15cec2480f8d735286b91fd6618026cdbe43509d24a63e1d8bf3fbb1",
+  "final_training_policy": "Retain the development-selected checkpoint trained on2012\u20132015.2016\u20132017 is an internal chronological validation/selection period, not an untouched test. No all-development refit is performed for this frozen engineering evaluation.",
+  "split_summary": {
+    "train": {
+      "n": 14030,
+      "first": "2012-01-09T08:00:00.000000",
+      "last": "2015-12-27T08:00:00.000000"
+    },
+    "val": {
+      "n": 6674,
+      "first": "2016-01-01T08:00:00.000000",
+      "last": "2017-12-25T08:00:00.000000"
+    }
+  },
+  "selection_evidence": "minimum exact valid-count standardized joint validation MAE among three declared seeds",
+  "engineering_freeze": "The171engineering requests and their environmental arrays were frozen before physical outcomes. Do not replace their forecast checkpoint in place.",
+  "alternatives": "The separate original-mask/age study is retained after poorer development scores. Historical models and all declared seeds remain retained; seed spread is reported separately.",
+  "conformance": "The five-depth/daily-issue family is a documented extension. It is not an exact reproduction of every original24.6static-feature, sample-allowance and two-depth architecture detail. The716event benchmark retains exact event/hour masks and names its retrospective scope.",
+  "unresolved": [
+    "Static site/soil descriptors remain absent.",
+    "Some bounded60epoch runs did not early-stop; no training convergence guarantee.",
+    "Learned moisture does not reliably beat persistence; VM weights are development-fitted.",
+    "No prospective experimental temperature or ampacity validation is implied."
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "requested_ratings": 45,
-  "completed": 17,
-  "successful": 17,
+  "completed": 19,
+  "successful": 18,
   "matched_complete_nine_mode_cases": [
     "00_ND_Northgate_5_ESE_20210817"
   ],
@@ -66,6 +66,14 @@
     {
       "path": "soilsens\\results\\framework_20261217\\engineering_population\\runs\\04_CO_La_Junta_17_WSW_20200812__GRUr_V4+PM__rating\\COMPLETED.json",
       "sha256": "6db6bfe832b2f9714d3c7244baad863252f08d2e28406d4092c39e5484a2d2cc"
+    },
+    {
+      "path": "soilsens\\results\\framework_20261217\\engineering_population\\runs\\04_CO_La_Junta_17_WSW_20200812__GRUr_V4__rating\\COMPLETED.json",
+      "sha256": "1d8cb05b2ec4133aceac52b8d4665e2bbaa6fcbe0cabb6536eef5b8c102352ab"
+    },
+    {
+      "path": "soilsens\\results\\framework_20261217\\engineering_population\\runs\\09_CO_Montrose_11_ENE_20200501__fixed_reference__rating\\COMPLETED.json",
+      "sha256": "3c6a476f9fee110c6927e51b12360dd1988bb19afa05fb00714ef1f26225201e"
     },
     {
       "path": "soilsens\\results\\framework_20261217\\engineering_population\\runs\\18_AL_Fairhope_3_NE_20201126__GRUr_V4+VM__rating\\COMPLETED.json",

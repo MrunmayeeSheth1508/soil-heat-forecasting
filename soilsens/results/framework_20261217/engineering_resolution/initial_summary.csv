@@ -1,0 +1,4 @@
+case,status,peak_C,source
+sectors16_mesh4,ok,81.18863543258894,soilsens\results\framework_20261217\engineering_resolution\sectors16_mesh4\COMPLETED.json
+sectors32_mesh4,unsupported_or_failed,,soilsens\results\framework_20261217\engineering_resolution\sectors32_mesh4\COMPLETED.json
+sectors32_mesh2,ok,80.51953235377003,soilsens\results\framework_20261217\engineering_resolution\sectors32_mesh2\COMPLETED.json
