@@ -390,5 +390,19 @@
     "final_adoption_decision": "Implemented one recommended API with exact versioned profiles, selected forecast, explicit boundary/forcing and fidelity semantics; no UI modification.",
     "evidence": "New consolidation requirement; current low-level service defaults are legacy; final_design_20261218/full_verification.txt and test_final_design.py (production/operator/API verification; long revalidation separately tracked); final_design_20261218/full_verification.txt and test_final_design.py (production/operator/API verification; long revalidation separately tracked)",
     "previous_result_impact": "Paper tables must identify final-compatible reused evidence versus targeted new results."
+  },
+  {
+    "id": "D29",
+    "discovery": "Registered forecast API whole-hour normalization",
+    "diagnosed": true,
+    "implemented": true,
+    "verified": true,
+    "integrated": true,
+    "enabled": true,
+    "rejected": false,
+    "unresolved": false,
+    "final_adoption_decision": "Normalize whole-valued operational windows to integers; reject fractional operational windows and retain explicit fractional research overrides.",
+    "evidence": "231-test full gate including actual registered forecast\u2192environment\u2192physical factory test; subsequent full operational72h replay.",
+    "previous_result_impact": "Only the new no-override API path was affected. Completed override replays and all forecast/physical operators are unchanged; their exact source receipts are retained."
   }
 ]

@@ -1,0 +1,104 @@
+"""Consolidate complete final-design receipts only, preserving source/fidelity scope."""
+from pathlib import Path
+import sys,json,hashlib,datetime
+import numpy as np,pandas as pd
+import matplotlib;matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+R=Path(r'C:/Users/jtani/.codex/worktrees/soilsens-physics/soil-heat-forecasting')
+if not R.exists():R=Path(__file__).resolve().parents[4]
+B=R/'soilsens/results/final_design_20261218';OLD=R/'soilsens/results/framework_20261217'
+
+
+def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+
+
+def trajectory(receipt):
+ data=json.loads(receipt.read_text());p=receipt.parent/'details'/data['run_id']/'trajectory_at_limit.csv'
+ frame=pd.read_csv(p);assert frame.t_h.iloc[0]==0 and frame.t_h.iloc[-1]==72.,str(p)
+ return data,frame
+
+
+def compare(label,before,after):
+ d,a=trajectory(before);e,b=trajectory(after)
+ assert d['status']==e['status']=='ok'
+ assert np.array_equal(a.t_h.to_numpy(),b.t_h.to_numpy()),'Matched-output times differ'
+ rows=[]
+ for col in ['T_conductor_max_C','theta_near_cable_mean','theta_backfill_mean','theta_native_mean']:
+  if col not in a or col not in b:continue
+  diff=b[col].to_numpy()-a[col].to_numpy()
+  rows.append(dict(comparison=label,observable=col,n=len(a),lo_h=0.,hi_h=72.,max_abs_difference=float(abs(diff).max()),MAE=float(abs(diff).mean()),RMSE=float(np.sqrt(np.mean(diff*diff))),bias=float(diff.mean()),peak_difference=float(b[col].max()-a[col].max()),before=str(before.relative_to(R)),after=str(after.relative_to(R)),before_sha256=digest(before),after_sha256=digest(after)))
+ return rows
+
+
+def main():
+ rows=[];receipts={};frames={};sources=[]
+ for p in sorted((B/'engineering').glob('*/COMPLETED.json')):
+  d=json.loads(p.read_text());name=p.parent.name;receipts[name]=p
+  row=dict(case=name,status=d['status'],I_star_A=d.get('I_star_A'),multiplier=d.get('multiplier'),peak_C=d.get('peak_C_at_proposed',d.get('peak_C')),profile=d.get('design',{}).get('profile_id'),input_contract=d.get('design',{}).get('input_contract'),source=str(p.relative_to(R)),source_sha256=digest(p),error=d.get('error'))
+  if d['status']=='ok':
+   _,f=trajectory(p);frames[name]=f
+   row.update(start_h=float(f.t_h.iloc[0]),end_h=float(f.t_h.iloc[-1]),dt_h=d.get('dt_h'),max_mass_relative=float(f.mass_residual.abs().max()),max_energy_defect_J_m=float(f.energy_residual_J_per_m.abs().max()),native_moisture_time_h=d['initialization']['native_moisture_time_h'])
+   if 'search' in d:
+    v=d['search']['verification'];assert all(v[k] for k in ['satisfies_limit_refined','resolved_thermal_upper_bracket','plus_1_exceeds'])
+    row.update(verification_dt_h=d['search']['verified_dt_h'],accepted_dt_h=d['search']['accepted_trajectory_dt_h'],peak_plus1_C=v['peak_plus_1_C'])
+  rows.append(row);sources.append(dict(path=str(p.relative_to(R)),sha256=digest(p)))
+ pd.DataFrame(rows).to_csv(B/'Final_Engineering_Register.csv',index=False)
+ matched=[]
+ old_dry=OLD/'engineering_population/runs/00_ND_Northgate_5_ESE_20210817__GRUr_V4__fixed/COMPLETED.json'
+ pairs=[('closed screening new API',old_dry,'closed_screening_dry_GRU'),('operational forecast through final API',old_dry,'operational_closed_screening_dry_GRU'),('closed reference new API',OLD/'engineering_resolution/sectors32_mesh2/COMPLETED.json','closed_reference_dry_GRU')]
+ for name in ['observed_with_rain','observed_without_future_rain','GRU_unavailable_future_rain']:pairs.append(('surface production '+name,OLD/'rainfall_engineering'/name/'COMPLETED.json','surface_screening_'+name))
+ for label,before,after in pairs:
+  if after in receipts:matched+=compare(label,before,receipts[after])
+ if all(name in receipts for name in ['initialization48_full_buffer','initialization48_cropped']):matched+=compare('48h declared prehistory; unused buffer invariance',receipts['initialization48_full_buffer'],receipts['initialization48_cropped'])
+ pd.DataFrame(matched).to_csv(B/'Final_Matched_Equivalence.csv',index=False)
+ if frames:
+  fig,axes=plt.subplots(2,1,figsize=(10,7),layout='constrained')
+  for name,f in frames.items():
+   if name.startswith('surface_screening_'):axes[1].plot(f.t_h,f.T_conductor_max_C,label=name.removeprefix('surface_screening_'))
+   elif name in ['closed_screening_dry_GRU','closed_reference_dry_GRU','operational_closed_screening_dry_GRU']:axes[0].plot(f.t_h,f.T_conductor_max_C,label=name)
+  for ax in axes:ax.set(xlabel='Assessment time (h)',ylabel='Conductor hotspot (°C)',xlim=(0,72));ax.grid(alpha=.2);ax.legend(fontsize=7)
+  fig.suptitle('Final public implementation: complete72h checks; specified sand study')
+  fig.savefig(B/'Final_Engineering_Revalidation.png',dpi=170);fig.savefig(B/'Final_Engineering_Revalidation.pdf');plt.close(fig)
+ # Independent materials and forecasting are unchanged evidence, explicitly sourced.
+ unchanged=[]
+ for name in ['MFIV_Integral_Reference_Results.csv','SF_Angular_Observable_Results.csv','Forecast_Overall.csv','Original716_Updated_Baseline_Comparison.csv','Ampacity_Matched_Complete_Case_Summary.csv','Ampacity_Matched_Replay_Summary.csv']:
+  p=OLD/'consolidated'/name
+  if p.exists():unchanged.append(dict(path=str(p.relative_to(R)),sha256=digest(p),adoption_impact='Unchanged operators/data; preserve original configuration/evidence level. Closed benchmark supported by production equivalence; not fine-reference or field validation.'))
+ physical=[];case='cass_cond_gain7_integral_rain'
+ for folder in sorted((B/'physical').glob('attempt*')) if (B/'physical').exists() else []:
+  p=folder/(case+'.json')
+  if not p.exists():continue
+  d=json.loads(p.read_text())
+  if d['status']=='ok' and d['completed_end_h']==840.:physical.append((folder,p,d))
+ if physical:physical_results(physical[-1])
+ (B/'FINAL_RESULTS_SCOPE.json').write_text(json.dumps(dict(generated_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),engineering_complete_receipts=len(rows),engineering_successful=sum(r['status']=='ok' for r in rows),physical_reference840h_complete=bool(physical),sources=sources,reused_unchanged_sources=unchanged,scope='Only complete72h/840h records scored. Separate fidelity, boundary, material, initialization and information modes; no field validation or full V4 completion claim. Earlier override replay API differed only in operational-hour normalization; its override branch and physical operators are unchanged.'),indent=2))
+ print(pd.DataFrame(rows)[['case','status','peak_C','I_star_A','multiplier']].to_string(index=False) if rows else 'No completed final engineering receipts')
+
+
+def physical_results(final):
+ sys.path[:0]=[str(R),str(R/'proposal/code/07_local_ground_model')]
+ import reconstruct_darmstadt as D
+ T,L,W,M=D.load();ts,vs=D.ser_of(T,'MF_III_CL_sheath_sand','temperature_C')
+ w=M[(M.sensor_id=='MF_III_CL_VWC_sand')&(M.volumetric_water_content_pct>0)&(M.volumetric_water_content_pct<100)].sort_values('elapsed_time_h');tm=w.elapsed_time_h.to_numpy();vm=w.volumetric_water_content_pct.to_numpy()/100
+ case='cass_cond_gain7_integral_rain';folder,receipt,data=final
+ cases=[('Historical20mm row-mean/4mm8sector/.5h',OLD/'physical_surface_v2/rain_ra25_y20mm'),('Verified pointwise10mm/4mm8sector/.5h',OLD/'local_surface_10mm_full'),('Final production10mm/2mm32sector/.25h',folder)]
+ fig,axes=plt.subplots(2,1,figsize=(11,7),sharex=True,layout='constrained');axes[0].plot(ts,vs,'k.',ms=.8,label='Measured sheath');axes[1].plot(tm,vm,'k.',ms=1,label='Measured probe');rows=[]
+ for name,path in cases:
+  d=json.loads((path/(case+'.json')).read_text());assert d['status']=='ok' and d['completed_end_h']==840.
+  f=pd.read_csv(path/(case+'.csv'));assert f.t_h.iloc[0]==0. and f.t_h.iloc[-1]==840.
+  axes[0].plot(f.t_h,f.T_sheath_C,lw=1,label=name);axes[1].plot(f.t_h,f.theta_probe,lw=1,label=name)
+  observed_drop=vm[0]-np.interp(648,tm,vm);drop=f.theta_probe.iloc[0]-np.interp(648,f.t_h,f.theta_probe)
+  for window,lo,hi in [('primary',24.,648.),('rewetting',648.,840.),('full',24.,840.)]:
+   row=dict(case=name,window=window,start_h=lo,end_h=hi,drying_recovery_pct=100*drop/observed_drop,rewetting_delta=float(np.interp(840,f.t_h,f.theta_probe)-np.interp(648,f.t_h,f.theta_probe)),observed_rewetting_delta=float(np.interp(840,tm,vm)-np.interp(648,tm,vm)),max_mass_relative=d['max_mass_relative'],max_energy_defect_J_m=d['max_step_energy_defect_J_m'],source=str((path/(case+'.json')).relative_to(R)))
+   for variable,t,y,column in [('temperature',ts,vs,'T_sheath_C'),('moisture',tm,vm,'theta_probe')]:
+    mask=(t>=lo)&(t<=hi);prediction=np.interp(t[mask],f.t_h,f[column]);error=prediction-y[mask]
+    row.update({variable+'_n':int(mask.sum()),variable+'_MAE':float(abs(error).mean()),variable+'_RMSE':float(np.sqrt(np.mean(error*error))),variable+'_bias':float(error.mean()),variable+'_peak_error':float(prediction.max()-y[mask].max())})
+   rows.append(row)
+ axes[0].set_ylabel('Sheath temperature (°C)');axes[1].set(ylabel='Probe VWC (m³/m³)',xlabel='Time (h)',xlim=(0,840))
+ for ax in axes:ax.grid(alpha=.2);ax.axvline(648,color='gray',ls=':')
+ axes[0].legend(fontsize=7);fig.suptitle('MFIII sand: complete840h electrical reconstruction, original initialization\nNumerical fidelities named; differences are not attributed solely to evaporation')
+ fig.savefig(B/'Final_Darmstadt_Comparison.png',dpi=170);fig.savefig(B/'Final_Darmstadt_Comparison.pdf');plt.close(fig)
+ pd.DataFrame(rows).to_csv(B/'Final_Darmstadt_Matched_Metrics.csv',index=False)
+
+
+if __name__=='__main__':main()
