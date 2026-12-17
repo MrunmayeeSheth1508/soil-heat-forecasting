@@ -28,6 +28,9 @@ def main():
   subprocess.run([sys.executable,str(Path(__file__).parent/'freeze_final_sources.py')],check=True)
  verification=json.loads(record.read_text());assert verification['verified_sources']==sources(),'Current sources/tests differ from verified checkpoint'
  control=B/'control_sources';control.mkdir(exist_ok=True)
+ for name in ['ACTIVE_FINAL_HANDOFF.md','watch_final_execution.py','archive_executed_physical_sources.py','complete_adoption_scope.py','final_freeze_validation.py']:
+  source=Path(__file__).parent/name
+  if source.exists() and source.resolve()!=(control/name).resolve():shutil.copy2(source,control/name)
  for name in ['audit_final_initialization_impact.py','checkpoint_current_progress.py','record_thermal_adoption.py','FINAL_API_HANDOVER.md','finish_final_design.py','final_design_report.py','final_initialization_revalidation.py','correct_thermal_buffer_initialization.py','REPRODUCE_FINAL.md','verify_final_evidence_reuse.py','final_reference_replays.py','final_physical_fields.py','freeze_final_sources.py','restore_final_sources.py','final_design_v4.py','consolidate_final_design.py','final_design_campaign.py','final_revalidation.py','checkpoint_final_design.py','final_design_documents.py','fix_final_operational_hours.py','final_adoption_tests.py','install_production_surface.py','install_final_profiles_api.py','complete_final_api_identity.py','finalize_provenance_fields.py','final_surface_class.py','final_profile_extension.py','final_design_api.py','final_loading.py']:
   source=Path(__file__).parent/name
   if source.exists() and source.resolve()!=(control/name).resolve():shutil.copy2(source,control/name)

@@ -418,5 +418,47 @@
     "final_adoption_decision": "Bind backfill/native thermal references and declared loading window to actual warm-up start, consistently with native water initialization. Preserve explicit research scenario temperatures outside this forecast factory.",
     "evidence": "Full72h48hwarmup buffer controls diagnosed0.208961Cpeak offset;233-test gate includes varying-temperature/fractional-start numerical checks. New complete72hcorrected pair separately queued.",
     "previous_result_impact": "Affected extra-buffer thermal initializations superseded; all exact96hpopulation inputs have first-profile time=-96h and are unchanged. Darmstadt runner does not call this assessment factory and its ongoing run is unaffected."
+  },
+  {
+    "id": "D31",
+    "discovery": "Temperature-dependent liquid viscosity and Stefan alternatives",
+    "diagnosed": true,
+    "implemented": true,
+    "verified": true,
+    "integrated": true,
+    "enabled": false,
+    "rejected": false,
+    "unresolved": true,
+    "final_adoption_decision": "Retain tested optional transport formulations; do not silently combine them with the retained sand reference. Their field/material measurement-temperature applicability remains unidentified. Disabled in the named final study profiles; this is not a rejection of viscosity or Stefan physics.",
+    "evidence": "test_physical_transport_options.py; hydro.py transport assumptions and primary citations; preserved electrical/conditional variants.",
+    "previous_result_impact": "Optional variants remain separately labelled controls. No default change, re-fitting or indiscriminate rerun."
+  },
+  {
+    "id": "D32",
+    "discovery": "Retention-Mualem, film/PDI and dry-range identifiability",
+    "diagnosed": true,
+    "implemented": true,
+    "verified": true,
+    "integrated": false,
+    "enabled": false,
+    "rejected": false,
+    "unresolved": true,
+    "final_adoption_decision": "Do not promote the diagnostic retained-WRC Mualem alternative or claim a complete PDI/film formulation. Keep the labelled finite dry tail used in the reference, with its unmeasured-range limitation.",
+    "evidence": "Darmstadt_Hypothesis_Register.csv H04; common-temperature continuation controls; primary dry-range studies in investigation report.",
+    "previous_result_impact": "Measured-range holdout support is not identification of K below theta0.0584 or independent electrical validation."
+  },
+  {
+    "id": "D33",
+    "discovery": "Native thermal descriptors versus hydraulic proxy",
+    "diagnosed": true,
+    "implemented": true,
+    "verified": true,
+    "integrated": true,
+    "enabled": true,
+    "rejected": false,
+    "unresolved": true,
+    "final_adoption_decision": "Expose native Johansen thermal approximation (porosity0.4,dry density1550kg/m3,quartz proxy0.5) separately from Darmstadt sand hydraulic proxy porosity0.391. These are declared study approximations, not a characterized native material. No parameter is adjusted merely to align descriptors or lower error; site-characterized data remain necessary.",
+    "evidence": "Actual saved configurations; DEFAULT_INSTALLATION_GEOMETRY.json materials; measured sand bedding versus native proxy distinction in V4.",
+    "previous_result_impact": "Unchanged engineering scenario evidence remains conditional on these assumptions; it is not field-soil or universal-material validation. Darmstadt geometry/material reconstruction remains separately configured."
   }
 ]

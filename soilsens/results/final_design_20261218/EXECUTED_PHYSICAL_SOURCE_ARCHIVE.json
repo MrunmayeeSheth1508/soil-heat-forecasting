@@ -1,0 +1,16 @@
+{
+  "archive_root": "executed_physical_sources",
+  "files_sha256": {
+    "proposal/code/07_local_ground_model/cross_section_thermal_solver.py": "c9af8727563c8d7d4e79e47bd348317dc9a9591a8348133d3087139f6b13ae38",
+    "soilsens/experiments/darmstadt/checkpoint_io.py": "1caae972018ee75cdad31c037abb9e9f26757dc92ff8a943b645c08be1c7e9c7",
+    "soilsens/experiments/darmstadt/electrical_correction_screen.py": "2f0d43a68328e87af325547da1b87e24f4d577841a10cd17811b20ef6ddcf8cc",
+    "soilsens/experiments/darmstadt/radial_hydraulic_diagnostic.py": "5080a55cd3d797d5982ab1769d57b8f271c8b9e05a6f7bb126083fae7446a509",
+    "soilsens/src/physics/angular_cable.py": "c886da942640b89c33912994f1418cbac7e10e75a9a18e9d65599c25b76b427e",
+    "soilsens/src/physics/coupled.py": "302a9515fd632f13ca9fab856e652d9fada0e86909c82cbad8fb293d5746672d",
+    "soilsens/src/physics/hydro.py": "89f2eff87367fa4ccf8d57f8508960052bf1dedccfa16a2740d175a389843161",
+    "soilsens/src/physics/initialization.py": "095df2b309eda0c458085b3b5ee64612fe4c3f61ee884e26ea85f26ad26f7375",
+    "soilsens/src/physics/integral_conductivity.py": "e91a36ebe2e2e51e81923eab8f4fc0cf7309aa89d2d904001c6fa2bd7f2fb652",
+    "soilsens/src/physics/surface.py": "43c3a05c4b8ab544e47a98af29171a0cb49cd0a2676ee8c91ff3feb4dd4ce0e3"
+  },
+  "scope": "Exact bytes named by accepted physical execution, including CLI/checkpoint/experimental dependencies. These are execution-provenance bindings; the full production regression record remains separate."
+}

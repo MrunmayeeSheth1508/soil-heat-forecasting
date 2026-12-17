@@ -187,6 +187,220 @@
       }
     }
   },
+  "materials": {
+    "copper": {
+      "kind": "conductor",
+      "conductivity": {
+        "type": "constant",
+        "k_W_per_mK": {
+          "value": 390.0,
+          "unit": "W/mK",
+          "basis": "assumed",
+          "source": "copper"
+        }
+      },
+      "heat_capacity": {
+        "type": "constant_volumetric",
+        "Cv_J_per_m3K": {
+          "value": 3450000.0,
+          "unit": "J/m3K",
+          "basis": "assumed",
+          "source": "copper, 385 J/kgK x 8960 kg/m3"
+        }
+      }
+    },
+    "EPR": {
+      "kind": "insulation",
+      "conductivity": {
+        "type": "constant",
+        "k_W_per_mK": {
+          "value": 0.2857142857142857,
+          "unit": "W/mK",
+          "basis": "assumed",
+          "source": "350 C cm/W, N-M Table 6 via Bates"
+        }
+      },
+      "heat_capacity": {
+        "type": "constant_volumetric",
+        "Cv_J_per_m3K": {
+          "value": 2400000.0,
+          "unit": "J/m3K",
+          "basis": "assumed",
+          "source": "polymer insulation typical value"
+        }
+      }
+    },
+    "PVC": {
+      "kind": "insulation",
+      "conductivity": {
+        "type": "constant",
+        "k_W_per_mK": {
+          "value": 0.2,
+          "unit": "W/mK",
+          "basis": "assumed",
+          "source": "500 C cm/W, N-M Table 6 via Bates"
+        }
+      },
+      "heat_capacity": {
+        "type": "constant_volumetric",
+        "Cv_J_per_m3K": {
+          "value": 2000000.0,
+          "unit": "J/m3K",
+          "basis": "assumed",
+          "source": "PVC typical value"
+        }
+      }
+    },
+    "PVC_duct": {
+      "kind": "duct",
+      "conductivity": {
+        "type": "constant",
+        "k_W_per_mK": {
+          "value": 0.20833333333333334,
+          "unit": "W/mK",
+          "basis": "assumed",
+          "source": "480 C cm/W, N-M Table 6 via Bates"
+        }
+      },
+      "heat_capacity": {
+        "type": "constant_volumetric",
+        "Cv_J_per_m3K": {
+          "value": 2000000.0,
+          "unit": "J/m3K",
+          "basis": "assumed",
+          "source": "PVC typical value"
+        }
+      }
+    },
+    "duct_air": {
+      "kind": "air",
+      "conductivity": {
+        "type": "constant",
+        "k_W_per_mK": {
+          "value": 0.16047058532333247,
+          "unit": "W/mK",
+          "basis": "derived",
+          "source": "Concentric conduction plus radiation at 333 K, eps 0.9, recomputed for selected cable OD; convection omitted"
+        }
+      },
+      "heat_capacity": {
+        "type": "constant_volumetric",
+        "Cv_J_per_m3K": {
+          "value": 1200.0,
+          "unit": "J/m3K",
+          "basis": "assumed",
+          "source": "air"
+        }
+      }
+    },
+    "backfill_FBF": {
+      "kind": "backfill",
+      "conductivity": {
+        "type": "measured_curve",
+        "dataset_material_id": "DARM_FBF",
+        "curve_type": "thermal_conductivity_dryout",
+        "gap_policy": "error"
+      },
+      "heat_capacity": {
+        "type": "bulk_porous",
+        "dry_bulk_density_kg_per_m3": {
+          "value": 1640.0,
+          "unit": "kg/m3",
+          "basis": "sourced",
+          "source": "Darmstadt fluidized backfill dry density 1.64 g/cm3 (Basic Bedding Properties)"
+        },
+        "solid_specific_heat_20C_J_per_kgK": {
+          "value": 750.0,
+          "unit": "J/kgK",
+          "basis": "sourced",
+          "source": "0.75 J/gK at 20 C (Basic Bedding Properties)"
+        },
+        "solid_specific_heat_70C_J_per_kgK": {
+          "value": 890.0,
+          "unit": "J/kgK",
+          "basis": "sourced",
+          "source": "0.89 J/gK at 70 C (Basic Bedding Properties)"
+        },
+        "note": "Cv_bulk = rho_dry * c_solid(T) + theta * rho_w * c_w; grain-density based 'volumetric' values are NOT used"
+      }
+    },
+    "native_sand": {
+      "kind": "native_soil",
+      "conductivity": {
+        "type": "johansen_approximation",
+        "porosity": {
+          "value": 0.4,
+          "unit": "-",
+          "basis": "assumed",
+          "source": "earlier prototype default; Wilson descriptors not used"
+        },
+        "dry_bulk_density_kg_per_m3": {
+          "value": 1550.0,
+          "unit": "kg/m3",
+          "basis": "assumed",
+          "source": "earlier prototype default"
+        },
+        "quartz_proxy": {
+          "value": 0.5,
+          "unit": "-",
+          "basis": "assumed",
+          "source": "earlier prototype default (sand-fraction proxy)"
+        },
+        "coarse": true
+      },
+      "heat_capacity": {
+        "type": "bulk_porous",
+        "dry_bulk_density_kg_per_m3": {
+          "value": 1550.0,
+          "unit": "kg/m3",
+          "basis": "assumed",
+          "source": "as above"
+        },
+        "solid_specific_heat_20C_J_per_kgK": {
+          "value": 800.0,
+          "unit": "J/kgK",
+          "basis": "assumed",
+          "source": "V4 chapter 16.6 constant c_s = 800"
+        },
+        "solid_specific_heat_70C_J_per_kgK": {
+          "value": 800.0,
+          "unit": "J/kgK",
+          "basis": "assumed",
+          "source": "V4 chapter 16.6 constant c_s = 800"
+        }
+      }
+    },
+    "sand_bed": {
+      "kind": "backfill",
+      "conductivity": {
+        "type": "measured_curve",
+        "dataset_material_id": "DARM_SAND",
+        "curve_type": "thermal_conductivity_dryout",
+        "gap_policy": "error"
+      },
+      "heat_capacity": {
+        "type": "bulk_porous",
+        "dry_bulk_density_kg_per_m3": {
+          "value": 1620.0,
+          "unit": "kg/m3",
+          "basis": "sourced",
+          "source": "Verschaffel-Drefke 2021 Basic Bedding Properties"
+        },
+        "solid_specific_heat_20C_J_per_kgK": {
+          "value": 740.0,
+          "unit": "J/kgK",
+          "basis": "sourced",
+          "source": "same, 20 C"
+        },
+        "solid_specific_heat_70C_J_per_kgK": {
+          "value": 860.0,
+          "unit": "J/kgK",
+          "basis": "sourced",
+          "source": "same, 70 C"
+        }
+      }
+    }
+  },
   "domain": {
     "far_boundary": "cross_section_boundaries",
     "rationale": "2D Cartesian cross-section; sides and bottom carry the undisturbed profile, the top carries the 5 cm temperature (surface temperature is an assumption)",
@@ -223,5 +437,5 @@
     "native_sand": "sand",
     "sand_bed": "sand"
   },
-  "scope": "Actual legacy builder geometry if arrangement/cable/depth/domain are omitted; this is not a station-specific installation. Recommended research requests explicitly declare arrangement. Environmental20C/.1dummy values are only for geometry extraction, not an executed engineering result."
+  "scope": "Actual builder geometry/material definitions if installation values are omitted; not a station-specific installation. Recommended research requests explicitly declare arrangement. Environmental20C/.1dummy values are only for extraction, not an executed result. Native thermal Johansen parameters remain declared approximations; hydraulic sand curves are a separate native proxy. Actual initialized states follow the selected profile and accepted state files, not unused template scenario values."
 }

@@ -1,0 +1,45 @@
+"""Final source/result consistency gate, separate from scientific field-validation claims."""
+from pathlib import Path
+import sys,json,hashlib,subprocess,datetime
+import numpy as np,pandas as pd
+R=Path(r'C:/Users/jtani/.codex/worktrees/soilsens-physics/soil-heat-forecasting')
+if not R.exists():R=Path(__file__).resolve().parents[4]
+B=R/'soilsens/results/final_design_20261218';sys.path[:0]=[str(R),str(Path(__file__).parent)]
+
+
+def git(*args):return subprocess.check_output(['git',*args],cwd=R,text=True).strip()
+
+
+def main():
+ from final_revalidation import jobs
+ verification=json.loads((B/'CURRENT_VERIFICATION.json').read_text());assert verification['tests_passed']==233
+ for p,h in verification['verified_sources'].items():assert hashlib.sha256((R/p).read_bytes()).hexdigest()==h,p
+ assert hashlib.sha256((R/verification['log']).read_bytes()).hexdigest()==verification['log_sha256']
+ assert git('branch','--show-current')=='codex/physics-audit-corrections'
+ assert git('rev-parse','main')=='b6e31bc7dfba6a46e7b47704497cd4ce39f650f2'
+ assert json.loads((B/'FINAL_DELIVERY_STATUS.json').read_text())['targeted_stage_complete']
+ cases=[]
+ for job in jobs():
+  path=B/'engineering'/job['id']/'COMPLETED.json';d=json.loads(path.read_text());assert d['status']=='ok',str(path)
+  if job.get('search'):
+   assert all(d['search']['verification'][k] for k in ['satisfies_limit_refined','resolved_thermal_upper_bracket','plus_1_exceeds'])
+  cases.append(dict(case=job['id'],status=d['status']))
+ eq=pd.read_csv(B/'Final_Matched_Equivalence.csv');pair=eq[eq.comparison=='48h final thermal and water start; unused buffer invariance'];assert len(pair)==4 and pair.max_abs_difference.max()==0.
+ for model in ['persistence','GRUr_V4']:
+  p=B/'engineering'/('reference_rain_'+model+'_observed_replay')/'COMPLETED.json';assert json.loads(p.read_text())['status']=='ok'
+ field=json.loads((B/'FINAL_FIELD_PROVENANCE.json').read_text());assert field['signatures_verified'] and field['t_h']==840.
+ physical=json.loads((B/'PHYSICAL_COMPLETED.json').read_text());assert physical['status']=='ok' and physical['completed_end_h']==840.
+ f=pd.read_csv(R/physical['folder']/'cass_cond_gain7_integral_rain.csv');assert f.t_h.iloc[0]==0. and f.t_h.iloc[-1]==840. and (np.diff(f.t_h)>0).all()
+ assert np.isfinite(f[['T_sheath_C','T_conductor_max_C','theta_probe']]).all().all()
+ register=pd.read_csv(R/'soilsens/results/framework_20261217/consolidated/Ampacity_45_Register.csv');assert len(register)==45 and register.status.eq('ok').sum()==36
+ assert len(list((R/'soilsens/results/framework_20261217/engineering_population/retrospective_rating_replays').glob('*/COMPLETED.json')))==32
+ files={}
+ selected=list(B.glob('*.csv'))+list(B.glob('*.json'))+[B/'FINAL_DESIGN_RESULTS.md',B/'REPRODUCE_FINAL.md',B/'API_UI_HANDOVER.md']+list((B/'engineering').glob('*/COMPLETED.json'))
+ for p in selected:
+  if p.name in ['FINAL_RESEARCH_FREEZE.json','LIVE_STATUS.json','CAMPAIGN_INTERRUPTED.json','FINALIZER_INTERRUPTED.json']:continue
+  files[str(p.relative_to(R))]=hashlib.sha256(p.read_bytes()).hexdigest()
+ (B/'FINAL_RESEARCH_FREEZE.json').write_text(json.dumps(dict(verified_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),branch=git('branch','--show-current'),parent_checkpoint=git('rev-parse','HEAD'),main_unchanged=git('rev-parse','main'),tests_passed=verification['tests_passed'],main_targeted_engineering=cases,corrected_initialization_full72h_exact_invariance=True,physical_reference_complete840h=True,reference_rating_observed_replays=2,retained_primary_screening_requests=45,retained_successful_ratings=36,retained_primary_replays=32,files_sha256=files,scope='Verified final design adoption and declared targeted revalidation. Does not claim complete original V4 scope, universally accurate cohesive/native soil physics, prospective forecasting or experimentally measured ampacity/safety certification.'),indent=2))
+ print('FINAL_DESIGN_FREEZE_GATE_PASSED')
+
+
+if __name__=='__main__':main()

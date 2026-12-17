@@ -31,7 +31,7 @@ def main():
  if not (B/'ENGINEERING_COMPLETED.json').exists():raise RuntimeError('Main targeted stage interrupted; no completion is declared. Resume final_design_campaign.py first.')
  checked();execute('final_initialization_revalidation');execute('final_reference_replays');checked()
  for name in ['consolidate_final_design','verify_final_evidence_reuse','final_design_v4','final_physical_fields','final_design_report']:execute(name)
- for name in ['finish_final_design.py','final_design_report.py','final_design_v4.py','final_initialization_revalidation.py','final_reference_replays.py','consolidate_final_design.py','verify_final_evidence_reuse.py','final_physical_fields.py','REPRODUCE_FINAL.md']:
+ for name in ['final_freeze_validation.py','finish_final_design.py','final_design_report.py','final_design_v4.py','final_initialization_revalidation.py','final_reference_replays.py','consolidate_final_design.py','verify_final_evidence_reuse.py','final_physical_fields.py','REPRODUCE_FINAL.md']:
   source=W/name;dest=B/'control_sources'/name
   if source.resolve()!=dest.resolve():shutil.copy2(source,dest)
  shutil.copy2(W/'REPRODUCE_FINAL.md',B/'REPRODUCE_FINAL.md')
@@ -49,6 +49,7 @@ Pointwise evaporation and actual top-cell materials are integrated in production
  for name in ['PROGRESS.md','V4_TRACEABILITY.md']:
   path=R/'soilsens'/name;path.write_text(text+path.read_text(encoding='utf8'),encoding='utf8')
  checked()
+ execute('final_freeze_validation')
  with (B/'final_checkpoint.log').open('w') as stream:out=subprocess.run([sys.executable,str(W/'checkpoint_final_design.py'),'--message',message],stdout=stream,stderr=subprocess.STDOUT)
  if out.returncode:raise RuntimeError('Final checkpoint/push failed; inspect final_checkpoint.log')
  print(json.dumps(state),flush=True)
