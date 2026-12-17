@@ -16,7 +16,9 @@ def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
 def atomic(value,path):
-    tmp=path.with_name(path.name+'.tmp');tmp.write_text(json.dumps(value,indent=2,default=str));os.replace(tmp,path)
+    tmp=path.with_name(path.name+'.tmp')
+    with tmp.open('w') as stream:stream.write(json.dumps(value,indent=2,default=str));stream.flush();os.fsync(stream.fileno())
+    os.replace(tmp,path)
 
 
 def prepare():

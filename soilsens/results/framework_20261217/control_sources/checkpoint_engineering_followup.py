@@ -16,14 +16,14 @@ def main():
  try:
   verification=json.loads((B/'CURRENT_VERIFICATION.json').read_text())
   assert all(hashlib.sha256((R/path).read_bytes()).hexdigest()==value for path,value in verification['verified_sources'].items()),'Production sources changed after recorded verification'
-  roots=['sustain_framework.py','boost_ampacity_queue.py','finalize_population.py','local_surface_diagnostic.py','additional_engineering_suite.py','incremental_rating_replays.py','early_rating_replays.py','monitor_completed_results.py','watch_followup_results.py','engineering_transport_ablations.py','fixed_waveform_engineering.py','waveform_current_search.py','engineering_resolution.py','continue_engineering_resolution.py','engineering_resolution_rating.py']
+  roots=['sustain_framework.py','boost_ampacity_queue.py','finalize_population.py','local_surface_diagnostic.py','additional_engineering_suite.py','incremental_rating_replays.py','early_rating_replays.py','monitor_completed_results.py','watch_followup_results.py','engineering_transport_ablations.py','fixed_waveform_engineering.py','waveform_current_search.py','engineering_resolution.py','continue_engineering_resolution.py','engineering_resolution_rating.py','rainfall_engineering.py']
   for p in psutil.process_iter(['cmdline']):
    try:
     if any(Path(a).name in roots for a in (p.info['cmdline'] or [])):
      for q in p.children(recursive=True)+[p]:
       if q.pid not in seen:q.suspend();frozen.append(q);seen.add(q.pid)
    except (psutil.NoSuchProcess,psutil.AccessDenied):pass
-  for script in ['evaluate_population_progress.py','consolidate_engineering_extended.py','consolidate_surface_variants.py','consolidate_execution_followup.py','consolidate_sf_evidence.py','v4_current_matrix.py','audit_fixed_waveform_history.py']:
+  for script in ['evaluate_population_progress.py','consolidate_engineering_extended.py','consolidate_surface_variants.py','consolidate_execution_followup.py','consolidate_rainfall_engineering.py','consolidate_sf_evidence.py','v4_current_matrix.py','audit_fixed_waveform_history.py']:
    subprocess.run([sys.executable,'soilsens/scripts/'+script],cwd=R,check=True,stdout=subprocess.DEVNULL)
   scope=json.loads((B/'consolidated/Engineering_Extended_Scope.json').read_text());n=scope['completed'];ok=scope['successful']
   physical=[]

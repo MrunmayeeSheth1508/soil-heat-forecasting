@@ -1,7 +1,7 @@
 {
-  "time_utc": "20261217T173951Z",
-  "ratings_completed": 31,
-  "ratings_successful": 22,
+  "time_utc": "20261217T175220Z",
+  "ratings_completed": 36,
+  "ratings_successful": 27,
   "workers": [
     {
       "pid": 6112,
@@ -18,21 +18,21 @@
       ]
     },
     {
-      "pid": 27864,
+      "pid": 12536,
       "command": [
         "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
         "soilsens/experiments/coupled/framework_engineering.py",
         "--job",
-        "18_AL_Fairhope_3_NE_20201126__LGBMp_V3__rating"
+        "18_AL_Fairhope_3_NE_20201126__STAT_DIURNAL__rating"
       ]
     },
     {
-      "pid": 30008,
+      "pid": 27004,
       "command": [
         "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
         "soilsens/experiments/coupled/framework_engineering.py",
         "--job",
-        "18_AL_Fairhope_3_NE_20201126__COND_GLOBAL__rating"
+        "18_AL_Fairhope_3_NE_20201126__persistence__rating"
       ]
     },
     {
@@ -41,6 +41,14 @@
         "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
         "-u",
         "work/framework/boost_ampacity_queue.py"
+      ]
+    },
+    {
+      "pid": 5336,
+      "command": [
+        "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-u",
+        "C:/Users/jtani/.codex/worktrees/soilsens-physics/soil-heat-forecasting/soilsens/scripts/watch_followup_results.py"
       ]
     },
     {
@@ -57,14 +65,6 @@
         "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
         "-u",
         "C:/Users/jtani/.codex/worktrees/soilsens-physics/soil-heat-forecasting/soilsens/experiments/coupled/finalize_population.py"
-      ]
-    },
-    {
-      "pid": 8308,
-      "command": [
-        "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
-        "-u",
-        "C:/Users/jtani/.codex/worktrees/soilsens-physics/soil-heat-forecasting/soilsens/scripts/watch_followup_results.py"
       ]
     },
     {
@@ -105,30 +105,30 @@
       ]
     },
     {
-      "pid": 21500,
+      "pid": 10940,
       "command": [
         "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
         "soilsens/experiments/coupled/framework_engineering.py",
         "--job",
-        "13_ND_Northgate_5_ESE_20200522__fixed_reference__rating"
+        "13_ND_Northgate_5_ESE_20200522__COND_GLOBAL__rating"
       ]
     },
     {
-      "pid": 356,
+      "pid": 30452,
       "command": [
         "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
         "soilsens/experiments/coupled/framework_engineering.py",
         "--job",
-        "13_ND_Northgate_5_ESE_20200522__persistence__rating"
+        "13_ND_Northgate_5_ESE_20200522__LGBMp_V3__rating"
       ]
     },
     {
-      "pid": 29400,
+      "pid": 27508,
       "command": [
         "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
         "soilsens/experiments/coupled/framework_engineering.py",
         "--job",
-        "13_ND_Northgate_5_ESE_20200522__STAT_DIURNAL__rating"
+        "13_ND_Northgate_5_ESE_20200522__GRUr_V4+PM__rating"
       ]
     },
     {
@@ -140,22 +140,11 @@
       ]
     },
     {
-      "pid": 28976,
+      "pid": 30392,
       "command": [
         "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
         "-u",
-        "C:/Users/jtani/.codex/worktrees/soilsens-physics/soil-heat-forecasting/soilsens/experiments/darmstadt/local_surface_diagnostic.py",
-        "--root",
-        "C:/Users/jtani/.codex/worktrees/soilsens-physics/soil-heat-forecasting",
-        "--out",
-        "C:/Users/jtani/.codex/worktrees/soilsens-physics/soil-heat-forecasting/soilsens/results/framework_20261217/local_surface_20mm_quarter",
-        "--h-max-y",
-        ".02",
-        "--dt",
-        ".25",
-        "--end",
-        "840",
-        "--issue"
+        "soilsens/experiments/coupled/rainfall_engineering.py"
       ]
     }
   ],
@@ -174,8 +163,9 @@
     },
     {
       "name": "local_surface_20mm_quarter",
-      "hour": 672.0,
-      "state_sha256": "40653ce8737b5ada4a7f72613a48f35d65a226327a370fabe19101fdebfeba0f"
+      "hour": 840.0,
+      "state_sha256": "29f55662c78316fa406e6e93c135a0b95623d679493e17fb0561b62b08fc70ee",
+      "result": "ok"
     }
   ]
 }

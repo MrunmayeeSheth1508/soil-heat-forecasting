@@ -1,0 +1,14 @@
+{
+  "id": "13_ND_Northgate_5_ESE_20200522__LGBMp_V3",
+  "case_id": "13_ND_Northgate_5_ESE_20200522",
+  "station": "ND_Northgate_5_ESE",
+  "issue": "2020-05-22 08:00:00",
+  "stratum": "ordinary",
+  "mode": "trained_forecast",
+  "model": "LGBMp_V3",
+  "environment": "soilsens\\results\\framework_20261217\\engineering_population\\13_ND_Northgate_5_ESE_20200522\\LGBMp_V3.npz",
+  "environment_sha256": "a0dd5683bc664a7ae30480f8ffbb330c2748489804ddfe2b117b3b88f478938a",
+  "label": "LGBMp_V3",
+  "kind": "rating",
+  "job_id": "13_ND_Northgate_5_ESE_20200522__LGBMp_V3__rating"
+}

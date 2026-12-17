@@ -1,6 +1,6 @@
 # V4 current evidence register
 
-Generated UTC: 2026-12-17T17:40:04.266607+00:00. Completed experiments, physical accuracy and remaining scope are separate.
+Generated UTC: 2026-12-17T17:52:34.855077+00:00. Completed experiments, physical accuracy and remaining scope are separate.
 
 | Priority | V4 | Requirement | Current status | Limitation |
 |---|---|---|---|---|
@@ -27,7 +27,7 @@ Generated UTC: 2026-12-17T17:40:04.266607+00:00. Completed experiments, physical
 | 2 | 16.7;22.5 | Bounded nested work, rollback, durable restart and corruption redo | implemented_and_verified | Refusals and unresolved thermal brackets never become successful currents. |
 | 3 | 22.6 | Distinct forecasts with matched observed histories | frozen_and_verified | 20stratified cases become14input-admissible and12supported nine-mode fixed comparisons. |
 | 3 | 22.6 | Full72h fixed-current matched population | completed126assessments | 108successes,18wet-property-range refusals. Model-reference differences, not measured cable error. |
-| 3 | 16.8;22.5 | 45whole-horizon ampacity searches | active_31_complete_22_successful | Retain all failed/pending cases. Five bounded workers; refined brackets and +1A checks required. |
+| 3 | 16.8;22.5 | 45whole-horizon ampacity searches | active_36_complete_27_successful | Retain all failed/pending cases. Five bounded workers; refined brackets and +1A checks required. |
 | 3 | 22.5;22.6 | Forecast-derived currents replayed under observed environment | active_complete_receipts_only | Retrospective model-reference limit exceedance, not measured ampacity or safety certification. |
 | 4 | 16.8;22.5 | Declared fixed waveform actually applied | corrected_and_tested | Frozen constant-load population retains the exact old service bytes; no journal identity is weakened. |
 | 4 | 16.8;22.5 | Whole-horizon cyclic multiplier limit | completed_ok | Fixed750A-RMS cyclic trajectories are diagnostic proposed loads, not permissible ratings. |

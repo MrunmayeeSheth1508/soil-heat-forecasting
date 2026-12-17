@@ -1,12 +1,12 @@
 {
   "requested_ratings": 45,
-  "completed": 31,
-  "successful": 22,
+  "completed": 36,
+  "successful": 27,
   "matched_complete_nine_mode_cases": [
     "00_ND_Northgate_5_ESE_20210817",
     "04_CO_La_Junta_17_WSW_20200812"
   ],
-  "completed_replays": 19,
+  "completed_replays": 22,
   "sources": [
     {
       "path": "soilsens\\results\\framework_20261217\\engineering_population\\runs\\00_ND_Northgate_5_ESE_20210817__fixed_reference__rating\\COMPLETED.json",
@@ -115,6 +115,26 @@
     {
       "path": "soilsens\\results\\framework_20261217\\engineering_population\\runs\\09_CO_Montrose_11_ENE_20200501__observed_future__rating\\COMPLETED.json",
       "sha256": "9c3819fa7d4d6ce60c755b5fa1bdac47d4a41baf9625a73fdbac94ba2347088d"
+    },
+    {
+      "path": "soilsens\\results\\framework_20261217\\engineering_population\\runs\\13_ND_Northgate_5_ESE_20200522__fixed_reference__rating\\COMPLETED.json",
+      "sha256": "9a94ab75d14dfad3cbb9eecfb9fe640f6b4914040b0ef87f06789973baf7445c"
+    },
+    {
+      "path": "soilsens\\results\\framework_20261217\\engineering_population\\runs\\13_ND_Northgate_5_ESE_20200522__persistence__rating\\COMPLETED.json",
+      "sha256": "2cd3be134bc429129120f8a6567545cc46b1b912d0f0fd8c78fe08915b387ccc"
+    },
+    {
+      "path": "soilsens\\results\\framework_20261217\\engineering_population\\runs\\13_ND_Northgate_5_ESE_20200522__STAT_DIURNAL__rating\\COMPLETED.json",
+      "sha256": "a44b6ac14d5e27871899316d6d2897b5ba0f2ba990268c42f7ce98bf29d7a2a4"
+    },
+    {
+      "path": "soilsens\\results\\framework_20261217\\engineering_population\\runs\\18_AL_Fairhope_3_NE_20201126__COND_GLOBAL__rating\\COMPLETED.json",
+      "sha256": "707c2698de6c78fec2e670617b5167badd1915f2ab7c5ec14037aded20766557"
+    },
+    {
+      "path": "soilsens\\results\\framework_20261217\\engineering_population\\runs\\18_AL_Fairhope_3_NE_20201126__LGBMp_V3__rating\\COMPLETED.json",
+      "sha256": "a1615b0a2756cdbd9d37ed5d06678566a99f4d40877bb192101fec848c68b8ee"
     },
     {
       "path": "soilsens\\results\\framework_20261217\\engineering_population\\runs\\18_AL_Fairhope_3_NE_20201126__GRUr_V4+PM__rating\\COMPLETED.json",

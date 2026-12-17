@@ -1,6 +1,6 @@
 # Current status against the comprehensive Priority0–5 prompt
 
-Checkpoint UTC: 20261217T173951Z. This supersedes active counts in earlier checkpoints; historical evidence remains preserved. The research stage is not complete.
+Checkpoint UTC: 20261217T175220Z. This supersedes active counts in earlier checkpoints; historical evidence remains preserved. The research stage is not complete.
 
 ## Priority0 — physical solver
 
@@ -30,7 +30,7 @@ Pierre's station evidence is clay-rich and cannot justify assigning measured san
 
 All126fixed750A assessments are processed:108successes and18wet-property-support refusals. There are12complete supported nine-mode cases, with identical histories and72h windows. JointGRU trajectory MAE against the subsequently observed-environment model is0.04738C versus0.30095C persistence; peak MAE0.20032 versus0.72805C. These are model-information comparisons, not measured cable errors.
 
-The45whole-horizon current searches have **31 complete records, 22 successful** at this snapshot. Five bounded workers now use the same frozen requests; OS locks and receipt checks prevent duplicate journal writers. Successful searches require refined thermal brackets and limit/+1A checks; no incomplete prefix is scored. 19 forecast-derived ratings already have complete observed-environment replays, and a released worker continues those in parallel. The first complete dry case has fixed-reference/persistence replays0.265/0.144C above90C, while jointGRU is0.329C below; small current differences must be read against0.5A search resolution.
+The45whole-horizon current searches have **36 complete records, 27 successful** at this snapshot. Five bounded workers now use the same frozen requests; OS locks and receipt checks prevent duplicate journal writers. Successful searches require refined thermal brackets and limit/+1A checks; no incomplete prefix is scored. 22 forecast-derived ratings already have complete observed-environment replays, and a released worker continues those in parallel. The first complete dry case has fixed-reference/persistence replays0.265/0.144C above90C, while jointGRU is0.329C below; small current differences must be read against0.5A search resolution.
 
 Left: complete all45requests, retain refused cases, finish matched complete-climate current/peak/exceedance comparisons and replays. There is no population-wide or measured safety/ampacity claim yet.
 

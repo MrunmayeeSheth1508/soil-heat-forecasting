@@ -59,6 +59,11 @@ def main():
    va=np.interp(t,f.t_h,f[column]);vb=np.interp(t,g.t_h,g[column]);e=vb-va
    comparisons.append(dict(comparison=name,coarser=a,finer=b,observable=column,max_abs_difference=float(abs(e).max()),time_mean_abs_difference=float(np.trapezoid(abs(e),t)/72.),initial_difference=float(e[0]),peak_difference=float(vb.max()-va.max()),final_difference=float(e[-1])))
  pd.DataFrame(comparisons).to_csv(O/'Engineering_Resolution_Matched.csv',index=False)
+ fine_rating=B/'engineering_resolution_rating/COMPLETED.json'
+ if fine_rating.exists():
+  d=json.loads(fine_rating.read_text());summary={k:d.get(k) for k in ['status','I_star_A','peak_C','coarser_reference_I_star_A','current_resolution_difference_A','search']}
+  summary['scope']='One-case current-resolution control, not a universal error bound. Fixed-current mesh/sector effects are reported separately to expose cancellation.'
+  (O/'Engineering_Resolution_Rating.json').write_text(json.dumps(summary,indent=2))
  (O/'Execution_Followup_Scope.json').write_text(json.dumps(dict(completed_fixed_waveforms=len(rows),completed_resolution_cases=list(frames),waveform_rating_status=None if rated is None else rated['status'],sources=sources,
   current_meaning='Waveform values are actual supplied amperes. Corresponding current search returns a multiplier, not an I_star_A constant.',
   exceedance_duration='Linearly interpolated threshold crossings between accepted numerical records; distinct from raw sampled-indicator duration in the original runner summary.',

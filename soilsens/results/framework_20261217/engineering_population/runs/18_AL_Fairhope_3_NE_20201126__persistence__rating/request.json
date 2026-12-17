@@ -1,0 +1,14 @@
+{
+  "id": "18_AL_Fairhope_3_NE_20201126__persistence",
+  "case_id": "18_AL_Fairhope_3_NE_20201126",
+  "station": "AL_Fairhope_3_NE",
+  "issue": "2020-11-26 08:00:00",
+  "stratum": "rain",
+  "mode": "persistence",
+  "model": "persistence",
+  "environment": "soilsens\\results\\framework_20261217\\engineering_population\\18_AL_Fairhope_3_NE_20201126\\persistence.npz",
+  "environment_sha256": "ea7980ccc787fa8d2525014ae233b9dd86b6a03610d3a2488de910a6a4f6460c",
+  "label": "persistence",
+  "kind": "rating",
+  "job_id": "18_AL_Fairhope_3_NE_20201126__persistence__rating"
+}

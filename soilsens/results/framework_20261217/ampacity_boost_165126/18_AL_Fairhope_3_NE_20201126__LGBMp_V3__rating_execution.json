@@ -1,0 +1,12 @@
+{
+  "id": "18_AL_Fairhope_3_NE_20201126__LGBMp_V3__rating",
+  "command": [
+    "C:\\Users\\jtani\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "soilsens/experiments/coupled/framework_engineering.py",
+    "--job",
+    "18_AL_Fairhope_3_NE_20201126__LGBMp_V3__rating"
+  ],
+  "exit_code": 0,
+  "runtime_s": 1144.3512871265411,
+  "finished_utc": "2026-12-17T17:51:14.857735+00:00"
+}

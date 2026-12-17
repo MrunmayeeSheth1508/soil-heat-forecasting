@@ -2,7 +2,8 @@
   "complete_cases": [
     "20mm row-mean stress",
     "20mm cellwise stress",
-    "10mm cellwise stress"
+    "10mm cellwise stress",
+    "20mm cellwise15min"
   ],
   "source_snapshot_checks": [
     {

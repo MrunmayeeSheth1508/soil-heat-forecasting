@@ -1,0 +1,1 @@
+BASELINE {'ratings': 35, 'replays': 21, 'quarter': False, 'cyclic': True, 'resolution': True, 'initialization': True, 'fine_rating': False, 'rainfall': False}

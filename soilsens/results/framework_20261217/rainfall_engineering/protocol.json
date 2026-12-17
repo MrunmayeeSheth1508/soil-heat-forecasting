@@ -1,0 +1,33 @@
+{
+  "jobs": [
+    {
+      "id": "observed_with_rain",
+      "mode": "observed_future",
+      "source": "observed_future",
+      "remove_future_rain": false
+    },
+    {
+      "id": "observed_without_future_rain",
+      "mode": "observed_future",
+      "source": "observed_future",
+      "remove_future_rain": true
+    },
+    {
+      "id": "GRU_unavailable_future_rain",
+      "mode": "trained_forecast",
+      "source": "GRUr_V4",
+      "remove_future_rain": false
+    }
+  ],
+  "case": "18_AL_Fairhope_3_NE_20201126",
+  "physics": "sand_study_angular_integral_v1",
+  "h_max_y_m": 0.02,
+  "dt_h": 0.25,
+  "pre_h": 96.0,
+  "future_A": 750.0,
+  "prior_A": 250.0,
+  "potential_evaporation_mm_h": 0.0,
+  "surface_variant": "cellwise_lagged_surface_stress_v1",
+  "runtime_patch_sha256": "ea7163e0b64e25e9933e6bb77b75f55c59b6dfb10934a9c39d3bc8e7e320a2ae",
+  "scope": "Matched72h surface-enabled scenarios on the same2cm vertical-cap grid, sand properties and identical observed96h history. Observed with/without future rain isolates rain information under the same observedT/theta background. GRU future rain is unavailable and set0 with its original label; this is not a dry-weather forecast. Evaporation demand unavailable and explicitly0, not inferred from future observations. Rain sensible enthalpy uses the existing local-soil-temperature approximation. Separate from the primary closed-surface45rating population; no unpaired main/open difference is attributed solely to rain."
+}
