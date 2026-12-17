@@ -1,0 +1,50 @@
+FF                                                                       [100%]
+================================== FAILURES ===================================
+_ test_nonretryable_exit_after_water_advance_restores_complete_state[ConfigError] _
+
+failure = <class 'radial_thermal_solver.ConfigError'>
+
+    @pytest.mark.parametrize('failure',[R.ConfigError,KeyboardInterrupt])
+    def test_nonretryable_exit_after_water_advance_restores_complete_state(failure):
+        m=model(transport=True,vapour=False,vapour_storage=False,balanced=False);m.initialise(0.)
+        sf=SF.SurfaceWater([0.,1.],[.001,.001],SAND,lambda:float(m.hy.theta[0].mean()))
+        m.surface=sf;m.top_flux=sf.flux;m._set_boundaries()
+        before=m.snapshot();G=[ch['G_surf'] for ch in m.th.chains];K=m.th.K.copy();advance=m._step_once
+        def reject(*args,**kwargs):
+            advance(*args,**kwargs)
+            assert m.t_h>before.t_h and sf.infiltrated_m>0.
+            raise failure('Injected nonretryable rejection after conservative advancement')
+        m._step_once=reject
+        with pytest.raises(failure):m.step(100.,.01)
+>       assert m.t_h==before.t_h and m.hy.total_boundary_inflow==before.water_in
+E       AssertionError: assert (0.01 == 0.0)
+E        +  where 0.01 = <soilsens.src.physics.coupled.CoupledModel object at 0x00000201FD550D70>.t_h
+E        +  and   0.0 = Snapshot(T=array([15., 15., 15., ..., 15., 15., 15.], shape=(1227,)), theta=array([[0.15, 0.15, 0.15, ..., 0.15, 0.15,...er_in=0.0, surface_state={'runoff_m': 0.0, 'infiltrated_m': 0.0, 'evaporated_m': 0.0, '_last_t': None}, diagnostics={}).t_h
+
+..\..\..\..\.codex\worktrees\soilsens-physics\soil-heat-forecasting\soilsens\tests\test_transaction_guards.py:24: AssertionError
+_ test_nonretryable_exit_after_water_advance_restores_complete_state[KeyboardInterrupt] _
+
+failure = <class 'KeyboardInterrupt'>
+
+    @pytest.mark.parametrize('failure',[R.ConfigError,KeyboardInterrupt])
+    def test_nonretryable_exit_after_water_advance_restores_complete_state(failure):
+        m=model(transport=True,vapour=False,vapour_storage=False,balanced=False);m.initialise(0.)
+        sf=SF.SurfaceWater([0.,1.],[.001,.001],SAND,lambda:float(m.hy.theta[0].mean()))
+        m.surface=sf;m.top_flux=sf.flux;m._set_boundaries()
+        before=m.snapshot();G=[ch['G_surf'] for ch in m.th.chains];K=m.th.K.copy();advance=m._step_once
+        def reject(*args,**kwargs):
+            advance(*args,**kwargs)
+            assert m.t_h>before.t_h and sf.infiltrated_m>0.
+            raise failure('Injected nonretryable rejection after conservative advancement')
+        m._step_once=reject
+        with pytest.raises(failure):m.step(100.,.01)
+>       assert m.t_h==before.t_h and m.hy.total_boundary_inflow==before.water_in
+E       AssertionError: assert (0.01 == 0.0)
+E        +  where 0.01 = <soilsens.src.physics.coupled.CoupledModel object at 0x00000201FD60BEC0>.t_h
+E        +  and   0.0 = Snapshot(T=array([15., 15., 15., ..., 15., 15., 15.], shape=(1227,)), theta=array([[0.15, 0.15, 0.15, ..., 0.15, 0.15,...er_in=0.0, surface_state={'runoff_m': 0.0, 'infiltrated_m': 0.0, 'evaporated_m': 0.0, '_last_t': None}, diagnostics={}).t_h
+
+..\..\..\..\.codex\worktrees\soilsens-physics\soil-heat-forecasting\soilsens\tests\test_transaction_guards.py:24: AssertionError
+=========================== short test summary info ===========================
+FAILED ..\..\..\..\.codex\worktrees\soilsens-physics\soil-heat-forecasting\soilsens\tests\test_transaction_guards.py::test_nonretryable_exit_after_water_advance_restores_complete_state[ConfigError]
+FAILED ..\..\..\..\.codex\worktrees\soilsens-physics\soil-heat-forecasting\soilsens\tests\test_transaction_guards.py::test_nonretryable_exit_after_water_advance_restores_complete_state[KeyboardInterrupt]
+2 failed in 4.26s

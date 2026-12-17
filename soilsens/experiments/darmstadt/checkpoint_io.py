@@ -25,7 +25,7 @@ def signatures(model):
 def save_checkpoint(model,path,*,context=None,accumulators=None):
     path=Path(path);path.parent.mkdir(parents=True,exist_ok=True)
     snapshot=model.snapshot()
-    metadata=dict(format_version=1,formulation=getattr(sys.modules[type(model).__module__],'FORMULATION_VERSION',None),signatures=signatures(model),context=context or {},accumulators=accumulators or {},diagnostics=snapshot.diagnostics,surface_state=snapshot.surface_state)
+    metadata=dict(format_version=1,transaction_contract=getattr(sys.modules[type(model).__module__],"TRANSACTION_CONTRACT_VERSION","known_retryable_only_v1"),formulation=getattr(sys.modules[type(model).__module__],'FORMULATION_VERSION',None),signatures=signatures(model),context=context or {},accumulators=accumulators or {},diagnostics=snapshot.diagnostics,surface_state=snapshot.surface_state)
     tmp=path.with_name(path.name+'.tmp')
     with tmp.open('wb') as stream:
         np.savez_compressed(stream,T=snapshot.T,theta=snapshot.theta,u=snapshot.u,t_h=snapshot.t_h,water_in=snapshot.water_in,

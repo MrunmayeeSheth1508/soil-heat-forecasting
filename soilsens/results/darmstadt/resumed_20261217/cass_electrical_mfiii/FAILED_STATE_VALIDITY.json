@@ -1,0 +1,9 @@
+{
+  "status": "inadmissible_failed_step_state",
+  "path": "soilsens/results/darmstadt/resumed_20261217/cass_electrical_mfiii/sand_reconciled_liquid_vapour_final_state.npz",
+  "sha256": "f5f12bf3062f6b302684b6d742e2a8fd5782686efb9b852a191d03e6f7060b84",
+  "reason": "Pre-correction ConfigError escaped after water advancement without rollback. Do not restore or score this final NPZ as an accepted state.",
+  "accepted_scalar_trajectory_end_h": 175.0,
+  "valid_periodic_checkpoint": "sand_reconciled_liquid_vapour_accepted_state.npz",
+  "preservation": "Original file retained exactly; fixed-transaction rerun is separate."
+}

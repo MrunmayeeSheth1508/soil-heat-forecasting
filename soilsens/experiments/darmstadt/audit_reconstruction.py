@@ -192,7 +192,7 @@ def main(a):
                     rows.append(row)
         except Exception as e:status,error='failed',repr(e)
         result=pd.DataFrame(rows)
-        info=dict(bed=bed,case=case,mode=mode,status=status,error=error,requested_end_h=a.end,dt_h=a.dt,h_fine_m=a.hfine,
+        info=dict(transaction_contract=getattr(C,"TRANSACTION_CONTRACT_VERSION","known_retryable_only_v1"),bed=bed,case=case,mode=mode,status=status,error=error,requested_end_h=a.end,dt_h=a.dt,h_fine_m=a.hfine,
              sand_cass_clay_scenario=cass_clay,
              surface_rain_only=rain_only,surface_counters=model.surface.snapshot() if model.surface else None,surface_assumptions='Measured hour-ending rain; min(rain,Ksat) infiltration with runoff; Epot=0; rain temperature=air; no ponding or atmospheric energy balance' if rain_only else 'Closed water boundaries',
              completed_end_h=float(model.t_h),n_cells=int(model.g.N),balanced=a.balanced,

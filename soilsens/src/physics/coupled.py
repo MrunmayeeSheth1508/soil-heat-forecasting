@@ -30,6 +30,7 @@ import radial_thermal_solver as R               # noqa: E402
 from . import hydro as H                        # noqa: E402
 
 FORMULATION_VERSION = "conservative_phase_enthalpy_v5_owned_materials"
+TRANSACTION_CONTRACT_VERSION = "all_exits_restore_v2"
 T_CAP_REF = X2D.T_CAP_REF
 COUPLED_SCOPE = ("reduced coupled heat-liquid-vapour model on the 2D cross-section; first-order sequential coupling; surface is closed "
                  "unless a surface model is enabled; no shrinkage or moisture-dependent contact resistance; native-soil hydraulic "
@@ -253,6 +254,10 @@ class CoupledModel:
                 n *= 2
                 if n > _max_split:
                     raise CoupledInstability(f"coupled step failed even with {n // 2} sub-steps: {e!r}")
+            except BaseException:
+                # Nonretryable guards and cancellation must also leave an accepted state.
+                self.restore(snap)
+                raise
 
     def _check_physical(self):
         T = self.th.T
