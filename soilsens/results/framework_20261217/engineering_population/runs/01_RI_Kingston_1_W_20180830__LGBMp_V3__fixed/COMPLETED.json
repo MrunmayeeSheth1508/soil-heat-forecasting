@@ -86,7 +86,7 @@
     "fbf"
   ],
   "hydraulic_assumptions": {
-    "fbf": {
+    "sand": {
       "theta_s": "published Darmstadt porosity (V4 section 16.7)",
       "theta_r": "assumed 0.001 (explicit default)",
       "retention": "measured Darmstadt curve used directly (monotone envelope); log-linear to psi_sat in any unsampled wet interval (psi_sat=-0.01 m, assumed)",
@@ -97,7 +97,7 @@
       "dry_endpoint": "Unmeasured log-head adsorptive continuation below original endpoint to theta=1e-8 at h=-100000.0 m; original capillary K floor retained; not a film-flow fit",
       "thermal_enhancement": "Cass/Saito Eq.19; clay fraction=0.01; supplied scenario/property, not inferred from temperature error"
     },
-    "sand": {
+    "fbf": {
       "theta_s": "published Darmstadt porosity (V4 section 16.7)",
       "theta_r": "assumed 0.001 (explicit default)",
       "retention": "measured Darmstadt curve used directly (monotone envelope); log-linear to psi_sat in any unsampled wet interval (psi_sat=-0.01 m, assumed)",
@@ -140,19 +140,13 @@
     "Ny": 47,
     "cells": 2585
   },
-  "search_checkpoint_reused": [
-    {
-      "key": "warm_0x1.0000000000000p-2",
-      "t_h": -23.75,
-      "complete": false
-    }
-  ],
+  "search_checkpoint_reused": [],
   "peak_C_at_proposed": 115.37738907540229,
   "balance_total_m3_per_s": 0.0,
   "balance_gross_m3_per_s": 0.0,
-  "runtime_s": 68.0,
+  "runtime_s": 100.0,
   "config_hash": "612611b5a8cf",
-  "run_id": "20261217_205022_612611b5a8cf",
+  "run_id": "20261217_210014_612611b5a8cf",
   "spec": {
     "id": "01_RI_Kingston_1_W_20180830__LGBMp_V3",
     "case_id": "01_RI_Kingston_1_W_20180830",
@@ -197,5 +191,11 @@
       "soilsens/src/physics/environment.py": "56f741d521afdb92d14030499fe6a41e0ad756988d74b796305357e8a73f9704"
     }
   },
-  "elapsed_seconds": 68.08584141731262
+  "elapsed_seconds": 100.11735773086548,
+  "clean_corruption_redo": {
+    "source": "soilsens\\results\\framework_20261217\\interruption_redo\\clean_runs\\runs\\01_RI_Kingston_1_W_20180830__LGBMp_V3__fixed\\COMPLETED.json",
+    "scope": "Recomputed complete warmup and forecast from original declared inputs. No previous local state or trajectory imported.",
+    "previous_peak_C": 115.37738907540229,
+    "peak_difference_C": 0.0
+  }
 }

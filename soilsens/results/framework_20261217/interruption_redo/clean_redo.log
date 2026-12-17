@@ -1,0 +1,2 @@
+COMPLETED 01_RI_Kingston_1_W_20180830__LGBMp_V3__fixed ok None 115.37738907540229
+CLEAN_REDO_COMPLETED [{"source": "soilsens\\results\\framework_20261217\\interruption_redo\\clean_runs\\runs\\01_RI_Kingston_1_W_20180830__LGBMp_V3__fixed\\COMPLETED.json", "scope": "Recomputed complete warmup and forecast from original declared inputs. No previous local state or trajectory imported.", "previous_peak_C": 115.37738907540229, "peak_difference_C": 0.0}]

@@ -1,0 +1,104 @@
+{
+  "time_utc": "2026-12-17T15:32:14.120225+00:00",
+  "files_checked": {
+    ".json": 2345,
+    ".log": 92,
+    ".md": 4,
+    ".txt": 7,
+    ".csv": 145,
+    ".npz": 1764,
+    ".py": 1001
+  },
+  "corrupt": [],
+  "trained_models": [
+    {
+      "model": "V3_s20260001",
+      "ok": true
+    },
+    {
+      "model": "V3_s20260002",
+      "ok": true
+    },
+    {
+      "model": "V3_s20260003",
+      "ok": true
+    },
+    {
+      "model": "V4_s20260001",
+      "ok": true
+    },
+    {
+      "model": "V4_s20260002",
+      "ok": true
+    },
+    {
+      "model": "V4_s20260003",
+      "ok": true
+    },
+    {
+      "model": "V3_s20260001",
+      "ok": true
+    },
+    {
+      "model": "V4_s20260001",
+      "ok": true
+    },
+    {
+      "model": "V3_s20260001",
+      "ok": true
+    },
+    {
+      "model": "V4_s20260001",
+      "ok": true
+    },
+    {
+      "model": "V1_s20260001",
+      "ok": true
+    },
+    {
+      "model": "V1_s20260002",
+      "ok": true
+    },
+    {
+      "model": "V1_s20260003",
+      "ok": true
+    },
+    {
+      "model": "V2_s20260001",
+      "ok": true
+    },
+    {
+      "model": "V2_s20260002",
+      "ok": true
+    },
+    {
+      "model": "V2_s20260003",
+      "ok": true
+    },
+    {
+      "model": "V3_s20260001",
+      "ok": true
+    },
+    {
+      "model": "V3_s20260002",
+      "ok": true
+    },
+    {
+      "model": "V3_s20260003",
+      "ok": true
+    },
+    {
+      "model": "V4_s20260001",
+      "ok": true
+    },
+    {
+      "model": "V4_s20260002",
+      "ok": true
+    },
+    {
+      "model": "V4_s20260003",
+      "ok": true
+    }
+  ],
+  "scope": "Stable snapshot while current workers suspended; archive CRC and JSON/text integrity. Intentional NaNs are not corruption. Already preserved corrupt .bin originals remain historical evidence."
+}

@@ -1,0 +1,77 @@
+{
+  "time_utc": "2026-12-17T15:27:37.171124+00:00",
+  "files_checked": {
+    ".json": 1999,
+    ".md": 3,
+    ".csv": 125,
+    ".npz": 1507,
+    ".py": 1001
+  },
+  "corrupt": [
+    {
+      "path": "soilsens\\results\\framework_20261217\\engineering_population\\runs\\01_RI_Kingston_1_W_20180830__LGBMp_V3__fixed\\search_checkpoints\\warm_0x1.0000000000000p-2\\t_m0x1_7800000000000pp3_0f5deef00ec1.json",
+      "error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')",
+      "bytes": 381564,
+      "sha256": "de49b9dcc7278b1c150d484191b978082a5263b612f5d1f9f32b67b6af78c951",
+      "operational": true
+    },
+    {
+      "path": "soilsens\\results\\framework_20261217\\engineering_population\\runs\\01_RI_Kingston_1_W_20180830__LGBMp_V3__fixed\\search_checkpoints\\warm_0x1.0000000000000p-2\\t_m0x1_7800000000000pp3_0f5deef00ec1.npz",
+      "error": "BadZipFile('File is not a zip file')",
+      "bytes": 57214,
+      "sha256": "f174a8e23dcb75a2e88f88b330f4b14e8e826c94ca28a1cb8f32bd830f015df0",
+      "operational": true
+    }
+  ],
+  "trained_models": [
+    {
+      "model": "V1_s20260001",
+      "ok": true
+    },
+    {
+      "model": "V1_s20260002",
+      "ok": true
+    },
+    {
+      "model": "V1_s20260003",
+      "ok": true
+    },
+    {
+      "model": "V2_s20260001",
+      "ok": true
+    },
+    {
+      "model": "V2_s20260002",
+      "ok": true
+    },
+    {
+      "model": "V2_s20260003",
+      "ok": true
+    },
+    {
+      "model": "V3_s20260001",
+      "ok": true
+    },
+    {
+      "model": "V3_s20260002",
+      "ok": true
+    },
+    {
+      "model": "V3_s20260003",
+      "ok": true
+    },
+    {
+      "model": "V4_s20260001",
+      "ok": true
+    },
+    {
+      "model": "V4_s20260002",
+      "ok": true
+    },
+    {
+      "model": "V4_s20260003",
+      "ok": true
+    }
+  ],
+  "scope": "Stable snapshot while current workers suspended; archive CRC and JSON/text integrity. Intentional NaNs are not corruption. Already preserved corrupt .bin originals remain historical evidence."
+}
