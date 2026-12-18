@@ -1,0 +1,21 @@
+eval_set,model,variable,n_issues,n_valid_cells,MAE,RMSE,bias
+eval_all,persistence,temperature,2672,925739,1.43453,2.70295,-0.97620
+eval_all,persistence,moisture,2672,868529,0.00851,0.01916,-0.00024
+eval_all,GRU_V3 [39-station in-network],temperature,2672,925739,0.76320,1.27243,0.04753
+eval_all,GRU_V3 [39-station in-network],moisture,2672,868529,0.01284,0.02318,-0.00209
+eval_all,GRU_V3 [33-station held-out transfer],temperature,2672,925739,0.83814,1.38877,-0.01937
+eval_all,GRU_V3 [33-station held-out transfer],moisture,2672,868529,0.01373,0.02371,-0.00265
+eval_all,LGBM_V3 [39-station in-network],temperature,2672,925739,0.93931,1.75940,-0.19571
+eval_all,LGBM_V3 [39-station in-network],moisture,2672,868529,0.00981,0.01944,0.00022
+eval_all,LGBM_V3 [33-station held-out transfer],temperature,2672,925739,1.02154,1.90472,-0.27089
+eval_all,LGBM_V3 [33-station held-out transfer],moisture,2672,868529,0.01052,0.02008,0.00074
+eval_spell,persistence,temperature,120,41809,1.48983,2.78368,-0.78149
+eval_spell,persistence,moisture,120,40221,0.00739,0.01756,-0.00148
+eval_spell,GRU_V3 [39-station in-network],temperature,120,41809,0.79210,1.28193,0.04372
+eval_spell,GRU_V3 [39-station in-network],moisture,120,40221,0.01258,0.02313,-0.00294
+eval_spell,GRU_V3 [33-station held-out transfer],temperature,120,41809,0.88227,1.43023,-0.09096
+eval_spell,GRU_V3 [33-station held-out transfer],moisture,120,40221,0.01274,0.02258,-0.00212
+eval_spell,LGBM_V3 [39-station in-network],temperature,120,41809,0.99916,1.88221,-0.19491
+eval_spell,LGBM_V3 [39-station in-network],moisture,120,40221,0.00941,0.01952,0.00003
+eval_spell,LGBM_V3 [33-station held-out transfer],temperature,120,41809,1.10911,2.07690,-0.32160
+eval_spell,LGBM_V3 [33-station held-out transfer],moisture,120,40221,0.00959,0.01920,0.00001

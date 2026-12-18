@@ -1,0 +1,13 @@
+variant,case,physics,0.75,1.0,1.5,2.0,3.0,4.0
+footprint_correction OFF,AR_Batesvill,liquid_vapour,,554.19,559.99,557.73,,
+footprint_correction OFF,AR_Batesvill,thermal_only,568.05,557.41,563.21,560.63,558.07,
+footprint_correction OFF,ND_Northgate,liquid_vapour,,577.39,583.52,580.94,,
+footprint_correction OFF,ND_Northgate,thermal_only,592.49,581.26,587.38,584.8,582.55,
+footprint_correction OFF,OK_Goodwell_,liquid_vapour,,544.36,550.32,547.85,,
+footprint_correction OFF,OK_Goodwell_,thermal_only,559.35,548.39,553.87,551.61,549.46,
+footprint_correction ON,AR_Batesvill,liquid_vapour,,555.16,554.83,556.77,,
+footprint_correction ON,AR_Batesvill,thermal_only,556.45,558.38,557.73,559.67,557.73,558.38
+footprint_correction ON,ND_Northgate,liquid_vapour,,578.36,578.04,579.97,,
+footprint_correction ON,ND_Northgate,thermal_only,580.29,581.91,581.9,583.84,581.58,582.55
+footprint_correction ON,OK_Goodwell_,liquid_vapour,,545.43,544.9,546.78,,
+footprint_correction ON,OK_Goodwell_,thermal_only,547.31,548.91,548.66,550.64,548.32,549.46

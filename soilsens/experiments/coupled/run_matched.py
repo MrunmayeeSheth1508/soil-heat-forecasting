@@ -1,0 +1,112 @@
+"""Resumable parallel runner for matched coupled/thermal ampacity assessments.
+
+A *spec* is a dict: id, station, issue, mode (fixed_reference|persistence|trained_forecast|observed_future), model (forecast model id,
+only used when mode == trained_forecast), kw (extra assess_coupled kwargs: physics flags, case kwargs, scenario ...), T_limit_C, prior_A, I_guess.
+Results are appended to <out>.jsonl (one JSON per line, includes failures); finished ids are skipped on restart.
+Usage: python run_matched.py --specs specs.json --out results/coupled/pilot --workers 4
+"""
+import argparse
+import json
+import sys
+import time
+from concurrent.futures import ProcessPoolExecutor, as_completed
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT))
+
+PHYSICS = {
+    "thermal_only": dict(transport=False),
+    "liquid": dict(transport=True, vapour=False, vapour_storage=False),
+    "liquid_vapour": dict(transport=True, vapour=True, vapour_storage=True),
+}
+
+
+_RES = {}
+
+
+def residual_pool(variant="V3", seed=20260001):
+    """Development (2016-2017 validation) residual trajectories: observed minus forecast (what must be ADDED to a forecast to give the
+    recorded outcome), complete 72 h x 5 depth temperature AND moisture trajectories only (temporal and cross-depth dependence kept)."""
+    import numpy as np
+    key = (variant, seed)
+    if key not in _RES:
+        cache = ROOT / "soilsens" / "models" / "cache"
+        v = np.load(cache / "val.npz", allow_pickle=True)
+        yT, yM, mT, mM, T0 = v["yT"], v["yM"], v["mT"], v["mM"], v["T0"]
+        pr = np.load(ROOT / "soilsens" / "results" / "forecast" / "multiseed" / f"pred_gru_{variant}_s{seed}_val.npz")
+        complete = mT.all((1, 2)) & mM.all((1, 2))
+        idx = np.where(complete)[0]
+        _RES[key] = (yT[idx] - pr["dT"][idx], yM[idx] - pr["M"][idx], idx, int(complete.sum()), len(yT))
+    return _RES[key]
+
+
+def work(spec):
+    import warnings
+    warnings.filterwarnings("ignore")
+    from soilsens.src.assessment.coupled_service import assess_coupled
+    kw = dict(PHYSICS[spec.get("physics", "liquid_vapour")])
+    kw.update(spec.get("kw", {}))
+    t0 = time.time()
+    try:
+        env_override = None
+        if spec.get("residual") is not None:
+            import numpy as np
+            from soilsens.src.forecasting.inference import forecast_issue
+            from soilsens.src.physics import environment as E
+            rT, rM, _, _, _ = residual_pool()
+            j = int(np.random.default_rng(spec["residual"]["seed"]).integers(len(rT)))
+            env_override = E.with_residual(E.build_environment(forecast_issue(spec["station"], spec["issue"], spec.get("model", "GRUens_V3")), "trained_forecast"), rT[j], rM[j])
+        o = assess_coupled(spec["station"], spec["issue"], spec["mode"], spec.get("model", "GRUens_V3"), T_limit_C=spec.get("T_limit_C", 90.0),
+                           prior_A=spec.get("prior_A", 250.0), proposed_A=spec.get("prior_A", 250.0), search=True, save=False, I_guess=spec.get("I_guess", 550.0),
+                           dt_h=spec.get("dt_h", 1.0), tag=spec["id"], env_override=env_override, **kw)
+        s = o.get("search", {})
+        row = dict(id=spec["id"], station=spec["station"], issue=spec["issue"], mode=spec["mode"], model=spec.get("model") if spec["mode"] == "trained_forecast" else None,
+                   physics=spec.get("physics", "liquid_vapour"), status=o["status"], I_star_A=o.get("I_star_A", o.get("multiplier")), peak_C=o.get("peak_C"),
+                   min_margin_C=o.get("min_margin_C"), t_peak_h=o.get("t_peak_h"), evaluations=s.get("evaluations"), runtime_s=o.get("runtime_s"),
+                   n_unresolved=len(s.get("unresolved_candidates", [])),
+                   unresolved_min_x=(min(u["x"] for u in s["unresolved_candidates"]) if s.get("unresolved_candidates") else None),
+                   unresolved_errors=sorted({u["error"][:60] for u in s.get("unresolved_candidates", [])}) or None,
+                   T_cond_issue_C=s.get("T_conductor_at_issue_C"),
+                   plus1_exceeds=(s.get("verification") or {}).get("plus_1_exceeds"), error=o.get("error") or s.get("error"),
+                   cells=(o.get("grid") or {}).get("cells"), tag_kw=spec.get("kw"), group=spec.get("group"))
+    except Exception as e:                       # keep the failure
+        row = dict(id=spec["id"], status="exception", error=repr(e), runtime_s=round(time.time() - t0, 1), group=spec.get("group"))
+    return row
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--specs", required=True); ap.add_argument("--out", required=True); ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--retry-failed", dest="retry_failed", action="store_true")
+    a = ap.parse_args()
+    specs = json.load(open(a.specs))
+    out = Path(a.out).with_suffix(".jsonl"); out.parent.mkdir(parents=True, exist_ok=True)
+    done = set()
+    if out.exists() and a.retry_failed:
+        keep, hist = [], []
+        for ln in open(out):
+            if ln.strip():
+                (keep if json.loads(ln)["status"].startswith("ok") else hist).append(ln)
+        if hist:
+            with open(out.with_name(out.stem + "_failed_history.jsonl"), "a") as fh:
+                fh.writelines(hist)
+        open(out, "w").writelines(keep)
+        print(f"retry-failed: archived {len(hist)} failed rows to {out.stem}_failed_history.jsonl", flush=True)
+    if out.exists():
+        for ln in open(out):
+            if ln.strip():
+                done.add(json.loads(ln)["id"])
+    todo = [s for s in specs if s["id"] not in done]
+    print(f"{len(specs)} specs, {len(done)} done, {len(todo)} to run, {a.workers} workers", flush=True)
+    t0 = time.time()
+    with ProcessPoolExecutor(max_workers=a.workers) as ex, open(out, "a") as f:
+        futs = {ex.submit(work, s): s["id"] for s in todo}
+        for i, fu in enumerate(as_completed(futs), 1):
+            r = fu.result()
+            f.write(json.dumps(r, default=str) + "\n"); f.flush()
+            print(f"[{i}/{len(todo)}] {r['id']} {r['status']} I*={r.get('I_star_A')} {r.get('runtime_s')}s (elapsed {time.time()-t0:.0f}s)", flush=True)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,3602 @@
+[
+ {
+  "id": "exp|dry|ND_Northgate_5_ESE|2021-08-17 08:00:00|fixed_reference:None|thermal_only",
+  "station": "ND_Northgate_5_ESE",
+  "issue": "2021-08-17 08:00:00",
+  "mode": "fixed_reference",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "dry"
+ },
+ {
+  "id": "exp|dry|ND_Northgate_5_ESE|2021-08-17 08:00:00|fixed_reference:None|liquid_vapour",
+  "station": "ND_Northgate_5_ESE",
+  "issue": "2021-08-17 08:00:00",
+  "mode": "fixed_reference",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "dry"
+ },
+ {
+  "id": "exp|dry|ND_Northgate_5_ESE|2021-08-17 08:00:00|persistence:None|thermal_only",
+  "station": "ND_Northgate_5_ESE",
+  "issue": "2021-08-17 08:00:00",
+  "mode": "persistence",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "dry"
+ },
+ {
+  "id": "exp|dry|ND_Northgate_5_ESE|2021-08-17 08:00:00|persistence:None|liquid_vapour",
+  "station": "ND_Northgate_5_ESE",
+  "issue": "2021-08-17 08:00:00",
+  "mode": "persistence",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "dry"
+ },
+ {
+  "id": "exp|dry|ND_Northgate_5_ESE|2021-08-17 08:00:00|observed_future:None|thermal_only",
+  "station": "ND_Northgate_5_ESE",
+  "issue": "2021-08-17 08:00:00",
+  "mode": "observed_future",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "dry"
+ },
+ {
+  "id": "exp|dry|ND_Northgate_5_ESE|2021-08-17 08:00:00|observed_future:None|liquid_vapour",
+  "station": "ND_Northgate_5_ESE",
+  "issue": "2021-08-17 08:00:00",
+  "mode": "observed_future",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "dry"
+ },
+ {
+  "id": "exp|dry|ND_Northgate_5_ESE|2021-08-17 08:00:00|trained_forecast:GRUens_V1|thermal_only",
+  "station": "ND_Northgate_5_ESE",
+  "issue": "2021-08-17 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V1",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "dry"
+ },
+ {
+  "id": "exp|dry|ND_Northgate_5_ESE|2021-08-17 08:00:00|trained_forecast:GRUens_V1|liquid_vapour",
+  "station": "ND_Northgate_5_ESE",
+  "issue": "2021-08-17 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V1",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "dry"
+ },
+ {
+  "id": "exp|dry|ND_Northgate_5_ESE|2021-08-17 08:00:00|trained_forecast:GRUens_V2|thermal_only",
+  "station": "ND_Northgate_5_ESE",
+  "issue": "2021-08-17 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V2",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "dry"
+ },
+ {
+  "id": "exp|dry|ND_Northgate_5_ESE|2021-08-17 08:00:00|trained_forecast:GRUens_V2|liquid_vapour",
+  "station": "ND_Northgate_5_ESE",
+  "issue": "2021-08-17 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V2",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "dry"
+ },
+ {
+  "id": "exp|dry|ND_Northgate_5_ESE|2021-08-17 08:00:00|trained_forecast:GRUens_V3|thermal_only",
+  "station": "ND_Northgate_5_ESE",
+  "issue": "2021-08-17 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "dry"
+ },
+ {
+  "id": "exp|dry|ND_Northgate_5_ESE|2021-08-17 08:00:00|trained_forecast:GRUens_V3|liquid_vapour",
+  "station": "ND_Northgate_5_ESE",
+  "issue": "2021-08-17 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "dry"
+ },
+ {
+  "id": "exp|dry|ND_Northgate_5_ESE|2021-08-17 08:00:00|trained_forecast:GRUens_V4|thermal_only",
+  "station": "ND_Northgate_5_ESE",
+  "issue": "2021-08-17 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V4",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "dry"
+ },
+ {
+  "id": "exp|dry|ND_Northgate_5_ESE|2021-08-17 08:00:00|trained_forecast:GRUens_V4|liquid_vapour",
+  "station": "ND_Northgate_5_ESE",
+  "issue": "2021-08-17 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V4",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "dry"
+ },
+ {
+  "id": "exp|dry|ND_Northgate_5_ESE|2021-08-17 08:00:00|trained_forecast:LGBM_V3|thermal_only",
+  "station": "ND_Northgate_5_ESE",
+  "issue": "2021-08-17 08:00:00",
+  "mode": "trained_forecast",
+  "model": "LGBM_V3",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "dry"
+ },
+ {
+  "id": "exp|dry|ND_Northgate_5_ESE|2021-08-17 08:00:00|trained_forecast:LGBM_V3|liquid_vapour",
+  "station": "ND_Northgate_5_ESE",
+  "issue": "2021-08-17 08:00:00",
+  "mode": "trained_forecast",
+  "model": "LGBM_V3",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "dry"
+ },
+ {
+  "id": "exp|dry|ND_Northgate_5_ESE|2021-08-17 08:00:00|trained_forecast:LGBM_V4|thermal_only",
+  "station": "ND_Northgate_5_ESE",
+  "issue": "2021-08-17 08:00:00",
+  "mode": "trained_forecast",
+  "model": "LGBM_V4",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "dry"
+ },
+ {
+  "id": "exp|dry|ND_Northgate_5_ESE|2021-08-17 08:00:00|trained_forecast:LGBM_V4|liquid_vapour",
+  "station": "ND_Northgate_5_ESE",
+  "issue": "2021-08-17 08:00:00",
+  "mode": "trained_forecast",
+  "model": "LGBM_V4",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "dry"
+ },
+ {
+  "id": "exp|dry|RI_Kingston_1_W|2018-08-30 08:00:00|fixed_reference:None|thermal_only",
+  "station": "RI_Kingston_1_W",
+  "issue": "2018-08-30 08:00:00",
+  "mode": "fixed_reference",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "dry"
+ },
+ {
+  "id": "exp|dry|RI_Kingston_1_W|2018-08-30 08:00:00|fixed_reference:None|liquid_vapour",
+  "station": "RI_Kingston_1_W",
+  "issue": "2018-08-30 08:00:00",
+  "mode": "fixed_reference",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "dry"
+ },
+ {
+  "id": "exp|dry|RI_Kingston_1_W|2018-08-30 08:00:00|persistence:None|thermal_only",
+  "station": "RI_Kingston_1_W",
+  "issue": "2018-08-30 08:00:00",
+  "mode": "persistence",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "dry"
+ },
+ {
+  "id": "exp|dry|RI_Kingston_1_W|2018-08-30 08:00:00|persistence:None|liquid_vapour",
+  "station": "RI_Kingston_1_W",
+  "issue": "2018-08-30 08:00:00",
+  "mode": "persistence",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "dry"
+ },
+ {
+  "id": "exp|dry|RI_Kingston_1_W|2018-08-30 08:00:00|observed_future:None|thermal_only",
+  "station": "RI_Kingston_1_W",
+  "issue": "2018-08-30 08:00:00",
+  "mode": "observed_future",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "dry"
+ },
+ {
+  "id": "exp|dry|RI_Kingston_1_W|2018-08-30 08:00:00|observed_future:None|liquid_vapour",
+  "station": "RI_Kingston_1_W",
+  "issue": "2018-08-30 08:00:00",
+  "mode": "observed_future",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "dry"
+ },
+ {
+  "id": "exp|dry|RI_Kingston_1_W|2018-08-30 08:00:00|trained_forecast:GRUens_V1|thermal_only",
+  "station": "RI_Kingston_1_W",
+  "issue": "2018-08-30 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V1",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "dry"
+ },
+ {
+  "id": "exp|dry|RI_Kingston_1_W|2018-08-30 08:00:00|trained_forecast:GRUens_V1|liquid_vapour",
+  "station": "RI_Kingston_1_W",
+  "issue": "2018-08-30 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V1",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "dry"
+ },
+ {
+  "id": "exp|dry|RI_Kingston_1_W|2018-08-30 08:00:00|trained_forecast:GRUens_V2|thermal_only",
+  "station": "RI_Kingston_1_W",
+  "issue": "2018-08-30 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V2",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "dry"
+ },
+ {
+  "id": "exp|dry|RI_Kingston_1_W|2018-08-30 08:00:00|trained_forecast:GRUens_V2|liquid_vapour",
+  "station": "RI_Kingston_1_W",
+  "issue": "2018-08-30 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V2",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "dry"
+ },
+ {
+  "id": "exp|dry|RI_Kingston_1_W|2018-08-30 08:00:00|trained_forecast:GRUens_V3|thermal_only",
+  "station": "RI_Kingston_1_W",
+  "issue": "2018-08-30 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "dry"
+ },
+ {
+  "id": "exp|dry|RI_Kingston_1_W|2018-08-30 08:00:00|trained_forecast:GRUens_V3|liquid_vapour",
+  "station": "RI_Kingston_1_W",
+  "issue": "2018-08-30 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "dry"
+ },
+ {
+  "id": "exp|dry|RI_Kingston_1_W|2018-08-30 08:00:00|trained_forecast:GRUens_V4|thermal_only",
+  "station": "RI_Kingston_1_W",
+  "issue": "2018-08-30 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V4",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "dry"
+ },
+ {
+  "id": "exp|dry|RI_Kingston_1_W|2018-08-30 08:00:00|trained_forecast:GRUens_V4|liquid_vapour",
+  "station": "RI_Kingston_1_W",
+  "issue": "2018-08-30 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V4",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "dry"
+ },
+ {
+  "id": "exp|dry|RI_Kingston_1_W|2018-08-30 08:00:00|trained_forecast:LGBM_V3|thermal_only",
+  "station": "RI_Kingston_1_W",
+  "issue": "2018-08-30 08:00:00",
+  "mode": "trained_forecast",
+  "model": "LGBM_V3",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "dry"
+ },
+ {
+  "id": "exp|dry|RI_Kingston_1_W|2018-08-30 08:00:00|trained_forecast:LGBM_V3|liquid_vapour",
+  "station": "RI_Kingston_1_W",
+  "issue": "2018-08-30 08:00:00",
+  "mode": "trained_forecast",
+  "model": "LGBM_V3",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "dry"
+ },
+ {
+  "id": "exp|dry|RI_Kingston_1_W|2018-08-30 08:00:00|trained_forecast:LGBM_V4|thermal_only",
+  "station": "RI_Kingston_1_W",
+  "issue": "2018-08-30 08:00:00",
+  "mode": "trained_forecast",
+  "model": "LGBM_V4",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "dry"
+ },
+ {
+  "id": "exp|dry|RI_Kingston_1_W|2018-08-30 08:00:00|trained_forecast:LGBM_V4|liquid_vapour",
+  "station": "RI_Kingston_1_W",
+  "issue": "2018-08-30 08:00:00",
+  "mode": "trained_forecast",
+  "model": "LGBM_V4",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "dry"
+ },
+ {
+  "id": "exp|dry|CA_Yosemite_Village_12_W|2020-03-06 08:00:00|fixed_reference:None|thermal_only",
+  "station": "CA_Yosemite_Village_12_W",
+  "issue": "2020-03-06 08:00:00",
+  "mode": "fixed_reference",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "dry"
+ },
+ {
+  "id": "exp|dry|CA_Yosemite_Village_12_W|2020-03-06 08:00:00|fixed_reference:None|liquid_vapour",
+  "station": "CA_Yosemite_Village_12_W",
+  "issue": "2020-03-06 08:00:00",
+  "mode": "fixed_reference",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "dry"
+ },
+ {
+  "id": "exp|dry|CA_Yosemite_Village_12_W|2020-03-06 08:00:00|persistence:None|thermal_only",
+  "station": "CA_Yosemite_Village_12_W",
+  "issue": "2020-03-06 08:00:00",
+  "mode": "persistence",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "dry"
+ },
+ {
+  "id": "exp|dry|CA_Yosemite_Village_12_W|2020-03-06 08:00:00|persistence:None|liquid_vapour",
+  "station": "CA_Yosemite_Village_12_W",
+  "issue": "2020-03-06 08:00:00",
+  "mode": "persistence",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "dry"
+ },
+ {
+  "id": "exp|dry|CA_Yosemite_Village_12_W|2020-03-06 08:00:00|observed_future:None|thermal_only",
+  "station": "CA_Yosemite_Village_12_W",
+  "issue": "2020-03-06 08:00:00",
+  "mode": "observed_future",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "dry"
+ },
+ {
+  "id": "exp|dry|CA_Yosemite_Village_12_W|2020-03-06 08:00:00|observed_future:None|liquid_vapour",
+  "station": "CA_Yosemite_Village_12_W",
+  "issue": "2020-03-06 08:00:00",
+  "mode": "observed_future",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "dry"
+ },
+ {
+  "id": "exp|dry|CA_Yosemite_Village_12_W|2020-03-06 08:00:00|trained_forecast:GRUens_V1|thermal_only",
+  "station": "CA_Yosemite_Village_12_W",
+  "issue": "2020-03-06 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V1",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "dry"
+ },
+ {
+  "id": "exp|dry|CA_Yosemite_Village_12_W|2020-03-06 08:00:00|trained_forecast:GRUens_V1|liquid_vapour",
+  "station": "CA_Yosemite_Village_12_W",
+  "issue": "2020-03-06 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V1",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "dry"
+ },
+ {
+  "id": "exp|dry|CA_Yosemite_Village_12_W|2020-03-06 08:00:00|trained_forecast:GRUens_V2|thermal_only",
+  "station": "CA_Yosemite_Village_12_W",
+  "issue": "2020-03-06 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V2",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "dry"
+ },
+ {
+  "id": "exp|dry|CA_Yosemite_Village_12_W|2020-03-06 08:00:00|trained_forecast:GRUens_V2|liquid_vapour",
+  "station": "CA_Yosemite_Village_12_W",
+  "issue": "2020-03-06 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V2",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "dry"
+ },
+ {
+  "id": "exp|dry|CA_Yosemite_Village_12_W|2020-03-06 08:00:00|trained_forecast:GRUens_V3|thermal_only",
+  "station": "CA_Yosemite_Village_12_W",
+  "issue": "2020-03-06 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "dry"
+ },
+ {
+  "id": "exp|dry|CA_Yosemite_Village_12_W|2020-03-06 08:00:00|trained_forecast:GRUens_V3|liquid_vapour",
+  "station": "CA_Yosemite_Village_12_W",
+  "issue": "2020-03-06 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "dry"
+ },
+ {
+  "id": "exp|dry|CA_Yosemite_Village_12_W|2020-03-06 08:00:00|trained_forecast:GRUens_V4|thermal_only",
+  "station": "CA_Yosemite_Village_12_W",
+  "issue": "2020-03-06 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V4",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "dry"
+ },
+ {
+  "id": "exp|dry|CA_Yosemite_Village_12_W|2020-03-06 08:00:00|trained_forecast:GRUens_V4|liquid_vapour",
+  "station": "CA_Yosemite_Village_12_W",
+  "issue": "2020-03-06 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V4",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "dry"
+ },
+ {
+  "id": "exp|dry|CA_Yosemite_Village_12_W|2020-03-06 08:00:00|trained_forecast:LGBM_V3|thermal_only",
+  "station": "CA_Yosemite_Village_12_W",
+  "issue": "2020-03-06 08:00:00",
+  "mode": "trained_forecast",
+  "model": "LGBM_V3",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "dry"
+ },
+ {
+  "id": "exp|dry|CA_Yosemite_Village_12_W|2020-03-06 08:00:00|trained_forecast:LGBM_V3|liquid_vapour",
+  "station": "CA_Yosemite_Village_12_W",
+  "issue": "2020-03-06 08:00:00",
+  "mode": "trained_forecast",
+  "model": "LGBM_V3",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "dry"
+ },
+ {
+  "id": "exp|dry|CA_Yosemite_Village_12_W|2020-03-06 08:00:00|trained_forecast:LGBM_V4|thermal_only",
+  "station": "CA_Yosemite_Village_12_W",
+  "issue": "2020-03-06 08:00:00",
+  "mode": "trained_forecast",
+  "model": "LGBM_V4",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "dry"
+ },
+ {
+  "id": "exp|dry|CA_Yosemite_Village_12_W|2020-03-06 08:00:00|trained_forecast:LGBM_V4|liquid_vapour",
+  "station": "CA_Yosemite_Village_12_W",
+  "issue": "2020-03-06 08:00:00",
+  "mode": "trained_forecast",
+  "model": "LGBM_V4",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "dry"
+ },
+ {
+  "id": "exp|dry|WY_Sundance_8_NNW|2020-10-08 08:00:00|fixed_reference:None|thermal_only",
+  "station": "WY_Sundance_8_NNW",
+  "issue": "2020-10-08 08:00:00",
+  "mode": "fixed_reference",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "dry"
+ },
+ {
+  "id": "exp|dry|WY_Sundance_8_NNW|2020-10-08 08:00:00|fixed_reference:None|liquid_vapour",
+  "station": "WY_Sundance_8_NNW",
+  "issue": "2020-10-08 08:00:00",
+  "mode": "fixed_reference",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "dry"
+ },
+ {
+  "id": "exp|dry|WY_Sundance_8_NNW|2020-10-08 08:00:00|persistence:None|thermal_only",
+  "station": "WY_Sundance_8_NNW",
+  "issue": "2020-10-08 08:00:00",
+  "mode": "persistence",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "dry"
+ },
+ {
+  "id": "exp|dry|WY_Sundance_8_NNW|2020-10-08 08:00:00|persistence:None|liquid_vapour",
+  "station": "WY_Sundance_8_NNW",
+  "issue": "2020-10-08 08:00:00",
+  "mode": "persistence",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "dry"
+ },
+ {
+  "id": "exp|dry|WY_Sundance_8_NNW|2020-10-08 08:00:00|observed_future:None|thermal_only",
+  "station": "WY_Sundance_8_NNW",
+  "issue": "2020-10-08 08:00:00",
+  "mode": "observed_future",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "dry"
+ },
+ {
+  "id": "exp|dry|WY_Sundance_8_NNW|2020-10-08 08:00:00|observed_future:None|liquid_vapour",
+  "station": "WY_Sundance_8_NNW",
+  "issue": "2020-10-08 08:00:00",
+  "mode": "observed_future",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "dry"
+ },
+ {
+  "id": "exp|dry|WY_Sundance_8_NNW|2020-10-08 08:00:00|trained_forecast:GRUens_V1|thermal_only",
+  "station": "WY_Sundance_8_NNW",
+  "issue": "2020-10-08 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V1",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "dry"
+ },
+ {
+  "id": "exp|dry|WY_Sundance_8_NNW|2020-10-08 08:00:00|trained_forecast:GRUens_V1|liquid_vapour",
+  "station": "WY_Sundance_8_NNW",
+  "issue": "2020-10-08 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V1",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "dry"
+ },
+ {
+  "id": "exp|dry|WY_Sundance_8_NNW|2020-10-08 08:00:00|trained_forecast:GRUens_V2|thermal_only",
+  "station": "WY_Sundance_8_NNW",
+  "issue": "2020-10-08 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V2",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "dry"
+ },
+ {
+  "id": "exp|dry|WY_Sundance_8_NNW|2020-10-08 08:00:00|trained_forecast:GRUens_V2|liquid_vapour",
+  "station": "WY_Sundance_8_NNW",
+  "issue": "2020-10-08 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V2",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "dry"
+ },
+ {
+  "id": "exp|dry|WY_Sundance_8_NNW|2020-10-08 08:00:00|trained_forecast:GRUens_V3|thermal_only",
+  "station": "WY_Sundance_8_NNW",
+  "issue": "2020-10-08 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "dry"
+ },
+ {
+  "id": "exp|dry|WY_Sundance_8_NNW|2020-10-08 08:00:00|trained_forecast:GRUens_V3|liquid_vapour",
+  "station": "WY_Sundance_8_NNW",
+  "issue": "2020-10-08 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "dry"
+ },
+ {
+  "id": "exp|dry|WY_Sundance_8_NNW|2020-10-08 08:00:00|trained_forecast:GRUens_V4|thermal_only",
+  "station": "WY_Sundance_8_NNW",
+  "issue": "2020-10-08 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V4",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "dry"
+ },
+ {
+  "id": "exp|dry|WY_Sundance_8_NNW|2020-10-08 08:00:00|trained_forecast:GRUens_V4|liquid_vapour",
+  "station": "WY_Sundance_8_NNW",
+  "issue": "2020-10-08 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V4",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "dry"
+ },
+ {
+  "id": "exp|dry|WY_Sundance_8_NNW|2020-10-08 08:00:00|trained_forecast:LGBM_V3|thermal_only",
+  "station": "WY_Sundance_8_NNW",
+  "issue": "2020-10-08 08:00:00",
+  "mode": "trained_forecast",
+  "model": "LGBM_V3",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "dry"
+ },
+ {
+  "id": "exp|dry|WY_Sundance_8_NNW|2020-10-08 08:00:00|trained_forecast:LGBM_V3|liquid_vapour",
+  "station": "WY_Sundance_8_NNW",
+  "issue": "2020-10-08 08:00:00",
+  "mode": "trained_forecast",
+  "model": "LGBM_V3",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "dry"
+ },
+ {
+  "id": "exp|dry|WY_Sundance_8_NNW|2020-10-08 08:00:00|trained_forecast:LGBM_V4|thermal_only",
+  "station": "WY_Sundance_8_NNW",
+  "issue": "2020-10-08 08:00:00",
+  "mode": "trained_forecast",
+  "model": "LGBM_V4",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "dry"
+ },
+ {
+  "id": "exp|dry|WY_Sundance_8_NNW|2020-10-08 08:00:00|trained_forecast:LGBM_V4|liquid_vapour",
+  "station": "WY_Sundance_8_NNW",
+  "issue": "2020-10-08 08:00:00",
+  "mode": "trained_forecast",
+  "model": "LGBM_V4",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "dry"
+ },
+ {
+  "id": "exp|hot|CO_La_Junta_17_WSW|2020-08-12 08:00:00|fixed_reference:None|thermal_only",
+  "station": "CO_La_Junta_17_WSW",
+  "issue": "2020-08-12 08:00:00",
+  "mode": "fixed_reference",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "hot"
+ },
+ {
+  "id": "exp|hot|CO_La_Junta_17_WSW|2020-08-12 08:00:00|fixed_reference:None|liquid_vapour",
+  "station": "CO_La_Junta_17_WSW",
+  "issue": "2020-08-12 08:00:00",
+  "mode": "fixed_reference",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "hot"
+ },
+ {
+  "id": "exp|hot|CO_La_Junta_17_WSW|2020-08-12 08:00:00|persistence:None|thermal_only",
+  "station": "CO_La_Junta_17_WSW",
+  "issue": "2020-08-12 08:00:00",
+  "mode": "persistence",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "hot"
+ },
+ {
+  "id": "exp|hot|CO_La_Junta_17_WSW|2020-08-12 08:00:00|persistence:None|liquid_vapour",
+  "station": "CO_La_Junta_17_WSW",
+  "issue": "2020-08-12 08:00:00",
+  "mode": "persistence",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "hot"
+ },
+ {
+  "id": "exp|hot|CO_La_Junta_17_WSW|2020-08-12 08:00:00|observed_future:None|thermal_only",
+  "station": "CO_La_Junta_17_WSW",
+  "issue": "2020-08-12 08:00:00",
+  "mode": "observed_future",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "hot"
+ },
+ {
+  "id": "exp|hot|CO_La_Junta_17_WSW|2020-08-12 08:00:00|observed_future:None|liquid_vapour",
+  "station": "CO_La_Junta_17_WSW",
+  "issue": "2020-08-12 08:00:00",
+  "mode": "observed_future",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "hot"
+ },
+ {
+  "id": "exp|hot|CO_La_Junta_17_WSW|2020-08-12 08:00:00|trained_forecast:GRUens_V1|thermal_only",
+  "station": "CO_La_Junta_17_WSW",
+  "issue": "2020-08-12 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V1",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "hot"
+ },
+ {
+  "id": "exp|hot|CO_La_Junta_17_WSW|2020-08-12 08:00:00|trained_forecast:GRUens_V1|liquid_vapour",
+  "station": "CO_La_Junta_17_WSW",
+  "issue": "2020-08-12 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V1",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "hot"
+ },
+ {
+  "id": "exp|hot|CO_La_Junta_17_WSW|2020-08-12 08:00:00|trained_forecast:GRUens_V2|thermal_only",
+  "station": "CO_La_Junta_17_WSW",
+  "issue": "2020-08-12 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V2",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "hot"
+ },
+ {
+  "id": "exp|hot|CO_La_Junta_17_WSW|2020-08-12 08:00:00|trained_forecast:GRUens_V2|liquid_vapour",
+  "station": "CO_La_Junta_17_WSW",
+  "issue": "2020-08-12 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V2",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "hot"
+ },
+ {
+  "id": "exp|hot|CO_La_Junta_17_WSW|2020-08-12 08:00:00|trained_forecast:GRUens_V3|thermal_only",
+  "station": "CO_La_Junta_17_WSW",
+  "issue": "2020-08-12 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "hot"
+ },
+ {
+  "id": "exp|hot|CO_La_Junta_17_WSW|2020-08-12 08:00:00|trained_forecast:GRUens_V3|liquid_vapour",
+  "station": "CO_La_Junta_17_WSW",
+  "issue": "2020-08-12 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "hot"
+ },
+ {
+  "id": "exp|hot|CO_La_Junta_17_WSW|2020-08-12 08:00:00|trained_forecast:GRUens_V4|thermal_only",
+  "station": "CO_La_Junta_17_WSW",
+  "issue": "2020-08-12 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V4",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "hot"
+ },
+ {
+  "id": "exp|hot|CO_La_Junta_17_WSW|2020-08-12 08:00:00|trained_forecast:GRUens_V4|liquid_vapour",
+  "station": "CO_La_Junta_17_WSW",
+  "issue": "2020-08-12 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V4",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "hot"
+ },
+ {
+  "id": "exp|hot|CO_La_Junta_17_WSW|2020-08-12 08:00:00|trained_forecast:LGBM_V3|thermal_only",
+  "station": "CO_La_Junta_17_WSW",
+  "issue": "2020-08-12 08:00:00",
+  "mode": "trained_forecast",
+  "model": "LGBM_V3",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "hot"
+ },
+ {
+  "id": "exp|hot|CO_La_Junta_17_WSW|2020-08-12 08:00:00|trained_forecast:LGBM_V3|liquid_vapour",
+  "station": "CO_La_Junta_17_WSW",
+  "issue": "2020-08-12 08:00:00",
+  "mode": "trained_forecast",
+  "model": "LGBM_V3",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "hot"
+ },
+ {
+  "id": "exp|hot|CO_La_Junta_17_WSW|2020-08-12 08:00:00|trained_forecast:LGBM_V4|thermal_only",
+  "station": "CO_La_Junta_17_WSW",
+  "issue": "2020-08-12 08:00:00",
+  "mode": "trained_forecast",
+  "model": "LGBM_V4",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "hot"
+ },
+ {
+  "id": "exp|hot|CO_La_Junta_17_WSW|2020-08-12 08:00:00|trained_forecast:LGBM_V4|liquid_vapour",
+  "station": "CO_La_Junta_17_WSW",
+  "issue": "2020-08-12 08:00:00",
+  "mode": "trained_forecast",
+  "model": "LGBM_V4",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "hot"
+ },
+ {
+  "id": "exp|hot|TX_Muleshoe_19_S|2020-05-21 08:00:00|fixed_reference:None|thermal_only",
+  "station": "TX_Muleshoe_19_S",
+  "issue": "2020-05-21 08:00:00",
+  "mode": "fixed_reference",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "hot"
+ },
+ {
+  "id": "exp|hot|TX_Muleshoe_19_S|2020-05-21 08:00:00|fixed_reference:None|liquid_vapour",
+  "station": "TX_Muleshoe_19_S",
+  "issue": "2020-05-21 08:00:00",
+  "mode": "fixed_reference",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "hot"
+ },
+ {
+  "id": "exp|hot|TX_Muleshoe_19_S|2020-05-21 08:00:00|persistence:None|thermal_only",
+  "station": "TX_Muleshoe_19_S",
+  "issue": "2020-05-21 08:00:00",
+  "mode": "persistence",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "hot"
+ },
+ {
+  "id": "exp|hot|TX_Muleshoe_19_S|2020-05-21 08:00:00|persistence:None|liquid_vapour",
+  "station": "TX_Muleshoe_19_S",
+  "issue": "2020-05-21 08:00:00",
+  "mode": "persistence",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "hot"
+ },
+ {
+  "id": "exp|hot|TX_Muleshoe_19_S|2020-05-21 08:00:00|observed_future:None|thermal_only",
+  "station": "TX_Muleshoe_19_S",
+  "issue": "2020-05-21 08:00:00",
+  "mode": "observed_future",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "hot"
+ },
+ {
+  "id": "exp|hot|TX_Muleshoe_19_S|2020-05-21 08:00:00|observed_future:None|liquid_vapour",
+  "station": "TX_Muleshoe_19_S",
+  "issue": "2020-05-21 08:00:00",
+  "mode": "observed_future",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "hot"
+ },
+ {
+  "id": "exp|hot|TX_Muleshoe_19_S|2020-05-21 08:00:00|trained_forecast:GRUens_V1|thermal_only",
+  "station": "TX_Muleshoe_19_S",
+  "issue": "2020-05-21 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V1",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "hot"
+ },
+ {
+  "id": "exp|hot|TX_Muleshoe_19_S|2020-05-21 08:00:00|trained_forecast:GRUens_V1|liquid_vapour",
+  "station": "TX_Muleshoe_19_S",
+  "issue": "2020-05-21 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V1",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "hot"
+ },
+ {
+  "id": "exp|hot|TX_Muleshoe_19_S|2020-05-21 08:00:00|trained_forecast:GRUens_V2|thermal_only",
+  "station": "TX_Muleshoe_19_S",
+  "issue": "2020-05-21 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V2",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "hot"
+ },
+ {
+  "id": "exp|hot|TX_Muleshoe_19_S|2020-05-21 08:00:00|trained_forecast:GRUens_V2|liquid_vapour",
+  "station": "TX_Muleshoe_19_S",
+  "issue": "2020-05-21 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V2",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "hot"
+ },
+ {
+  "id": "exp|hot|TX_Muleshoe_19_S|2020-05-21 08:00:00|trained_forecast:GRUens_V3|thermal_only",
+  "station": "TX_Muleshoe_19_S",
+  "issue": "2020-05-21 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "hot"
+ },
+ {
+  "id": "exp|hot|TX_Muleshoe_19_S|2020-05-21 08:00:00|trained_forecast:GRUens_V3|liquid_vapour",
+  "station": "TX_Muleshoe_19_S",
+  "issue": "2020-05-21 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "hot"
+ },
+ {
+  "id": "exp|hot|TX_Muleshoe_19_S|2020-05-21 08:00:00|trained_forecast:GRUens_V4|thermal_only",
+  "station": "TX_Muleshoe_19_S",
+  "issue": "2020-05-21 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V4",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "hot"
+ },
+ {
+  "id": "exp|hot|TX_Muleshoe_19_S|2020-05-21 08:00:00|trained_forecast:GRUens_V4|liquid_vapour",
+  "station": "TX_Muleshoe_19_S",
+  "issue": "2020-05-21 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V4",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "hot"
+ },
+ {
+  "id": "exp|hot|TX_Muleshoe_19_S|2020-05-21 08:00:00|trained_forecast:LGBM_V3|thermal_only",
+  "station": "TX_Muleshoe_19_S",
+  "issue": "2020-05-21 08:00:00",
+  "mode": "trained_forecast",
+  "model": "LGBM_V3",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "hot"
+ },
+ {
+  "id": "exp|hot|TX_Muleshoe_19_S|2020-05-21 08:00:00|trained_forecast:LGBM_V3|liquid_vapour",
+  "station": "TX_Muleshoe_19_S",
+  "issue": "2020-05-21 08:00:00",
+  "mode": "trained_forecast",
+  "model": "LGBM_V3",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "hot"
+ },
+ {
+  "id": "exp|hot|TX_Muleshoe_19_S|2020-05-21 08:00:00|trained_forecast:LGBM_V4|thermal_only",
+  "station": "TX_Muleshoe_19_S",
+  "issue": "2020-05-21 08:00:00",
+  "mode": "trained_forecast",
+  "model": "LGBM_V4",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "hot"
+ },
+ {
+  "id": "exp|hot|TX_Muleshoe_19_S|2020-05-21 08:00:00|trained_forecast:LGBM_V4|liquid_vapour",
+  "station": "TX_Muleshoe_19_S",
+  "issue": "2020-05-21 08:00:00",
+  "mode": "trained_forecast",
+  "model": "LGBM_V4",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "hot"
+ },
+ {
+  "id": "exp|hot|TX_Port_Aransas_32_NNE|2019-06-09 08:00:00|fixed_reference:None|thermal_only",
+  "station": "TX_Port_Aransas_32_NNE",
+  "issue": "2019-06-09 08:00:00",
+  "mode": "fixed_reference",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "hot"
+ },
+ {
+  "id": "exp|hot|TX_Port_Aransas_32_NNE|2019-06-09 08:00:00|fixed_reference:None|liquid_vapour",
+  "station": "TX_Port_Aransas_32_NNE",
+  "issue": "2019-06-09 08:00:00",
+  "mode": "fixed_reference",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "hot"
+ },
+ {
+  "id": "exp|hot|TX_Port_Aransas_32_NNE|2019-06-09 08:00:00|persistence:None|thermal_only",
+  "station": "TX_Port_Aransas_32_NNE",
+  "issue": "2019-06-09 08:00:00",
+  "mode": "persistence",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "hot"
+ },
+ {
+  "id": "exp|hot|TX_Port_Aransas_32_NNE|2019-06-09 08:00:00|persistence:None|liquid_vapour",
+  "station": "TX_Port_Aransas_32_NNE",
+  "issue": "2019-06-09 08:00:00",
+  "mode": "persistence",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "hot"
+ },
+ {
+  "id": "exp|hot|TX_Port_Aransas_32_NNE|2019-06-09 08:00:00|observed_future:None|thermal_only",
+  "station": "TX_Port_Aransas_32_NNE",
+  "issue": "2019-06-09 08:00:00",
+  "mode": "observed_future",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "hot"
+ },
+ {
+  "id": "exp|hot|TX_Port_Aransas_32_NNE|2019-06-09 08:00:00|observed_future:None|liquid_vapour",
+  "station": "TX_Port_Aransas_32_NNE",
+  "issue": "2019-06-09 08:00:00",
+  "mode": "observed_future",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "hot"
+ },
+ {
+  "id": "exp|hot|TX_Port_Aransas_32_NNE|2019-06-09 08:00:00|trained_forecast:GRUens_V1|thermal_only",
+  "station": "TX_Port_Aransas_32_NNE",
+  "issue": "2019-06-09 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V1",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "hot"
+ },
+ {
+  "id": "exp|hot|TX_Port_Aransas_32_NNE|2019-06-09 08:00:00|trained_forecast:GRUens_V1|liquid_vapour",
+  "station": "TX_Port_Aransas_32_NNE",
+  "issue": "2019-06-09 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V1",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "hot"
+ },
+ {
+  "id": "exp|hot|TX_Port_Aransas_32_NNE|2019-06-09 08:00:00|trained_forecast:GRUens_V2|thermal_only",
+  "station": "TX_Port_Aransas_32_NNE",
+  "issue": "2019-06-09 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V2",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "hot"
+ },
+ {
+  "id": "exp|hot|TX_Port_Aransas_32_NNE|2019-06-09 08:00:00|trained_forecast:GRUens_V2|liquid_vapour",
+  "station": "TX_Port_Aransas_32_NNE",
+  "issue": "2019-06-09 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V2",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "hot"
+ },
+ {
+  "id": "exp|hot|TX_Port_Aransas_32_NNE|2019-06-09 08:00:00|trained_forecast:GRUens_V3|thermal_only",
+  "station": "TX_Port_Aransas_32_NNE",
+  "issue": "2019-06-09 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "hot"
+ },
+ {
+  "id": "exp|hot|TX_Port_Aransas_32_NNE|2019-06-09 08:00:00|trained_forecast:GRUens_V3|liquid_vapour",
+  "station": "TX_Port_Aransas_32_NNE",
+  "issue": "2019-06-09 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "hot"
+ },
+ {
+  "id": "exp|hot|TX_Port_Aransas_32_NNE|2019-06-09 08:00:00|trained_forecast:GRUens_V4|thermal_only",
+  "station": "TX_Port_Aransas_32_NNE",
+  "issue": "2019-06-09 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V4",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "hot"
+ },
+ {
+  "id": "exp|hot|TX_Port_Aransas_32_NNE|2019-06-09 08:00:00|trained_forecast:GRUens_V4|liquid_vapour",
+  "station": "TX_Port_Aransas_32_NNE",
+  "issue": "2019-06-09 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V4",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "hot"
+ },
+ {
+  "id": "exp|hot|TX_Port_Aransas_32_NNE|2019-06-09 08:00:00|trained_forecast:LGBM_V3|thermal_only",
+  "station": "TX_Port_Aransas_32_NNE",
+  "issue": "2019-06-09 08:00:00",
+  "mode": "trained_forecast",
+  "model": "LGBM_V3",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "hot"
+ },
+ {
+  "id": "exp|hot|TX_Port_Aransas_32_NNE|2019-06-09 08:00:00|trained_forecast:LGBM_V3|liquid_vapour",
+  "station": "TX_Port_Aransas_32_NNE",
+  "issue": "2019-06-09 08:00:00",
+  "mode": "trained_forecast",
+  "model": "LGBM_V3",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "hot"
+ },
+ {
+  "id": "exp|hot|TX_Port_Aransas_32_NNE|2019-06-09 08:00:00|trained_forecast:LGBM_V4|thermal_only",
+  "station": "TX_Port_Aransas_32_NNE",
+  "issue": "2019-06-09 08:00:00",
+  "mode": "trained_forecast",
+  "model": "LGBM_V4",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "hot"
+ },
+ {
+  "id": "exp|hot|TX_Port_Aransas_32_NNE|2019-06-09 08:00:00|trained_forecast:LGBM_V4|liquid_vapour",
+  "station": "TX_Port_Aransas_32_NNE",
+  "issue": "2019-06-09 08:00:00",
+  "mode": "trained_forecast",
+  "model": "LGBM_V4",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "hot"
+ },
+ {
+  "id": "exp|hot|AZ_Elgin_5_S|2021-05-08 08:00:00|fixed_reference:None|thermal_only",
+  "station": "AZ_Elgin_5_S",
+  "issue": "2021-05-08 08:00:00",
+  "mode": "fixed_reference",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "hot"
+ },
+ {
+  "id": "exp|hot|AZ_Elgin_5_S|2021-05-08 08:00:00|fixed_reference:None|liquid_vapour",
+  "station": "AZ_Elgin_5_S",
+  "issue": "2021-05-08 08:00:00",
+  "mode": "fixed_reference",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "hot"
+ },
+ {
+  "id": "exp|hot|AZ_Elgin_5_S|2021-05-08 08:00:00|persistence:None|thermal_only",
+  "station": "AZ_Elgin_5_S",
+  "issue": "2021-05-08 08:00:00",
+  "mode": "persistence",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "hot"
+ },
+ {
+  "id": "exp|hot|AZ_Elgin_5_S|2021-05-08 08:00:00|persistence:None|liquid_vapour",
+  "station": "AZ_Elgin_5_S",
+  "issue": "2021-05-08 08:00:00",
+  "mode": "persistence",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "hot"
+ },
+ {
+  "id": "exp|hot|AZ_Elgin_5_S|2021-05-08 08:00:00|observed_future:None|thermal_only",
+  "station": "AZ_Elgin_5_S",
+  "issue": "2021-05-08 08:00:00",
+  "mode": "observed_future",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "hot"
+ },
+ {
+  "id": "exp|hot|AZ_Elgin_5_S|2021-05-08 08:00:00|observed_future:None|liquid_vapour",
+  "station": "AZ_Elgin_5_S",
+  "issue": "2021-05-08 08:00:00",
+  "mode": "observed_future",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "hot"
+ },
+ {
+  "id": "exp|hot|AZ_Elgin_5_S|2021-05-08 08:00:00|trained_forecast:GRUens_V1|thermal_only",
+  "station": "AZ_Elgin_5_S",
+  "issue": "2021-05-08 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V1",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "hot"
+ },
+ {
+  "id": "exp|hot|AZ_Elgin_5_S|2021-05-08 08:00:00|trained_forecast:GRUens_V1|liquid_vapour",
+  "station": "AZ_Elgin_5_S",
+  "issue": "2021-05-08 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V1",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "hot"
+ },
+ {
+  "id": "exp|hot|AZ_Elgin_5_S|2021-05-08 08:00:00|trained_forecast:GRUens_V2|thermal_only",
+  "station": "AZ_Elgin_5_S",
+  "issue": "2021-05-08 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V2",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "hot"
+ },
+ {
+  "id": "exp|hot|AZ_Elgin_5_S|2021-05-08 08:00:00|trained_forecast:GRUens_V2|liquid_vapour",
+  "station": "AZ_Elgin_5_S",
+  "issue": "2021-05-08 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V2",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "hot"
+ },
+ {
+  "id": "exp|hot|AZ_Elgin_5_S|2021-05-08 08:00:00|trained_forecast:GRUens_V3|thermal_only",
+  "station": "AZ_Elgin_5_S",
+  "issue": "2021-05-08 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "hot"
+ },
+ {
+  "id": "exp|hot|AZ_Elgin_5_S|2021-05-08 08:00:00|trained_forecast:GRUens_V3|liquid_vapour",
+  "station": "AZ_Elgin_5_S",
+  "issue": "2021-05-08 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "hot"
+ },
+ {
+  "id": "exp|hot|AZ_Elgin_5_S|2021-05-08 08:00:00|trained_forecast:GRUens_V4|thermal_only",
+  "station": "AZ_Elgin_5_S",
+  "issue": "2021-05-08 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V4",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "hot"
+ },
+ {
+  "id": "exp|hot|AZ_Elgin_5_S|2021-05-08 08:00:00|trained_forecast:GRUens_V4|liquid_vapour",
+  "station": "AZ_Elgin_5_S",
+  "issue": "2021-05-08 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V4",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "hot"
+ },
+ {
+  "id": "exp|hot|AZ_Elgin_5_S|2021-05-08 08:00:00|trained_forecast:LGBM_V3|thermal_only",
+  "station": "AZ_Elgin_5_S",
+  "issue": "2021-05-08 08:00:00",
+  "mode": "trained_forecast",
+  "model": "LGBM_V3",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "hot"
+ },
+ {
+  "id": "exp|hot|AZ_Elgin_5_S|2021-05-08 08:00:00|trained_forecast:LGBM_V3|liquid_vapour",
+  "station": "AZ_Elgin_5_S",
+  "issue": "2021-05-08 08:00:00",
+  "mode": "trained_forecast",
+  "model": "LGBM_V3",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "hot"
+ },
+ {
+  "id": "exp|hot|AZ_Elgin_5_S|2021-05-08 08:00:00|trained_forecast:LGBM_V4|thermal_only",
+  "station": "AZ_Elgin_5_S",
+  "issue": "2021-05-08 08:00:00",
+  "mode": "trained_forecast",
+  "model": "LGBM_V4",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "hot"
+ },
+ {
+  "id": "exp|hot|AZ_Elgin_5_S|2021-05-08 08:00:00|trained_forecast:LGBM_V4|liquid_vapour",
+  "station": "AZ_Elgin_5_S",
+  "issue": "2021-05-08 08:00:00",
+  "mode": "trained_forecast",
+  "model": "LGBM_V4",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "hot"
+ },
+ {
+  "id": "exp|moist|NE_Lincoln_8_ENE|2019-12-24 08:00:00|fixed_reference:None|thermal_only",
+  "station": "NE_Lincoln_8_ENE",
+  "issue": "2019-12-24 08:00:00",
+  "mode": "fixed_reference",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "moist"
+ },
+ {
+  "id": "exp|moist|NE_Lincoln_8_ENE|2019-12-24 08:00:00|fixed_reference:None|liquid_vapour",
+  "station": "NE_Lincoln_8_ENE",
+  "issue": "2019-12-24 08:00:00",
+  "mode": "fixed_reference",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "moist"
+ },
+ {
+  "id": "exp|moist|NE_Lincoln_8_ENE|2019-12-24 08:00:00|persistence:None|thermal_only",
+  "station": "NE_Lincoln_8_ENE",
+  "issue": "2019-12-24 08:00:00",
+  "mode": "persistence",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "moist"
+ },
+ {
+  "id": "exp|moist|NE_Lincoln_8_ENE|2019-12-24 08:00:00|persistence:None|liquid_vapour",
+  "station": "NE_Lincoln_8_ENE",
+  "issue": "2019-12-24 08:00:00",
+  "mode": "persistence",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "moist"
+ },
+ {
+  "id": "exp|moist|NE_Lincoln_8_ENE|2019-12-24 08:00:00|observed_future:None|thermal_only",
+  "station": "NE_Lincoln_8_ENE",
+  "issue": "2019-12-24 08:00:00",
+  "mode": "observed_future",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "moist"
+ },
+ {
+  "id": "exp|moist|NE_Lincoln_8_ENE|2019-12-24 08:00:00|observed_future:None|liquid_vapour",
+  "station": "NE_Lincoln_8_ENE",
+  "issue": "2019-12-24 08:00:00",
+  "mode": "observed_future",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "moist"
+ },
+ {
+  "id": "exp|moist|NE_Lincoln_8_ENE|2019-12-24 08:00:00|trained_forecast:GRUens_V1|thermal_only",
+  "station": "NE_Lincoln_8_ENE",
+  "issue": "2019-12-24 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V1",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "moist"
+ },
+ {
+  "id": "exp|moist|NE_Lincoln_8_ENE|2019-12-24 08:00:00|trained_forecast:GRUens_V1|liquid_vapour",
+  "station": "NE_Lincoln_8_ENE",
+  "issue": "2019-12-24 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V1",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "moist"
+ },
+ {
+  "id": "exp|moist|NE_Lincoln_8_ENE|2019-12-24 08:00:00|trained_forecast:GRUens_V2|thermal_only",
+  "station": "NE_Lincoln_8_ENE",
+  "issue": "2019-12-24 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V2",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "moist"
+ },
+ {
+  "id": "exp|moist|NE_Lincoln_8_ENE|2019-12-24 08:00:00|trained_forecast:GRUens_V2|liquid_vapour",
+  "station": "NE_Lincoln_8_ENE",
+  "issue": "2019-12-24 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V2",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "moist"
+ },
+ {
+  "id": "exp|moist|NE_Lincoln_8_ENE|2019-12-24 08:00:00|trained_forecast:GRUens_V3|thermal_only",
+  "station": "NE_Lincoln_8_ENE",
+  "issue": "2019-12-24 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "moist"
+ },
+ {
+  "id": "exp|moist|NE_Lincoln_8_ENE|2019-12-24 08:00:00|trained_forecast:GRUens_V3|liquid_vapour",
+  "station": "NE_Lincoln_8_ENE",
+  "issue": "2019-12-24 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "moist"
+ },
+ {
+  "id": "exp|moist|NE_Lincoln_8_ENE|2019-12-24 08:00:00|trained_forecast:GRUens_V4|thermal_only",
+  "station": "NE_Lincoln_8_ENE",
+  "issue": "2019-12-24 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V4",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "moist"
+ },
+ {
+  "id": "exp|moist|NE_Lincoln_8_ENE|2019-12-24 08:00:00|trained_forecast:GRUens_V4|liquid_vapour",
+  "station": "NE_Lincoln_8_ENE",
+  "issue": "2019-12-24 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V4",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "moist"
+ },
+ {
+  "id": "exp|moist|NE_Lincoln_8_ENE|2019-12-24 08:00:00|trained_forecast:LGBM_V3|thermal_only",
+  "station": "NE_Lincoln_8_ENE",
+  "issue": "2019-12-24 08:00:00",
+  "mode": "trained_forecast",
+  "model": "LGBM_V3",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "moist"
+ },
+ {
+  "id": "exp|moist|NE_Lincoln_8_ENE|2019-12-24 08:00:00|trained_forecast:LGBM_V3|liquid_vapour",
+  "station": "NE_Lincoln_8_ENE",
+  "issue": "2019-12-24 08:00:00",
+  "mode": "trained_forecast",
+  "model": "LGBM_V3",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "moist"
+ },
+ {
+  "id": "exp|moist|NE_Lincoln_8_ENE|2019-12-24 08:00:00|trained_forecast:LGBM_V4|thermal_only",
+  "station": "NE_Lincoln_8_ENE",
+  "issue": "2019-12-24 08:00:00",
+  "mode": "trained_forecast",
+  "model": "LGBM_V4",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "moist"
+ },
+ {
+  "id": "exp|moist|NE_Lincoln_8_ENE|2019-12-24 08:00:00|trained_forecast:LGBM_V4|liquid_vapour",
+  "station": "NE_Lincoln_8_ENE",
+  "issue": "2019-12-24 08:00:00",
+  "mode": "trained_forecast",
+  "model": "LGBM_V4",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "moist"
+ },
+ {
+  "id": "exp|moist|CO_Montrose_11_ENE|2020-05-01 08:00:00|fixed_reference:None|thermal_only",
+  "station": "CO_Montrose_11_ENE",
+  "issue": "2020-05-01 08:00:00",
+  "mode": "fixed_reference",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "moist"
+ },
+ {
+  "id": "exp|moist|CO_Montrose_11_ENE|2020-05-01 08:00:00|fixed_reference:None|liquid_vapour",
+  "station": "CO_Montrose_11_ENE",
+  "issue": "2020-05-01 08:00:00",
+  "mode": "fixed_reference",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "moist"
+ },
+ {
+  "id": "exp|moist|CO_Montrose_11_ENE|2020-05-01 08:00:00|persistence:None|thermal_only",
+  "station": "CO_Montrose_11_ENE",
+  "issue": "2020-05-01 08:00:00",
+  "mode": "persistence",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "moist"
+ },
+ {
+  "id": "exp|moist|CO_Montrose_11_ENE|2020-05-01 08:00:00|persistence:None|liquid_vapour",
+  "station": "CO_Montrose_11_ENE",
+  "issue": "2020-05-01 08:00:00",
+  "mode": "persistence",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "moist"
+ },
+ {
+  "id": "exp|moist|CO_Montrose_11_ENE|2020-05-01 08:00:00|observed_future:None|thermal_only",
+  "station": "CO_Montrose_11_ENE",
+  "issue": "2020-05-01 08:00:00",
+  "mode": "observed_future",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "moist"
+ },
+ {
+  "id": "exp|moist|CO_Montrose_11_ENE|2020-05-01 08:00:00|observed_future:None|liquid_vapour",
+  "station": "CO_Montrose_11_ENE",
+  "issue": "2020-05-01 08:00:00",
+  "mode": "observed_future",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "moist"
+ },
+ {
+  "id": "exp|moist|CO_Montrose_11_ENE|2020-05-01 08:00:00|trained_forecast:GRUens_V1|thermal_only",
+  "station": "CO_Montrose_11_ENE",
+  "issue": "2020-05-01 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V1",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "moist"
+ },
+ {
+  "id": "exp|moist|CO_Montrose_11_ENE|2020-05-01 08:00:00|trained_forecast:GRUens_V1|liquid_vapour",
+  "station": "CO_Montrose_11_ENE",
+  "issue": "2020-05-01 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V1",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "moist"
+ },
+ {
+  "id": "exp|moist|CO_Montrose_11_ENE|2020-05-01 08:00:00|trained_forecast:GRUens_V2|thermal_only",
+  "station": "CO_Montrose_11_ENE",
+  "issue": "2020-05-01 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V2",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "moist"
+ },
+ {
+  "id": "exp|moist|CO_Montrose_11_ENE|2020-05-01 08:00:00|trained_forecast:GRUens_V2|liquid_vapour",
+  "station": "CO_Montrose_11_ENE",
+  "issue": "2020-05-01 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V2",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "moist"
+ },
+ {
+  "id": "exp|moist|CO_Montrose_11_ENE|2020-05-01 08:00:00|trained_forecast:GRUens_V3|thermal_only",
+  "station": "CO_Montrose_11_ENE",
+  "issue": "2020-05-01 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "moist"
+ },
+ {
+  "id": "exp|moist|CO_Montrose_11_ENE|2020-05-01 08:00:00|trained_forecast:GRUens_V3|liquid_vapour",
+  "station": "CO_Montrose_11_ENE",
+  "issue": "2020-05-01 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "moist"
+ },
+ {
+  "id": "exp|moist|CO_Montrose_11_ENE|2020-05-01 08:00:00|trained_forecast:GRUens_V4|thermal_only",
+  "station": "CO_Montrose_11_ENE",
+  "issue": "2020-05-01 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V4",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "moist"
+ },
+ {
+  "id": "exp|moist|CO_Montrose_11_ENE|2020-05-01 08:00:00|trained_forecast:GRUens_V4|liquid_vapour",
+  "station": "CO_Montrose_11_ENE",
+  "issue": "2020-05-01 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V4",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "moist"
+ },
+ {
+  "id": "exp|moist|CO_Montrose_11_ENE|2020-05-01 08:00:00|trained_forecast:LGBM_V3|thermal_only",
+  "station": "CO_Montrose_11_ENE",
+  "issue": "2020-05-01 08:00:00",
+  "mode": "trained_forecast",
+  "model": "LGBM_V3",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "moist"
+ },
+ {
+  "id": "exp|moist|CO_Montrose_11_ENE|2020-05-01 08:00:00|trained_forecast:LGBM_V3|liquid_vapour",
+  "station": "CO_Montrose_11_ENE",
+  "issue": "2020-05-01 08:00:00",
+  "mode": "trained_forecast",
+  "model": "LGBM_V3",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "moist"
+ },
+ {
+  "id": "exp|moist|CO_Montrose_11_ENE|2020-05-01 08:00:00|trained_forecast:LGBM_V4|thermal_only",
+  "station": "CO_Montrose_11_ENE",
+  "issue": "2020-05-01 08:00:00",
+  "mode": "trained_forecast",
+  "model": "LGBM_V4",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "moist"
+ },
+ {
+  "id": "exp|moist|CO_Montrose_11_ENE|2020-05-01 08:00:00|trained_forecast:LGBM_V4|liquid_vapour",
+  "station": "CO_Montrose_11_ENE",
+  "issue": "2020-05-01 08:00:00",
+  "mode": "trained_forecast",
+  "model": "LGBM_V4",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "moist"
+ },
+ {
+  "id": "exp|moist|MO_Chillicothe_22_ENE|2020-12-24 08:00:00|fixed_reference:None|thermal_only",
+  "station": "MO_Chillicothe_22_ENE",
+  "issue": "2020-12-24 08:00:00",
+  "mode": "fixed_reference",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "moist"
+ },
+ {
+  "id": "exp|moist|MO_Chillicothe_22_ENE|2020-12-24 08:00:00|fixed_reference:None|liquid_vapour",
+  "station": "MO_Chillicothe_22_ENE",
+  "issue": "2020-12-24 08:00:00",
+  "mode": "fixed_reference",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "moist"
+ },
+ {
+  "id": "exp|moist|MO_Chillicothe_22_ENE|2020-12-24 08:00:00|persistence:None|thermal_only",
+  "station": "MO_Chillicothe_22_ENE",
+  "issue": "2020-12-24 08:00:00",
+  "mode": "persistence",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "moist"
+ },
+ {
+  "id": "exp|moist|MO_Chillicothe_22_ENE|2020-12-24 08:00:00|persistence:None|liquid_vapour",
+  "station": "MO_Chillicothe_22_ENE",
+  "issue": "2020-12-24 08:00:00",
+  "mode": "persistence",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "moist"
+ },
+ {
+  "id": "exp|moist|MO_Chillicothe_22_ENE|2020-12-24 08:00:00|observed_future:None|thermal_only",
+  "station": "MO_Chillicothe_22_ENE",
+  "issue": "2020-12-24 08:00:00",
+  "mode": "observed_future",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "moist"
+ },
+ {
+  "id": "exp|moist|MO_Chillicothe_22_ENE|2020-12-24 08:00:00|observed_future:None|liquid_vapour",
+  "station": "MO_Chillicothe_22_ENE",
+  "issue": "2020-12-24 08:00:00",
+  "mode": "observed_future",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "moist"
+ },
+ {
+  "id": "exp|moist|MO_Chillicothe_22_ENE|2020-12-24 08:00:00|trained_forecast:GRUens_V1|thermal_only",
+  "station": "MO_Chillicothe_22_ENE",
+  "issue": "2020-12-24 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V1",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "moist"
+ },
+ {
+  "id": "exp|moist|MO_Chillicothe_22_ENE|2020-12-24 08:00:00|trained_forecast:GRUens_V1|liquid_vapour",
+  "station": "MO_Chillicothe_22_ENE",
+  "issue": "2020-12-24 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V1",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "moist"
+ },
+ {
+  "id": "exp|moist|MO_Chillicothe_22_ENE|2020-12-24 08:00:00|trained_forecast:GRUens_V2|thermal_only",
+  "station": "MO_Chillicothe_22_ENE",
+  "issue": "2020-12-24 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V2",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "moist"
+ },
+ {
+  "id": "exp|moist|MO_Chillicothe_22_ENE|2020-12-24 08:00:00|trained_forecast:GRUens_V2|liquid_vapour",
+  "station": "MO_Chillicothe_22_ENE",
+  "issue": "2020-12-24 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V2",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "moist"
+ },
+ {
+  "id": "exp|moist|MO_Chillicothe_22_ENE|2020-12-24 08:00:00|trained_forecast:GRUens_V3|thermal_only",
+  "station": "MO_Chillicothe_22_ENE",
+  "issue": "2020-12-24 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "moist"
+ },
+ {
+  "id": "exp|moist|MO_Chillicothe_22_ENE|2020-12-24 08:00:00|trained_forecast:GRUens_V3|liquid_vapour",
+  "station": "MO_Chillicothe_22_ENE",
+  "issue": "2020-12-24 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "moist"
+ },
+ {
+  "id": "exp|moist|MO_Chillicothe_22_ENE|2020-12-24 08:00:00|trained_forecast:GRUens_V4|thermal_only",
+  "station": "MO_Chillicothe_22_ENE",
+  "issue": "2020-12-24 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V4",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "moist"
+ },
+ {
+  "id": "exp|moist|MO_Chillicothe_22_ENE|2020-12-24 08:00:00|trained_forecast:GRUens_V4|liquid_vapour",
+  "station": "MO_Chillicothe_22_ENE",
+  "issue": "2020-12-24 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V4",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "moist"
+ },
+ {
+  "id": "exp|moist|MO_Chillicothe_22_ENE|2020-12-24 08:00:00|trained_forecast:LGBM_V3|thermal_only",
+  "station": "MO_Chillicothe_22_ENE",
+  "issue": "2020-12-24 08:00:00",
+  "mode": "trained_forecast",
+  "model": "LGBM_V3",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "moist"
+ },
+ {
+  "id": "exp|moist|MO_Chillicothe_22_ENE|2020-12-24 08:00:00|trained_forecast:LGBM_V3|liquid_vapour",
+  "station": "MO_Chillicothe_22_ENE",
+  "issue": "2020-12-24 08:00:00",
+  "mode": "trained_forecast",
+  "model": "LGBM_V3",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "moist"
+ },
+ {
+  "id": "exp|moist|MO_Chillicothe_22_ENE|2020-12-24 08:00:00|trained_forecast:LGBM_V4|thermal_only",
+  "station": "MO_Chillicothe_22_ENE",
+  "issue": "2020-12-24 08:00:00",
+  "mode": "trained_forecast",
+  "model": "LGBM_V4",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "moist"
+ },
+ {
+  "id": "exp|moist|MO_Chillicothe_22_ENE|2020-12-24 08:00:00|trained_forecast:LGBM_V4|liquid_vapour",
+  "station": "MO_Chillicothe_22_ENE",
+  "issue": "2020-12-24 08:00:00",
+  "mode": "trained_forecast",
+  "model": "LGBM_V4",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "moist"
+ },
+ {
+  "id": "exp|moist|SD_Pierre_24_S|2020-08-23 08:00:00|fixed_reference:None|thermal_only",
+  "station": "SD_Pierre_24_S",
+  "issue": "2020-08-23 08:00:00",
+  "mode": "fixed_reference",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "moist"
+ },
+ {
+  "id": "exp|moist|SD_Pierre_24_S|2020-08-23 08:00:00|fixed_reference:None|liquid_vapour",
+  "station": "SD_Pierre_24_S",
+  "issue": "2020-08-23 08:00:00",
+  "mode": "fixed_reference",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "moist"
+ },
+ {
+  "id": "exp|moist|SD_Pierre_24_S|2020-08-23 08:00:00|persistence:None|thermal_only",
+  "station": "SD_Pierre_24_S",
+  "issue": "2020-08-23 08:00:00",
+  "mode": "persistence",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "moist"
+ },
+ {
+  "id": "exp|moist|SD_Pierre_24_S|2020-08-23 08:00:00|persistence:None|liquid_vapour",
+  "station": "SD_Pierre_24_S",
+  "issue": "2020-08-23 08:00:00",
+  "mode": "persistence",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "moist"
+ },
+ {
+  "id": "exp|moist|SD_Pierre_24_S|2020-08-23 08:00:00|observed_future:None|thermal_only",
+  "station": "SD_Pierre_24_S",
+  "issue": "2020-08-23 08:00:00",
+  "mode": "observed_future",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "moist"
+ },
+ {
+  "id": "exp|moist|SD_Pierre_24_S|2020-08-23 08:00:00|observed_future:None|liquid_vapour",
+  "station": "SD_Pierre_24_S",
+  "issue": "2020-08-23 08:00:00",
+  "mode": "observed_future",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "moist"
+ },
+ {
+  "id": "exp|moist|SD_Pierre_24_S|2020-08-23 08:00:00|trained_forecast:GRUens_V1|thermal_only",
+  "station": "SD_Pierre_24_S",
+  "issue": "2020-08-23 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V1",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "moist"
+ },
+ {
+  "id": "exp|moist|SD_Pierre_24_S|2020-08-23 08:00:00|trained_forecast:GRUens_V1|liquid_vapour",
+  "station": "SD_Pierre_24_S",
+  "issue": "2020-08-23 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V1",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "moist"
+ },
+ {
+  "id": "exp|moist|SD_Pierre_24_S|2020-08-23 08:00:00|trained_forecast:GRUens_V2|thermal_only",
+  "station": "SD_Pierre_24_S",
+  "issue": "2020-08-23 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V2",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "moist"
+ },
+ {
+  "id": "exp|moist|SD_Pierre_24_S|2020-08-23 08:00:00|trained_forecast:GRUens_V2|liquid_vapour",
+  "station": "SD_Pierre_24_S",
+  "issue": "2020-08-23 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V2",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "moist"
+ },
+ {
+  "id": "exp|moist|SD_Pierre_24_S|2020-08-23 08:00:00|trained_forecast:GRUens_V3|thermal_only",
+  "station": "SD_Pierre_24_S",
+  "issue": "2020-08-23 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "moist"
+ },
+ {
+  "id": "exp|moist|SD_Pierre_24_S|2020-08-23 08:00:00|trained_forecast:GRUens_V3|liquid_vapour",
+  "station": "SD_Pierre_24_S",
+  "issue": "2020-08-23 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "moist"
+ },
+ {
+  "id": "exp|moist|SD_Pierre_24_S|2020-08-23 08:00:00|trained_forecast:GRUens_V4|thermal_only",
+  "station": "SD_Pierre_24_S",
+  "issue": "2020-08-23 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V4",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "moist"
+ },
+ {
+  "id": "exp|moist|SD_Pierre_24_S|2020-08-23 08:00:00|trained_forecast:GRUens_V4|liquid_vapour",
+  "station": "SD_Pierre_24_S",
+  "issue": "2020-08-23 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V4",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "moist"
+ },
+ {
+  "id": "exp|moist|SD_Pierre_24_S|2020-08-23 08:00:00|trained_forecast:LGBM_V3|thermal_only",
+  "station": "SD_Pierre_24_S",
+  "issue": "2020-08-23 08:00:00",
+  "mode": "trained_forecast",
+  "model": "LGBM_V3",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "moist"
+ },
+ {
+  "id": "exp|moist|SD_Pierre_24_S|2020-08-23 08:00:00|trained_forecast:LGBM_V3|liquid_vapour",
+  "station": "SD_Pierre_24_S",
+  "issue": "2020-08-23 08:00:00",
+  "mode": "trained_forecast",
+  "model": "LGBM_V3",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "moist"
+ },
+ {
+  "id": "exp|moist|SD_Pierre_24_S|2020-08-23 08:00:00|trained_forecast:LGBM_V4|thermal_only",
+  "station": "SD_Pierre_24_S",
+  "issue": "2020-08-23 08:00:00",
+  "mode": "trained_forecast",
+  "model": "LGBM_V4",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "moist"
+ },
+ {
+  "id": "exp|moist|SD_Pierre_24_S|2020-08-23 08:00:00|trained_forecast:LGBM_V4|liquid_vapour",
+  "station": "SD_Pierre_24_S",
+  "issue": "2020-08-23 08:00:00",
+  "mode": "trained_forecast",
+  "model": "LGBM_V4",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "moist"
+ },
+ {
+  "id": "exp|ordinary|MO_Chillicothe_22_ENE|2020-11-07 08:00:00|fixed_reference:None|thermal_only",
+  "station": "MO_Chillicothe_22_ENE",
+  "issue": "2020-11-07 08:00:00",
+  "mode": "fixed_reference",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "ordinary"
+ },
+ {
+  "id": "exp|ordinary|MO_Chillicothe_22_ENE|2020-11-07 08:00:00|fixed_reference:None|liquid_vapour",
+  "station": "MO_Chillicothe_22_ENE",
+  "issue": "2020-11-07 08:00:00",
+  "mode": "fixed_reference",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "ordinary"
+ },
+ {
+  "id": "exp|ordinary|MO_Chillicothe_22_ENE|2020-11-07 08:00:00|persistence:None|thermal_only",
+  "station": "MO_Chillicothe_22_ENE",
+  "issue": "2020-11-07 08:00:00",
+  "mode": "persistence",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "ordinary"
+ },
+ {
+  "id": "exp|ordinary|MO_Chillicothe_22_ENE|2020-11-07 08:00:00|persistence:None|liquid_vapour",
+  "station": "MO_Chillicothe_22_ENE",
+  "issue": "2020-11-07 08:00:00",
+  "mode": "persistence",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "ordinary"
+ },
+ {
+  "id": "exp|ordinary|MO_Chillicothe_22_ENE|2020-11-07 08:00:00|observed_future:None|thermal_only",
+  "station": "MO_Chillicothe_22_ENE",
+  "issue": "2020-11-07 08:00:00",
+  "mode": "observed_future",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "ordinary"
+ },
+ {
+  "id": "exp|ordinary|MO_Chillicothe_22_ENE|2020-11-07 08:00:00|observed_future:None|liquid_vapour",
+  "station": "MO_Chillicothe_22_ENE",
+  "issue": "2020-11-07 08:00:00",
+  "mode": "observed_future",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "ordinary"
+ },
+ {
+  "id": "exp|ordinary|MO_Chillicothe_22_ENE|2020-11-07 08:00:00|trained_forecast:GRUens_V1|thermal_only",
+  "station": "MO_Chillicothe_22_ENE",
+  "issue": "2020-11-07 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V1",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "ordinary"
+ },
+ {
+  "id": "exp|ordinary|MO_Chillicothe_22_ENE|2020-11-07 08:00:00|trained_forecast:GRUens_V1|liquid_vapour",
+  "station": "MO_Chillicothe_22_ENE",
+  "issue": "2020-11-07 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V1",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "ordinary"
+ },
+ {
+  "id": "exp|ordinary|MO_Chillicothe_22_ENE|2020-11-07 08:00:00|trained_forecast:GRUens_V2|thermal_only",
+  "station": "MO_Chillicothe_22_ENE",
+  "issue": "2020-11-07 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V2",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "ordinary"
+ },
+ {
+  "id": "exp|ordinary|MO_Chillicothe_22_ENE|2020-11-07 08:00:00|trained_forecast:GRUens_V2|liquid_vapour",
+  "station": "MO_Chillicothe_22_ENE",
+  "issue": "2020-11-07 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V2",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "ordinary"
+ },
+ {
+  "id": "exp|ordinary|MO_Chillicothe_22_ENE|2020-11-07 08:00:00|trained_forecast:GRUens_V3|thermal_only",
+  "station": "MO_Chillicothe_22_ENE",
+  "issue": "2020-11-07 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "ordinary"
+ },
+ {
+  "id": "exp|ordinary|MO_Chillicothe_22_ENE|2020-11-07 08:00:00|trained_forecast:GRUens_V3|liquid_vapour",
+  "station": "MO_Chillicothe_22_ENE",
+  "issue": "2020-11-07 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "ordinary"
+ },
+ {
+  "id": "exp|ordinary|MO_Chillicothe_22_ENE|2020-11-07 08:00:00|trained_forecast:GRUens_V4|thermal_only",
+  "station": "MO_Chillicothe_22_ENE",
+  "issue": "2020-11-07 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V4",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "ordinary"
+ },
+ {
+  "id": "exp|ordinary|MO_Chillicothe_22_ENE|2020-11-07 08:00:00|trained_forecast:GRUens_V4|liquid_vapour",
+  "station": "MO_Chillicothe_22_ENE",
+  "issue": "2020-11-07 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V4",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "ordinary"
+ },
+ {
+  "id": "exp|ordinary|MO_Chillicothe_22_ENE|2020-11-07 08:00:00|trained_forecast:LGBM_V3|thermal_only",
+  "station": "MO_Chillicothe_22_ENE",
+  "issue": "2020-11-07 08:00:00",
+  "mode": "trained_forecast",
+  "model": "LGBM_V3",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "ordinary"
+ },
+ {
+  "id": "exp|ordinary|MO_Chillicothe_22_ENE|2020-11-07 08:00:00|trained_forecast:LGBM_V3|liquid_vapour",
+  "station": "MO_Chillicothe_22_ENE",
+  "issue": "2020-11-07 08:00:00",
+  "mode": "trained_forecast",
+  "model": "LGBM_V3",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "ordinary"
+ },
+ {
+  "id": "exp|ordinary|MO_Chillicothe_22_ENE|2020-11-07 08:00:00|trained_forecast:LGBM_V4|thermal_only",
+  "station": "MO_Chillicothe_22_ENE",
+  "issue": "2020-11-07 08:00:00",
+  "mode": "trained_forecast",
+  "model": "LGBM_V4",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "ordinary"
+ },
+ {
+  "id": "exp|ordinary|MO_Chillicothe_22_ENE|2020-11-07 08:00:00|trained_forecast:LGBM_V4|liquid_vapour",
+  "station": "MO_Chillicothe_22_ENE",
+  "issue": "2020-11-07 08:00:00",
+  "mode": "trained_forecast",
+  "model": "LGBM_V4",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "ordinary"
+ },
+ {
+  "id": "exp|ordinary|ND_Northgate_5_ESE|2020-05-22 08:00:00|fixed_reference:None|thermal_only",
+  "station": "ND_Northgate_5_ESE",
+  "issue": "2020-05-22 08:00:00",
+  "mode": "fixed_reference",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "ordinary"
+ },
+ {
+  "id": "exp|ordinary|ND_Northgate_5_ESE|2020-05-22 08:00:00|fixed_reference:None|liquid_vapour",
+  "station": "ND_Northgate_5_ESE",
+  "issue": "2020-05-22 08:00:00",
+  "mode": "fixed_reference",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "ordinary"
+ },
+ {
+  "id": "exp|ordinary|ND_Northgate_5_ESE|2020-05-22 08:00:00|persistence:None|thermal_only",
+  "station": "ND_Northgate_5_ESE",
+  "issue": "2020-05-22 08:00:00",
+  "mode": "persistence",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "ordinary"
+ },
+ {
+  "id": "exp|ordinary|ND_Northgate_5_ESE|2020-05-22 08:00:00|persistence:None|liquid_vapour",
+  "station": "ND_Northgate_5_ESE",
+  "issue": "2020-05-22 08:00:00",
+  "mode": "persistence",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "ordinary"
+ },
+ {
+  "id": "exp|ordinary|ND_Northgate_5_ESE|2020-05-22 08:00:00|observed_future:None|thermal_only",
+  "station": "ND_Northgate_5_ESE",
+  "issue": "2020-05-22 08:00:00",
+  "mode": "observed_future",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "ordinary"
+ },
+ {
+  "id": "exp|ordinary|ND_Northgate_5_ESE|2020-05-22 08:00:00|observed_future:None|liquid_vapour",
+  "station": "ND_Northgate_5_ESE",
+  "issue": "2020-05-22 08:00:00",
+  "mode": "observed_future",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "ordinary"
+ },
+ {
+  "id": "exp|ordinary|ND_Northgate_5_ESE|2020-05-22 08:00:00|trained_forecast:GRUens_V1|thermal_only",
+  "station": "ND_Northgate_5_ESE",
+  "issue": "2020-05-22 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V1",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "ordinary"
+ },
+ {
+  "id": "exp|ordinary|ND_Northgate_5_ESE|2020-05-22 08:00:00|trained_forecast:GRUens_V1|liquid_vapour",
+  "station": "ND_Northgate_5_ESE",
+  "issue": "2020-05-22 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V1",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "ordinary"
+ },
+ {
+  "id": "exp|ordinary|ND_Northgate_5_ESE|2020-05-22 08:00:00|trained_forecast:GRUens_V2|thermal_only",
+  "station": "ND_Northgate_5_ESE",
+  "issue": "2020-05-22 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V2",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "ordinary"
+ },
+ {
+  "id": "exp|ordinary|ND_Northgate_5_ESE|2020-05-22 08:00:00|trained_forecast:GRUens_V2|liquid_vapour",
+  "station": "ND_Northgate_5_ESE",
+  "issue": "2020-05-22 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V2",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "ordinary"
+ },
+ {
+  "id": "exp|ordinary|ND_Northgate_5_ESE|2020-05-22 08:00:00|trained_forecast:GRUens_V3|thermal_only",
+  "station": "ND_Northgate_5_ESE",
+  "issue": "2020-05-22 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "ordinary"
+ },
+ {
+  "id": "exp|ordinary|ND_Northgate_5_ESE|2020-05-22 08:00:00|trained_forecast:GRUens_V3|liquid_vapour",
+  "station": "ND_Northgate_5_ESE",
+  "issue": "2020-05-22 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "ordinary"
+ },
+ {
+  "id": "exp|ordinary|ND_Northgate_5_ESE|2020-05-22 08:00:00|trained_forecast:GRUens_V4|thermal_only",
+  "station": "ND_Northgate_5_ESE",
+  "issue": "2020-05-22 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V4",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "ordinary"
+ },
+ {
+  "id": "exp|ordinary|ND_Northgate_5_ESE|2020-05-22 08:00:00|trained_forecast:GRUens_V4|liquid_vapour",
+  "station": "ND_Northgate_5_ESE",
+  "issue": "2020-05-22 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V4",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "ordinary"
+ },
+ {
+  "id": "exp|ordinary|ND_Northgate_5_ESE|2020-05-22 08:00:00|trained_forecast:LGBM_V3|thermal_only",
+  "station": "ND_Northgate_5_ESE",
+  "issue": "2020-05-22 08:00:00",
+  "mode": "trained_forecast",
+  "model": "LGBM_V3",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "ordinary"
+ },
+ {
+  "id": "exp|ordinary|ND_Northgate_5_ESE|2020-05-22 08:00:00|trained_forecast:LGBM_V3|liquid_vapour",
+  "station": "ND_Northgate_5_ESE",
+  "issue": "2020-05-22 08:00:00",
+  "mode": "trained_forecast",
+  "model": "LGBM_V3",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "ordinary"
+ },
+ {
+  "id": "exp|ordinary|ND_Northgate_5_ESE|2020-05-22 08:00:00|trained_forecast:LGBM_V4|thermal_only",
+  "station": "ND_Northgate_5_ESE",
+  "issue": "2020-05-22 08:00:00",
+  "mode": "trained_forecast",
+  "model": "LGBM_V4",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "ordinary"
+ },
+ {
+  "id": "exp|ordinary|ND_Northgate_5_ESE|2020-05-22 08:00:00|trained_forecast:LGBM_V4|liquid_vapour",
+  "station": "ND_Northgate_5_ESE",
+  "issue": "2020-05-22 08:00:00",
+  "mode": "trained_forecast",
+  "model": "LGBM_V4",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "ordinary"
+ },
+ {
+  "id": "exp|ordinary|CO_Dinosaur_2_E|2018-09-13 08:00:00|fixed_reference:None|thermal_only",
+  "station": "CO_Dinosaur_2_E",
+  "issue": "2018-09-13 08:00:00",
+  "mode": "fixed_reference",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "ordinary"
+ },
+ {
+  "id": "exp|ordinary|CO_Dinosaur_2_E|2018-09-13 08:00:00|fixed_reference:None|liquid_vapour",
+  "station": "CO_Dinosaur_2_E",
+  "issue": "2018-09-13 08:00:00",
+  "mode": "fixed_reference",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "ordinary"
+ },
+ {
+  "id": "exp|ordinary|CO_Dinosaur_2_E|2018-09-13 08:00:00|persistence:None|thermal_only",
+  "station": "CO_Dinosaur_2_E",
+  "issue": "2018-09-13 08:00:00",
+  "mode": "persistence",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "ordinary"
+ },
+ {
+  "id": "exp|ordinary|CO_Dinosaur_2_E|2018-09-13 08:00:00|persistence:None|liquid_vapour",
+  "station": "CO_Dinosaur_2_E",
+  "issue": "2018-09-13 08:00:00",
+  "mode": "persistence",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "ordinary"
+ },
+ {
+  "id": "exp|ordinary|CO_Dinosaur_2_E|2018-09-13 08:00:00|observed_future:None|thermal_only",
+  "station": "CO_Dinosaur_2_E",
+  "issue": "2018-09-13 08:00:00",
+  "mode": "observed_future",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "ordinary"
+ },
+ {
+  "id": "exp|ordinary|CO_Dinosaur_2_E|2018-09-13 08:00:00|observed_future:None|liquid_vapour",
+  "station": "CO_Dinosaur_2_E",
+  "issue": "2018-09-13 08:00:00",
+  "mode": "observed_future",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "ordinary"
+ },
+ {
+  "id": "exp|ordinary|CO_Dinosaur_2_E|2018-09-13 08:00:00|trained_forecast:GRUens_V1|thermal_only",
+  "station": "CO_Dinosaur_2_E",
+  "issue": "2018-09-13 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V1",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "ordinary"
+ },
+ {
+  "id": "exp|ordinary|CO_Dinosaur_2_E|2018-09-13 08:00:00|trained_forecast:GRUens_V1|liquid_vapour",
+  "station": "CO_Dinosaur_2_E",
+  "issue": "2018-09-13 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V1",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "ordinary"
+ },
+ {
+  "id": "exp|ordinary|CO_Dinosaur_2_E|2018-09-13 08:00:00|trained_forecast:GRUens_V2|thermal_only",
+  "station": "CO_Dinosaur_2_E",
+  "issue": "2018-09-13 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V2",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "ordinary"
+ },
+ {
+  "id": "exp|ordinary|CO_Dinosaur_2_E|2018-09-13 08:00:00|trained_forecast:GRUens_V2|liquid_vapour",
+  "station": "CO_Dinosaur_2_E",
+  "issue": "2018-09-13 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V2",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "ordinary"
+ },
+ {
+  "id": "exp|ordinary|CO_Dinosaur_2_E|2018-09-13 08:00:00|trained_forecast:GRUens_V3|thermal_only",
+  "station": "CO_Dinosaur_2_E",
+  "issue": "2018-09-13 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "ordinary"
+ },
+ {
+  "id": "exp|ordinary|CO_Dinosaur_2_E|2018-09-13 08:00:00|trained_forecast:GRUens_V3|liquid_vapour",
+  "station": "CO_Dinosaur_2_E",
+  "issue": "2018-09-13 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "ordinary"
+ },
+ {
+  "id": "exp|ordinary|CO_Dinosaur_2_E|2018-09-13 08:00:00|trained_forecast:GRUens_V4|thermal_only",
+  "station": "CO_Dinosaur_2_E",
+  "issue": "2018-09-13 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V4",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "ordinary"
+ },
+ {
+  "id": "exp|ordinary|CO_Dinosaur_2_E|2018-09-13 08:00:00|trained_forecast:GRUens_V4|liquid_vapour",
+  "station": "CO_Dinosaur_2_E",
+  "issue": "2018-09-13 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V4",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "ordinary"
+ },
+ {
+  "id": "exp|ordinary|CO_Dinosaur_2_E|2018-09-13 08:00:00|trained_forecast:LGBM_V3|thermal_only",
+  "station": "CO_Dinosaur_2_E",
+  "issue": "2018-09-13 08:00:00",
+  "mode": "trained_forecast",
+  "model": "LGBM_V3",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "ordinary"
+ },
+ {
+  "id": "exp|ordinary|CO_Dinosaur_2_E|2018-09-13 08:00:00|trained_forecast:LGBM_V3|liquid_vapour",
+  "station": "CO_Dinosaur_2_E",
+  "issue": "2018-09-13 08:00:00",
+  "mode": "trained_forecast",
+  "model": "LGBM_V3",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "ordinary"
+ },
+ {
+  "id": "exp|ordinary|CO_Dinosaur_2_E|2018-09-13 08:00:00|trained_forecast:LGBM_V4|thermal_only",
+  "station": "CO_Dinosaur_2_E",
+  "issue": "2018-09-13 08:00:00",
+  "mode": "trained_forecast",
+  "model": "LGBM_V4",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "ordinary"
+ },
+ {
+  "id": "exp|ordinary|CO_Dinosaur_2_E|2018-09-13 08:00:00|trained_forecast:LGBM_V4|liquid_vapour",
+  "station": "CO_Dinosaur_2_E",
+  "issue": "2018-09-13 08:00:00",
+  "mode": "trained_forecast",
+  "model": "LGBM_V4",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "ordinary"
+ },
+ {
+  "id": "exp|ordinary|CO_Cortez_8_SE|2020-11-21 08:00:00|fixed_reference:None|thermal_only",
+  "station": "CO_Cortez_8_SE",
+  "issue": "2020-11-21 08:00:00",
+  "mode": "fixed_reference",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "ordinary"
+ },
+ {
+  "id": "exp|ordinary|CO_Cortez_8_SE|2020-11-21 08:00:00|fixed_reference:None|liquid_vapour",
+  "station": "CO_Cortez_8_SE",
+  "issue": "2020-11-21 08:00:00",
+  "mode": "fixed_reference",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "ordinary"
+ },
+ {
+  "id": "exp|ordinary|CO_Cortez_8_SE|2020-11-21 08:00:00|persistence:None|thermal_only",
+  "station": "CO_Cortez_8_SE",
+  "issue": "2020-11-21 08:00:00",
+  "mode": "persistence",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "ordinary"
+ },
+ {
+  "id": "exp|ordinary|CO_Cortez_8_SE|2020-11-21 08:00:00|persistence:None|liquid_vapour",
+  "station": "CO_Cortez_8_SE",
+  "issue": "2020-11-21 08:00:00",
+  "mode": "persistence",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "ordinary"
+ },
+ {
+  "id": "exp|ordinary|CO_Cortez_8_SE|2020-11-21 08:00:00|observed_future:None|thermal_only",
+  "station": "CO_Cortez_8_SE",
+  "issue": "2020-11-21 08:00:00",
+  "mode": "observed_future",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "ordinary"
+ },
+ {
+  "id": "exp|ordinary|CO_Cortez_8_SE|2020-11-21 08:00:00|observed_future:None|liquid_vapour",
+  "station": "CO_Cortez_8_SE",
+  "issue": "2020-11-21 08:00:00",
+  "mode": "observed_future",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "ordinary"
+ },
+ {
+  "id": "exp|ordinary|CO_Cortez_8_SE|2020-11-21 08:00:00|trained_forecast:GRUens_V1|thermal_only",
+  "station": "CO_Cortez_8_SE",
+  "issue": "2020-11-21 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V1",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "ordinary"
+ },
+ {
+  "id": "exp|ordinary|CO_Cortez_8_SE|2020-11-21 08:00:00|trained_forecast:GRUens_V1|liquid_vapour",
+  "station": "CO_Cortez_8_SE",
+  "issue": "2020-11-21 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V1",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "ordinary"
+ },
+ {
+  "id": "exp|ordinary|CO_Cortez_8_SE|2020-11-21 08:00:00|trained_forecast:GRUens_V2|thermal_only",
+  "station": "CO_Cortez_8_SE",
+  "issue": "2020-11-21 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V2",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "ordinary"
+ },
+ {
+  "id": "exp|ordinary|CO_Cortez_8_SE|2020-11-21 08:00:00|trained_forecast:GRUens_V2|liquid_vapour",
+  "station": "CO_Cortez_8_SE",
+  "issue": "2020-11-21 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V2",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "ordinary"
+ },
+ {
+  "id": "exp|ordinary|CO_Cortez_8_SE|2020-11-21 08:00:00|trained_forecast:GRUens_V3|thermal_only",
+  "station": "CO_Cortez_8_SE",
+  "issue": "2020-11-21 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "ordinary"
+ },
+ {
+  "id": "exp|ordinary|CO_Cortez_8_SE|2020-11-21 08:00:00|trained_forecast:GRUens_V3|liquid_vapour",
+  "station": "CO_Cortez_8_SE",
+  "issue": "2020-11-21 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "ordinary"
+ },
+ {
+  "id": "exp|ordinary|CO_Cortez_8_SE|2020-11-21 08:00:00|trained_forecast:GRUens_V4|thermal_only",
+  "station": "CO_Cortez_8_SE",
+  "issue": "2020-11-21 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V4",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "ordinary"
+ },
+ {
+  "id": "exp|ordinary|CO_Cortez_8_SE|2020-11-21 08:00:00|trained_forecast:GRUens_V4|liquid_vapour",
+  "station": "CO_Cortez_8_SE",
+  "issue": "2020-11-21 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V4",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "ordinary"
+ },
+ {
+  "id": "exp|ordinary|CO_Cortez_8_SE|2020-11-21 08:00:00|trained_forecast:LGBM_V3|thermal_only",
+  "station": "CO_Cortez_8_SE",
+  "issue": "2020-11-21 08:00:00",
+  "mode": "trained_forecast",
+  "model": "LGBM_V3",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "ordinary"
+ },
+ {
+  "id": "exp|ordinary|CO_Cortez_8_SE|2020-11-21 08:00:00|trained_forecast:LGBM_V3|liquid_vapour",
+  "station": "CO_Cortez_8_SE",
+  "issue": "2020-11-21 08:00:00",
+  "mode": "trained_forecast",
+  "model": "LGBM_V3",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "ordinary"
+ },
+ {
+  "id": "exp|ordinary|CO_Cortez_8_SE|2020-11-21 08:00:00|trained_forecast:LGBM_V4|thermal_only",
+  "station": "CO_Cortez_8_SE",
+  "issue": "2020-11-21 08:00:00",
+  "mode": "trained_forecast",
+  "model": "LGBM_V4",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "ordinary"
+ },
+ {
+  "id": "exp|ordinary|CO_Cortez_8_SE|2020-11-21 08:00:00|trained_forecast:LGBM_V4|liquid_vapour",
+  "station": "CO_Cortez_8_SE",
+  "issue": "2020-11-21 08:00:00",
+  "mode": "trained_forecast",
+  "model": "LGBM_V4",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "ordinary"
+ },
+ {
+  "id": "exp|rain|PA_Avondale_2_N|2021-06-08 08:00:00|fixed_reference:None|thermal_only",
+  "station": "PA_Avondale_2_N",
+  "issue": "2021-06-08 08:00:00",
+  "mode": "fixed_reference",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "rain"
+ },
+ {
+  "id": "exp|rain|PA_Avondale_2_N|2021-06-08 08:00:00|fixed_reference:None|liquid_vapour",
+  "station": "PA_Avondale_2_N",
+  "issue": "2021-06-08 08:00:00",
+  "mode": "fixed_reference",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "rain"
+ },
+ {
+  "id": "exp|rain|PA_Avondale_2_N|2021-06-08 08:00:00|persistence:None|thermal_only",
+  "station": "PA_Avondale_2_N",
+  "issue": "2021-06-08 08:00:00",
+  "mode": "persistence",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "rain"
+ },
+ {
+  "id": "exp|rain|PA_Avondale_2_N|2021-06-08 08:00:00|persistence:None|liquid_vapour",
+  "station": "PA_Avondale_2_N",
+  "issue": "2021-06-08 08:00:00",
+  "mode": "persistence",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "rain"
+ },
+ {
+  "id": "exp|rain|PA_Avondale_2_N|2021-06-08 08:00:00|observed_future:None|thermal_only",
+  "station": "PA_Avondale_2_N",
+  "issue": "2021-06-08 08:00:00",
+  "mode": "observed_future",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "rain"
+ },
+ {
+  "id": "exp|rain|PA_Avondale_2_N|2021-06-08 08:00:00|observed_future:None|liquid_vapour",
+  "station": "PA_Avondale_2_N",
+  "issue": "2021-06-08 08:00:00",
+  "mode": "observed_future",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "rain"
+ },
+ {
+  "id": "exp|rain|PA_Avondale_2_N|2021-06-08 08:00:00|trained_forecast:GRUens_V1|thermal_only",
+  "station": "PA_Avondale_2_N",
+  "issue": "2021-06-08 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V1",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "rain"
+ },
+ {
+  "id": "exp|rain|PA_Avondale_2_N|2021-06-08 08:00:00|trained_forecast:GRUens_V1|liquid_vapour",
+  "station": "PA_Avondale_2_N",
+  "issue": "2021-06-08 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V1",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "rain"
+ },
+ {
+  "id": "exp|rain|PA_Avondale_2_N|2021-06-08 08:00:00|trained_forecast:GRUens_V2|thermal_only",
+  "station": "PA_Avondale_2_N",
+  "issue": "2021-06-08 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V2",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "rain"
+ },
+ {
+  "id": "exp|rain|PA_Avondale_2_N|2021-06-08 08:00:00|trained_forecast:GRUens_V2|liquid_vapour",
+  "station": "PA_Avondale_2_N",
+  "issue": "2021-06-08 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V2",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "rain"
+ },
+ {
+  "id": "exp|rain|PA_Avondale_2_N|2021-06-08 08:00:00|trained_forecast:GRUens_V3|thermal_only",
+  "station": "PA_Avondale_2_N",
+  "issue": "2021-06-08 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "rain"
+ },
+ {
+  "id": "exp|rain|PA_Avondale_2_N|2021-06-08 08:00:00|trained_forecast:GRUens_V3|liquid_vapour",
+  "station": "PA_Avondale_2_N",
+  "issue": "2021-06-08 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "rain"
+ },
+ {
+  "id": "exp|rain|PA_Avondale_2_N|2021-06-08 08:00:00|trained_forecast:GRUens_V4|thermal_only",
+  "station": "PA_Avondale_2_N",
+  "issue": "2021-06-08 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V4",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "rain"
+ },
+ {
+  "id": "exp|rain|PA_Avondale_2_N|2021-06-08 08:00:00|trained_forecast:GRUens_V4|liquid_vapour",
+  "station": "PA_Avondale_2_N",
+  "issue": "2021-06-08 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V4",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "rain"
+ },
+ {
+  "id": "exp|rain|PA_Avondale_2_N|2021-06-08 08:00:00|trained_forecast:LGBM_V3|thermal_only",
+  "station": "PA_Avondale_2_N",
+  "issue": "2021-06-08 08:00:00",
+  "mode": "trained_forecast",
+  "model": "LGBM_V3",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "rain"
+ },
+ {
+  "id": "exp|rain|PA_Avondale_2_N|2021-06-08 08:00:00|trained_forecast:LGBM_V3|liquid_vapour",
+  "station": "PA_Avondale_2_N",
+  "issue": "2021-06-08 08:00:00",
+  "mode": "trained_forecast",
+  "model": "LGBM_V3",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "rain"
+ },
+ {
+  "id": "exp|rain|PA_Avondale_2_N|2021-06-08 08:00:00|trained_forecast:LGBM_V4|thermal_only",
+  "station": "PA_Avondale_2_N",
+  "issue": "2021-06-08 08:00:00",
+  "mode": "trained_forecast",
+  "model": "LGBM_V4",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "rain"
+ },
+ {
+  "id": "exp|rain|PA_Avondale_2_N|2021-06-08 08:00:00|trained_forecast:LGBM_V4|liquid_vapour",
+  "station": "PA_Avondale_2_N",
+  "issue": "2021-06-08 08:00:00",
+  "mode": "trained_forecast",
+  "model": "LGBM_V4",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "rain"
+ },
+ {
+  "id": "exp|rain|NC_Asheville_8_SSW|2021-08-13 08:00:00|fixed_reference:None|thermal_only",
+  "station": "NC_Asheville_8_SSW",
+  "issue": "2021-08-13 08:00:00",
+  "mode": "fixed_reference",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "rain"
+ },
+ {
+  "id": "exp|rain|NC_Asheville_8_SSW|2021-08-13 08:00:00|fixed_reference:None|liquid_vapour",
+  "station": "NC_Asheville_8_SSW",
+  "issue": "2021-08-13 08:00:00",
+  "mode": "fixed_reference",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "rain"
+ },
+ {
+  "id": "exp|rain|NC_Asheville_8_SSW|2021-08-13 08:00:00|persistence:None|thermal_only",
+  "station": "NC_Asheville_8_SSW",
+  "issue": "2021-08-13 08:00:00",
+  "mode": "persistence",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "rain"
+ },
+ {
+  "id": "exp|rain|NC_Asheville_8_SSW|2021-08-13 08:00:00|persistence:None|liquid_vapour",
+  "station": "NC_Asheville_8_SSW",
+  "issue": "2021-08-13 08:00:00",
+  "mode": "persistence",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "rain"
+ },
+ {
+  "id": "exp|rain|NC_Asheville_8_SSW|2021-08-13 08:00:00|observed_future:None|thermal_only",
+  "station": "NC_Asheville_8_SSW",
+  "issue": "2021-08-13 08:00:00",
+  "mode": "observed_future",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "rain"
+ },
+ {
+  "id": "exp|rain|NC_Asheville_8_SSW|2021-08-13 08:00:00|observed_future:None|liquid_vapour",
+  "station": "NC_Asheville_8_SSW",
+  "issue": "2021-08-13 08:00:00",
+  "mode": "observed_future",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "rain"
+ },
+ {
+  "id": "exp|rain|NC_Asheville_8_SSW|2021-08-13 08:00:00|trained_forecast:GRUens_V1|thermal_only",
+  "station": "NC_Asheville_8_SSW",
+  "issue": "2021-08-13 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V1",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "rain"
+ },
+ {
+  "id": "exp|rain|NC_Asheville_8_SSW|2021-08-13 08:00:00|trained_forecast:GRUens_V1|liquid_vapour",
+  "station": "NC_Asheville_8_SSW",
+  "issue": "2021-08-13 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V1",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "rain"
+ },
+ {
+  "id": "exp|rain|NC_Asheville_8_SSW|2021-08-13 08:00:00|trained_forecast:GRUens_V2|thermal_only",
+  "station": "NC_Asheville_8_SSW",
+  "issue": "2021-08-13 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V2",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "rain"
+ },
+ {
+  "id": "exp|rain|NC_Asheville_8_SSW|2021-08-13 08:00:00|trained_forecast:GRUens_V2|liquid_vapour",
+  "station": "NC_Asheville_8_SSW",
+  "issue": "2021-08-13 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V2",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "rain"
+ },
+ {
+  "id": "exp|rain|NC_Asheville_8_SSW|2021-08-13 08:00:00|trained_forecast:GRUens_V3|thermal_only",
+  "station": "NC_Asheville_8_SSW",
+  "issue": "2021-08-13 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "rain"
+ },
+ {
+  "id": "exp|rain|NC_Asheville_8_SSW|2021-08-13 08:00:00|trained_forecast:GRUens_V3|liquid_vapour",
+  "station": "NC_Asheville_8_SSW",
+  "issue": "2021-08-13 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "rain"
+ },
+ {
+  "id": "exp|rain|NC_Asheville_8_SSW|2021-08-13 08:00:00|trained_forecast:GRUens_V4|thermal_only",
+  "station": "NC_Asheville_8_SSW",
+  "issue": "2021-08-13 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V4",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "rain"
+ },
+ {
+  "id": "exp|rain|NC_Asheville_8_SSW|2021-08-13 08:00:00|trained_forecast:GRUens_V4|liquid_vapour",
+  "station": "NC_Asheville_8_SSW",
+  "issue": "2021-08-13 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V4",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "rain"
+ },
+ {
+  "id": "exp|rain|NC_Asheville_8_SSW|2021-08-13 08:00:00|trained_forecast:LGBM_V3|thermal_only",
+  "station": "NC_Asheville_8_SSW",
+  "issue": "2021-08-13 08:00:00",
+  "mode": "trained_forecast",
+  "model": "LGBM_V3",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "rain"
+ },
+ {
+  "id": "exp|rain|NC_Asheville_8_SSW|2021-08-13 08:00:00|trained_forecast:LGBM_V3|liquid_vapour",
+  "station": "NC_Asheville_8_SSW",
+  "issue": "2021-08-13 08:00:00",
+  "mode": "trained_forecast",
+  "model": "LGBM_V3",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "rain"
+ },
+ {
+  "id": "exp|rain|NC_Asheville_8_SSW|2021-08-13 08:00:00|trained_forecast:LGBM_V4|thermal_only",
+  "station": "NC_Asheville_8_SSW",
+  "issue": "2021-08-13 08:00:00",
+  "mode": "trained_forecast",
+  "model": "LGBM_V4",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "rain"
+ },
+ {
+  "id": "exp|rain|NC_Asheville_8_SSW|2021-08-13 08:00:00|trained_forecast:LGBM_V4|liquid_vapour",
+  "station": "NC_Asheville_8_SSW",
+  "issue": "2021-08-13 08:00:00",
+  "mode": "trained_forecast",
+  "model": "LGBM_V4",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "rain"
+ },
+ {
+  "id": "exp|rain|AL_Fairhope_3_NE|2020-11-26 08:00:00|fixed_reference:None|thermal_only",
+  "station": "AL_Fairhope_3_NE",
+  "issue": "2020-11-26 08:00:00",
+  "mode": "fixed_reference",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "rain"
+ },
+ {
+  "id": "exp|rain|AL_Fairhope_3_NE|2020-11-26 08:00:00|fixed_reference:None|liquid_vapour",
+  "station": "AL_Fairhope_3_NE",
+  "issue": "2020-11-26 08:00:00",
+  "mode": "fixed_reference",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "rain"
+ },
+ {
+  "id": "exp|rain|AL_Fairhope_3_NE|2020-11-26 08:00:00|persistence:None|thermal_only",
+  "station": "AL_Fairhope_3_NE",
+  "issue": "2020-11-26 08:00:00",
+  "mode": "persistence",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "rain"
+ },
+ {
+  "id": "exp|rain|AL_Fairhope_3_NE|2020-11-26 08:00:00|persistence:None|liquid_vapour",
+  "station": "AL_Fairhope_3_NE",
+  "issue": "2020-11-26 08:00:00",
+  "mode": "persistence",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "rain"
+ },
+ {
+  "id": "exp|rain|AL_Fairhope_3_NE|2020-11-26 08:00:00|observed_future:None|thermal_only",
+  "station": "AL_Fairhope_3_NE",
+  "issue": "2020-11-26 08:00:00",
+  "mode": "observed_future",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "rain"
+ },
+ {
+  "id": "exp|rain|AL_Fairhope_3_NE|2020-11-26 08:00:00|observed_future:None|liquid_vapour",
+  "station": "AL_Fairhope_3_NE",
+  "issue": "2020-11-26 08:00:00",
+  "mode": "observed_future",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "rain"
+ },
+ {
+  "id": "exp|rain|AL_Fairhope_3_NE|2020-11-26 08:00:00|trained_forecast:GRUens_V1|thermal_only",
+  "station": "AL_Fairhope_3_NE",
+  "issue": "2020-11-26 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V1",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "rain"
+ },
+ {
+  "id": "exp|rain|AL_Fairhope_3_NE|2020-11-26 08:00:00|trained_forecast:GRUens_V1|liquid_vapour",
+  "station": "AL_Fairhope_3_NE",
+  "issue": "2020-11-26 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V1",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "rain"
+ },
+ {
+  "id": "exp|rain|AL_Fairhope_3_NE|2020-11-26 08:00:00|trained_forecast:GRUens_V2|thermal_only",
+  "station": "AL_Fairhope_3_NE",
+  "issue": "2020-11-26 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V2",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "rain"
+ },
+ {
+  "id": "exp|rain|AL_Fairhope_3_NE|2020-11-26 08:00:00|trained_forecast:GRUens_V2|liquid_vapour",
+  "station": "AL_Fairhope_3_NE",
+  "issue": "2020-11-26 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V2",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "rain"
+ },
+ {
+  "id": "exp|rain|AL_Fairhope_3_NE|2020-11-26 08:00:00|trained_forecast:GRUens_V3|thermal_only",
+  "station": "AL_Fairhope_3_NE",
+  "issue": "2020-11-26 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "rain"
+ },
+ {
+  "id": "exp|rain|AL_Fairhope_3_NE|2020-11-26 08:00:00|trained_forecast:GRUens_V3|liquid_vapour",
+  "station": "AL_Fairhope_3_NE",
+  "issue": "2020-11-26 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "rain"
+ },
+ {
+  "id": "exp|rain|AL_Fairhope_3_NE|2020-11-26 08:00:00|trained_forecast:GRUens_V4|thermal_only",
+  "station": "AL_Fairhope_3_NE",
+  "issue": "2020-11-26 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V4",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "rain"
+ },
+ {
+  "id": "exp|rain|AL_Fairhope_3_NE|2020-11-26 08:00:00|trained_forecast:GRUens_V4|liquid_vapour",
+  "station": "AL_Fairhope_3_NE",
+  "issue": "2020-11-26 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V4",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "rain"
+ },
+ {
+  "id": "exp|rain|AL_Fairhope_3_NE|2020-11-26 08:00:00|trained_forecast:LGBM_V3|thermal_only",
+  "station": "AL_Fairhope_3_NE",
+  "issue": "2020-11-26 08:00:00",
+  "mode": "trained_forecast",
+  "model": "LGBM_V3",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "rain"
+ },
+ {
+  "id": "exp|rain|AL_Fairhope_3_NE|2020-11-26 08:00:00|trained_forecast:LGBM_V3|liquid_vapour",
+  "station": "AL_Fairhope_3_NE",
+  "issue": "2020-11-26 08:00:00",
+  "mode": "trained_forecast",
+  "model": "LGBM_V3",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "rain"
+ },
+ {
+  "id": "exp|rain|AL_Fairhope_3_NE|2020-11-26 08:00:00|trained_forecast:LGBM_V4|thermal_only",
+  "station": "AL_Fairhope_3_NE",
+  "issue": "2020-11-26 08:00:00",
+  "mode": "trained_forecast",
+  "model": "LGBM_V4",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "rain"
+ },
+ {
+  "id": "exp|rain|AL_Fairhope_3_NE|2020-11-26 08:00:00|trained_forecast:LGBM_V4|liquid_vapour",
+  "station": "AL_Fairhope_3_NE",
+  "issue": "2020-11-26 08:00:00",
+  "mode": "trained_forecast",
+  "model": "LGBM_V4",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "rain"
+ },
+ {
+  "id": "exp|rain|RI_Kingston_1_W|2018-08-18 08:00:00|fixed_reference:None|thermal_only",
+  "station": "RI_Kingston_1_W",
+  "issue": "2018-08-18 08:00:00",
+  "mode": "fixed_reference",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "rain"
+ },
+ {
+  "id": "exp|rain|RI_Kingston_1_W|2018-08-18 08:00:00|fixed_reference:None|liquid_vapour",
+  "station": "RI_Kingston_1_W",
+  "issue": "2018-08-18 08:00:00",
+  "mode": "fixed_reference",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "rain"
+ },
+ {
+  "id": "exp|rain|RI_Kingston_1_W|2018-08-18 08:00:00|persistence:None|thermal_only",
+  "station": "RI_Kingston_1_W",
+  "issue": "2018-08-18 08:00:00",
+  "mode": "persistence",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "rain"
+ },
+ {
+  "id": "exp|rain|RI_Kingston_1_W|2018-08-18 08:00:00|persistence:None|liquid_vapour",
+  "station": "RI_Kingston_1_W",
+  "issue": "2018-08-18 08:00:00",
+  "mode": "persistence",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "rain"
+ },
+ {
+  "id": "exp|rain|RI_Kingston_1_W|2018-08-18 08:00:00|observed_future:None|thermal_only",
+  "station": "RI_Kingston_1_W",
+  "issue": "2018-08-18 08:00:00",
+  "mode": "observed_future",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "rain"
+ },
+ {
+  "id": "exp|rain|RI_Kingston_1_W|2018-08-18 08:00:00|observed_future:None|liquid_vapour",
+  "station": "RI_Kingston_1_W",
+  "issue": "2018-08-18 08:00:00",
+  "mode": "observed_future",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "rain"
+ },
+ {
+  "id": "exp|rain|RI_Kingston_1_W|2018-08-18 08:00:00|trained_forecast:GRUens_V1|thermal_only",
+  "station": "RI_Kingston_1_W",
+  "issue": "2018-08-18 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V1",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "rain"
+ },
+ {
+  "id": "exp|rain|RI_Kingston_1_W|2018-08-18 08:00:00|trained_forecast:GRUens_V1|liquid_vapour",
+  "station": "RI_Kingston_1_W",
+  "issue": "2018-08-18 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V1",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "rain"
+ },
+ {
+  "id": "exp|rain|RI_Kingston_1_W|2018-08-18 08:00:00|trained_forecast:GRUens_V2|thermal_only",
+  "station": "RI_Kingston_1_W",
+  "issue": "2018-08-18 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V2",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "rain"
+ },
+ {
+  "id": "exp|rain|RI_Kingston_1_W|2018-08-18 08:00:00|trained_forecast:GRUens_V2|liquid_vapour",
+  "station": "RI_Kingston_1_W",
+  "issue": "2018-08-18 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V2",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "rain"
+ },
+ {
+  "id": "exp|rain|RI_Kingston_1_W|2018-08-18 08:00:00|trained_forecast:GRUens_V3|thermal_only",
+  "station": "RI_Kingston_1_W",
+  "issue": "2018-08-18 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "rain"
+ },
+ {
+  "id": "exp|rain|RI_Kingston_1_W|2018-08-18 08:00:00|trained_forecast:GRUens_V3|liquid_vapour",
+  "station": "RI_Kingston_1_W",
+  "issue": "2018-08-18 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V3",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "rain"
+ },
+ {
+  "id": "exp|rain|RI_Kingston_1_W|2018-08-18 08:00:00|trained_forecast:GRUens_V4|thermal_only",
+  "station": "RI_Kingston_1_W",
+  "issue": "2018-08-18 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V4",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "rain"
+ },
+ {
+  "id": "exp|rain|RI_Kingston_1_W|2018-08-18 08:00:00|trained_forecast:GRUens_V4|liquid_vapour",
+  "station": "RI_Kingston_1_W",
+  "issue": "2018-08-18 08:00:00",
+  "mode": "trained_forecast",
+  "model": "GRUens_V4",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "rain"
+ },
+ {
+  "id": "exp|rain|RI_Kingston_1_W|2018-08-18 08:00:00|trained_forecast:LGBM_V3|thermal_only",
+  "station": "RI_Kingston_1_W",
+  "issue": "2018-08-18 08:00:00",
+  "mode": "trained_forecast",
+  "model": "LGBM_V3",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "rain"
+ },
+ {
+  "id": "exp|rain|RI_Kingston_1_W|2018-08-18 08:00:00|trained_forecast:LGBM_V3|liquid_vapour",
+  "station": "RI_Kingston_1_W",
+  "issue": "2018-08-18 08:00:00",
+  "mode": "trained_forecast",
+  "model": "LGBM_V3",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "rain"
+ },
+ {
+  "id": "exp|rain|RI_Kingston_1_W|2018-08-18 08:00:00|trained_forecast:LGBM_V4|thermal_only",
+  "station": "RI_Kingston_1_W",
+  "issue": "2018-08-18 08:00:00",
+  "mode": "trained_forecast",
+  "model": "LGBM_V4",
+  "physics": "thermal_only",
+  "group": "expanded",
+  "stratum": "rain"
+ },
+ {
+  "id": "exp|rain|RI_Kingston_1_W|2018-08-18 08:00:00|trained_forecast:LGBM_V4|liquid_vapour",
+  "station": "RI_Kingston_1_W",
+  "issue": "2018-08-18 08:00:00",
+  "mode": "trained_forecast",
+  "model": "LGBM_V4",
+  "physics": "liquid_vapour",
+  "group": "expanded",
+  "stratum": "rain"
+ }
+]

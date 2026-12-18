@@ -1,0 +1,10 @@
+bed,hypothesis,param,value,MAE_all,MAE_cal,bias_cal,MAE_val,bias_val,status,MAE_cal_base,MAE_val_base
+loam,H1_contact_R_Km_per_W,CONTACT_R,1.6000,4.5354,7.6729,7.6643,1.3978,1.3365,ok,27.5763,29.8446
+loam,H2_loss_multiplier,LOSS_MULT,1.5000,9.6117,7.9960,-7.9960,11.2273,-11.2273,ok,27.5763,29.8446
+loam,H3_dry_crust_k_multiplier_5cm,DRY_MULT,0.2500,8.3197,6.0406,-6.0406,10.5988,-10.5988,ok,27.5763,29.8446
+sand,H1_contact_R_Km_per_W,CONTACT_R,0.8000,8.5488,4.2487,3.2145,12.8490,-12.8490,ok,13.0889,27.2813
+sand,H2_loss_multiplier,LOSS_MULT,1.5000,7.9454,5.2026,4.8837,10.6882,-10.6882,ok,13.0889,27.2813
+sand,H3_dry_crust_k_multiplier_5cm,DRY_MULT,0.3500,10.0329,3.0036,-1.6070,17.0623,-17.0623,ok,13.0889,27.2813
+silt,H1_contact_R_Km_per_W,CONTACT_R,0.4000,2.9001,1.3657,-0.5916,4.4345,-4.4345,ok,8.2097,11.2347
+silt,H2_loss_multiplier,LOSS_MULT,1.2000,4.2908,2.6027,-2.6027,5.9789,-5.9789,ok,8.2097,11.2347
+silt,H3_dry_crust_k_multiplier_5cm,DRY_MULT,0.3500,2.2476,1.6395,1.1487,2.8557,-2.8557,ok,8.2097,11.2347

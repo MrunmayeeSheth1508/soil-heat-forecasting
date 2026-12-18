@@ -1,0 +1,19 @@
+variant,case,refine,liquid_vapour,thermal_only,coupled_minus_thermal_A
+footprint_correction OFF,AR_Batesvill,1.0,554.19,557.41,-3.22
+footprint_correction OFF,AR_Batesvill,1.5,559.99,563.21,-3.22
+footprint_correction OFF,AR_Batesvill,2.0,557.73,560.63,-2.9
+footprint_correction OFF,ND_Northgate,1.0,577.39,581.26,-3.87
+footprint_correction OFF,ND_Northgate,1.5,583.52,587.38,-3.87
+footprint_correction OFF,ND_Northgate,2.0,580.94,584.8,-3.87
+footprint_correction OFF,OK_Goodwell_,1.0,544.36,548.39,-4.03
+footprint_correction OFF,OK_Goodwell_,1.5,550.32,553.87,-3.54
+footprint_correction OFF,OK_Goodwell_,2.0,547.85,551.61,-3.76
+footprint_correction ON,AR_Batesvill,1.0,555.16,558.38,-3.22
+footprint_correction ON,AR_Batesvill,1.5,554.83,557.73,-2.9
+footprint_correction ON,AR_Batesvill,2.0,556.77,559.67,-2.9
+footprint_correction ON,ND_Northgate,1.0,578.36,581.91,-3.55
+footprint_correction ON,ND_Northgate,1.5,578.04,581.9,-3.87
+footprint_correction ON,ND_Northgate,2.0,579.97,583.84,-3.87
+footprint_correction ON,OK_Goodwell_,1.0,545.43,548.91,-3.48
+footprint_correction ON,OK_Goodwell_,1.5,544.9,548.66,-3.76
+footprint_correction ON,OK_Goodwell_,2.0,546.78,550.64,-3.87

@@ -1,0 +1,49 @@
+case,subset,n,mean_signed_C,MAE_C,RMSE_C,mean_meas_C,mean_model_C,mean_pct,mean_theta,mean_rho_curve_Ccm_W,rho_eff_median_Ccm_W,frac_theta_outside_curve,scenario_theta,scenario_rho_Ccm_W
+MF_III config II sheath silt,all rows I>50 A,4672,-17.158,17.158,17.275,46.798,29.640,-36.558,0.306,51.108,109.277,0.000,,
+MF_III config II sheath silt,quasi-steady,2322,-17.564,17.564,17.627,47.196,29.632,-37.144,0.303,51.221,110.183,0.000,,
+MF_III config II sheath sand,all rows I>50 A,4657,-7.430,12.176,15.110,62.137,54.707,-14.180,0.049,127.399,147.834,0.032,,
+MF_III config II sheath sand,quasi-steady,493,-1.809,10.857,12.663,61.055,59.246,-5.042,0.040,140.670,147.834,0.000,,
+MF_III config II sheath loam,all rows I>50 A,4672,-37.713,37.713,37.809,72.496,34.783,-51.970,0.280,68.311,180.352,0.000,,
+MF_III config II sheath loam,quasi-steady,2035,-37.882,37.882,37.944,72.514,34.632,-52.198,0.281,68.263,181.480,0.000,,
+"MF_IV conductor silt [undisturbed-bedding moisture (MF_III sensor, different run), theta=0.273, rho=52]",all rows I>50 A,5598,-10.717,10.717,10.732,50.751,40.034,-21.138,,,75.771,,0.273,52.285
+"MF_IV conductor silt [near-cable moisture (MF_III sensor, different run), theta=0.310, rho=51]",all rows I>50 A,5598,-11.363,11.363,11.377,50.751,39.388,-22.410,,,75.771,,0.310,50.808
+"MF_IV conductor silt [dry end of lab curve (5th pct of curve range), theta=0.123, rho=65]",all rows I>50 A,5598,-4.922,4.922,4.975,50.751,45.829,-9.723,,,75.771,,0.123,65.221
+"MF_IV conductor silt [undisturbed-bedding moisture (MF_III sensor, different run), theta=0.273, rho=52]",quasi-steady,4273,-10.750,10.750,10.759,50.930,40.181,-21.108,,,75.802,,0.273,52.285
+"MF_IV conductor silt [near-cable moisture (MF_III sensor, different run), theta=0.310, rho=51]",quasi-steady,4273,-11.397,11.397,11.406,50.930,39.533,-22.380,,,75.802,,0.310,50.808
+"MF_IV conductor silt [dry end of lab curve (5th pct of curve range), theta=0.123, rho=65]",quasi-steady,4273,-4.939,4.939,4.965,50.930,45.992,-9.697,,,75.802,,0.123,65.221
+"MF_IV conductor sand [undisturbed-bedding moisture (MF_III sensor, different run), theta=0.118, rho=62]",all rows I>50 A,5598,-21.614,21.614,21.707,65.829,44.214,-32.778,,,106.547,,0.118,61.672
+"MF_IV conductor sand [near-cable moisture (MF_III sensor, different run), theta=0.019, rho=161]",all rows I>50 A,5598,32.117,32.123,32.256,65.829,97.946,48.902,,,106.547,,0.019,160.869
+"MF_IV conductor sand [dry end of lab curve (5th pct of curve range), theta=0.037, rho=100]",all rows I>50 A,5598,-3.023,3.483,3.676,65.829,62.805,-4.516,,,106.547,,0.037,100.145
+"MF_IV conductor sand [undisturbed-bedding moisture (MF_III sensor, different run), theta=0.118, rho=62]",quasi-steady,3637,-22.107,22.107,22.117,66.506,44.399,-33.240,,,106.728,,0.118,61.672
+"MF_IV conductor sand [near-cable moisture (MF_III sensor, different run), theta=0.019, rho=161]",quasi-steady,3637,31.756,31.756,31.790,66.506,98.263,47.756,,,106.728,,0.019,160.869
+"MF_IV conductor sand [dry end of lab curve (5th pct of curve range), theta=0.037, rho=100]",quasi-steady,3637,-3.471,3.471,3.584,66.506,63.035,-5.217,,,106.728,,0.037,100.145
+"MF_IV conductor loam [undisturbed-bedding moisture (MF_III sensor, different run), theta=0.294, rho=67]",all rows I>50 A,5598,-34.754,34.754,34.758,81.603,46.849,-42.608,,,134.202,,0.294,67.441
+"MF_IV conductor loam [near-cable moisture (MF_III sensor, different run), theta=0.281, rho=68]",all rows I>50 A,5598,-34.382,34.382,34.386,81.603,47.221,-42.153,,,134.202,,0.281,68.247
+"MF_IV conductor loam [dry end of lab curve (5th pct of curve range), theta=0.185, rho=82]",all rows I>50 A,5598,-27.879,27.879,27.888,81.603,53.724,-34.187,,,134.202,,0.185,81.987
+"MF_IV conductor loam [undisturbed-bedding moisture (MF_III sensor, different run), theta=0.294, rho=67]",quasi-steady,3611,-34.742,34.742,34.745,81.727,46.985,-42.513,,,134.181,,0.294,67.441
+"MF_IV conductor loam [near-cable moisture (MF_III sensor, different run), theta=0.281, rho=68]",quasi-steady,3611,-34.369,34.369,34.372,81.727,47.358,-42.056,,,134.181,,0.281,68.247
+"MF_IV conductor loam [dry end of lab curve (5th pct of curve range), theta=0.185, rho=82]",quasi-steady,3611,-27.849,27.849,27.854,81.727,53.878,-34.078,,,134.181,,0.185,81.987
+"MF_IV conductor fluidized_backfill [curve median, theta=0.260, rho=57]",all rows I>50 A,5598,-2.799,2.799,2.940,45.053,42.254,-6.220,,,63.500,,0.260,57.307
+"MF_IV conductor fluidized_backfill [dry end of lab curve (5th pct of curve range), theta=0.130, rho=76]",all rows I>50 A,5598,5.688,5.735,5.804,45.053,50.741,12.614,,,63.500,,0.130,75.763
+"MF_IV conductor fluidized_backfill [curve median, theta=0.260, rho=57]",quasi-steady,4021,-2.830,2.830,2.917,45.292,42.462,-6.238,,,63.574,,0.260,57.307
+"MF_IV conductor fluidized_backfill [dry end of lab curve (5th pct of curve range), theta=0.130, rho=76]",quasi-steady,4021,5.683,5.683,5.739,45.292,50.975,12.562,,,63.574,,0.130,75.763
+"SF V conductor [sand undisturbed-sand mean, theta=0.122, rho=61 C cm/W | air: no interior resistance (lower bound)]",all rows I>50 A,12194,-47.489,47.519,48.573,75.005,27.515,-63.053,,,240.698,,,
+"SF V conductor [sand undisturbed-sand mean, theta=0.122, rho=61 C cm/W | air: conduction+radiation, no convection (upper bound)]",all rows I>50 A,12194,-7.529,9.316,11.402,75.005,67.476,-10.196,,,85.377,,,
+"SF V PIPE SURFACE [sand undisturbed-sand mean, rho=61 C cm/W]",all rows I>50 A,12194,-5.498,7.171,8.272,25.250,19.752,-16.380,,,84.972,,,
+"SF V conductor [sand near-cable dried sand mean, theta=0.049, rho=77 C cm/W | air: no interior resistance (lower bound)]",all rows I>50 A,12194,-43.920,43.963,44.976,75.005,31.084,-58.317,,,240.698,,,
+"SF V conductor [sand near-cable dried sand mean, theta=0.049, rho=77 C cm/W | air: conduction+radiation, no convection (upper bound)]",all rows I>50 A,12194,-2.675,6.894,9.542,75.005,72.329,-3.801,,,85.377,,,
+"SF V PIPE SURFACE [sand near-cable dried sand mean, rho=77 C cm/W]",all rows I>50 A,12194,-1.464,5.350,6.709,25.250,23.786,0.454,,,84.972,,,
+"SF V conductor [sand undisturbed-sand mean, theta=0.122, rho=61 C cm/W | air: no interior resistance (lower bound)]",quasi-steady,1759,-49.949,49.949,50.384,78.543,28.595,-63.403,,,245.628,,,
+"SF V conductor [sand undisturbed-sand mean, theta=0.122, rho=61 C cm/W | air: conduction+radiation, no convection (upper bound)]",quasi-steady,1759,-8.291,8.291,9.085,78.543,70.252,-10.320,,,90.307,,,
+"SF V PIPE SURFACE [sand undisturbed-sand mean, rho=61 C cm/W]",quasi-steady,1759,-6.195,6.297,7.158,26.682,20.487,-21.609,,,86.948,,,
+"SF V conductor [sand near-cable dried sand mean, theta=0.049, rho=77 C cm/W | air: no interior resistance (lower bound)]",quasi-steady,1759,-46.226,46.226,46.656,78.543,32.318,-58.653,,,245.628,,,
+"SF V conductor [sand near-cable dried sand mean, theta=0.049, rho=77 C cm/W | air: conduction+radiation, no convection (upper bound)]",quasi-steady,1759,-3.237,4.208,4.802,78.543,75.306,-3.889,,,90.307,,,
+"SF V PIPE SURFACE [sand near-cable dried sand mean, rho=77 C cm/W]",quasi-steady,1759,-1.990,3.480,3.924,26.682,24.692,-5.627,,,86.948,,,
+"SF VI conductor [sand undisturbed-sand mean, theta=0.122, rho=61 C cm/W | grout, conduction]",all rows I>50 A,12194,-18.506,18.925,22.304,62.719,44.213,-26.609,,,106.562,,,
+"SF VI PIPE SURFACE [sand undisturbed-sand mean, rho=61 C cm/W]",all rows I>50 A,12194,-5.205,7.594,9.619,29.948,24.743,-8.523,,,72.158,,,
+"SF VI conductor [sand near-cable dried sand mean, theta=0.049, rho=77 C cm/W | grout, conduction]",all rows I>50 A,12194,-12.344,13.620,16.870,62.719,50.375,-16.897,,,106.562,,,
+"SF VI PIPE SURFACE [sand near-cable dried sand mean, rho=77 C cm/W]",all rows I>50 A,12194,0.449,6.223,8.408,29.948,30.397,11.116,,,72.158,,,
+"SF VI conductor [sand undisturbed-sand mean, theta=0.122, rho=61 C cm/W | grout, conduction]",quasi-steady,1357,-18.384,18.384,20.909,55.662,37.277,-31.442,,,119.532,,,
+"SF VI PIPE SURFACE [sand undisturbed-sand mean, rho=61 C cm/W]",quasi-steady,1357,-7.129,7.159,8.278,28.434,21.306,-23.272,,,85.493,,,
+"SF VI conductor [sand near-cable dried sand mean, theta=0.049, rho=77 C cm/W | grout, conduction]",quasi-steady,1357,-13.521,13.521,15.660,55.662,42.140,-22.856,,,119.532,,,
+"SF VI PIPE SURFACE [sand near-cable dried sand mean, rho=77 C cm/W]",quasi-steady,1357,-2.597,3.376,3.822,28.434,25.837,-7.627,,,85.493,,,

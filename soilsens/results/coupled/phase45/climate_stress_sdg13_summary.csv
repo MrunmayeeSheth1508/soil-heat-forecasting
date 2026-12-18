@@ -1,0 +1,13 @@
+physics,subtag,n_cases,mean_I_star_A,mean_delta_I_A,min_delta_I_A,max_delta_I_A,mean_pct_change
+liquid_vapour,baseline_0C_x1p00,5,540.676,0.000,0.000,0.000,0.000
+liquid_vapour,dry_x0p70,5,539.849,-0.827,-8.862,5.801,-0.173
+liquid_vapour,dry_x0p85,5,539.795,-0.881,-3.491,0.269,-0.163
+liquid_vapour,hotdry_plus2C_x0p85,5,531.921,-8.755,-11.279,-7.788,-1.623
+liquid_vapour,hotdry_plus4C_x0p70,5,524.047,-16.629,-24.438,-9.023,-3.103
+liquid_vapour,warm_plus1C,5,536.744,-3.932,-4.297,-3.545,-0.730
+liquid_vapour,warm_plus2C,5,532.691,-7.985,-8.325,-7.698,-1.480
+liquid_vapour,warm_plus4C,5,524.659,-16.017,-16.650,-14.824,-2.971
+thermal_only,baseline_0C_x1p00,5,543.146,0.000,0.000,0.000,0.000
+thermal_only,dry_x0p70,5,540.579,-2.567,-8.862,-0.806,-0.477
+thermal_only,hotdry_plus4C_x0p70,5,524.449,-18.697,-24.707,-16.113,-3.459
+thermal_only,warm_plus4C,5,527.192,-15.954,-16.392,-14.502,-2.949

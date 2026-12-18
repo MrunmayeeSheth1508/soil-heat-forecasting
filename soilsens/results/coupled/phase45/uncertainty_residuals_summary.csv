@@ -1,0 +1,4 @@
+case,physics,n_trajectories,point_I_star_A,mean_I_star_A,sd_I_star_A,p05_I_star_A,p10_I_star_A,p50_I_star_A,p90_I_star_A,p95_I_star_A,min_I_star_A,max_I_star_A,range_A
+hot:CO_La_Junta_17_WSW:2020-08-12,liquid_vapour,20,524.219,523.935,0.520,523.349,523.411,523.950,524.514,524.756,522.611,524.756,2.145
+hot:CO_La_Junta_17_WSW:2020-08-12,thermal_only,12,,524.642,0.408,524.086,524.219,524.622,525.024,525.145,523.924,525.293,1.368
+rain:NC_Asheville_8_SSW:2021-08-13,liquid_vapour,20,530.396,530.206,0.419,529.576,529.832,530.127,530.691,530.933,529.321,530.933,1.611

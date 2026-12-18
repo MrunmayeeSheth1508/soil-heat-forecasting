@@ -1,0 +1,1217 @@
+station,depth,model,checkpoint_family,n_events,mean_MAE,median_MAE
+AL_Fairhope_3_NE,20 cm,B1,baseline,18,0.9255270822465658,0.7402777777777776
+AL_Fairhope_3_NE,20 cm,B2,baseline,18,0.9271519916432298,0.7054066979372153
+AL_Fairhope_3_NE,20 cm,C2,baseline,18,0.9086047320118129,0.6659284125477114
+AL_Fairhope_3_NE,20 cm,RECON,diagnostic_oracle,18,0.1844412013604125,0.15897320406365656
+AL_Fairhope_3_NE,20 cm,GRU_V1 [purged],purged_corrected,18,0.5872977959179004,0.4037235445446438
+AL_Fairhope_3_NE,20 cm,LGBM_V1 [purged],purged_corrected,18,0.5995420847451494,0.45501706074101267
+AL_Fairhope_3_NE,20 cm,"GRU_V1 (multi-seed, <=60 epochs)",unpurged_historical,18,0.647569180163675,0.48202255037095815
+AL_Fairhope_3_NE,20 cm,GRU_V2 [purged],purged_corrected,18,0.6433663900738861,0.43652547730339897
+AL_Fairhope_3_NE,20 cm,LGBM_V2 [purged],purged_corrected,18,0.6047570262136014,0.4465272874339645
+AL_Fairhope_3_NE,20 cm,"GRU_V2 (multi-seed, <=60 epochs)",unpurged_historical,18,0.6090197463951228,0.43784311965659817
+AL_Fairhope_3_NE,20 cm,GRU_V3 [purged],purged_corrected,18,0.6356823264858118,0.4031320677863227
+AL_Fairhope_3_NE,20 cm,LGBM_V3 [purged],purged_corrected,18,0.5996578320630259,0.4355797900093926
+AL_Fairhope_3_NE,20 cm,"GRU_V3 (multi-seed, <=60 epochs)",unpurged_historical,18,0.5988660026327641,0.4064778663493969
+AL_Fairhope_3_NE,20 cm,GRU_V4 [purged],purged_corrected,18,0.5939941257471584,0.4703812599182129
+AL_Fairhope_3_NE,20 cm,LGBM_V4 [purged],purged_corrected,18,0.5907789728285395,0.42839804800090286
+AL_Fairhope_3_NE,20 cm,"GRU_V4 (multi-seed, <=60 epochs)",unpurged_historical,18,0.6058099506067579,0.49800356229146314
+AL_Gadsden_19_N,20 cm,B1,baseline,13,1.5110042735042732,1.4444444444444444
+AL_Gadsden_19_N,20 cm,B2,baseline,13,1.445163928952991,0.7888961226851853
+AL_Gadsden_19_N,20 cm,C2,baseline,13,1.3683759204985366,0.923859367206508
+AL_Gadsden_19_N,20 cm,RECON,diagnostic_oracle,13,0.24846472877446663,0.2136796210660714
+AL_Gadsden_19_N,20 cm,GRU_V1 [purged],purged_corrected,13,0.8228141833574345,0.8319679896036783
+AL_Gadsden_19_N,20 cm,LGBM_V1 [purged],purged_corrected,13,0.918791391910651,0.8011881510416666
+AL_Gadsden_19_N,20 cm,"GRU_V1 (multi-seed, <=60 epochs)",unpurged_historical,13,0.7870410259632643,0.6933046270299842
+AL_Gadsden_19_N,20 cm,GRU_V2 [purged],purged_corrected,13,0.8133153670873396,0.8454350365532769
+AL_Gadsden_19_N,20 cm,LGBM_V2 [purged],purged_corrected,13,0.9150522916744918,0.9329963260226779
+AL_Gadsden_19_N,20 cm,"GRU_V2 (multi-seed, <=60 epochs)",unpurged_historical,13,0.7260081455578492,0.7619624491091127
+AL_Gadsden_19_N,20 cm,GRU_V3 [purged],purged_corrected,13,0.6964124981154742,0.7529226938883463
+AL_Gadsden_19_N,20 cm,LGBM_V3 [purged],purged_corrected,13,0.887458147146763,0.9233538309733073
+AL_Gadsden_19_N,20 cm,"GRU_V3 (multi-seed, <=60 epochs)",unpurged_historical,13,0.7087065895058831,0.7814077977780943
+AL_Gadsden_19_N,20 cm,GRU_V4 [purged],purged_corrected,13,0.6524877772371993,0.6802135043674045
+AL_Gadsden_19_N,20 cm,LGBM_V4 [purged],purged_corrected,13,0.8689247583731626,0.8921415540907118
+AL_Gadsden_19_N,20 cm,"GRU_V4 (multi-seed, <=60 epochs)",unpurged_historical,13,0.6899931709311287,0.7629706064860026
+AL_Selma_13_WNW,20 cm,B1,baseline,11,1.2592171717171718,1.1069444444444438
+AL_Selma_13_WNW,20 cm,B2,baseline,11,1.1721899989478113,0.7326099537037035
+AL_Selma_13_WNW,20 cm,C2,baseline,11,1.197801091586159,0.7165985551217697
+AL_Selma_13_WNW,20 cm,RECON,diagnostic_oracle,11,0.24442739485403867,0.2057673075660948
+AL_Selma_13_WNW,20 cm,GRU_V1 [purged],purged_corrected,11,0.9430544063298388,1.0292004479302301
+AL_Selma_13_WNW,20 cm,LGBM_V1 [purged],purged_corrected,11,0.859168741438124,0.8742607434590658
+AL_Selma_13_WNW,20 cm,"GRU_V1 (multi-seed, <=60 epochs)",unpurged_historical,11,0.8434431886030769,0.684219969643487
+AL_Selma_13_WNW,20 cm,GRU_V2 [purged],purged_corrected,11,0.9545851211355191,1.0414867401123047
+AL_Selma_13_WNW,20 cm,LGBM_V2 [purged],purged_corrected,11,0.8274077887486929,0.7984710269504123
+AL_Selma_13_WNW,20 cm,"GRU_V2 (multi-seed, <=60 epochs)",unpurged_historical,11,0.7587399908187815,0.7033554359718606
+AL_Selma_13_WNW,20 cm,GRU_V3 [purged],purged_corrected,11,0.6852769273700137,0.6687345504760742
+AL_Selma_13_WNW,20 cm,LGBM_V3 [purged],purged_corrected,11,0.8931159322912042,0.9902758068508573
+AL_Selma_13_WNW,20 cm,"GRU_V3 (multi-seed, <=60 epochs)",unpurged_historical,11,0.6958308673466898,0.6478868943673594
+AL_Selma_13_WNW,20 cm,GRU_V4 [purged],purged_corrected,11,0.6310585050871879,0.5428932507832845
+AL_Selma_13_WNW,20 cm,LGBM_V4 [purged],purged_corrected,11,0.9010032981333105,0.962776607937283
+AL_Selma_13_WNW,20 cm,"GRU_V4 (multi-seed, <=60 epochs)",unpurged_historical,11,0.7212362694820571,0.7202225437870733
+AR_Batesville_8_WNW,20 cm,B1,baseline,18,1.2358553791887126,1.1576984126984127
+AR_Batesville_8_WNW,20 cm,B2,baseline,18,1.3674490646962913,0.9198146962676508
+AR_Batesville_8_WNW,20 cm,C2,baseline,18,1.1445219744596011,0.6622796469571388
+AR_Batesville_8_WNW,20 cm,RECON,diagnostic_oracle,18,0.17192771464783402,0.12652948702035405
+AR_Batesville_8_WNW,20 cm,GRU_V1 [purged],purged_corrected,18,0.8098006654765774,0.5377044677734375
+AR_Batesville_8_WNW,20 cm,LGBM_V1 [purged],purged_corrected,18,0.78372958766413,0.5190871473342653
+AR_Batesville_8_WNW,20 cm,"GRU_V1 (multi-seed, <=60 epochs)",unpurged_historical,18,0.7950784082253796,0.5117490512353402
+AR_Batesville_8_WNW,20 cm,GRU_V2 [purged],purged_corrected,18,0.8122883220068912,0.4777557849884033
+AR_Batesville_8_WNW,20 cm,LGBM_V2 [purged],purged_corrected,18,0.7873458699283435,0.48833621342976885
+AR_Batesville_8_WNW,20 cm,"GRU_V2 (multi-seed, <=60 epochs)",unpurged_historical,18,0.812965447553456,0.5967315744470667
+AR_Batesville_8_WNW,20 cm,GRU_V3 [purged],purged_corrected,18,0.7774056678289897,0.5155514611138238
+AR_Batesville_8_WNW,20 cm,LGBM_V3 [purged],purged_corrected,18,0.7933976665569797,0.5515958997938368
+AR_Batesville_8_WNW,20 cm,"GRU_V3 (multi-seed, <=60 epochs)",unpurged_historical,18,0.7935117246100533,0.47596678910432033
+AR_Batesville_8_WNW,20 cm,GRU_V4 [purged],purged_corrected,18,0.7706800094033788,0.5005552768707275
+AR_Batesville_8_WNW,20 cm,LGBM_V4 [purged],purged_corrected,18,0.7825409086810542,0.5379221704271104
+AR_Batesville_8_WNW,20 cm,"GRU_V4 (multi-seed, <=60 epochs)",unpurged_historical,18,0.788595968785422,0.49087628611811884
+AZ_Elgin_5_S,20 cm,B1,baseline,12,1.7428240740740744,1.8541666666666674
+AZ_Elgin_5_S,20 cm,B2,baseline,12,1.3362515673225308,1.2931640624999996
+AZ_Elgin_5_S,20 cm,C2,baseline,12,1.097371464740066,0.9234814870304088
+AZ_Elgin_5_S,20 cm,RECON,diagnostic_oracle,12,0.7649504477381991,0.6577116990923824
+AZ_Elgin_5_S,20 cm,GRU_V1 [purged],purged_corrected,12,0.698189808262719,0.5890587700737847
+AZ_Elgin_5_S,20 cm,LGBM_V1 [purged],purged_corrected,12,0.9907434163270173,0.9838578965928819
+AZ_Elgin_5_S,20 cm,"GRU_V1 (multi-seed, <=60 epochs)",unpurged_historical,12,0.6762862499849295,0.4824077553219266
+AZ_Elgin_5_S,20 cm,GRU_V2 [purged],purged_corrected,12,0.8310301325939319,0.7108928892347548
+AZ_Elgin_5_S,20 cm,LGBM_V2 [purged],purged_corrected,12,1.0177787807252672,1.0128597153557672
+AZ_Elgin_5_S,20 cm,"GRU_V2 (multi-seed, <=60 epochs)",unpurged_historical,12,0.7321280476487712,0.534038022712425
+AZ_Elgin_5_S,20 cm,GRU_V3 [purged],purged_corrected,12,0.9232392752612077,0.8407487339443631
+AZ_Elgin_5_S,20 cm,LGBM_V3 [purged],purged_corrected,12,0.8782415721151563,0.8814476595984564
+AZ_Elgin_5_S,20 cm,"GRU_V3 (multi-seed, <=60 epochs)",unpurged_historical,12,0.8029570447074043,0.6447336938646104
+AZ_Elgin_5_S,20 cm,GRU_V4 [purged],purged_corrected,12,0.7812326418028936,0.527212487326728
+AZ_Elgin_5_S,20 cm,LGBM_V4 [purged],purged_corrected,12,0.9170446219267667,0.9225722948710123
+AZ_Elgin_5_S,20 cm,"GRU_V4 (multi-seed, <=60 epochs)",unpurged_historical,12,0.8297198595088205,0.5856861626660381
+CA_Merced_23_WSW,20 cm,B1,baseline,7,0.24054605410239224,0.2236111111111111
+CA_Merced_23_WSW,20 cm,B2,baseline,7,0.31319148714890427,0.2644659624413132
+CA_Merced_23_WSW,20 cm,C2,baseline,7,1.403621080634998,1.925426604600856
+CA_Merced_23_WSW,20 cm,RECON,diagnostic_oracle,7,1.0470338768777343,1.3654063521336308
+CA_Merced_23_WSW,20 cm,GRU_V1 [purged],purged_corrected,7,0.383320195014488,0.40857333607143825
+CA_Merced_23_WSW,20 cm,LGBM_V1 [purged],purged_corrected,7,0.41548238972169876,0.26597754160563153
+CA_Merced_23_WSW,20 cm,"GRU_V1 (multi-seed, <=60 epochs)",unpurged_historical,7,0.43731994590351336,0.45381695252877696
+CA_Merced_23_WSW,20 cm,GRU_V2 [purged],purged_corrected,7,0.39137812324905996,0.3710387323943662
+CA_Merced_23_WSW,20 cm,LGBM_V2 [purged],purged_corrected,7,0.426945933633647,0.310961299472385
+CA_Merced_23_WSW,20 cm,"GRU_V2 (multi-seed, <=60 epochs)",unpurged_historical,7,0.37880093019617517,0.38288396376150624
+CA_Merced_23_WSW,20 cm,GRU_V3 [purged],purged_corrected,7,0.39900778506176865,0.3043600188361274
+CA_Merced_23_WSW,20 cm,LGBM_V3 [purged],purged_corrected,7,0.43872596064643676,0.2695005204942491
+CA_Merced_23_WSW,20 cm,"GRU_V3 (multi-seed, <=60 epochs)",unpurged_historical,7,0.35349405645142634,0.25711552302042645
+CA_Merced_23_WSW,20 cm,GRU_V4 [purged],purged_corrected,7,0.33161929315724364,0.1449329588148329
+CA_Merced_23_WSW,20 cm,LGBM_V4 [purged],purged_corrected,7,0.3686663201530588,0.22305038240220812
+CA_Merced_23_WSW,20 cm,"GRU_V4 (multi-seed, <=60 epochs)",unpurged_historical,7,0.41103199075698427,0.25811979505750865
+CA_Santa_Barbara_11_W,20 cm,B1,baseline,16,0.738662705399061,0.6368055555555561
+CA_Santa_Barbara_11_W,20 cm,B2,baseline,16,0.5009355983045012,0.4395037615740741
+CA_Santa_Barbara_11_W,20 cm,C2,baseline,16,0.8368271822093486,0.46585223319053115
+CA_Santa_Barbara_11_W,20 cm,RECON,diagnostic_oracle,16,0.7010572598617513,0.3487826249900424
+CA_Santa_Barbara_11_W,20 cm,GRU_V1 [purged],purged_corrected,16,0.36903452983997614,0.3030593262778388
+CA_Santa_Barbara_11_W,20 cm,LGBM_V1 [purged],purged_corrected,16,0.2677505516996593,0.25660157203674316
+CA_Santa_Barbara_11_W,20 cm,"GRU_V1 (multi-seed, <=60 epochs)",unpurged_historical,16,0.32929184601045114,0.31721456404085513
+CA_Santa_Barbara_11_W,20 cm,GRU_V2 [purged],purged_corrected,16,0.32590373446917126,0.22567991415659588
+CA_Santa_Barbara_11_W,20 cm,LGBM_V2 [purged],purged_corrected,16,0.26267794207181544,0.2336796522140503
+CA_Santa_Barbara_11_W,20 cm,"GRU_V2 (multi-seed, <=60 epochs)",unpurged_historical,16,0.3130483868676172,0.27094066584551774
+CA_Santa_Barbara_11_W,20 cm,GRU_V3 [purged],purged_corrected,16,0.46335736621340307,0.41022841135660804
+CA_Santa_Barbara_11_W,20 cm,LGBM_V3 [purged],purged_corrected,16,0.34272110301284164,0.35075624783833825
+CA_Santa_Barbara_11_W,20 cm,"GRU_V3 (multi-seed, <=60 epochs)",unpurged_historical,16,0.42051855868421373,0.3413482462918317
+CA_Santa_Barbara_11_W,20 cm,GRU_V4 [purged],purged_corrected,16,0.40660306848643907,0.3537716865539551
+CA_Santa_Barbara_11_W,20 cm,LGBM_V4 [purged],purged_corrected,16,0.3401503525499447,0.34843813048468697
+CA_Santa_Barbara_11_W,20 cm,"GRU_V4 (multi-seed, <=60 epochs)",unpurged_historical,16,0.3929559976429945,0.3153614203135172
+CA_Yosemite_Village_12_W,20 cm,B1,baseline,23,0.49908031723888513,0.3590909090909082
+CA_Yosemite_Village_12_W,20 cm,B2,baseline,23,0.5287823591270114,0.4468750000000011
+CA_Yosemite_Village_12_W,20 cm,C2,baseline,23,1.4881291267479184,1.5039730699975946
+CA_Yosemite_Village_12_W,20 cm,RECON,diagnostic_oracle,23,1.143152293019331,0.9510580008812158
+CA_Yosemite_Village_12_W,20 cm,GRU_V1 [purged],purged_corrected,23,0.5497618350910233,0.5681401888529459
+CA_Yosemite_Village_12_W,20 cm,LGBM_V1 [purged],purged_corrected,23,0.5100973827189897,0.3604235914018419
+CA_Yosemite_Village_12_W,20 cm,"GRU_V1 (multi-seed, <=60 epochs)",unpurged_historical,23,0.48290676579293945,0.44700157281124225
+CA_Yosemite_Village_12_W,20 cm,GRU_V2 [purged],purged_corrected,23,0.5014707494186706,0.4594963921440972
+CA_Yosemite_Village_12_W,20 cm,LGBM_V2 [purged],purged_corrected,23,0.5095951234291307,0.36390871471828884
+CA_Yosemite_Village_12_W,20 cm,"GRU_V2 (multi-seed, <=60 epochs)",unpurged_historical,23,0.517757798903799,0.43140002792956783
+CA_Yosemite_Village_12_W,20 cm,GRU_V3 [purged],purged_corrected,23,0.46339484136523224,0.4237305323282878
+CA_Yosemite_Village_12_W,20 cm,LGBM_V3 [purged],purged_corrected,23,0.5345453664472981,0.4239924218919542
+CA_Yosemite_Village_12_W,20 cm,"GRU_V3 (multi-seed, <=60 epochs)",unpurged_historical,23,0.48870164582642434,0.44309531317816847
+CA_Yosemite_Village_12_W,20 cm,GRU_V4 [purged],purged_corrected,23,0.4626172223608872,0.36213371488783097
+CA_Yosemite_Village_12_W,20 cm,LGBM_V4 [purged],purged_corrected,23,0.5407138559208441,0.4197970496283637
+CA_Yosemite_Village_12_W,20 cm,"GRU_V4 (multi-seed, <=60 epochs)",unpurged_historical,23,0.5086112119480016,0.48046424653795033
+CO_Cortez_8_SE,20 cm,B1,baseline,28,1.0493551587301586,1.0347222222222223
+CO_Cortez_8_SE,20 cm,B2,baseline,28,0.8782686425264549,0.931293402777778
+CO_Cortez_8_SE,20 cm,C2,baseline,28,0.6546079771078305,0.5676860097853309
+CO_Cortez_8_SE,20 cm,RECON,diagnostic_oracle,28,0.4003202737449593,0.37244263200376726
+CO_Cortez_8_SE,20 cm,GRU_V1 [purged],purged_corrected,28,0.6068088118992154,0.6261061562432183
+CO_Cortez_8_SE,20 cm,LGBM_V1 [purged],purged_corrected,28,0.6162587243413169,0.5744042661454942
+CO_Cortez_8_SE,20 cm,"GRU_V1 (multi-seed, <=60 epochs)",unpurged_historical,28,0.5108945499021539,0.5019660349245425
+CO_Cortez_8_SE,20 cm,GRU_V2 [purged],purged_corrected,28,0.6812166864909822,0.6937269634670682
+CO_Cortez_8_SE,20 cm,LGBM_V2 [purged],purged_corrected,28,0.6120851437250773,0.5780443615383573
+CO_Cortez_8_SE,20 cm,"GRU_V2 (multi-seed, <=60 epochs)",unpurged_historical,28,0.5784197285692528,0.5766849782731798
+CO_Cortez_8_SE,20 cm,GRU_V3 [purged],purged_corrected,28,0.5333657785067482,0.5112610658009847
+CO_Cortez_8_SE,20 cm,LGBM_V3 [purged],purged_corrected,28,0.5604629213847812,0.5435146225823296
+CO_Cortez_8_SE,20 cm,"GRU_V3 (multi-seed, <=60 epochs)",unpurged_historical,28,0.5536379968678509,0.5475061955275359
+CO_Cortez_8_SE,20 cm,GRU_V4 [purged],purged_corrected,28,0.5944549796127138,0.5824136734008789
+CO_Cortez_8_SE,20 cm,LGBM_V4 [purged],purged_corrected,28,0.5557259557739136,0.5408791965908475
+CO_Cortez_8_SE,20 cm,"GRU_V4 (multi-seed, <=60 epochs)",unpurged_historical,28,0.5496996961258075,0.546797098936858
+CO_Dinosaur_2_E,20 cm,B1,baseline,27,0.8224279835390945,0.8069444444444431
+CO_Dinosaur_2_E,20 cm,B2,baseline,27,0.883031750424942,0.7362051504629623
+CO_Dinosaur_2_E,20 cm,C2,baseline,27,1.338659782149185,1.4672726749531857
+CO_Dinosaur_2_E,20 cm,RECON,diagnostic_oracle,27,0.8124593204013261,0.8444420590303758
+CO_Dinosaur_2_E,20 cm,GRU_V1 [purged],purged_corrected,27,0.6083301153693179,0.5989457236395942
+CO_Dinosaur_2_E,20 cm,LGBM_V1 [purged],purged_corrected,27,0.6558076658366638,0.5242439375983344
+CO_Dinosaur_2_E,20 cm,"GRU_V1 (multi-seed, <=60 epochs)",unpurged_historical,27,0.5983238960162766,0.5130834579467773
+CO_Dinosaur_2_E,20 cm,GRU_V2 [purged],purged_corrected,27,0.6036081078611774,0.5307332674662272
+CO_Dinosaur_2_E,20 cm,LGBM_V2 [purged],purged_corrected,27,0.6588224363915715,0.5715810987684462
+CO_Dinosaur_2_E,20 cm,"GRU_V2 (multi-seed, <=60 epochs)",unpurged_historical,27,0.5801409440439588,0.5107957080558494
+CO_Dinosaur_2_E,20 cm,GRU_V3 [purged],purged_corrected,27,0.5580003712893514,0.4700459904140896
+CO_Dinosaur_2_E,20 cm,LGBM_V3 [purged],purged_corrected,27,0.6345000355331988,0.5769831869337294
+CO_Dinosaur_2_E,20 cm,"GRU_V3 (multi-seed, <=60 epochs)",unpurged_historical,27,0.5673344819634049,0.47131906615363234
+CO_Dinosaur_2_E,20 cm,GRU_V4 [purged],purged_corrected,27,0.590551434230412,0.4918265872531467
+CO_Dinosaur_2_E,20 cm,LGBM_V4 [purged],purged_corrected,27,0.6294355578873874,0.5592470698886447
+CO_Dinosaur_2_E,20 cm,"GRU_V4 (multi-seed, <=60 epochs)",unpurged_historical,27,0.5508679354305293,0.4248242201628509
+CO_La_Junta_17_WSW,20 cm,B1,baseline,27,0.8060699588477369,0.7277777777777783
+CO_La_Junta_17_WSW,20 cm,B2,baseline,27,0.7609321416323733,0.6850983796296324
+CO_La_Junta_17_WSW,20 cm,C2,baseline,27,0.6314767762681259,0.3623758891053329
+CO_La_Junta_17_WSW,20 cm,RECON,diagnostic_oracle,27,0.24509954695055075,0.2496994058382558
+CO_La_Junta_17_WSW,20 cm,GRU_V1 [purged],purged_corrected,27,0.4441913018010771,0.3936913278367784
+CO_La_Junta_17_WSW,20 cm,LGBM_V1 [purged],purged_corrected,27,0.5801962187260757,0.47295093536376953
+CO_La_Junta_17_WSW,20 cm,"GRU_V1 (multi-seed, <=60 epochs)",unpurged_historical,27,0.4015484319792853,0.31509201173429136
+CO_La_Junta_17_WSW,20 cm,GRU_V2 [purged],purged_corrected,27,0.47189424508883626,0.41556305355495876
+CO_La_Junta_17_WSW,20 cm,LGBM_V2 [purged],purged_corrected,27,0.5788074059741487,0.4913636843363444
+CO_La_Junta_17_WSW,20 cm,"GRU_V2 (multi-seed, <=60 epochs)",unpurged_historical,27,0.42969357607623027,0.36876198097511576
+CO_La_Junta_17_WSW,20 cm,GRU_V3 [purged],purged_corrected,27,0.4260036398353891,0.35779470867580837
+CO_La_Junta_17_WSW,20 cm,LGBM_V3 [purged],purged_corrected,27,0.5918414651611705,0.47213898764716256
+CO_La_Junta_17_WSW,20 cm,"GRU_V3 (multi-seed, <=60 epochs)",unpurged_historical,27,0.43610819973899834,0.3923514242525454
+CO_La_Junta_17_WSW,20 cm,GRU_V4 [purged],purged_corrected,27,0.4619353099614995,0.39840616120232475
+CO_La_Junta_17_WSW,20 cm,LGBM_V4 [purged],purged_corrected,27,0.5841785605552265,0.5135183334350586
+CO_La_Junta_17_WSW,20 cm,"GRU_V4 (multi-seed, <=60 epochs)",unpurged_historical,27,0.4233155525270313,0.39835159425382266
+CO_Montrose_11_ENE,20 cm,B1,baseline,30,1.0322222222222224,1.00625
+CO_Montrose_11_ENE,20 cm,B2,baseline,30,0.9028185657417429,0.8709129050925926
+CO_Montrose_11_ENE,20 cm,C2,baseline,30,1.011846898404412,0.7349216079252354
+CO_Montrose_11_ENE,20 cm,RECON,diagnostic_oracle,30,0.5514246926158347,0.49093646826439197
+CO_Montrose_11_ENE,20 cm,GRU_V1 [purged],purged_corrected,30,0.644630100108959,0.5636624230278863
+CO_Montrose_11_ENE,20 cm,LGBM_V1 [purged],purged_corrected,30,0.6626141088980214,0.5370801024966769
+CO_Montrose_11_ENE,20 cm,"GRU_V1 (multi-seed, <=60 epochs)",unpurged_historical,30,0.5834287705980701,0.4079954138508549
+CO_Montrose_11_ENE,20 cm,GRU_V2 [purged],purged_corrected,30,0.696491473250919,0.644144164191352
+CO_Montrose_11_ENE,20 cm,LGBM_V2 [purged],purged_corrected,30,0.6648155742221409,0.5631321536170112
+CO_Montrose_11_ENE,20 cm,"GRU_V2 (multi-seed, <=60 epochs)",unpurged_historical,30,0.6300478312704297,0.5491462548573811
+CO_Montrose_11_ENE,20 cm,GRU_V3 [purged],purged_corrected,30,0.5832456573292061,0.5147667990790472
+CO_Montrose_11_ENE,20 cm,LGBM_V3 [purged],purged_corrected,30,0.6452569506786489,0.5598878595564101
+CO_Montrose_11_ENE,20 cm,"GRU_V3 (multi-seed, <=60 epochs)",unpurged_historical,30,0.5860059005978667,0.5183347242849844
+CO_Montrose_11_ENE,20 cm,GRU_V4 [purged],purged_corrected,30,0.6536632995914531,0.5524920887417264
+CO_Montrose_11_ENE,20 cm,LGBM_V4 [purged],purged_corrected,30,0.646921267332854,0.541682137383355
+CO_Montrose_11_ENE,20 cm,"GRU_V4 (multi-seed, <=60 epochs)",unpurged_historical,30,0.5734361593370084,0.4626518134717588
+GA_Watkinsville_5_SSE,20 cm,B1,baseline,16,0.994750936172591,0.8463095238095238
+GA_Watkinsville_5_SSE,20 cm,B2,baseline,16,0.9414161192626618,0.6879415162852099
+GA_Watkinsville_5_SSE,20 cm,C2,baseline,16,0.8330511913553139,0.5014427244600943
+GA_Watkinsville_5_SSE,20 cm,RECON,diagnostic_oracle,16,0.2527021637051093,0.227013020207524
+GA_Watkinsville_5_SSE,20 cm,GRU_V1 [purged],purged_corrected,16,0.5722847697940311,0.4418104224734836
+GA_Watkinsville_5_SSE,20 cm,LGBM_V1 [purged],purged_corrected,16,0.6342562220462638,0.5275786187913682
+GA_Watkinsville_5_SSE,20 cm,"GRU_V1 (multi-seed, <=60 epochs)",unpurged_historical,16,0.5689639181582704,0.4291163780071117
+GA_Watkinsville_5_SSE,20 cm,GRU_V2 [purged],purged_corrected,16,0.6064409793862394,0.5015687806265695
+GA_Watkinsville_5_SSE,20 cm,LGBM_V2 [purged],purged_corrected,16,0.6466374506852837,0.5274707476298014
+GA_Watkinsville_5_SSE,20 cm,"GRU_V2 (multi-seed, <=60 epochs)",unpurged_historical,16,0.5992585761385274,0.436292705712495
+GA_Watkinsville_5_SSE,20 cm,GRU_V3 [purged],purged_corrected,16,0.5324167901528061,0.44386692198496014
+GA_Watkinsville_5_SSE,20 cm,LGBM_V3 [purged],purged_corrected,16,0.6116777882416349,0.5204418399524241
+GA_Watkinsville_5_SSE,20 cm,"GRU_V3 (multi-seed, <=60 epochs)",unpurged_historical,16,0.5388714032815798,0.37793072506233505
+GA_Watkinsville_5_SSE,20 cm,GRU_V4 [purged],purged_corrected,16,0.5866987329323687,0.4755206970941453
+GA_Watkinsville_5_SSE,20 cm,LGBM_V4 [purged],purged_corrected,16,0.6162094970237695,0.5081230097906504
+GA_Watkinsville_5_SSE,20 cm,"GRU_V4 (multi-seed, <=60 epochs)",unpurged_historical,16,0.5425087430340956,0.422834246246903
+IL_Champaign_9_SW,20 cm,B1,baseline,15,1.0799074074074075,1.0111111111111104
+IL_Champaign_9_SW,20 cm,B2,baseline,15,1.1857938724503485,1.3180266203703692
+IL_Champaign_9_SW,20 cm,C2,baseline,15,1.166629863624882,0.8401184711319666
+IL_Champaign_9_SW,20 cm,RECON,diagnostic_oracle,15,0.13387378266649858,0.1130312496261988
+IL_Champaign_9_SW,20 cm,GRU_V1 [purged],purged_corrected,15,0.8489031668062563,0.6366766823662652
+IL_Champaign_9_SW,20 cm,LGBM_V1 [purged],purged_corrected,15,0.8823134704872415,0.727702882554796
+IL_Champaign_9_SW,20 cm,"GRU_V1 (multi-seed, <=60 epochs)",unpurged_historical,15,0.8558459882382992,0.6101358378375018
+IL_Champaign_9_SW,20 cm,GRU_V2 [purged],purged_corrected,15,0.8499678240882027,0.6757756339179145
+IL_Champaign_9_SW,20 cm,LGBM_V2 [purged],purged_corrected,15,0.9150813296989158,0.8709867265489366
+IL_Champaign_9_SW,20 cm,"GRU_V2 (multi-seed, <=60 epochs)",unpurged_historical,15,0.8541207248781933,0.6681586371527777
+IL_Champaign_9_SW,20 cm,GRU_V3 [purged],purged_corrected,15,0.8153837928065549,0.5993115107218424
+IL_Champaign_9_SW,20 cm,LGBM_V3 [purged],purged_corrected,15,0.9366898421887998,0.877544191148546
+IL_Champaign_9_SW,20 cm,"GRU_V3 (multi-seed, <=60 epochs)",unpurged_historical,15,0.8328792283564437,0.6285218486079464
+IL_Champaign_9_SW,20 cm,GRU_V4 [purged],purged_corrected,15,0.8692810835661712,0.5310952398512099
+IL_Champaign_9_SW,20 cm,LGBM_V4 [purged],purged_corrected,15,0.9046134445402356,0.8373957739935981
+IL_Champaign_9_SW,20 cm,"GRU_V4 (multi-seed, <=60 epochs)",unpurged_historical,15,0.861970517076092,0.565639919704861
+IN_Bedford_5_WNW,20 cm,B1,baseline,22,0.8086806908645546,0.6553305946791869
+IN_Bedford_5_WNW,20 cm,B2,baseline,22,0.8872221584373541,0.7096994417843334
+IN_Bedford_5_WNW,20 cm,C2,baseline,22,0.9816565686085408,1.0000368227875966
+IN_Bedford_5_WNW,20 cm,RECON,diagnostic_oracle,22,0.3388314784063554,0.29585369930053296
+IN_Bedford_5_WNW,20 cm,GRU_V1 [purged],purged_corrected,22,0.5757525815109097,0.5445293055640327
+IN_Bedford_5_WNW,20 cm,LGBM_V1 [purged],purged_corrected,22,0.6318279596693549,0.5145954291025798
+IN_Bedford_5_WNW,20 cm,"GRU_V1 (multi-seed, <=60 epochs)",unpurged_historical,22,0.5526123294003952,0.5591104472125018
+IN_Bedford_5_WNW,20 cm,GRU_V2 [purged],purged_corrected,22,0.5372800494326216,0.5554709169599745
+IN_Bedford_5_WNW,20 cm,LGBM_V2 [purged],purged_corrected,22,0.6173907622972498,0.5006365776062012
+IN_Bedford_5_WNW,20 cm,"GRU_V2 (multi-seed, <=60 epochs)",unpurged_historical,22,0.5953684326443729,0.5710242765921133
+IN_Bedford_5_WNW,20 cm,GRU_V3 [purged],purged_corrected,22,0.5351531972094562,0.46383187505933976
+IN_Bedford_5_WNW,20 cm,LGBM_V3 [purged],purged_corrected,22,0.6399838156468216,0.5636435084872775
+IN_Bedford_5_WNW,20 cm,"GRU_V3 (multi-seed, <=60 epochs)",unpurged_historical,22,0.5440109708708506,0.46128273893285676
+IN_Bedford_5_WNW,20 cm,GRU_V4 [purged],purged_corrected,22,0.6083293541678481,0.6326776345570881
+IN_Bedford_5_WNW,20 cm,LGBM_V4 [purged],purged_corrected,22,0.6202007730289425,0.520188119676378
+IN_Bedford_5_WNW,20 cm,"GRU_V4 (multi-seed, <=60 epochs)",unpurged_historical,22,0.5709781406518607,0.5047697491115994
+KS_Oakley_19_SSW,20 cm,B1,baseline,9,0.5650780682643426,0.4638888888888889
+KS_Oakley_19_SSW,20 cm,B2,baseline,9,0.5728727910917454,0.6204861111111108
+KS_Oakley_19_SSW,20 cm,C2,baseline,9,0.5241029273877674,0.4619729975992362
+KS_Oakley_19_SSW,20 cm,RECON,diagnostic_oracle,9,0.12314584826807105,0.0904359224945137
+KS_Oakley_19_SSW,20 cm,GRU_V1 [purged],purged_corrected,9,0.48076966939495364,0.38621913062201607
+KS_Oakley_19_SSW,20 cm,LGBM_V1 [purged],purged_corrected,9,0.5452882897273822,0.42052359051174587
+KS_Oakley_19_SSW,20 cm,"GRU_V1 (multi-seed, <=60 epochs)",unpurged_historical,9,0.4741788386317437,0.46002100132129814
+KS_Oakley_19_SSW,20 cm,GRU_V2 [purged],purged_corrected,9,0.5088017793695565,0.485877619849311
+KS_Oakley_19_SSW,20 cm,LGBM_V2 [purged],purged_corrected,9,0.583970109881399,0.3997088803185357
+KS_Oakley_19_SSW,20 cm,"GRU_V2 (multi-seed, <=60 epochs)",unpurged_historical,9,0.552261320190088,0.5625940075627079
+KS_Oakley_19_SSW,20 cm,GRU_V3 [purged],purged_corrected,9,0.5068848258616185,0.5359564887152778
+KS_Oakley_19_SSW,20 cm,LGBM_V3 [purged],purged_corrected,9,0.5799471303095571,0.48110442691379124
+KS_Oakley_19_SSW,20 cm,"GRU_V3 (multi-seed, <=60 epochs)",unpurged_historical,9,0.5468469939835566,0.6188960251984773
+KS_Oakley_19_SSW,20 cm,GRU_V4 [purged],purged_corrected,9,0.5178777109304025,0.4266890949673123
+KS_Oakley_19_SSW,20 cm,LGBM_V4 [purged],purged_corrected,9,0.5776817348441441,0.5242841508653429
+KS_Oakley_19_SSW,20 cm,"GRU_V4 (multi-seed, <=60 epochs)",unpurged_historical,9,0.5498649695975185,0.6370178152013708
+LA_Lafayette_13_SE,20 cm,B1,baseline,30,0.8045898539384455,0.5868055555555554
+LA_Lafayette_13_SE,20 cm,B2,baseline,30,0.7366712344863932,0.6025245949074076
+LA_Lafayette_13_SE,20 cm,C2,baseline,30,0.8800188095489454,0.6459494658599004
+LA_Lafayette_13_SE,20 cm,RECON,diagnostic_oracle,30,0.46213692471284384,0.4081967340464566
+LA_Lafayette_13_SE,20 cm,GRU_V1 [purged],purged_corrected,30,0.5655511087219605,0.5095796055263944
+LA_Lafayette_13_SE,20 cm,LGBM_V1 [purged],purged_corrected,30,0.5317136325435708,0.4747462537553575
+LA_Lafayette_13_SE,20 cm,"GRU_V1 (multi-seed, <=60 epochs)",unpurged_historical,30,0.535177694194484,0.4424717558754815
+LA_Lafayette_13_SE,20 cm,GRU_V2 [purged],purged_corrected,30,0.5271161452270016,0.44657508532206214
+LA_Lafayette_13_SE,20 cm,LGBM_V2 [purged],purged_corrected,30,0.5265506761485733,0.4747413529290093
+LA_Lafayette_13_SE,20 cm,"GRU_V2 (multi-seed, <=60 epochs)",unpurged_historical,30,0.526310517743989,0.4160815786432337
+LA_Lafayette_13_SE,20 cm,GRU_V3 [purged],purged_corrected,30,0.5453796812688303,0.42747316095564103
+LA_Lafayette_13_SE,20 cm,LGBM_V3 [purged],purged_corrected,30,0.5494697694984897,0.41797273688846165
+LA_Lafayette_13_SE,20 cm,"GRU_V3 (multi-seed, <=60 epochs)",unpurged_historical,30,0.5510967275678043,0.45288328329722083
+LA_Lafayette_13_SE,20 cm,GRU_V4 [purged],purged_corrected,30,0.5457425714720646,0.39370066589779323
+LA_Lafayette_13_SE,20 cm,LGBM_V4 [purged],purged_corrected,30,0.5440684130742764,0.43310297860039604
+LA_Lafayette_13_SE,20 cm,"GRU_V4 (multi-seed, <=60 epochs)",unpurged_historical,30,0.5628657895406418,0.4373702517262211
+MO_Chillicothe_22_ENE,20 cm,B1,baseline,22,0.7561237373737371,0.5479166666666664
+MO_Chillicothe_22_ENE,20 cm,B2,baseline,22,0.8599921743476425,0.8686631944444425
+MO_Chillicothe_22_ENE,20 cm,C2,baseline,22,0.8483302176658171,0.6588706277084118
+MO_Chillicothe_22_ENE,20 cm,RECON,diagnostic_oracle,22,0.24900721117424895,0.19941503612398986
+MO_Chillicothe_22_ENE,20 cm,GRU_V1 [purged],purged_corrected,22,0.5091437902113405,0.41296516524420845
+MO_Chillicothe_22_ENE,20 cm,LGBM_V1 [purged],purged_corrected,22,0.5338656432700879,0.5368595388200548
+MO_Chillicothe_22_ENE,20 cm,"GRU_V1 (multi-seed, <=60 epochs)",unpurged_historical,22,0.4805855560383009,0.3917971341698258
+MO_Chillicothe_22_ENE,20 cm,GRU_V2 [purged],purged_corrected,22,0.4816108671101657,0.3897005054685805
+MO_Chillicothe_22_ENE,20 cm,LGBM_V2 [purged],purged_corrected,22,0.5184095261072871,0.46001987987094456
+MO_Chillicothe_22_ENE,20 cm,"GRU_V2 (multi-seed, <=60 epochs)",unpurged_historical,22,0.4839316342615519,0.3899556751604434
+MO_Chillicothe_22_ENE,20 cm,GRU_V3 [purged],purged_corrected,22,0.4342080535310688,0.3880649142795139
+MO_Chillicothe_22_ENE,20 cm,LGBM_V3 [purged],purged_corrected,22,0.5380412713445798,0.4676459895239936
+MO_Chillicothe_22_ENE,20 cm,"GRU_V3 (multi-seed, <=60 epochs)",unpurged_historical,22,0.47216018903937795,0.4096884771629616
+MO_Chillicothe_22_ENE,20 cm,GRU_V4 [purged],purged_corrected,22,0.4695304571980177,0.39256466759575737
+MO_Chillicothe_22_ENE,20 cm,LGBM_V4 [purged],purged_corrected,22,0.5443394942717118,0.5206380420260959
+MO_Chillicothe_22_ENE,20 cm,"GRU_V4 (multi-seed, <=60 epochs)",unpurged_historical,22,0.4521331160959571,0.42673330836825907
+MS_Newton_5_ENE,20 cm,B1,baseline,7,1.0537698412698417,1.075000000000001
+MS_Newton_5_ENE,20 cm,B2,baseline,7,0.7090773809523807,0.7264756944444459
+MS_Newton_5_ENE,20 cm,C2,baseline,7,0.7536930107079034,0.7484220004988961
+MS_Newton_5_ENE,20 cm,RECON,diagnostic_oracle,7,0.5591883117034601,0.5900142427677253
+MS_Newton_5_ENE,20 cm,GRU_V1 [purged],purged_corrected,7,0.683844562560793,0.5516127480400933
+MS_Newton_5_ENE,20 cm,LGBM_V1 [purged],purged_corrected,7,0.6528447544763958,0.4088427755567763
+MS_Newton_5_ENE,20 cm,"GRU_V1 (multi-seed, <=60 epochs)",unpurged_historical,7,0.6750068563632864,0.5636064741346571
+MS_Newton_5_ENE,20 cm,GRU_V2 [purged],purged_corrected,7,0.6899922650957865,0.5976236661275228
+MS_Newton_5_ENE,20 cm,LGBM_V2 [purged],purged_corrected,7,0.6522549144805424,0.42201662063598633
+MS_Newton_5_ENE,20 cm,"GRU_V2 (multi-seed, <=60 epochs)",unpurged_historical,7,0.6893645657433405,0.6246261949892399
+MS_Newton_5_ENE,20 cm,GRU_V3 [purged],purged_corrected,7,0.636039067828466,0.6426610416836209
+MS_Newton_5_ENE,20 cm,LGBM_V3 [purged],purged_corrected,7,0.6636399144218083,0.4485233624776204
+MS_Newton_5_ENE,20 cm,"GRU_V3 (multi-seed, <=60 epochs)",unpurged_historical,7,0.6636018273691653,0.48971043692694766
+MS_Newton_5_ENE,20 cm,GRU_V4 [purged],purged_corrected,7,0.7166352726164319,0.5319724612765842
+MS_Newton_5_ENE,20 cm,LGBM_V4 [purged],purged_corrected,7,0.646014938278804,0.45607450273301864
+MS_Newton_5_ENE,20 cm,"GRU_V4 (multi-seed, <=60 epochs)",unpurged_historical,7,0.7029307178719335,0.5608355910689742
+MT_Lewistown_42_WSW,20 cm,B1,baseline,22,0.5422348484848485,0.4395833333333332
+MT_Lewistown_42_WSW,20 cm,B2,baseline,22,0.5096537584861295,0.3964265046296299
+MT_Lewistown_42_WSW,20 cm,C2,baseline,22,1.1085218966635628,1.1367102555578144
+MT_Lewistown_42_WSW,20 cm,RECON,diagnostic_oracle,22,0.5911432988476415,0.4426036753681083
+MT_Lewistown_42_WSW,20 cm,GRU_V1 [purged],purged_corrected,22,0.37069158602242513,0.26911265320248073
+MT_Lewistown_42_WSW,20 cm,LGBM_V1 [purged],purged_corrected,22,0.4528499540656503,0.4025491608513726
+MT_Lewistown_42_WSW,20 cm,"GRU_V1 (multi-seed, <=60 epochs)",unpurged_historical,22,0.3995375786265139,0.2985673127350984
+MT_Lewistown_42_WSW,20 cm,GRU_V2 [purged],purged_corrected,22,0.38946649371975606,0.2804156939188639
+MT_Lewistown_42_WSW,20 cm,LGBM_V2 [purged],purged_corrected,22,0.4513676807735907,0.4144326448440552
+MT_Lewistown_42_WSW,20 cm,"GRU_V2 (multi-seed, <=60 epochs)",unpurged_historical,22,0.42968585224264005,0.34005867993390115
+MT_Lewistown_42_WSW,20 cm,GRU_V3 [purged],purged_corrected,22,0.4016542684550238,0.2893529070748223
+MT_Lewistown_42_WSW,20 cm,LGBM_V3 [purged],purged_corrected,22,0.45152880416976077,0.4298558632532755
+MT_Lewistown_42_WSW,20 cm,"GRU_V3 (multi-seed, <=60 epochs)",unpurged_historical,22,0.4071930475307234,0.29581499099731445
+MT_Lewistown_42_WSW,20 cm,GRU_V4 [purged],purged_corrected,22,0.3905927636707672,0.2542673481835259
+MT_Lewistown_42_WSW,20 cm,LGBM_V4 [purged],purged_corrected,22,0.4610531628131866,0.42761545711093474
+MT_Lewistown_42_WSW,20 cm,"GRU_V4 (multi-seed, <=60 epochs)",unpurged_historical,22,0.4167604112263881,0.28408347456543537
+MT_Wolf_Point_29_ENE,20 cm,B1,baseline,11,0.9143939393939395,0.8999999999999998
+MT_Wolf_Point_29_ENE,20 cm,B2,baseline,11,1.0258496422558927,1.0752314814814838
+MT_Wolf_Point_29_ENE,20 cm,C2,baseline,11,1.0234832574606203,0.51222543397235
+MT_Wolf_Point_29_ENE,20 cm,RECON,diagnostic_oracle,11,0.1661677399097561,0.1552858413995457
+MT_Wolf_Point_29_ENE,20 cm,GRU_V1 [purged],purged_corrected,11,0.7390286055478182,0.5250107447306315
+MT_Wolf_Point_29_ENE,20 cm,LGBM_V1 [purged],purged_corrected,11,0.7776976871972132,0.8532887034946017
+MT_Wolf_Point_29_ENE,20 cm,"GRU_V1 (multi-seed, <=60 epochs)",unpurged_historical,11,0.7533900657486835,0.5223485717067012
+MT_Wolf_Point_29_ENE,20 cm,GRU_V2 [purged],purged_corrected,11,0.7086391641636087,0.5793237686157227
+MT_Wolf_Point_29_ENE,20 cm,LGBM_V2 [purged],purged_corrected,11,0.7620496629464505,0.7848257488674588
+MT_Wolf_Point_29_ENE,20 cm,"GRU_V2 (multi-seed, <=60 epochs)",unpurged_historical,11,0.7319524384508228,0.4941821981359411
+MT_Wolf_Point_29_ENE,20 cm,GRU_V3 [purged],purged_corrected,11,0.734478391782202,0.5276123682657877
+MT_Wolf_Point_29_ENE,20 cm,LGBM_V3 [purged],purged_corrected,11,0.7333733505672878,0.7721222771538628
+MT_Wolf_Point_29_ENE,20 cm,"GRU_V3 (multi-seed, <=60 epochs)",unpurged_historical,11,0.7086285854429509,0.5380011664496528
+MT_Wolf_Point_29_ENE,20 cm,GRU_V4 [purged],purged_corrected,11,0.7189994075081565,0.5502026875813802
+MT_Wolf_Point_29_ENE,20 cm,LGBM_V4 [purged],purged_corrected,11,0.7715597176792646,0.8407558865017362
+MT_Wolf_Point_29_ENE,20 cm,"GRU_V4 (multi-seed, <=60 epochs)",unpurged_historical,11,0.6909130394258082,0.5040676417174162
+MT_Wolf_Point_34_NE,20 cm,B1,baseline,25,0.8563333333333333,0.6777777777777776
+MT_Wolf_Point_34_NE,20 cm,B2,baseline,25,1.0293787615740744,0.6932002314814817
+MT_Wolf_Point_34_NE,20 cm,C2,baseline,25,1.433452980571479,1.2166801743205322
+MT_Wolf_Point_34_NE,20 cm,RECON,diagnostic_oracle,25,0.7772682344114393,0.69903082890065
+MT_Wolf_Point_34_NE,20 cm,GRU_V1 [purged],purged_corrected,25,0.7202469460169474,0.4775058958265517
+MT_Wolf_Point_34_NE,20 cm,LGBM_V1 [purged],purged_corrected,25,0.7179025941424898,0.46980370415581596
+MT_Wolf_Point_34_NE,20 cm,"GRU_V1 (multi-seed, <=60 epochs)",unpurged_historical,25,0.7387292969668353,0.5218716020937318
+MT_Wolf_Point_34_NE,20 cm,GRU_V2 [purged],purged_corrected,25,0.7285187390115526,0.5358594258626302
+MT_Wolf_Point_34_NE,20 cm,LGBM_V2 [purged],purged_corrected,25,0.7224063316980999,0.48711978064643013
+MT_Wolf_Point_34_NE,20 cm,"GRU_V2 (multi-seed, <=60 epochs)",unpurged_historical,25,0.7867600760636506,0.5738698641459147
+MT_Wolf_Point_34_NE,20 cm,GRU_V3 [purged],purged_corrected,25,0.814230977959103,0.5944462882147895
+MT_Wolf_Point_34_NE,20 cm,LGBM_V3 [purged],purged_corrected,25,0.6957240994771321,0.4752013948228624
+MT_Wolf_Point_34_NE,20 cm,"GRU_V3 (multi-seed, <=60 epochs)",unpurged_historical,25,0.7816072586730676,0.5270006391737195
+MT_Wolf_Point_34_NE,20 cm,GRU_V4 [purged],purged_corrected,25,0.7143172454833983,0.5295701026916504
+MT_Wolf_Point_34_NE,20 cm,LGBM_V4 [purged],purged_corrected,25,0.7082893037796022,0.4838332070244683
+MT_Wolf_Point_34_NE,20 cm,"GRU_V4 (multi-seed, <=60 epochs)",unpurged_historical,25,0.7409734475171125,0.5506577844972963
+NC_Asheville_8_SSW,20 cm,B1,baseline,19,1.1122076023391811,1.1486111111111108
+NC_Asheville_8_SSW,20 cm,B2,baseline,19,0.9661188168272152,0.7401186342592565
+NC_Asheville_8_SSW,20 cm,C2,baseline,19,0.8559326345498249,0.650784026732035
+NC_Asheville_8_SSW,20 cm,RECON,diagnostic_oracle,19,0.18175705054531838,0.1372254528274304
+NC_Asheville_8_SSW,20 cm,GRU_V1 [purged],purged_corrected,19,0.807641291478921,0.7452759212917752
+NC_Asheville_8_SSW,20 cm,LGBM_V1 [purged],purged_corrected,19,0.7653861087665222,0.6271844969855415
+NC_Asheville_8_SSW,20 cm,"GRU_V1 (multi-seed, <=60 epochs)",unpurged_historical,19,0.7285538662014417,0.5653053213048865
+NC_Asheville_8_SSW,20 cm,GRU_V2 [purged],purged_corrected,19,0.7289067374335395,0.5978705618116591
+NC_Asheville_8_SSW,20 cm,LGBM_V2 [purged],purged_corrected,19,0.7671710761666993,0.6230491532219781
+NC_Asheville_8_SSW,20 cm,"GRU_V2 (multi-seed, <=60 epochs)",unpurged_historical,19,0.7108701074797275,0.589688018516258
+NC_Asheville_8_SSW,20 cm,GRU_V3 [purged],purged_corrected,19,0.7150427709546004,0.5816113154093424
+NC_Asheville_8_SSW,20 cm,LGBM_V3 [purged],purged_corrected,19,0.7752316778863383,0.6337489551968045
+NC_Asheville_8_SSW,20 cm,"GRU_V3 (multi-seed, <=60 epochs)",unpurged_historical,19,0.7037500091928256,0.6393285504093876
+NC_Asheville_8_SSW,20 cm,GRU_V4 [purged],purged_corrected,19,0.7954010217510469,0.6864779790242513
+NC_Asheville_8_SSW,20 cm,LGBM_V4 [purged],purged_corrected,19,0.7774719592423467,0.6565520498487685
+NC_Asheville_8_SSW,20 cm,"GRU_V4 (multi-seed, <=60 epochs)",unpurged_historical,19,0.6906796600851167,0.5199531890727855
+NC_Durham_11_W,20 cm,B1,baseline,19,0.9734896219421796,1.0055555555555555
+NC_Durham_11_W,20 cm,B2,baseline,19,0.9589321266083396,0.773987268518519
+NC_Durham_11_W,20 cm,C2,baseline,19,0.8311616264327925,0.5496742473005157
+NC_Durham_11_W,20 cm,RECON,diagnostic_oracle,19,0.1804918664354678,0.1414998167761
+NC_Durham_11_W,20 cm,GRU_V1 [purged],purged_corrected,19,0.6355908190572727,0.49022192425198025
+NC_Durham_11_W,20 cm,LGBM_V1 [purged],purged_corrected,19,0.6413470861026319,0.5389312108357748
+NC_Durham_11_W,20 cm,"GRU_V1 (multi-seed, <=60 epochs)",unpurged_historical,19,0.6070892524081675,0.44350392730147753
+NC_Durham_11_W,20 cm,GRU_V2 [purged],purged_corrected,19,0.5930528230127476,0.5568004184299045
+NC_Durham_11_W,20 cm,LGBM_V2 [purged],purged_corrected,19,0.6218648517694418,0.43499159812927246
+NC_Durham_11_W,20 cm,"GRU_V2 (multi-seed, <=60 epochs)",unpurged_historical,19,0.5881880640646471,0.501781428301776
+NC_Durham_11_W,20 cm,GRU_V3 [purged],purged_corrected,19,0.5605538687294784,0.39651936954922146
+NC_Durham_11_W,20 cm,LGBM_V3 [purged],purged_corrected,19,0.5868420666283903,0.544958856370714
+NC_Durham_11_W,20 cm,"GRU_V3 (multi-seed, <=60 epochs)",unpurged_historical,19,0.55085189844629,0.4136863991066262
+NC_Durham_11_W,20 cm,GRU_V4 [purged],purged_corrected,19,0.5617138807516929,0.44128285513983834
+NC_Durham_11_W,20 cm,LGBM_V4 [purged],purged_corrected,19,0.5851529218172401,0.5533777872721354
+NC_Durham_11_W,20 cm,"GRU_V4 (multi-seed, <=60 epochs)",unpurged_historical,19,0.5600399894160317,0.4180867907027124
+ND_Northgate_5_ESE,20 cm,B1,baseline,25,0.9191111111111111,0.7819444444444443
+ND_Northgate_5_ESE,20 cm,B2,baseline,25,1.006368923611111,0.8086226851851871
+ND_Northgate_5_ESE,20 cm,C2,baseline,25,0.9494194560452676,0.7176552246058227
+ND_Northgate_5_ESE,20 cm,RECON,diagnostic_oracle,25,0.2505600103138109,0.2332487149772144
+ND_Northgate_5_ESE,20 cm,GRU_V1 [purged],purged_corrected,25,0.7885175355275471,0.6006374888949924
+ND_Northgate_5_ESE,20 cm,LGBM_V1 [purged],purged_corrected,25,0.7774721251593695,0.5511151419745551
+ND_Northgate_5_ESE,20 cm,"GRU_V1 (multi-seed, <=60 epochs)",unpurged_historical,25,0.8084705907327158,0.6373925562258119
+ND_Northgate_5_ESE,20 cm,GRU_V2 [purged],purged_corrected,25,0.8072608894772,0.6795449256896973
+ND_Northgate_5_ESE,20 cm,LGBM_V2 [purged],purged_corrected,25,0.777397215101454,0.571545230017768
+ND_Northgate_5_ESE,20 cm,"GRU_V2 (multi-seed, <=60 epochs)",unpurged_historical,25,0.8016999087510287,0.6820171674092611
+ND_Northgate_5_ESE,20 cm,GRU_V3 [purged],purged_corrected,25,0.7679295982254877,0.639433224995931
+ND_Northgate_5_ESE,20 cm,LGBM_V3 [purged],purged_corrected,25,0.7821149057812161,0.6348025533888075
+ND_Northgate_5_ESE,20 cm,"GRU_V3 (multi-seed, <=60 epochs)",unpurged_historical,25,0.7911005519937586,0.6890103905289261
+ND_Northgate_5_ESE,20 cm,GRU_V4 [purged],purged_corrected,25,0.788316086133321,0.6746838887532552
+ND_Northgate_5_ESE,20 cm,LGBM_V4 [purged],purged_corrected,25,0.7793890121248033,0.6477879418267144
+ND_Northgate_5_ESE,20 cm,"GRU_V4 (multi-seed, <=60 epochs)",unpurged_historical,25,0.7893554316626655,0.6764733173229076
+NE_Lincoln_8_ENE,20 cm,B1,baseline,17,0.8255638405596981,0.6901408450704224
+NE_Lincoln_8_ENE,20 cm,B2,baseline,17,0.8713061874267887,0.6495659722222212
+NE_Lincoln_8_ENE,20 cm,C2,baseline,17,0.7145549162515559,0.4999700268355417
+NE_Lincoln_8_ENE,20 cm,RECON,diagnostic_oracle,17,0.30915223026042615,0.2170509041609424
+NE_Lincoln_8_ENE,20 cm,GRU_V1 [purged],purged_corrected,17,0.5134319366807822,0.46357520421346027
+NE_Lincoln_8_ENE,20 cm,LGBM_V1 [purged],purged_corrected,17,0.6247635189147874,0.4961536195543077
+NE_Lincoln_8_ENE,20 cm,"GRU_V1 (multi-seed, <=60 epochs)",unpurged_historical,17,0.5021876912926292,0.3401098339645951
+NE_Lincoln_8_ENE,20 cm,GRU_V2 [purged],purged_corrected,17,0.528759107222755,0.36006561915079754
+NE_Lincoln_8_ENE,20 cm,LGBM_V2 [purged],purged_corrected,17,0.5749984012281742,0.4557969835069444
+NE_Lincoln_8_ENE,20 cm,"GRU_V2 (multi-seed, <=60 epochs)",unpurged_historical,17,0.48465800169290546,0.35318753012904414
+NE_Lincoln_8_ENE,20 cm,GRU_V3 [purged],purged_corrected,17,0.5752258752246792,0.45394420623779297
+NE_Lincoln_8_ENE,20 cm,LGBM_V3 [purged],purged_corrected,17,0.617343077659168,0.5434568193223741
+NE_Lincoln_8_ENE,20 cm,"GRU_V3 (multi-seed, <=60 epochs)",unpurged_historical,17,0.5481285040243007,0.43655869695875377
+NE_Lincoln_8_ENE,20 cm,GRU_V4 [purged],purged_corrected,17,0.5447302407172794,0.4341759416792128
+NE_Lincoln_8_ENE,20 cm,LGBM_V4 [purged],purged_corrected,17,0.6542651951889147,0.6300778388977051
+NE_Lincoln_8_ENE,20 cm,"GRU_V4 (multi-seed, <=60 epochs)",unpurged_historical,17,0.5463959680066967,0.4453443774470576
+NM_Los_Alamos_13_W,20 cm,B1,baseline,24,0.8956621674491393,0.8041666666666666
+NM_Los_Alamos_13_W,20 cm,B2,baseline,24,0.620909595693542,0.6096643518518516
+NM_Los_Alamos_13_W,20 cm,C2,baseline,24,0.7207195514589196,0.5811153846873058
+NM_Los_Alamos_13_W,20 cm,RECON,diagnostic_oracle,24,0.6555961927470242,0.5915603933149574
+NM_Los_Alamos_13_W,20 cm,GRU_V1 [purged],purged_corrected,24,0.4781790817769543,0.4872814019521078
+NM_Los_Alamos_13_W,20 cm,LGBM_V1 [purged],purged_corrected,24,0.5525368859308364,0.4944651656680637
+NM_Los_Alamos_13_W,20 cm,"GRU_V1 (multi-seed, <=60 epochs)",unpurged_historical,24,0.49588138187393854,0.49001619109400996
+NM_Los_Alamos_13_W,20 cm,GRU_V2 [purged],purged_corrected,24,0.5821258883008001,0.5431353780958388
+NM_Los_Alamos_13_W,20 cm,LGBM_V2 [purged],purged_corrected,24,0.5490612970411498,0.4941753016577827
+NM_Los_Alamos_13_W,20 cm,"GRU_V2 (multi-seed, <=60 epochs)",unpurged_historical,24,0.5682013885153209,0.5474669933319092
+NM_Los_Alamos_13_W,20 cm,GRU_V3 [purged],purged_corrected,24,0.5532258113784969,0.5144984722137451
+NM_Los_Alamos_13_W,20 cm,LGBM_V3 [purged],purged_corrected,24,0.5461560673137226,0.4967318110995822
+NM_Los_Alamos_13_W,20 cm,"GRU_V3 (multi-seed, <=60 epochs)",unpurged_historical,24,0.525669714271079,0.49253684944576687
+NM_Los_Alamos_13_W,20 cm,GRU_V4 [purged],purged_corrected,24,0.5500947030326259,0.5546877914004855
+NM_Los_Alamos_13_W,20 cm,LGBM_V4 [purged],purged_corrected,24,0.5504005509285362,0.5313188234965007
+NM_Los_Alamos_13_W,20 cm,"GRU_V4 (multi-seed, <=60 epochs)",unpurged_historical,24,0.5283742977746403,0.525403411300094
+OK_Goodwell_2_E,20 cm,B1,baseline,6,0.8302151416121997,0.8624999999999992
+OK_Goodwell_2_E,20 cm,B2,baseline,6,0.753328926004324,0.6593212687537129
+OK_Goodwell_2_E,20 cm,C2,baseline,6,0.9106518607538598,0.6303992566529095
+OK_Goodwell_2_E,20 cm,RECON,diagnostic_oracle,6,0.3886891115824153,0.4288341813589746
+OK_Goodwell_2_E,20 cm,GRU_V1 [purged],purged_corrected,6,0.6454185746074502,0.6841970986010981
+OK_Goodwell_2_E,20 cm,LGBM_V1 [purged],purged_corrected,6,0.6606953157059249,0.564268102832869
+OK_Goodwell_2_E,20 cm,"GRU_V1 (multi-seed, <=60 epochs)",unpurged_historical,6,0.602045860858438,0.512024442354838
+OK_Goodwell_2_E,20 cm,GRU_V2 [purged],purged_corrected,6,0.5481777866421701,0.600858794318305
+OK_Goodwell_2_E,20 cm,LGBM_V2 [purged],purged_corrected,6,0.5601151166138826,0.509744856092665
+OK_Goodwell_2_E,20 cm,"GRU_V2 (multi-seed, <=60 epochs)",unpurged_historical,6,0.5990229673634947,0.5574080429825128
+OK_Goodwell_2_E,20 cm,GRU_V3 [purged],purged_corrected,6,0.5100650296491734,0.5053902996910943
+OK_Goodwell_2_E,20 cm,LGBM_V3 [purged],purged_corrected,6,0.590774444453337,0.5237477916518067
+OK_Goodwell_2_E,20 cm,"GRU_V3 (multi-seed, <=60 epochs)",unpurged_historical,6,0.5213182826101044,0.5237628177360253
+OK_Goodwell_2_E,20 cm,GRU_V4 [purged],purged_corrected,6,0.48686386972730716,0.3887228186613594
+OK_Goodwell_2_E,20 cm,LGBM_V4 [purged],purged_corrected,6,0.6005372949155587,0.549196201212266
+OK_Goodwell_2_E,20 cm,"GRU_V4 (multi-seed, <=60 epochs)",unpurged_historical,6,0.5743024901973223,0.5599144699786484
+OK_Goodwell_2_SE,20 cm,B1,baseline,17,0.6773692810457517,0.5402777777777786
+OK_Goodwell_2_SE,20 cm,B2,baseline,17,0.791692197712419,0.825607638888889
+OK_Goodwell_2_SE,20 cm,C2,baseline,17,0.7121258076211755,0.5748224940995135
+OK_Goodwell_2_SE,20 cm,RECON,diagnostic_oracle,17,0.16525470407955267,0.1464147323267335
+OK_Goodwell_2_SE,20 cm,GRU_V1 [purged],purged_corrected,17,0.5738611221313477,0.4706306457519531
+OK_Goodwell_2_SE,20 cm,LGBM_V1 [purged],purged_corrected,17,0.5924765728657543,0.5819330215454102
+OK_Goodwell_2_SE,20 cm,"GRU_V1 (multi-seed, <=60 epochs)",unpurged_historical,17,0.5749483625353812,0.4990791126533791
+OK_Goodwell_2_SE,20 cm,GRU_V2 [purged],purged_corrected,17,0.6537225542504803,0.5078282356262207
+OK_Goodwell_2_SE,20 cm,LGBM_V2 [purged],purged_corrected,17,0.5991912690642612,0.5565181838141547
+OK_Goodwell_2_SE,20 cm,"GRU_V2 (multi-seed, <=60 epochs)",unpurged_historical,17,0.5834867276397405,0.5219885331613047
+OK_Goodwell_2_SE,20 cm,GRU_V3 [purged],purged_corrected,17,0.5602053773948571,0.5366641150580512
+OK_Goodwell_2_SE,20 cm,LGBM_V3 [purged],purged_corrected,17,0.5946118777094322,0.5964677068922255
+OK_Goodwell_2_SE,20 cm,"GRU_V3 (multi-seed, <=60 epochs)",unpurged_historical,17,0.5543534799858376,0.4389020072089302
+OK_Goodwell_2_SE,20 cm,GRU_V4 [purged],purged_corrected,17,0.5405503067315793,0.5604012807210287
+OK_Goodwell_2_SE,20 cm,LGBM_V4 [purged],purged_corrected,17,0.5699434997209537,0.55343140496148
+OK_Goodwell_2_SE,20 cm,"GRU_V4 (multi-seed, <=60 epochs)",unpurged_historical,17,0.5316551926348984,0.34562851764537666
+PA_Avondale_2_N,20 cm,B1,baseline,22,0.5356087679400692,0.48819444444444404
+PA_Avondale_2_N,20 cm,B2,baseline,22,0.6105340466173708,0.47341579861111216
+PA_Avondale_2_N,20 cm,C2,baseline,22,0.6286255635276476,0.4018101470376848
+PA_Avondale_2_N,20 cm,RECON,diagnostic_oracle,22,0.1880237208722055,0.17952367262129298
+PA_Avondale_2_N,20 cm,GRU_V1 [purged],purged_corrected,22,0.39342014808814035,0.3125834862391154
+PA_Avondale_2_N,20 cm,LGBM_V1 [purged],purged_corrected,22,0.49895324450748363,0.3996656735738119
+PA_Avondale_2_N,20 cm,"GRU_V1 (multi-seed, <=60 epochs)",unpurged_historical,22,0.44429199305337463,0.35954644944932723
+PA_Avondale_2_N,20 cm,GRU_V2 [purged],purged_corrected,22,0.4228080770265504,0.32698195510440403
+PA_Avondale_2_N,20 cm,LGBM_V2 [purged],purged_corrected,22,0.5069750217652962,0.469054381052653
+PA_Avondale_2_N,20 cm,"GRU_V2 (multi-seed, <=60 epochs)",unpurged_historical,22,0.4157604620700541,0.35186416572994655
+PA_Avondale_2_N,20 cm,GRU_V3 [purged],purged_corrected,22,0.39451046720689875,0.3216284116109212
+PA_Avondale_2_N,20 cm,LGBM_V3 [purged],purged_corrected,22,0.5167274471895577,0.471601248182863
+PA_Avondale_2_N,20 cm,"GRU_V3 (multi-seed, <=60 epochs)",unpurged_historical,22,0.4163373442032994,0.3384583217126351
+PA_Avondale_2_N,20 cm,GRU_V4 [purged],purged_corrected,22,0.40436836227912293,0.32659994231330025
+PA_Avondale_2_N,20 cm,LGBM_V4 [purged],purged_corrected,22,0.5220771814472841,0.4711543790143521
+PA_Avondale_2_N,20 cm,"GRU_V4 (multi-seed, <=60 epochs)",unpurged_historical,22,0.4053339685930524,0.35336318722477666
+RI_Kingston_1_W,20 cm,B1,baseline,25,1.0417433489827856,0.9222222222222224
+RI_Kingston_1_W,20 cm,B2,baseline,25,1.2421780862307505,0.9651041666666672
+RI_Kingston_1_W,20 cm,C2,baseline,25,1.239982996803626,1.116758903179041
+RI_Kingston_1_W,20 cm,RECON,diagnostic_oracle,25,0.117312853175952,0.0941964875799279
+RI_Kingston_1_W,20 cm,GRU_V1 [purged],purged_corrected,25,0.8596135952103306,0.6931484010484483
+RI_Kingston_1_W,20 cm,LGBM_V1 [purged],purged_corrected,25,0.8872982716299187,0.795334710015191
+RI_Kingston_1_W,20 cm,"GRU_V1 (multi-seed, <=60 epochs)",unpurged_historical,25,0.8677952799600552,0.660423755645752
+RI_Kingston_1_W,20 cm,GRU_V2 [purged],purged_corrected,25,0.8060439890651075,0.7070649464925131
+RI_Kingston_1_W,20 cm,LGBM_V2 [purged],purged_corrected,25,0.9041365202305276,0.8584077093336318
+RI_Kingston_1_W,20 cm,"GRU_V2 (multi-seed, <=60 epochs)",unpurged_historical,25,0.8061320385189186,0.6476991441514758
+RI_Kingston_1_W,20 cm,GRU_V3 [purged],purged_corrected,25,0.7757027222479639,0.6167915132310655
+RI_Kingston_1_W,20 cm,LGBM_V3 [purged],purged_corrected,25,0.8973819437012053,0.8048600090874566
+RI_Kingston_1_W,20 cm,"GRU_V3 (multi-seed, <=60 epochs)",unpurged_historical,25,0.7995423726035582,0.6350251656991465
+RI_Kingston_1_W,20 cm,GRU_V4 [purged],purged_corrected,25,0.7686495729753855,0.677120155758328
+RI_Kingston_1_W,20 cm,LGBM_V4 [purged],purged_corrected,25,0.9038438396871743,0.7687901920742459
+RI_Kingston_1_W,20 cm,"GRU_V4 (multi-seed, <=60 epochs)",unpurged_historical,25,0.763913750073906,0.6520899843286586
+SC_McClellanville_7_NE,20 cm,B1,baseline,17,1.0270424836601306,0.9569444444444444
+SC_McClellanville_7_NE,20 cm,B2,baseline,17,1.0789485242315524,0.801244212962961
+SC_McClellanville_7_NE,20 cm,C2,baseline,17,0.9755526295507816,0.6509700308643043
+SC_McClellanville_7_NE,20 cm,RECON,diagnostic_oracle,17,0.13168087725619826,0.0735042820838508
+SC_McClellanville_7_NE,20 cm,GRU_V1 [purged],purged_corrected,17,0.7438663454616771,0.6487719747755263
+SC_McClellanville_7_NE,20 cm,LGBM_V1 [purged],purged_corrected,17,0.8060893576129589,0.6561197704739041
+SC_McClellanville_7_NE,20 cm,"GRU_V1 (multi-seed, <=60 epochs)",unpurged_historical,17,0.7206739958594827,0.6503894593980578
+SC_McClellanville_7_NE,20 cm,GRU_V2 [purged],purged_corrected,17,0.7104242206398959,0.6650612619188097
+SC_McClellanville_7_NE,20 cm,LGBM_V2 [purged],purged_corrected,17,0.7935434634389441,0.5642593171861436
+SC_McClellanville_7_NE,20 cm,"GRU_V2 (multi-seed, <=60 epochs)",unpurged_historical,17,0.741098634038356,0.7425960434807671
+SC_McClellanville_7_NE,20 cm,GRU_V3 [purged],purged_corrected,17,0.6955419661952,0.5334363513522677
+SC_McClellanville_7_NE,20 cm,LGBM_V3 [purged],purged_corrected,17,0.8116986408732295,0.5987325244479709
+SC_McClellanville_7_NE,20 cm,"GRU_V3 (multi-seed, <=60 epochs)",unpurged_historical,17,0.7016748197717605,0.5350024082042553
+SC_McClellanville_7_NE,20 cm,GRU_V4 [purged],purged_corrected,17,0.700377623240153,0.6525550418429904
+SC_McClellanville_7_NE,20 cm,LGBM_V4 [purged],purged_corrected,17,0.7953571681103676,0.556031756930881
+SC_McClellanville_7_NE,20 cm,"GRU_V4 (multi-seed, <=60 epochs)",unpurged_historical,17,0.7365660340178247,0.7104079811661331
+SD_Buffalo_13_ESE,20 cm,B1,baseline,28,0.5030257936507937,0.515277777777778
+SD_Buffalo_13_ESE,20 cm,B2,baseline,28,0.6806576037533068,0.5622938368055559
+SD_Buffalo_13_ESE,20 cm,C2,baseline,28,0.5881458427687595,0.43543515547076134
+SD_Buffalo_13_ESE,20 cm,RECON,diagnostic_oracle,28,0.19502132994356705,0.21752192101480272
+SD_Buffalo_13_ESE,20 cm,GRU_V1 [purged],purged_corrected,28,0.3768931154220823,0.38793139987521696
+SD_Buffalo_13_ESE,20 cm,LGBM_V1 [purged],purged_corrected,28,0.4093698835562146,0.3891690969467163
+SD_Buffalo_13_ESE,20 cm,"GRU_V1 (multi-seed, <=60 epochs)",unpurged_historical,28,0.368424275012874,0.3361954998087
+SD_Buffalo_13_ESE,20 cm,GRU_V2 [purged],purged_corrected,28,0.38381757528062854,0.39398258262210417
+SD_Buffalo_13_ESE,20 cm,LGBM_V2 [purged],purged_corrected,28,0.40004898016414947,0.38256531291537815
+SD_Buffalo_13_ESE,20 cm,"GRU_V2 (multi-seed, <=60 epochs)",unpurged_historical,28,0.3809977138326281,0.4077838681362293
+SD_Buffalo_13_ESE,20 cm,GRU_V3 [purged],purged_corrected,28,0.3433378766926508,0.3337351481119792
+SD_Buffalo_13_ESE,20 cm,LGBM_V3 [purged],purged_corrected,28,0.395796662048688,0.3962849775950114
+SD_Buffalo_13_ESE,20 cm,"GRU_V3 (multi-seed, <=60 epochs)",unpurged_historical,28,0.34826379868561624,0.4010985957251655
+SD_Buffalo_13_ESE,20 cm,GRU_V4 [purged],purged_corrected,28,0.3497519254211396,0.3264307313495212
+SD_Buffalo_13_ESE,20 cm,LGBM_V4 [purged],purged_corrected,28,0.4050741590677745,0.3619823455810547
+SD_Buffalo_13_ESE,20 cm,"GRU_V4 (multi-seed, <=60 epochs)",unpurged_historical,28,0.33680405601780256,0.3515842358271281
+SD_Pierre_24_S,20 cm,B1,baseline,22,0.4013257575757576,0.3770833333333333
+SD_Pierre_24_S,20 cm,B2,baseline,22,0.4801112060368176,0.4190285011574091
+SD_Pierre_24_S,20 cm,C2,baseline,22,0.4641288778653404,0.3944060792718258
+SD_Pierre_24_S,20 cm,RECON,diagnostic_oracle,22,0.2777426445483247,0.2530820558633454
+SD_Pierre_24_S,20 cm,GRU_V1 [purged],purged_corrected,22,0.4217641564330669,0.3380469083786011
+SD_Pierre_24_S,20 cm,LGBM_V1 [purged],purged_corrected,22,0.36263601737793044,0.3066387176513672
+SD_Pierre_24_S,20 cm,"GRU_V1 (multi-seed, <=60 epochs)",unpurged_historical,22,0.3567469107984293,0.3826103254600808
+SD_Pierre_24_S,20 cm,GRU_V2 [purged],purged_corrected,22,0.3554148068933775,0.33045079973008895
+SD_Pierre_24_S,20 cm,LGBM_V2 [purged],purged_corrected,22,0.36346993723300974,0.3190348810619778
+SD_Pierre_24_S,20 cm,"GRU_V2 (multi-seed, <=60 epochs)",unpurged_historical,22,0.3936647367397141,0.32023140236183445
+SD_Pierre_24_S,20 cm,GRU_V3 [purged],purged_corrected,22,0.31110593827083854,0.31156281630198157
+SD_Pierre_24_S,20 cm,LGBM_V3 [purged],purged_corrected,22,0.35392863160431987,0.3289259539710151
+SD_Pierre_24_S,20 cm,"GRU_V3 (multi-seed, <=60 epochs)",unpurged_historical,22,0.3254272238373355,0.3179621254956281
+SD_Pierre_24_S,20 cm,GRU_V4 [purged],purged_corrected,22,0.3292923078994558,0.29703372054629856
+SD_Pierre_24_S,20 cm,LGBM_V4 [purged],purged_corrected,22,0.3392179174856706,0.3123198085361057
+SD_Pierre_24_S,20 cm,"GRU_V4 (multi-seed, <=60 epochs)",unpurged_historical,22,0.32936110861775053,0.3520115834695322
+SD_Sioux_Falls_14_NNE,20 cm,B1,baseline,12,0.7070601851851849,0.5784722222222217
+SD_Sioux_Falls_14_NNE,20 cm,B2,baseline,12,0.7631546585648152,0.6025462962962946
+SD_Sioux_Falls_14_NNE,20 cm,C2,baseline,12,0.8793399772968394,0.5774648775816329
+SD_Sioux_Falls_14_NNE,20 cm,RECON,diagnostic_oracle,12,0.4325434862246222,0.4408647759197333
+SD_Sioux_Falls_14_NNE,20 cm,GRU_V1 [purged],purged_corrected,12,0.6371191453050683,0.4758382638295492
+SD_Sioux_Falls_14_NNE,20 cm,LGBM_V1 [purged],purged_corrected,12,0.7214832460438765,0.6486636267768012
+SD_Sioux_Falls_14_NNE,20 cm,"GRU_V1 (multi-seed, <=60 epochs)",unpurged_historical,12,0.6590840810978855,0.45581922045460455
+SD_Sioux_Falls_14_NNE,20 cm,GRU_V2 [purged],purged_corrected,12,0.7485674376840944,0.4798586633470323
+SD_Sioux_Falls_14_NNE,20 cm,LGBM_V2 [purged],purged_corrected,12,0.6944053614581073,0.6115424633026123
+SD_Sioux_Falls_14_NNE,20 cm,"GRU_V2 (multi-seed, <=60 epochs)",unpurged_historical,12,0.689376541401869,0.45118421095388905
+SD_Sioux_Falls_14_NNE,20 cm,GRU_V3 [purged],purged_corrected,12,0.6304510213710642,0.3956327968173557
+SD_Sioux_Falls_14_NNE,20 cm,LGBM_V3 [purged],purged_corrected,12,0.7136371157787464,0.6381897396511502
+SD_Sioux_Falls_14_NNE,20 cm,"GRU_V3 (multi-seed, <=60 epochs)",unpurged_historical,12,0.6472219053977801,0.4029747909969753
+SD_Sioux_Falls_14_NNE,20 cm,GRU_V4 [purged],purged_corrected,12,0.6385967472085247,0.35996080769432914
+SD_Sioux_Falls_14_NNE,20 cm,LGBM_V4 [purged],purged_corrected,12,0.6926362205434727,0.601926326751709
+SD_Sioux_Falls_14_NNE,20 cm,"GRU_V4 (multi-seed, <=60 epochs)",unpurged_historical,12,0.6408824550884741,0.47454090030105023
+TX_Muleshoe_19_S,20 cm,B1,baseline,22,1.399431818181818,1.4062499999999998
+TX_Muleshoe_19_S,20 cm,B2,baseline,22,1.5620833990951182,1.3464301215277772
+TX_Muleshoe_19_S,20 cm,C2,baseline,22,1.4833000040722275,1.3172386445053461
+TX_Muleshoe_19_S,20 cm,RECON,diagnostic_oracle,22,0.38727006842012324,0.3737061892239012
+TX_Muleshoe_19_S,20 cm,GRU_V1 [purged],purged_corrected,22,0.9825823343161381,0.9434553782145183
+TX_Muleshoe_19_S,20 cm,LGBM_V1 [purged],purged_corrected,22,0.9485961259013476,0.8935881985558405
+TX_Muleshoe_19_S,20 cm,"GRU_V1 (multi-seed, <=60 epochs)",unpurged_historical,22,0.9753407813884594,0.7905866481639721
+TX_Muleshoe_19_S,20 cm,GRU_V2 [purged],purged_corrected,22,0.9714054784389461,1.0185882250467935
+TX_Muleshoe_19_S,20 cm,LGBM_V2 [purged],purged_corrected,22,0.9498043806865959,0.8877170880635579
+TX_Muleshoe_19_S,20 cm,"GRU_V2 (multi-seed, <=60 epochs)",unpurged_historical,22,0.9789624073690035,0.8643308392277471
+TX_Muleshoe_19_S,20 cm,GRU_V3 [purged],purged_corrected,22,0.8906154825229836,0.7733225292629666
+TX_Muleshoe_19_S,20 cm,LGBM_V3 [purged],purged_corrected,22,0.9979052423226714,0.8825231128268771
+TX_Muleshoe_19_S,20 cm,"GRU_V3 (multi-seed, <=60 epochs)",unpurged_historical,22,0.9421108941036443,0.7390035876521357
+TX_Muleshoe_19_S,20 cm,GRU_V4 [purged],purged_corrected,22,0.9534450817589807,0.8367608388264973
+TX_Muleshoe_19_S,20 cm,LGBM_V4 [purged],purged_corrected,22,0.9999172049339372,0.9070999357435439
+TX_Muleshoe_19_S,20 cm,"GRU_V4 (multi-seed, <=60 epochs)",unpurged_historical,22,0.9287715090645686,0.8042136121679235
+TX_Port_Aransas_32_NNE,20 cm,B1,baseline,15,0.47990740740740756,0.4208333333333337
+TX_Port_Aransas_32_NNE,20 cm,B2,baseline,15,0.46877604166666653,0.516059027777777
+TX_Port_Aransas_32_NNE,20 cm,C2,baseline,15,0.7290299687186136,0.6069529971376336
+TX_Port_Aransas_32_NNE,20 cm,RECON,diagnostic_oracle,15,0.4116773868167877,0.2499324613704682
+TX_Port_Aransas_32_NNE,20 cm,GRU_V1 [purged],purged_corrected,15,0.4965490535453514,0.48155127631293404
+TX_Port_Aransas_32_NNE,20 cm,LGBM_V1 [purged],purged_corrected,15,0.5379933904718469,0.51034058464898
+TX_Port_Aransas_32_NNE,20 cm,"GRU_V1 (multi-seed, <=60 epochs)",unpurged_historical,15,0.5215865394215524,0.5007892008180971
+TX_Port_Aransas_32_NNE,20 cm,GRU_V2 [purged],purged_corrected,15,0.4864361250842058,0.4154810640547011
+TX_Port_Aransas_32_NNE,20 cm,LGBM_V2 [purged],purged_corrected,15,0.5335480946081657,0.5379167132907443
+TX_Port_Aransas_32_NNE,20 cm,"GRU_V2 (multi-seed, <=60 epochs)",unpurged_historical,15,0.5044535092365595,0.5063254921524613
+TX_Port_Aransas_32_NNE,20 cm,GRU_V3 [purged],purged_corrected,15,0.49658290368539315,0.3894462055630154
+TX_Port_Aransas_32_NNE,20 cm,LGBM_V3 [purged],purged_corrected,15,0.5394307648694074,0.557503170437283
+TX_Port_Aransas_32_NNE,20 cm,"GRU_V3 (multi-seed, <=60 epochs)",unpurged_historical,15,0.46232566539152165,0.414426812419185
+TX_Port_Aransas_32_NNE,20 cm,GRU_V4 [purged],purged_corrected,15,0.4736273447672526,0.43685460090637207
+TX_Port_Aransas_32_NNE,20 cm,LGBM_V4 [purged],purged_corrected,15,0.5420406703595763,0.49830929438273114
+TX_Port_Aransas_32_NNE,20 cm,"GRU_V4 (multi-seed, <=60 epochs)",unpurged_historical,15,0.4673828540024933,0.43715670373704696
+WY_Sundance_8_NNW,20 cm,B1,baseline,17,0.426797385620915,0.3833333333333332
+WY_Sundance_8_NNW,20 cm,B2,baseline,17,0.44897097727980106,0.3987991898148135
+WY_Sundance_8_NNW,20 cm,C2,baseline,17,0.5599905770920595,0.4707417765100485
+WY_Sundance_8_NNW,20 cm,RECON,diagnostic_oracle,17,0.20875755330430357,0.1535802781157116
+WY_Sundance_8_NNW,20 cm,GRU_V1 [purged],purged_corrected,17,0.3957220062710881,0.2614036136203342
+WY_Sundance_8_NNW,20 cm,LGBM_V1 [purged],purged_corrected,17,0.4467202214633717,0.3714035881890191
+WY_Sundance_8_NNW,20 cm,"GRU_V1 (multi-seed, <=60 epochs)",unpurged_historical,17,0.4288080642425936,0.30568849598919906
+WY_Sundance_8_NNW,20 cm,GRU_V2 [purged],purged_corrected,17,0.37709065025148825,0.3661608166164822
+WY_Sundance_8_NNW,20 cm,LGBM_V2 [purged],purged_corrected,17,0.4318574629967509,0.33595169915093315
+WY_Sundance_8_NNW,20 cm,"GRU_V2 (multi-seed, <=60 epochs)",unpurged_historical,17,0.42911732027992966,0.31325089489972147
+WY_Sundance_8_NNW,20 cm,GRU_V3 [purged],purged_corrected,17,0.39703606556054033,0.2705815103318956
+WY_Sundance_8_NNW,20 cm,LGBM_V3 [purged],purged_corrected,17,0.4454366366068522,0.3194785647922092
+WY_Sundance_8_NNW,20 cm,"GRU_V3 (multi-seed, <=60 epochs)",unpurged_historical,17,0.4158914973533232,0.3980615492220278
+WY_Sundance_8_NNW,20 cm,GRU_V4 [purged],purged_corrected,17,0.43523945411046344,0.3795071707831489
+WY_Sundance_8_NNW,20 cm,LGBM_V4 [purged],purged_corrected,17,0.4522745336582458,0.30462302101982963
+WY_Sundance_8_NNW,20 cm,"GRU_V4 (multi-seed, <=60 epochs)",unpurged_historical,17,0.43102086901924447,0.35633059784218113
+AL_Fairhope_3_NE,50 cm,B1,baseline,18,0.4474537037037035,0.29930555555555594
+AL_Fairhope_3_NE,50 cm,B2,baseline,18,0.46569237564859495,0.3706886574074072
+AL_Fairhope_3_NE,50 cm,C2,baseline,18,0.49051603808650124,0.2931888949233141
+AL_Fairhope_3_NE,50 cm,RECON,diagnostic_oracle,18,0.2094626241471931,0.15114354080691506
+AL_Fairhope_3_NE,50 cm,GRU_V1 [purged],purged_corrected,18,0.34924526641398296,0.1891262067688836
+AL_Fairhope_3_NE,50 cm,LGBM_V1 [purged],purged_corrected,18,0.33030764629811415,0.2463026311662462
+AL_Fairhope_3_NE,50 cm,"GRU_V1 (multi-seed, <=60 epochs)",unpurged_historical,18,0.3801167647779724,0.26312638212133344
+AL_Fairhope_3_NE,50 cm,GRU_V2 [purged],purged_corrected,18,0.37049748868118093,0.24001967906951904
+AL_Fairhope_3_NE,50 cm,LGBM_V2 [purged],purged_corrected,18,0.32704526590712274,0.21945274538464016
+AL_Fairhope_3_NE,50 cm,"GRU_V2 (multi-seed, <=60 epochs)",unpurged_historical,18,0.34727681149180534,0.21497514071287932
+AL_Fairhope_3_NE,50 cm,GRU_V3 [purged],purged_corrected,18,0.3485331807607486,0.18587313095728558
+AL_Fairhope_3_NE,50 cm,LGBM_V3 [purged],purged_corrected,18,0.3382975473816013,0.24524172809388906
+AL_Fairhope_3_NE,50 cm,"GRU_V3 (multi-seed, <=60 epochs)",unpurged_historical,18,0.33147231050970133,0.20711028575897217
+AL_Fairhope_3_NE,50 cm,GRU_V4 [purged],purged_corrected,18,0.33146018157770607,0.2395468685362074
+AL_Fairhope_3_NE,50 cm,LGBM_V4 [purged],purged_corrected,18,0.3304416596153636,0.23628653420342338
+AL_Fairhope_3_NE,50 cm,"GRU_V4 (multi-seed, <=60 epochs)",unpurged_historical,18,0.3325966227447055,0.2085973620414734
+AL_Gadsden_19_N,50 cm,B1,baseline,13,0.8521367521367519,0.7097222222222224
+AL_Gadsden_19_N,50 cm,B2,baseline,13,0.7427547602734426,0.5336981682769755
+AL_Gadsden_19_N,50 cm,C2,baseline,13,0.8259922344414471,0.6661064235614517
+AL_Gadsden_19_N,50 cm,RECON,diagnostic_oracle,13,0.255605888120983,0.1705858047283768
+AL_Gadsden_19_N,50 cm,GRU_V1 [purged],purged_corrected,13,0.6287264232961541,0.5529229905870225
+AL_Gadsden_19_N,50 cm,LGBM_V1 [purged],purged_corrected,13,0.5806536837520763,0.5002793735928006
+AL_Gadsden_19_N,50 cm,"GRU_V1 (multi-seed, <=60 epochs)",unpurged_historical,13,0.6029439818145882,0.4896804315072519
+AL_Gadsden_19_N,50 cm,GRU_V2 [purged],purged_corrected,13,0.6151397268996279,0.5240581830342611
+AL_Gadsden_19_N,50 cm,LGBM_V2 [purged],purged_corrected,13,0.5864926607180864,0.5217740800645616
+AL_Gadsden_19_N,50 cm,"GRU_V2 (multi-seed, <=60 epochs)",unpurged_historical,13,0.5730445507245185,0.4518727903012876
+AL_Gadsden_19_N,50 cm,GRU_V3 [purged],purged_corrected,13,0.5556929682055091,0.4237309561835395
+AL_Gadsden_19_N,50 cm,LGBM_V3 [purged],purged_corrected,13,0.5675796484335874,0.5455184512668185
+AL_Gadsden_19_N,50 cm,"GRU_V3 (multi-seed, <=60 epochs)",unpurged_historical,13,0.5445066082511533,0.42115195592244464
+AL_Gadsden_19_N,50 cm,GRU_V4 [purged],purged_corrected,13,0.5346181005494207,0.47762415144178605
+AL_Gadsden_19_N,50 cm,LGBM_V4 [purged],purged_corrected,13,0.554057341355544,0.5086460643344455
+AL_Gadsden_19_N,50 cm,"GRU_V4 (multi-seed, <=60 epochs)",unpurged_historical,13,0.5504014094670613,0.44203779432508683
+AL_Selma_13_WNW,50 cm,B1,baseline,11,0.3547979797979796,0.3833333333333337
+AL_Selma_13_WNW,50 cm,B2,baseline,11,0.42330466119528604,0.348437499999999
+AL_Selma_13_WNW,50 cm,C2,baseline,11,0.298252168409419,0.1801068279730888
+AL_Selma_13_WNW,50 cm,RECON,diagnostic_oracle,11,0.09698870587572098,0.0782413319197107
+AL_Selma_13_WNW,50 cm,GRU_V1 [purged],purged_corrected,11,0.22956904979667273,0.18636666403876412
+AL_Selma_13_WNW,50 cm,LGBM_V1 [purged],purged_corrected,11,0.31977428450728906,0.3148753907945421
+AL_Selma_13_WNW,50 cm,"GRU_V1 (multi-seed, <=60 epochs)",unpurged_historical,11,0.2062883407178551,0.19212351463459154
+AL_Selma_13_WNW,50 cm,GRU_V2 [purged],purged_corrected,11,0.2672005837613886,0.26207664277818465
+AL_Selma_13_WNW,50 cm,LGBM_V2 [purged],purged_corrected,11,0.3162396405682419,0.3184031910366482
+AL_Selma_13_WNW,50 cm,"GRU_V2 (multi-seed, <=60 epochs)",unpurged_historical,11,0.22113759529711022,0.21515853316695602
+AL_Selma_13_WNW,50 cm,GRU_V3 [purged],purged_corrected,11,0.18224921310790865,0.14901955922444662
+AL_Selma_13_WNW,50 cm,LGBM_V3 [purged],purged_corrected,11,0.2781996257377393,0.3102315796746148
+AL_Selma_13_WNW,50 cm,"GRU_V3 (multi-seed, <=60 epochs)",unpurged_historical,11,0.17629877324858903,0.16349909923694753
+AL_Selma_13_WNW,50 cm,GRU_V4 [purged],purged_corrected,11,0.21124890115525988,0.16338725884755453
+AL_Selma_13_WNW,50 cm,LGBM_V4 [purged],purged_corrected,11,0.28290070969649034,0.28257248136732316
+AL_Selma_13_WNW,50 cm,"GRU_V4 (multi-seed, <=60 epochs)",unpurged_historical,11,0.18382649229030418,0.17712390422821045
+AR_Batesville_8_WNW,50 cm,B1,baseline,18,0.5462191358024692,0.37013888888888924
+AR_Batesville_8_WNW,50 cm,B2,baseline,18,0.6223860460582981,0.37330729166666055
+AR_Batesville_8_WNW,50 cm,C2,baseline,18,0.4986244108861373,0.3272316121593579
+AR_Batesville_8_WNW,50 cm,RECON,diagnostic_oracle,18,0.18372217987282846,0.15487437911218185
+AR_Batesville_8_WNW,50 cm,GRU_V1 [purged],purged_corrected,18,0.36584582160438134,0.2679346534940932
+AR_Batesville_8_WNW,50 cm,LGBM_V1 [purged],purged_corrected,18,0.3405603316952296,0.2396088602196457
+AR_Batesville_8_WNW,50 cm,"GRU_V1 (multi-seed, <=60 epochs)",unpurged_historical,18,0.3599583373517533,0.21927327359164206
+AR_Batesville_8_WNW,50 cm,GRU_V2 [purged],purged_corrected,18,0.3493374063539758,0.2545427150196499
+AR_Batesville_8_WNW,50 cm,LGBM_V2 [purged],purged_corrected,18,0.33121977125412894,0.20780821732985666
+AR_Batesville_8_WNW,50 cm,"GRU_V2 (multi-seed, <=60 epochs)",unpurged_historical,18,0.33681763337683074,0.24764639139175415
+AR_Batesville_8_WNW,50 cm,GRU_V3 [purged],purged_corrected,18,0.3527630661643679,0.23210586441887748
+AR_Batesville_8_WNW,50 cm,LGBM_V3 [purged],purged_corrected,18,0.3521028193281166,0.22230733765496147
+AR_Batesville_8_WNW,50 cm,"GRU_V3 (multi-seed, <=60 epochs)",unpurged_historical,18,0.34926410345507625,0.2473920429194415
+AR_Batesville_8_WNW,50 cm,GRU_V4 [purged],purged_corrected,18,0.3113870108221396,0.22049156162473893
+AR_Batesville_8_WNW,50 cm,LGBM_V4 [purged],purged_corrected,18,0.33583473724679114,0.1998607913653056
+AR_Batesville_8_WNW,50 cm,"GRU_V4 (multi-seed, <=60 epochs)",unpurged_historical,18,0.33242828672983343,0.21351522428018074
+AZ_Elgin_5_S,50 cm,B1,baseline,12,1.1788194444444449,1.2361111111111118
+AZ_Elgin_5_S,50 cm,B2,baseline,12,1.0061451099537033,0.9565067997685182
+AZ_Elgin_5_S,50 cm,C2,baseline,12,0.9921529929982226,0.943405071099887
+AZ_Elgin_5_S,50 cm,RECON,diagnostic_oracle,12,0.9530172268504534,0.948389163927556
+AZ_Elgin_5_S,50 cm,GRU_V1 [purged],purged_corrected,12,0.8010093150315462,0.727216084798177
+AZ_Elgin_5_S,50 cm,LGBM_V1 [purged],purged_corrected,12,0.8366342827125832,0.7444321314493816
+AZ_Elgin_5_S,50 cm,"GRU_V1 (multi-seed, <=60 epochs)",unpurged_historical,12,0.8145456078611772,0.7661876678466797
+AZ_Elgin_5_S,50 cm,GRU_V2 [purged],purged_corrected,12,0.9512740506066214,0.8607708083258735
+AZ_Elgin_5_S,50 cm,LGBM_V2 [purged],purged_corrected,12,0.8462886390862643,0.7263712353176541
+AZ_Elgin_5_S,50 cm,"GRU_V2 (multi-seed, <=60 epochs)",unpurged_historical,12,0.8049931305426138,0.7461140597308124
+AZ_Elgin_5_S,50 cm,GRU_V3 [purged],purged_corrected,12,0.9768400633776629,0.9257393942938911
+AZ_Elgin_5_S,50 cm,LGBM_V3 [purged],purged_corrected,12,0.7123566115344011,0.5712725851270888
+AZ_Elgin_5_S,50 cm,"GRU_V3 (multi-seed, <=60 epochs)",unpurged_historical,12,0.7567330966761082,0.6844274644498471
+AZ_Elgin_5_S,50 cm,GRU_V4 [purged],purged_corrected,12,0.7776575552092658,0.6578861872355144
+AZ_Elgin_5_S,50 cm,LGBM_V4 [purged],purged_corrected,12,0.6970896588431464,0.5624336666531033
+AZ_Elgin_5_S,50 cm,"GRU_V4 (multi-seed, <=60 epochs)",unpurged_historical,12,0.7455870126500542,0.6449652512868246
+CA_Merced_23_WSW,50 cm,B1,baseline,7,0.24533031522468127,0.2194444444444461
+CA_Merced_23_WSW,50 cm,B2,baseline,7,0.3122875073991925,0.311795774647885
+CA_Merced_23_WSW,50 cm,C2,baseline,7,0.2373180746703367,0.2448604303844076
+CA_Merced_23_WSW,50 cm,RECON,diagnostic_oracle,7,0.1666107991122155,0.1560861121997941
+CA_Merced_23_WSW,50 cm,GRU_V1 [purged],purged_corrected,7,0.16264082653634956,0.15627630551656088
+CA_Merced_23_WSW,50 cm,LGBM_V1 [purged],purged_corrected,7,0.22990477851325705,0.13323073319985834
+CA_Merced_23_WSW,50 cm,"GRU_V1 (multi-seed, <=60 epochs)",unpurged_historical,7,0.1753268075225623,0.15820984045664468
+CA_Merced_23_WSW,50 cm,GRU_V2 [purged],purged_corrected,7,0.1369555367470427,0.12958615356021458
+CA_Merced_23_WSW,50 cm,LGBM_V2 [purged],purged_corrected,7,0.20708537104410693,0.11840821655703263
+CA_Merced_23_WSW,50 cm,"GRU_V2 (multi-seed, <=60 epochs)",unpurged_historical,7,0.1389949308376979,0.13599425112759625
+CA_Merced_23_WSW,50 cm,GRU_V3 [purged],purged_corrected,7,0.18101756878675243,0.1387384575857243
+CA_Merced_23_WSW,50 cm,LGBM_V3 [purged],purged_corrected,7,0.22082138785094244,0.1155842940012614
+CA_Merced_23_WSW,50 cm,"GRU_V3 (multi-seed, <=60 epochs)",unpurged_historical,7,0.17344813435610154,0.13614543502879256
+CA_Merced_23_WSW,50 cm,GRU_V4 [purged],purged_corrected,7,0.17594972472049072,0.11016026349134848
+CA_Merced_23_WSW,50 cm,LGBM_V4 [purged],purged_corrected,7,0.22214041726583342,0.13850786988164338
+CA_Merced_23_WSW,50 cm,"GRU_V4 (multi-seed, <=60 epochs)",unpurged_historical,7,0.18985782504499255,0.13569400679897256
+CA_Santa_Barbara_11_W,50 cm,B1,baseline,16,0.15538438967136167,0.14930555555555608
+CA_Santa_Barbara_11_W,50 cm,B2,baseline,16,0.1729676152618837,0.15698784722222003
+CA_Santa_Barbara_11_W,50 cm,C2,baseline,16,0.28742819468992464,0.23608687811422058
+CA_Santa_Barbara_11_W,50 cm,RECON,diagnostic_oracle,16,0.29602460866389757,0.2673832291279173
+CA_Santa_Barbara_11_W,50 cm,GRU_V1 [purged],purged_corrected,16,0.16812353585271023,0.1485488878356086
+CA_Santa_Barbara_11_W,50 cm,LGBM_V1 [purged],purged_corrected,16,0.12450428213778422,0.11596786313586765
+CA_Santa_Barbara_11_W,50 cm,"GRU_V1 (multi-seed, <=60 epochs)",unpurged_historical,16,0.14921538143121893,0.13912826647469945
+CA_Santa_Barbara_11_W,50 cm,GRU_V2 [purged],purged_corrected,16,0.14454967407320213,0.12637180089950562
+CA_Santa_Barbara_11_W,50 cm,LGBM_V2 [purged],purged_corrected,16,0.1160274562141705,0.1092233657836914
+CA_Santa_Barbara_11_W,50 cm,"GRU_V2 (multi-seed, <=60 epochs)",unpurged_historical,16,0.14120713278678443,0.12965639653029265
+CA_Santa_Barbara_11_W,50 cm,GRU_V3 [purged],purged_corrected,16,0.11820929103963812,0.09652251336309645
+CA_Santa_Barbara_11_W,50 cm,LGBM_V3 [purged],purged_corrected,16,0.11010339266164389,0.11233326461580065
+CA_Santa_Barbara_11_W,50 cm,"GRU_V3 (multi-seed, <=60 epochs)",unpurged_historical,16,0.13280546208032265,0.11228619791843274
+CA_Santa_Barbara_11_W,50 cm,GRU_V4 [purged],purged_corrected,16,0.1677862969875709,0.14201111263699
+CA_Santa_Barbara_11_W,50 cm,LGBM_V4 [purged],purged_corrected,16,0.11186936688908203,0.11234450009134081
+CA_Santa_Barbara_11_W,50 cm,"GRU_V4 (multi-seed, <=60 epochs)",unpurged_historical,16,0.155055029113691,0.14928818356107781
+CA_Yosemite_Village_12_W,50 cm,B1,baseline,23,0.26387112816140945,0.2430555555555558
+CA_Yosemite_Village_12_W,50 cm,B2,baseline,23,0.3744595465033412,0.3066550925925925
+CA_Yosemite_Village_12_W,50 cm,C2,baseline,23,0.32775913945376006,0.3248278603283637
+CA_Yosemite_Village_12_W,50 cm,RECON,diagnostic_oracle,23,0.2312966915921311,0.2164774340583208
+CA_Yosemite_Village_12_W,50 cm,GRU_V1 [purged],purged_corrected,23,0.23506021116066222,0.23787016338772243
+CA_Yosemite_Village_12_W,50 cm,LGBM_V1 [purged],purged_corrected,23,0.2071411130906211,0.1725846529006958
+CA_Yosemite_Village_12_W,50 cm,"GRU_V1 (multi-seed, <=60 epochs)",unpurged_historical,23,0.21037057898437894,0.1613611067184294
+CA_Yosemite_Village_12_W,50 cm,GRU_V2 [purged],purged_corrected,23,0.215097233665772,0.19364780368226947
+CA_Yosemite_Village_12_W,50 cm,LGBM_V2 [purged],purged_corrected,23,0.21649689811913594,0.1777921650144789
+CA_Yosemite_Village_12_W,50 cm,"GRU_V2 (multi-seed, <=60 epochs)",unpurged_historical,23,0.22502804975853866,0.2003903903213202
+CA_Yosemite_Village_12_W,50 cm,GRU_V3 [purged],purged_corrected,23,0.20335725402002996,0.1328220764795939
+CA_Yosemite_Village_12_W,50 cm,LGBM_V3 [purged],purged_corrected,23,0.21796696944239094,0.19004139635297987
+CA_Yosemite_Village_12_W,50 cm,"GRU_V3 (multi-seed, <=60 epochs)",unpurged_historical,23,0.2138510515902509,0.19019852302692555
+CA_Yosemite_Village_12_W,50 cm,GRU_V4 [purged],purged_corrected,23,0.2102920566998633,0.13095163576530688
+CA_Yosemite_Village_12_W,50 cm,LGBM_V4 [purged],purged_corrected,23,0.2225956837477885,0.22721514557347153
+CA_Yosemite_Village_12_W,50 cm,"GRU_V4 (multi-seed, <=60 epochs)",unpurged_historical,23,0.2085122795361082,0.17736027939151033
+CO_Cortez_8_SE,50 cm,B1,baseline,28,0.26904761904761904,0.22847222222222247
+CO_Cortez_8_SE,50 cm,B2,baseline,28,0.4051772751861916,0.38399884259259254
+CO_Cortez_8_SE,50 cm,C2,baseline,28,0.22877086364958685,0.1899406264613046
+CO_Cortez_8_SE,50 cm,RECON,diagnostic_oracle,28,0.16510217916593659,0.1526964685275716
+CO_Cortez_8_SE,50 cm,GRU_V1 [purged],purged_corrected,28,0.18793190519014996,0.13471345769034493
+CO_Cortez_8_SE,50 cm,LGBM_V1 [purged],purged_corrected,28,0.20876177932534898,0.19188347127702501
+CO_Cortez_8_SE,50 cm,"GRU_V1 (multi-seed, <=60 epochs)",unpurged_historical,28,0.18524909271765005,0.14477704189441823
+CO_Cortez_8_SE,50 cm,GRU_V2 [purged],purged_corrected,28,0.19746079473268421,0.16115201181835598
+CO_Cortez_8_SE,50 cm,LGBM_V2 [purged],purged_corrected,28,0.2071738560048361,0.1907418767611186
+CO_Cortez_8_SE,50 cm,"GRU_V2 (multi-seed, <=60 epochs)",unpurged_historical,28,0.18989438062937802,0.1686969620210153
+CO_Cortez_8_SE,50 cm,GRU_V3 [purged],purged_corrected,28,0.17425142536087643,0.15160692400402492
+CO_Cortez_8_SE,50 cm,LGBM_V3 [purged],purged_corrected,28,0.21164305862926305,0.18573851717842949
+CO_Cortez_8_SE,50 cm,"GRU_V3 (multi-seed, <=60 epochs)",unpurged_historical,28,0.1935507900342739,0.1632457905345493
+CO_Cortez_8_SE,50 cm,GRU_V4 [purged],purged_corrected,28,0.1943846503420482,0.17059708966149223
+CO_Cortez_8_SE,50 cm,LGBM_V4 [purged],purged_corrected,28,0.2125364156469466,0.18624573945999146
+CO_Cortez_8_SE,50 cm,"GRU_V4 (multi-seed, <=60 epochs)",unpurged_historical,28,0.19244666255655743,0.15498005460809777
+CO_Dinosaur_2_E,50 cm,B1,baseline,27,0.3164094650205761,0.3055555555555566
+CO_Dinosaur_2_E,50 cm,B2,baseline,27,0.3603507831010725,0.2962094907407428
+CO_Dinosaur_2_E,50 cm,C2,baseline,27,0.4273976343306489,0.3732530984803364
+CO_Dinosaur_2_E,50 cm,RECON,diagnostic_oracle,27,0.30367595829049393,0.2524242012756066
+CO_Dinosaur_2_E,50 cm,GRU_V1 [purged],purged_corrected,27,0.24714431571371764,0.22246694564819336
+CO_Dinosaur_2_E,50 cm,LGBM_V1 [purged],purged_corrected,27,0.25269835917547406,0.21561092800564235
+CO_Dinosaur_2_E,50 cm,"GRU_V1 (multi-seed, <=60 epochs)",unpurged_historical,27,0.2407795648270674,0.18639330510739927
+CO_Dinosaur_2_E,50 cm,GRU_V2 [purged],purged_corrected,27,0.23503265753695016,0.2124674850040012
+CO_Dinosaur_2_E,50 cm,LGBM_V2 [purged],purged_corrected,27,0.24586433294869253,0.20627450942993164
+CO_Dinosaur_2_E,50 cm,"GRU_V2 (multi-seed, <=60 epochs)",unpurged_historical,27,0.2227512399355571,0.16513771480984157
+CO_Dinosaur_2_E,50 cm,GRU_V3 [purged],purged_corrected,27,0.21491910596933875,0.19282266828748915
+CO_Dinosaur_2_E,50 cm,LGBM_V3 [purged],purged_corrected,27,0.22964982927581412,0.20031089252895778
+CO_Dinosaur_2_E,50 cm,"GRU_V3 (multi-seed, <=60 epochs)",unpurged_historical,27,0.23293667234511037,0.18493762943479752
+CO_Dinosaur_2_E,50 cm,GRU_V4 [purged],purged_corrected,27,0.2169568687064167,0.21986709700690377
+CO_Dinosaur_2_E,50 cm,LGBM_V4 [purged],purged_corrected,27,0.22123701631287,0.18508458137512207
+CO_Dinosaur_2_E,50 cm,"GRU_V4 (multi-seed, <=60 epochs)",unpurged_historical,27,0.21600282568336351,0.18990925506309228
+CO_La_Junta_17_WSW,50 cm,B1,baseline,27,0.2921296296296296,0.2319444444444443
+CO_La_Junta_17_WSW,50 cm,B2,baseline,27,0.41305244770233074,0.3511284722222222
+CO_La_Junta_17_WSW,50 cm,C2,baseline,27,0.2768854622114952,0.2026618884841034
+CO_La_Junta_17_WSW,50 cm,RECON,diagnostic_oracle,27,0.14762230511862176,0.1070577444165341
+CO_La_Junta_17_WSW,50 cm,GRU_V1 [purged],purged_corrected,27,0.16878284446496533,0.15156559149424234
+CO_La_Junta_17_WSW,50 cm,LGBM_V1 [purged],purged_corrected,27,0.213459613023962,0.18487856123182508
+CO_La_Junta_17_WSW,50 cm,"GRU_V1 (multi-seed, <=60 epochs)",unpurged_historical,27,0.17405243992641958,0.1649401585261027
+CO_La_Junta_17_WSW,50 cm,GRU_V2 [purged],purged_corrected,27,0.17977885307107935,0.13755732112460667
+CO_La_Junta_17_WSW,50 cm,LGBM_V2 [purged],purged_corrected,27,0.2175232012576037,0.19693096478780112
+CO_La_Junta_17_WSW,50 cm,"GRU_V2 (multi-seed, <=60 epochs)",unpurged_historical,27,0.17122088726328888,0.15569401670385288
+CO_La_Junta_17_WSW,50 cm,GRU_V3 [purged],purged_corrected,27,0.18370234402118887,0.16515310605367026
+CO_La_Junta_17_WSW,50 cm,LGBM_V3 [purged],purged_corrected,27,0.1988384461206664,0.1796811951531304
+CO_La_Junta_17_WSW,50 cm,"GRU_V3 (multi-seed, <=60 epochs)",unpurged_historical,27,0.17634432124094054,0.14967968728807238
+CO_La_Junta_17_WSW,50 cm,GRU_V4 [purged],purged_corrected,27,0.1989770595428875,0.18252012464735243
+CO_La_Junta_17_WSW,50 cm,LGBM_V4 [purged],purged_corrected,27,0.19720783375908807,0.19196494420369467
+CO_La_Junta_17_WSW,50 cm,"GRU_V4 (multi-seed, <=60 epochs)",unpurged_historical,27,0.18296033172613962,0.15942986364717834
+CO_Montrose_11_ENE,50 cm,B1,baseline,30,0.26537037037037037,0.20833333333333345
+CO_Montrose_11_ENE,50 cm,B2,baseline,30,0.3374575722121577,0.3012442129629621
+CO_Montrose_11_ENE,50 cm,C2,baseline,30,0.3383480827033989,0.19354167104531145
+CO_Montrose_11_ENE,50 cm,RECON,diagnostic_oracle,30,0.2444459542825682,0.20608550660143338
+CO_Montrose_11_ENE,50 cm,GRU_V1 [purged],purged_corrected,30,0.20795124691945535,0.15142900413937038
+CO_Montrose_11_ENE,50 cm,LGBM_V1 [purged],purged_corrected,30,0.21508531007501816,0.1594104766845703
+CO_Montrose_11_ENE,50 cm,"GRU_V1 (multi-seed, <=60 epochs)",unpurged_historical,30,0.21973185178674295,0.1525649671201353
+CO_Montrose_11_ENE,50 cm,GRU_V2 [purged],purged_corrected,30,0.21375158815472214,0.163165635532803
+CO_Montrose_11_ENE,50 cm,LGBM_V2 [purged],purged_corrected,30,0.2163616630766127,0.18155364195505777
+CO_Montrose_11_ENE,50 cm,"GRU_V2 (multi-seed, <=60 epochs)",unpurged_historical,30,0.20705652707888758,0.16472573633547183
+CO_Montrose_11_ENE,50 cm,GRU_V3 [purged],purged_corrected,30,0.19597412171187226,0.1656704346338908
+CO_Montrose_11_ENE,50 cm,LGBM_V3 [purged],purged_corrected,30,0.2227154908356843,0.1857415967517429
+CO_Montrose_11_ENE,50 cm,"GRU_V3 (multi-seed, <=60 epochs)",unpurged_historical,30,0.21048824960066953,0.1625690934834657
+CO_Montrose_11_ENE,50 cm,GRU_V4 [purged],purged_corrected,30,0.21051147116555105,0.17090400060017902
+CO_Montrose_11_ENE,50 cm,LGBM_V4 [purged],purged_corrected,30,0.21992854509088727,0.1779806547694736
+CO_Montrose_11_ENE,50 cm,"GRU_V4 (multi-seed, <=60 epochs)",unpurged_historical,30,0.21247919694876968,0.16955203921706585
+GA_Watkinsville_5_SSE,50 cm,B1,baseline,16,0.3928516585624861,0.32361111111111185
+GA_Watkinsville_5_SSE,50 cm,B2,baseline,16,0.4422888290688203,0.3861985367063492
+GA_Watkinsville_5_SSE,50 cm,C2,baseline,16,0.39646235422328535,0.25678469203115273
+GA_Watkinsville_5_SSE,50 cm,RECON,diagnostic_oracle,16,0.17199579680254426,0.14615361259885015
+GA_Watkinsville_5_SSE,50 cm,GRU_V1 [purged],purged_corrected,16,0.27539463668475345,0.18029410971535575
+GA_Watkinsville_5_SSE,50 cm,LGBM_V1 [purged],purged_corrected,16,0.288385390200632,0.282035681936476
+GA_Watkinsville_5_SSE,50 cm,"GRU_V1 (multi-seed, <=60 epochs)",unpurged_historical,16,0.2771335925990458,0.19750949894940412
+GA_Watkinsville_5_SSE,50 cm,GRU_V2 [purged],purged_corrected,16,0.29094722818957197,0.17686455968826537
+GA_Watkinsville_5_SSE,50 cm,LGBM_V2 [purged],purged_corrected,16,0.28918424221728034,0.2789761680579148
+GA_Watkinsville_5_SSE,50 cm,"GRU_V2 (multi-seed, <=60 epochs)",unpurged_historical,16,0.2949687388987715,0.18346831092128046
+GA_Watkinsville_5_SSE,50 cm,GRU_V3 [purged],purged_corrected,16,0.2828323832988113,0.20992767129625592
+GA_Watkinsville_5_SSE,50 cm,LGBM_V3 [purged],purged_corrected,16,0.2891086256523381,0.23896197347387274
+GA_Watkinsville_5_SSE,50 cm,"GRU_V3 (multi-seed, <=60 epochs)",unpurged_historical,16,0.26860817902740136,0.15045335582955172
+GA_Watkinsville_5_SSE,50 cm,GRU_V4 [purged],purged_corrected,16,0.27944718733556495,0.19040588689228843
+GA_Watkinsville_5_SSE,50 cm,LGBM_V4 [purged],purged_corrected,16,0.2975220806708465,0.2601461126957328
+GA_Watkinsville_5_SSE,50 cm,"GRU_V4 (multi-seed, <=60 epochs)",unpurged_historical,16,0.2744904049386592,0.201705789376819
+IL_Champaign_9_SW,50 cm,B1,baseline,15,0.46148148148148155,0.4194444444444459
+IL_Champaign_9_SW,50 cm,B2,baseline,15,0.5756868751677406,0.4192708333333339
+IL_Champaign_9_SW,50 cm,C2,baseline,15,0.3730002992300522,0.3173870019607558
+IL_Champaign_9_SW,50 cm,RECON,diagnostic_oracle,15,0.09309310369207431,0.0652128395667638
+IL_Champaign_9_SW,50 cm,GRU_V1 [purged],purged_corrected,15,0.3108316346451087,0.1904005209604899
+IL_Champaign_9_SW,50 cm,LGBM_V1 [purged],purged_corrected,15,0.3064298484060499,0.25163740581936306
+IL_Champaign_9_SW,50 cm,"GRU_V1 (multi-seed, <=60 epochs)",unpurged_historical,15,0.2945300627637792,0.20006285111109415
+IL_Champaign_9_SW,50 cm,GRU_V2 [purged],purged_corrected,15,0.30103441962489375,0.1678419378068712
+IL_Champaign_9_SW,50 cm,LGBM_V2 [purged],purged_corrected,15,0.33324757902710533,0.27971863746643066
+IL_Champaign_9_SW,50 cm,"GRU_V2 (multi-seed, <=60 epochs)",unpurged_historical,15,0.31020873755584527,0.2006766266292996
+IL_Champaign_9_SW,50 cm,GRU_V3 [purged],purged_corrected,15,0.28624318506982593,0.13133924537234837
+IL_Champaign_9_SW,50 cm,LGBM_V3 [purged],purged_corrected,15,0.3128931116174769,0.22495704227023655
+IL_Champaign_9_SW,50 cm,"GRU_V3 (multi-seed, <=60 epochs)",unpurged_historical,15,0.283007049266203,0.15622129263701262
+IL_Champaign_9_SW,50 cm,GRU_V4 [purged],purged_corrected,15,0.30057154893875115,0.18716299533843994
+IL_Champaign_9_SW,50 cm,LGBM_V4 [purged],purged_corrected,15,0.3044029412446198,0.24542856216430664
+IL_Champaign_9_SW,50 cm,"GRU_V4 (multi-seed, <=60 epochs)",unpurged_historical,15,0.29483405013143277,0.16301789990177862
+IN_Bedford_5_WNW,50 cm,B1,baseline,22,0.3026793501456698,0.2062500000000009
+IN_Bedford_5_WNW,50 cm,B2,baseline,22,0.3950925732700574,0.33694990267256014
+IN_Bedford_5_WNW,50 cm,C2,baseline,22,0.558846084760138,0.5627385514012628
+IN_Bedford_5_WNW,50 cm,RECON,diagnostic_oracle,22,0.5314736312904701,0.4347971504754173
+IN_Bedford_5_WNW,50 cm,GRU_V1 [purged],purged_corrected,22,0.30081945294572654,0.21564392911063301
+IN_Bedford_5_WNW,50 cm,LGBM_V1 [purged],purged_corrected,22,0.35484073066913174,0.24777792559729683
+IN_Bedford_5_WNW,50 cm,"GRU_V1 (multi-seed, <=60 epochs)",unpurged_historical,22,0.3109699216144547,0.22009140694582902
+IN_Bedford_5_WNW,50 cm,GRU_V2 [purged],purged_corrected,22,0.2947892603451941,0.1916338602701823
+IN_Bedford_5_WNW,50 cm,LGBM_V2 [purged],purged_corrected,22,0.3432685081973017,0.24630465772416854
+IN_Bedford_5_WNW,50 cm,"GRU_V2 (multi-seed, <=60 epochs)",unpurged_historical,22,0.3135989703581919,0.1969016503404688
+IN_Bedford_5_WNW,50 cm,GRU_V3 [purged],purged_corrected,22,0.3445934810907245,0.22178010808096993
+IN_Bedford_5_WNW,50 cm,LGBM_V3 [purged],purged_corrected,22,0.35118916528249744,0.25247739420996773
+IN_Bedford_5_WNW,50 cm,"GRU_V3 (multi-seed, <=60 epochs)",unpurged_historical,22,0.3329885753673064,0.2537822480554934
+IN_Bedford_5_WNW,50 cm,GRU_V4 [purged],purged_corrected,22,0.3380000746408984,0.2861873308817545
+IN_Bedford_5_WNW,50 cm,LGBM_V4 [purged],purged_corrected,22,0.344316215589302,0.2428712182574802
+IN_Bedford_5_WNW,50 cm,"GRU_V4 (multi-seed, <=60 epochs)",unpurged_historical,22,0.3229894219955466,0.2494409062244274
+KS_Oakley_19_SSW,50 cm,B1,baseline,9,0.24857480029048626,0.122222222222221
+KS_Oakley_19_SSW,50 cm,B2,baseline,9,0.2422371909797876,0.2174479166666713
+KS_Oakley_19_SSW,50 cm,C2,baseline,9,0.14423510977765266,0.1259724556100711
+KS_Oakley_19_SSW,50 cm,RECON,diagnostic_oracle,9,0.11580195940404941,0.109950069622724
+KS_Oakley_19_SSW,50 cm,GRU_V1 [purged],purged_corrected,9,0.1532553772434603,0.11219531959957546
+KS_Oakley_19_SSW,50 cm,LGBM_V1 [purged],purged_corrected,9,0.17385818498153657,0.16468936867184109
+KS_Oakley_19_SSW,50 cm,"GRU_V1 (multi-seed, <=60 epochs)",unpurged_historical,9,0.13660356839584453,0.11430168151855469
+KS_Oakley_19_SSW,50 cm,GRU_V2 [purged],purged_corrected,9,0.13627038204592037,0.09118887450959948
+KS_Oakley_19_SSW,50 cm,LGBM_V2 [purged],purged_corrected,9,0.20165940549984823,0.15268723169962564
+KS_Oakley_19_SSW,50 cm,"GRU_V2 (multi-seed, <=60 epochs)",unpurged_historical,9,0.1605751044205966,0.11616842393521909
+KS_Oakley_19_SSW,50 cm,GRU_V3 [purged],purged_corrected,9,0.15685451080509955,0.1277994049919976
+KS_Oakley_19_SSW,50 cm,LGBM_V3 [purged],purged_corrected,9,0.17950660245697309,0.13585436344146729
+KS_Oakley_19_SSW,50 cm,"GRU_V3 (multi-seed, <=60 epochs)",unpurged_historical,9,0.17068448140441694,0.1630825025063974
+KS_Oakley_19_SSW,50 cm,GRU_V4 [purged],purged_corrected,9,0.17302794883280626,0.12583431932661268
+KS_Oakley_19_SSW,50 cm,LGBM_V4 [purged],purged_corrected,9,0.19920721782145503,0.15130247010125053
+KS_Oakley_19_SSW,50 cm,"GRU_V4 (multi-seed, <=60 epochs)",unpurged_historical,9,0.1835782551153668,0.15514502805822036
+LA_Lafayette_13_SE,50 cm,B1,baseline,30,0.3658698487219615,0.31597222222222265
+LA_Lafayette_13_SE,50 cm,B2,baseline,30,0.35815023988030426,0.289145688657408
+LA_Lafayette_13_SE,50 cm,C2,baseline,30,0.419871033349823,0.30384335854476263
+LA_Lafayette_13_SE,50 cm,RECON,diagnostic_oracle,30,0.28359402864754796,0.26882842434100374
+LA_Lafayette_13_SE,50 cm,GRU_V1 [purged],purged_corrected,30,0.2819611303278974,0.24625704023573133
+LA_Lafayette_13_SE,50 cm,LGBM_V1 [purged],purged_corrected,30,0.2717355812783656,0.2400588525666131
+LA_Lafayette_13_SE,50 cm,"GRU_V1 (multi-seed, <=60 epochs)",unpurged_historical,30,0.29764140993797183,0.2568209303749932
+LA_Lafayette_13_SE,50 cm,GRU_V2 [purged],purged_corrected,30,0.2749046135614114,0.2370651563008626
+LA_Lafayette_13_SE,50 cm,LGBM_V2 [purged],purged_corrected,30,0.2609484949550967,0.2369626628028022
+LA_Lafayette_13_SE,50 cm,"GRU_V2 (multi-seed, <=60 epochs)",unpurged_historical,30,0.28067674872523246,0.22870336417798645
+LA_Lafayette_13_SE,50 cm,GRU_V3 [purged],purged_corrected,30,0.3121781415751531,0.23873464266459146
+LA_Lafayette_13_SE,50 cm,LGBM_V3 [purged],purged_corrected,30,0.27486768104349757,0.2464371654722426
+LA_Lafayette_13_SE,50 cm,"GRU_V3 (multi-seed, <=60 epochs)",unpurged_historical,30,0.30055366965547425,0.2348394879588374
+LA_Lafayette_13_SE,50 cm,GRU_V4 [purged],purged_corrected,30,0.29228955290562547,0.2400405936770969
+LA_Lafayette_13_SE,50 cm,LGBM_V4 [purged],purged_corrected,30,0.2693779858873732,0.23283186223771837
+LA_Lafayette_13_SE,50 cm,"GRU_V4 (multi-seed, <=60 epochs)",unpurged_historical,30,0.3024590968919866,0.24267545452824346
+MO_Chillicothe_22_ENE,50 cm,B1,baseline,22,0.3588383838383835,0.34861111111111076
+MO_Chillicothe_22_ENE,50 cm,B2,baseline,22,0.41957183441558404,0.43132750496031846
+MO_Chillicothe_22_ENE,50 cm,C2,baseline,22,0.30015949583507934,0.22541353009403442
+MO_Chillicothe_22_ENE,50 cm,RECON,diagnostic_oracle,22,0.18469917225691052,0.15695106101507375
+MO_Chillicothe_22_ENE,50 cm,GRU_V1 [purged],purged_corrected,22,0.1882757907262956,0.14797470304701063
+MO_Chillicothe_22_ENE,50 cm,LGBM_V1 [purged],purged_corrected,22,0.20033387102261938,0.17216410239537555
+MO_Chillicothe_22_ENE,50 cm,"GRU_V1 (multi-seed, <=60 epochs)",unpurged_historical,22,0.18236320357932786,0.14820931244779517
+MO_Chillicothe_22_ENE,50 cm,GRU_V2 [purged],purged_corrected,22,0.1698579586515523,0.15233228603998822
+MO_Chillicothe_22_ENE,50 cm,LGBM_V2 [purged],purged_corrected,22,0.20468174989777382,0.15817848179075455
+MO_Chillicothe_22_ENE,50 cm,"GRU_V2 (multi-seed, <=60 epochs)",unpurged_historical,22,0.17830891701508852,0.13825166777328207
+MO_Chillicothe_22_ENE,50 cm,GRU_V3 [purged],purged_corrected,22,0.17278579870859784,0.1372384958797031
+MO_Chillicothe_22_ENE,50 cm,LGBM_V3 [purged],purged_corrected,22,0.1932363413801097,0.14209975136650932
+MO_Chillicothe_22_ENE,50 cm,"GRU_V3 (multi-seed, <=60 epochs)",unpurged_historical,22,0.16842138115003052,0.12787023959336458
+MO_Chillicothe_22_ENE,50 cm,GRU_V4 [purged],purged_corrected,22,0.1725835244763981,0.1398337615860833
+MO_Chillicothe_22_ENE,50 cm,LGBM_V4 [purged],purged_corrected,22,0.19811506855367408,0.14230479134453666
+MO_Chillicothe_22_ENE,50 cm,"GRU_V4 (multi-seed, <=60 epochs)",unpurged_historical,22,0.15843850524738584,0.12404487640769393
+MS_Newton_5_ENE,50 cm,B1,baseline,7,0.2678571428571429,0.2305555555555554
+MS_Newton_5_ENE,50 cm,B2,baseline,7,0.2580429480820094,0.2608362268518521
+MS_Newton_5_ENE,50 cm,C2,baseline,7,1.0712393449501052,1.2638360002430342
+MS_Newton_5_ENE,50 cm,RECON,diagnostic_oracle,7,1.0638698136546247,1.3140722193981698
+MS_Newton_5_ENE,50 cm,GRU_V1 [purged],purged_corrected,7,0.2887840876503596,0.3132623831431071
+MS_Newton_5_ENE,50 cm,LGBM_V1 [purged],purged_corrected,7,0.28728630050780285,0.2763191858927409
+MS_Newton_5_ENE,50 cm,"GRU_V1 (multi-seed, <=60 epochs)",unpurged_historical,7,0.28026771419262764,0.3106540927180537
+MS_Newton_5_ENE,50 cm,GRU_V2 [purged],purged_corrected,7,0.2747397536323184,0.21403084860907662
+MS_Newton_5_ENE,50 cm,LGBM_V2 [purged],purged_corrected,7,0.29071697166987825,0.2741856310102675
+MS_Newton_5_ENE,50 cm,"GRU_V2 (multi-seed, <=60 epochs)",unpurged_historical,7,0.2658125710865808,0.21744326308921533
+MS_Newton_5_ENE,50 cm,GRU_V3 [purged],purged_corrected,7,0.2653493294640193,0.2675076325734456
+MS_Newton_5_ENE,50 cm,LGBM_V3 [purged],purged_corrected,7,0.27895814464205787,0.27417757776048446
+MS_Newton_5_ENE,50 cm,"GRU_V3 (multi-seed, <=60 epochs)",unpurged_historical,7,0.2665778600349628,0.24480717270462604
+MS_Newton_5_ENE,50 cm,GRU_V4 [purged],purged_corrected,7,0.24026487365601554,0.22231859631008571
+MS_Newton_5_ENE,50 cm,LGBM_V4 [purged],purged_corrected,7,0.2737280868348621,0.2769195768568251
+MS_Newton_5_ENE,50 cm,"GRU_V4 (multi-seed, <=60 epochs)",unpurged_historical,7,0.2583443244929036,0.2590675751368205
+MT_Lewistown_42_WSW,50 cm,B1,baseline,22,0.22253787878787878,0.1798611111111102
+MT_Lewistown_42_WSW,50 cm,B2,baseline,22,0.2779323179713803,0.27118055555555515
+MT_Lewistown_42_WSW,50 cm,C2,baseline,22,0.44326867089696226,0.33741105957953815
+MT_Lewistown_42_WSW,50 cm,RECON,diagnostic_oracle,22,0.4011966596507998,0.36221955873442524
+MT_Lewistown_42_WSW,50 cm,GRU_V1 [purged],purged_corrected,22,0.16875322960843941,0.1254502402411567
+MT_Lewistown_42_WSW,50 cm,LGBM_V1 [purged],purged_corrected,22,0.17704911439707785,0.16665228207906088
+MT_Lewistown_42_WSW,50 cm,"GRU_V1 (multi-seed, <=60 epochs)",unpurged_historical,22,0.1990475263760146,0.16921103221398814
+MT_Lewistown_42_WSW,50 cm,GRU_V2 [purged],purged_corrected,22,0.16895402486276148,0.11888821919759116
+MT_Lewistown_42_WSW,50 cm,LGBM_V2 [purged],purged_corrected,22,0.17084210960551946,0.13444255457984078
+MT_Lewistown_42_WSW,50 cm,"GRU_V2 (multi-seed, <=60 epochs)",unpurged_historical,22,0.19328772035813094,0.1443396806716919
+MT_Lewistown_42_WSW,50 cm,GRU_V3 [purged],purged_corrected,22,0.17794184582402012,0.1256435513496399
+MT_Lewistown_42_WSW,50 cm,LGBM_V3 [purged],purged_corrected,22,0.17965636710927943,0.16288774543338352
+MT_Lewistown_42_WSW,50 cm,"GRU_V3 (multi-seed, <=60 epochs)",unpurged_historical,22,0.19273629197568604,0.1566273636288113
+MT_Lewistown_42_WSW,50 cm,GRU_V4 [purged],purged_corrected,22,0.1846040768755807,0.14343504110972088
+MT_Lewistown_42_WSW,50 cm,LGBM_V4 [purged],purged_corrected,22,0.1700311659863501,0.14954651726616752
+MT_Lewistown_42_WSW,50 cm,"GRU_V4 (multi-seed, <=60 epochs)",unpurged_historical,22,0.1905163246573824,0.15106048076241105
+MT_Wolf_Point_29_ENE,50 cm,B1,baseline,11,0.37967171717171727,0.3222222222222219
+MT_Wolf_Point_29_ENE,50 cm,B2,baseline,11,0.5468675469977559,0.3650173611111114
+MT_Wolf_Point_29_ENE,50 cm,C2,baseline,11,0.30382804779187733,0.2670061004291669
+MT_Wolf_Point_29_ENE,50 cm,RECON,diagnostic_oracle,11,0.23893813960463917,0.1983985318877626
+MT_Wolf_Point_29_ENE,50 cm,GRU_V1 [purged],purged_corrected,11,0.2738375368744436,0.2568652894761827
+MT_Wolf_Point_29_ENE,50 cm,LGBM_V1 [purged],purged_corrected,11,0.31240883499684957,0.2482541932000054
+MT_Wolf_Point_29_ENE,50 cm,"GRU_V1 (multi-seed, <=60 epochs)",unpurged_historical,11,0.2982877978572139,0.2674404603463632
+MT_Wolf_Point_29_ENE,50 cm,GRU_V2 [purged],purged_corrected,11,0.2934642163189975,0.31962283452351886
+MT_Wolf_Point_29_ENE,50 cm,LGBM_V2 [purged],purged_corrected,11,0.29810067619940256,0.25203731324937606
+MT_Wolf_Point_29_ENE,50 cm,"GRU_V2 (multi-seed, <=60 epochs)",unpurged_historical,11,0.2957218126817183,0.2692025105158488
+MT_Wolf_Point_29_ENE,50 cm,GRU_V3 [purged],purged_corrected,11,0.2832352802006885,0.26532438066270614
+MT_Wolf_Point_29_ENE,50 cm,LGBM_V3 [purged],purged_corrected,11,0.28355528549714526,0.2336222595638699
+MT_Wolf_Point_29_ENE,50 cm,"GRU_V3 (multi-seed, <=60 epochs)",unpurged_historical,11,0.2867603621097526,0.3053261968824598
+MT_Wolf_Point_29_ENE,50 cm,GRU_V4 [purged],purged_corrected,11,0.31356450403579567,0.2995719909667969
+MT_Wolf_Point_29_ENE,50 cm,LGBM_V4 [purged],purged_corrected,11,0.2925655613041888,0.25454023149278426
+MT_Wolf_Point_29_ENE,50 cm,"GRU_V4 (multi-seed, <=60 epochs)",unpurged_historical,11,0.29586391958724767,0.2848986431404396
+MT_Wolf_Point_34_NE,50 cm,B1,baseline,25,1.0949444444444445,0.9319444444444444
+MT_Wolf_Point_34_NE,50 cm,B2,baseline,25,1.2741574074074071,0.9956597222222222
+MT_Wolf_Point_34_NE,50 cm,C2,baseline,25,1.1427363509277806,0.9925778032966543
+MT_Wolf_Point_34_NE,50 cm,RECON,diagnostic_oracle,25,0.9670358978431957,0.8818010033215588
+MT_Wolf_Point_34_NE,50 cm,GRU_V1 [purged],purged_corrected,25,1.0329186089833577,0.874929322136773
+MT_Wolf_Point_34_NE,50 cm,LGBM_V1 [purged],purged_corrected,25,0.8872115675608316,0.6803609530131022
+MT_Wolf_Point_34_NE,50 cm,"GRU_V1 (multi-seed, <=60 epochs)",unpurged_historical,25,1.0201963052043208,0.837693761896204
+MT_Wolf_Point_34_NE,50 cm,GRU_V2 [purged],purged_corrected,25,1.0155260954962837,0.8759464687771268
+MT_Wolf_Point_34_NE,50 cm,LGBM_V2 [purged],purged_corrected,25,0.8839040274090237,0.6764024098714193
+MT_Wolf_Point_34_NE,50 cm,"GRU_V2 (multi-seed, <=60 epochs)",unpurged_historical,25,1.0219983117668716,0.8235290138809769
+MT_Wolf_Point_34_NE,50 cm,GRU_V3 [purged],purged_corrected,25,1.0013728830549453,0.9066509670681424
+MT_Wolf_Point_34_NE,50 cm,LGBM_V3 [purged],purged_corrected,25,0.8755245346493191,0.7148343192206489
+MT_Wolf_Point_34_NE,50 cm,"GRU_V3 (multi-seed, <=60 epochs)",unpurged_historical,25,1.0095289488191959,0.849640793270535
+MT_Wolf_Point_34_NE,50 cm,GRU_V4 [purged],purged_corrected,25,0.9870882344245913,0.8626491758558485
+MT_Wolf_Point_34_NE,50 cm,LGBM_V4 [purged],purged_corrected,25,0.8860149529245163,0.7059324052598741
+MT_Wolf_Point_34_NE,50 cm,"GRU_V4 (multi-seed, <=60 epochs)",unpurged_historical,25,1.000523116323683,0.8789822790357801
+NC_Asheville_8_SSW,50 cm,B1,baseline,19,0.3761695906432749,0.372222222222223
+NC_Asheville_8_SSW,50 cm,B2,baseline,19,0.44261298627002255,0.3795138888888882
+NC_Asheville_8_SSW,50 cm,C2,baseline,19,0.3283921689239751,0.2085081367095575
+NC_Asheville_8_SSW,50 cm,RECON,diagnostic_oracle,19,0.17846478276489922,0.1644416547638079
+NC_Asheville_8_SSW,50 cm,GRU_V1 [purged],purged_corrected,19,0.2544725784781383,0.24781937069363064
+NC_Asheville_8_SSW,50 cm,LGBM_V1 [purged],purged_corrected,19,0.23952231630247242,0.1993099186155531
+NC_Asheville_8_SSW,50 cm,"GRU_V1 (multi-seed, <=60 epochs)",unpurged_historical,19,0.24393031512319924,0.20379991443068893
+NC_Asheville_8_SSW,50 cm,GRU_V2 [purged],purged_corrected,19,0.25271441120850413,0.1783704227871365
+NC_Asheville_8_SSW,50 cm,LGBM_V2 [purged],purged_corrected,19,0.24286611944611314,0.2104788753721449
+NC_Asheville_8_SSW,50 cm,"GRU_V2 (multi-seed, <=60 epochs)",unpurged_historical,19,0.23410505916175323,0.17891058656904435
+NC_Asheville_8_SSW,50 cm,GRU_V3 [purged],purged_corrected,19,0.25722400730813455,0.15548968315124512
+NC_Asheville_8_SSW,50 cm,LGBM_V3 [purged],purged_corrected,19,0.24490107186356483,0.23532226350572374
+NC_Asheville_8_SSW,50 cm,"GRU_V3 (multi-seed, <=60 epochs)",unpurged_historical,19,0.25777645464296695,0.15189715668007178
+NC_Asheville_8_SSW,50 cm,GRU_V4 [purged],purged_corrected,19,0.3206537906189411,0.2812464237213135
+NC_Asheville_8_SSW,50 cm,LGBM_V4 [purged],purged_corrected,19,0.24585784213584763,0.2192680835723877
+NC_Asheville_8_SSW,50 cm,"GRU_V4 (multi-seed, <=60 epochs)",unpurged_historical,19,0.26441170504683403,0.1742112327505041
+NC_Durham_11_W,50 cm,B1,baseline,19,0.3909593526068694,0.3291666666666666
+NC_Durham_11_W,50 cm,B2,baseline,19,0.4450873246300419,0.387847222222222
+NC_Durham_11_W,50 cm,C2,baseline,19,0.3641536196266129,0.3145977952076275
+NC_Durham_11_W,50 cm,RECON,diagnostic_oracle,19,0.12467495571182534,0.1184278780318987
+NC_Durham_11_W,50 cm,GRU_V1 [purged],purged_corrected,19,0.3050719858610142,0.2746126916673448
+NC_Durham_11_W,50 cm,LGBM_V1 [purged],purged_corrected,19,0.30110727921809444,0.24584833780924478
+NC_Durham_11_W,50 cm,"GRU_V1 (multi-seed, <=60 epochs)",unpurged_historical,19,0.3120511030455651,0.279191705915663
+NC_Durham_11_W,50 cm,GRU_V2 [purged],purged_corrected,19,0.29772448574590404,0.2781287564171685
+NC_Durham_11_W,50 cm,LGBM_V2 [purged],purged_corrected,19,0.2879726194184632,0.24714665942721897
+NC_Durham_11_W,50 cm,"GRU_V2 (multi-seed, <=60 epochs)",unpurged_historical,19,0.2968647152179713,0.2714134322272407
+NC_Durham_11_W,50 cm,GRU_V3 [purged],purged_corrected,19,0.3014817153167395,0.22359434763590494
+NC_Durham_11_W,50 cm,LGBM_V3 [purged],purged_corrected,19,0.2956390892022838,0.2508933014339871
+NC_Durham_11_W,50 cm,"GRU_V3 (multi-seed, <=60 epochs)",unpurged_historical,19,0.29951369694344077,0.23150522620589645
+NC_Durham_11_W,50 cm,GRU_V4 [purged],purged_corrected,19,0.27920288417005684,0.2304805119832357
+NC_Durham_11_W,50 cm,LGBM_V4 [purged],purged_corrected,19,0.29330193010137284,0.23627328872680664
+NC_Durham_11_W,50 cm,"GRU_V4 (multi-seed, <=60 epochs)",unpurged_historical,19,0.2870626897892141,0.21320105482030796
+ND_Northgate_5_ESE,50 cm,B1,baseline,25,0.21972222222222215,0.1472222222222222
+ND_Northgate_5_ESE,50 cm,B2,baseline,25,0.3336432291666665,0.2324001736111115
+ND_Northgate_5_ESE,50 cm,C2,baseline,25,0.5065173871016884,0.439596213621405
+ND_Northgate_5_ESE,50 cm,RECON,diagnostic_oracle,25,0.47371306408938524,0.5336202260925975
+ND_Northgate_5_ESE,50 cm,GRU_V1 [purged],purged_corrected,25,0.20392344484726585,0.14188652568393284
+ND_Northgate_5_ESE,50 cm,LGBM_V1 [purged],purged_corrected,25,0.2071395466062758,0.18564923604329428
+ND_Northgate_5_ESE,50 cm,"GRU_V1 (multi-seed, <=60 epochs)",unpurged_historical,25,0.20685262596165693,0.12850081479107892
+ND_Northgate_5_ESE,50 cm,GRU_V2 [purged],purged_corrected,25,0.20175451010465623,0.12748542096879747
+ND_Northgate_5_ESE,50 cm,LGBM_V2 [purged],purged_corrected,25,0.20308130317264134,0.17531103558010525
+ND_Northgate_5_ESE,50 cm,"GRU_V2 (multi-seed, <=60 epochs)",unpurged_historical,25,0.20187309445054447,0.15080259464405202
+ND_Northgate_5_ESE,50 cm,GRU_V3 [purged],purged_corrected,25,0.19936470528443656,0.13858260048760307
+ND_Northgate_5_ESE,50 cm,LGBM_V3 [purged],purged_corrected,25,0.20517349746492172,0.15990670522054037
+ND_Northgate_5_ESE,50 cm,"GRU_V3 (multi-seed, <=60 epochs)",unpurged_historical,25,0.2064741775945381,0.1429813482143261
+ND_Northgate_5_ESE,50 cm,GRU_V4 [purged],purged_corrected,25,0.20233115686310663,0.12447898917728001
+ND_Northgate_5_ESE,50 cm,LGBM_V4 [purged],purged_corrected,25,0.2110081791877747,0.18115182717641196
+ND_Northgate_5_ESE,50 cm,"GRU_V4 (multi-seed, <=60 epochs)",unpurged_historical,25,0.20215623166826036,0.1479198932647705
+NE_Lincoln_8_ENE,50 cm,B1,baseline,17,0.43551274970081927,0.4222222222222208
+NE_Lincoln_8_ENE,50 cm,B2,baseline,17,0.580845360285112,0.4147569444444435
+NE_Lincoln_8_ENE,50 cm,C2,baseline,17,0.36718861968876526,0.3366139906075687
+NE_Lincoln_8_ENE,50 cm,RECON,diagnostic_oracle,17,0.2238808089165485,0.1639940645056778
+NE_Lincoln_8_ENE,50 cm,GRU_V1 [purged],purged_corrected,17,0.2521273662984059,0.23921521504720053
+NE_Lincoln_8_ENE,50 cm,LGBM_V1 [purged],purged_corrected,17,0.3018676861043816,0.25403430726793075
+NE_Lincoln_8_ENE,50 cm,"GRU_V1 (multi-seed, <=60 epochs)",unpurged_historical,17,0.24210078053583578,0.20618085949509232
+NE_Lincoln_8_ENE,50 cm,GRU_V2 [purged],purged_corrected,17,0.2883499796730944,0.2383514510260688
+NE_Lincoln_8_ENE,50 cm,LGBM_V2 [purged],purged_corrected,17,0.28303503359723764,0.26011164983113605
+NE_Lincoln_8_ENE,50 cm,"GRU_V2 (multi-seed, <=60 epochs)",unpurged_historical,17,0.2454187100637562,0.15719089905420938
+NE_Lincoln_8_ENE,50 cm,GRU_V3 [purged],purged_corrected,17,0.2736021497022883,0.26311437288920086
+NE_Lincoln_8_ENE,50 cm,LGBM_V3 [purged],purged_corrected,17,0.3400937259488042,0.3515690167744954
+NE_Lincoln_8_ENE,50 cm,"GRU_V3 (multi-seed, <=60 epochs)",unpurged_historical,17,0.2602316752428685,0.22697021784605806
+NE_Lincoln_8_ENE,50 cm,GRU_V4 [purged],purged_corrected,17,0.2608031318363955,0.2320057815975613
+NE_Lincoln_8_ENE,50 cm,LGBM_V4 [purged],purged_corrected,17,0.3583097295911231,0.4033561282687717
+NE_Lincoln_8_ENE,50 cm,"GRU_V4 (multi-seed, <=60 epochs)",unpurged_historical,17,0.2625278551416694,0.2508268841990718
+NM_Los_Alamos_13_W,50 cm,B1,baseline,24,0.9972955790297338,0.8979166666666668
+NM_Los_Alamos_13_W,50 cm,B2,baseline,24,0.6942065383359607,0.678016493055556
+NM_Los_Alamos_13_W,50 cm,C2,baseline,24,0.800730120017127,0.8461797573475325
+NM_Los_Alamos_13_W,50 cm,RECON,diagnostic_oracle,24,0.7488140992016638,0.8078633326106913
+NM_Los_Alamos_13_W,50 cm,GRU_V1 [purged],purged_corrected,24,0.8430067605349193,0.8184225824144151
+NM_Los_Alamos_13_W,50 cm,LGBM_V1 [purged],purged_corrected,24,0.7962637485262934,0.7609354125128852
+NM_Los_Alamos_13_W,50 cm,"GRU_V1 (multi-seed, <=60 epochs)",unpurged_historical,24,0.8359574408007587,0.8094926233644839
+NM_Los_Alamos_13_W,50 cm,GRU_V2 [purged],purged_corrected,24,0.8406008274669006,0.8129464785257975
+NM_Los_Alamos_13_W,50 cm,LGBM_V2 [purged],purged_corrected,24,0.8129211298705515,0.7461831304762099
+NM_Los_Alamos_13_W,50 cm,"GRU_V2 (multi-seed, <=60 epochs)",unpurged_historical,24,0.8544471391313616,0.8166745680349845
+NM_Los_Alamos_13_W,50 cm,GRU_V3 [purged],purged_corrected,24,0.7527901608386136,0.7428782780965169
+NM_Los_Alamos_13_W,50 cm,LGBM_V3 [purged],purged_corrected,24,0.8011679842088704,0.7401979234483507
+NM_Los_Alamos_13_W,50 cm,"GRU_V3 (multi-seed, <=60 epochs)",unpurged_historical,24,0.7590561824139979,0.766070560172752
+NM_Los_Alamos_13_W,50 cm,GRU_V4 [purged],purged_corrected,24,0.7578692334078848,0.7781796985202365
+NM_Los_Alamos_13_W,50 cm,LGBM_V4 [purged],purged_corrected,24,0.7947716735571576,0.7497129440307617
+NM_Los_Alamos_13_W,50 cm,"GRU_V4 (multi-seed, <=60 epochs)",unpurged_historical,24,0.8125167225709875,0.7824506847946733
+OK_Goodwell_2_E,50 cm,B1,baseline,6,0.36387527233115446,0.2895833333333332
+OK_Goodwell_2_E,50 cm,B2,baseline,6,0.36209235430283276,0.25789930555555785
+OK_Goodwell_2_E,50 cm,C2,baseline,6,0.3759195873483588,0.33083492309473295
+OK_Goodwell_2_E,50 cm,RECON,diagnostic_oracle,6,0.27056469532752175,0.2624170049074755
+OK_Goodwell_2_E,50 cm,GRU_V1 [purged],purged_corrected,6,0.2415548161743513,0.24626717847936294
+OK_Goodwell_2_E,50 cm,LGBM_V1 [purged],purged_corrected,6,0.3163259242354915,0.22798971101349474
+OK_Goodwell_2_E,50 cm,"GRU_V1 (multi-seed, <=60 epochs)",unpurged_historical,6,0.23184078527085572,0.19735396791387488
+OK_Goodwell_2_E,50 cm,GRU_V2 [purged],purged_corrected,6,0.2320223149391041,0.2056334969265009
+OK_Goodwell_2_E,50 cm,LGBM_V2 [purged],purged_corrected,6,0.27179846342872177,0.20870533254411486
+OK_Goodwell_2_E,50 cm,"GRU_V2 (multi-seed, <=60 epochs)",unpurged_historical,6,0.24390719288834303,0.23373483260992045
+OK_Goodwell_2_E,50 cm,GRU_V3 [purged],purged_corrected,6,0.21461779327174416,0.1713020637923596
+OK_Goodwell_2_E,50 cm,LGBM_V3 [purged],purged_corrected,6,0.2788595581885776,0.20927690213022668
+OK_Goodwell_2_E,50 cm,"GRU_V3 (multi-seed, <=60 epochs)",unpurged_historical,6,0.22985843505734713,0.20027715850759437
+OK_Goodwell_2_E,50 cm,GRU_V4 [purged],purged_corrected,6,0.2208307512055815,0.1761336988872952
+OK_Goodwell_2_E,50 cm,LGBM_V4 [purged],purged_corrected,6,0.28797396647384743,0.21929500383489273
+OK_Goodwell_2_E,50 cm,"GRU_V4 (multi-seed, <=60 epochs)",unpurged_historical,6,0.24841853060753516,0.19998391690077602
+OK_Goodwell_2_SE,50 cm,B1,baseline,17,0.28447712418300647,0.2013888888888885
+OK_Goodwell_2_SE,50 cm,B2,baseline,17,0.4135836078845791,0.4163194444444481
+OK_Goodwell_2_SE,50 cm,C2,baseline,17,0.30961677680316346,0.3041245840962388
+OK_Goodwell_2_SE,50 cm,RECON,diagnostic_oracle,17,0.18543615641245548,0.1484114820904815
+OK_Goodwell_2_SE,50 cm,GRU_V1 [purged],purged_corrected,17,0.23662534414553177,0.21095673243204752
+OK_Goodwell_2_SE,50 cm,LGBM_V1 [purged],purged_corrected,17,0.2486930750553904,0.2087409496307373
+OK_Goodwell_2_SE,50 cm,"GRU_V1 (multi-seed, <=60 epochs)",unpurged_historical,17,0.23923377812817725,0.22741932339138451
+OK_Goodwell_2_SE,50 cm,GRU_V2 [purged],purged_corrected,17,0.2647688283639796,0.24808658493889701
+OK_Goodwell_2_SE,50 cm,LGBM_V2 [purged],purged_corrected,17,0.25049417276008457,0.22679037517971462
+OK_Goodwell_2_SE,50 cm,"GRU_V2 (multi-seed, <=60 epochs)",unpurged_historical,17,0.22700277522758203,0.19683310720655653
+OK_Goodwell_2_SE,50 cm,GRU_V3 [purged],purged_corrected,17,0.23416365205852036,0.21830206447177464
+OK_Goodwell_2_SE,50 cm,LGBM_V3 [purged],purged_corrected,17,0.24886953986548133,0.22963126500447592
+OK_Goodwell_2_SE,50 cm,"GRU_V3 (multi-seed, <=60 epochs)",unpurged_historical,17,0.21844570692588042,0.1909279955757989
+OK_Goodwell_2_SE,50 cm,GRU_V4 [purged],purged_corrected,17,0.2171387867210737,0.19005828433566624
+OK_Goodwell_2_SE,50 cm,LGBM_V4 [purged],purged_corrected,17,0.2552209652327244,0.2387712001800537
+OK_Goodwell_2_SE,50 cm,"GRU_V4 (multi-seed, <=60 epochs)",unpurged_historical,17,0.21431933651822324,0.19676395698829932
+PA_Avondale_2_N,50 cm,B1,baseline,22,0.2728380571415434,0.21041666666666653
+PA_Avondale_2_N,50 cm,B2,baseline,22,0.4011733142212497,0.33126446759258943
+PA_Avondale_2_N,50 cm,C2,baseline,22,0.2714686802255906,0.19342568323707804
+PA_Avondale_2_N,50 cm,RECON,diagnostic_oracle,22,0.14036533200820134,0.0903050179975931
+PA_Avondale_2_N,50 cm,GRU_V1 [purged],purged_corrected,22,0.19738614237190638,0.17895730830741363
+PA_Avondale_2_N,50 cm,LGBM_V1 [purged],purged_corrected,22,0.24972083964670208,0.18848541047838
+PA_Avondale_2_N,50 cm,"GRU_V1 (multi-seed, <=60 epochs)",unpurged_historical,22,0.21695634808822462,0.1861297289530436
+PA_Avondale_2_N,50 cm,GRU_V2 [purged],purged_corrected,22,0.21171037645189122,0.17069881492190891
+PA_Avondale_2_N,50 cm,LGBM_V2 [purged],purged_corrected,22,0.24107243704663442,0.19955956273608738
+PA_Avondale_2_N,50 cm,"GRU_V2 (multi-seed, <=60 epochs)",unpurged_historical,22,0.2076643656928577,0.19414712764598707
+PA_Avondale_2_N,50 cm,GRU_V3 [purged],purged_corrected,22,0.19162476605615494,0.18955744637383354
+PA_Avondale_2_N,50 cm,LGBM_V3 [purged],purged_corrected,22,0.23998523682155115,0.1936926378144158
+PA_Avondale_2_N,50 cm,"GRU_V3 (multi-seed, <=60 epochs)",unpurged_historical,22,0.19623204682404244,0.17592525040661847
+PA_Avondale_2_N,50 cm,GRU_V4 [purged],purged_corrected,22,0.20232007577364125,0.1677600277794732
+PA_Avondale_2_N,50 cm,LGBM_V4 [purged],purged_corrected,22,0.23145376420553035,0.17272730668385822
+PA_Avondale_2_N,50 cm,"GRU_V4 (multi-seed, <=60 epochs)",unpurged_historical,22,0.19494441783716726,0.17142241089432328
+RI_Kingston_1_W,50 cm,B1,baseline,25,0.3493388106416273,0.2569444444444435
+RI_Kingston_1_W,50 cm,B2,baseline,25,0.4158835590384095,0.3742187500000009
+RI_Kingston_1_W,50 cm,C2,baseline,25,0.47879508615102234,0.4106027624752415
+RI_Kingston_1_W,50 cm,RECON,diagnostic_oracle,25,0.1568202906265501,0.1238275563247232
+RI_Kingston_1_W,50 cm,GRU_V1 [purged],purged_corrected,25,0.29119043206571604,0.2849661509195964
+RI_Kingston_1_W,50 cm,LGBM_V1 [purged],purged_corrected,25,0.2788382138295539,0.27134399943881565
+RI_Kingston_1_W,50 cm,"GRU_V1 (multi-seed, <=60 epochs)",unpurged_historical,25,0.2859001933154055,0.26091186205546063
+RI_Kingston_1_W,50 cm,GRU_V2 [purged],purged_corrected,25,0.23822950050864422,0.21565469106038412
+RI_Kingston_1_W,50 cm,LGBM_V2 [purged],purged_corrected,25,0.27623500337809653,0.26500969462924534
+RI_Kingston_1_W,50 cm,"GRU_V2 (multi-seed, <=60 epochs)",unpurged_historical,25,0.2608913597453679,0.22324394738232645
+RI_Kingston_1_W,50 cm,GRU_V3 [purged],purged_corrected,25,0.24439781588940923,0.23629172643025717
+RI_Kingston_1_W,50 cm,LGBM_V3 [purged],purged_corrected,25,0.28203600254043915,0.27392297320895725
+RI_Kingston_1_W,50 cm,"GRU_V3 (multi-seed, <=60 epochs)",unpurged_historical,25,0.25641272035314194,0.24296635193444194
+RI_Kingston_1_W,50 cm,GRU_V4 [purged],purged_corrected,25,0.25988114059251244,0.22540105713738334
+RI_Kingston_1_W,50 cm,LGBM_V4 [purged],purged_corrected,25,0.28376191436964576,0.26402004559834796
+RI_Kingston_1_W,50 cm,"GRU_V4 (multi-seed, <=60 epochs)",unpurged_historical,25,0.24270838728533103,0.21119640242885537
+SC_McClellanville_7_NE,50 cm,B1,baseline,17,0.38684640522875857,0.3208333333333332
+SC_McClellanville_7_NE,50 cm,B2,baseline,17,0.40262038231657504,0.2865451388888899
+SC_McClellanville_7_NE,50 cm,C2,baseline,17,0.44022092492247267,0.3278148071353003
+SC_McClellanville_7_NE,50 cm,RECON,diagnostic_oracle,17,0.11131977456681473,0.0969418815060501
+SC_McClellanville_7_NE,50 cm,GRU_V1 [purged],purged_corrected,17,0.29784875367981156,0.24285109837849936
+SC_McClellanville_7_NE,50 cm,LGBM_V1 [purged],purged_corrected,17,0.2814388485515819,0.192418548795912
+SC_McClellanville_7_NE,50 cm,"GRU_V1 (multi-seed, <=60 epochs)",unpurged_historical,17,0.26980823758900296,0.20499915546841088
+SC_McClellanville_7_NE,50 cm,GRU_V2 [purged],purged_corrected,17,0.2658370515100317,0.22593220074971518
+SC_McClellanville_7_NE,50 cm,LGBM_V2 [purged],purged_corrected,17,0.28340164781395905,0.23547895749409994
+SC_McClellanville_7_NE,50 cm,"GRU_V2 (multi-seed, <=60 epochs)",unpurged_historical,17,0.2845941975485525,0.20832639270358613
+SC_McClellanville_7_NE,50 cm,GRU_V3 [purged],purged_corrected,17,0.28987222130781687,0.27961836920844185
+SC_McClellanville_7_NE,50 cm,LGBM_V3 [purged],purged_corrected,17,0.26783048911811475,0.21540543768141004
+SC_McClellanville_7_NE,50 cm,"GRU_V3 (multi-seed, <=60 epochs)",unpurged_historical,17,0.2911844179521199,0.25488211490489815
+SC_McClellanville_7_NE,50 cm,GRU_V4 [purged],purged_corrected,17,0.25673884542938935,0.20999397171868217
+SC_McClellanville_7_NE,50 cm,LGBM_V4 [purged],purged_corrected,17,0.2739438998932932,0.22487995359632704
+SC_McClellanville_7_NE,50 cm,"GRU_V4 (multi-seed, <=60 epochs)",unpurged_historical,17,0.2761875871479641,0.24214421819757534
+SD_Buffalo_13_ESE,50 cm,B1,baseline,28,0.21800595238095247,0.1729166666666668
+SD_Buffalo_13_ESE,50 cm,B2,baseline,28,0.3873834729770535,0.30319733796296233
+SD_Buffalo_13_ESE,50 cm,C2,baseline,28,0.24314767514632285,0.23054634114473735
+SD_Buffalo_13_ESE,50 cm,RECON,diagnostic_oracle,28,0.18774099659936197,0.17896870328729708
+SD_Buffalo_13_ESE,50 cm,GRU_V1 [purged],purged_corrected,28,0.13917413495835804,0.1113425460126665
+SD_Buffalo_13_ESE,50 cm,LGBM_V1 [purged],purged_corrected,28,0.1729449440562536,0.15642644299401176
+SD_Buffalo_13_ESE,50 cm,"GRU_V1 (multi-seed, <=60 epochs)",unpurged_historical,28,0.13935379670174036,0.12403984091900014
+SD_Buffalo_13_ESE,50 cm,GRU_V2 [purged],purged_corrected,28,0.14952952757714286,0.14243078894085354
+SD_Buffalo_13_ESE,50 cm,LGBM_V2 [purged],purged_corrected,28,0.16956717118857403,0.1657742460568746
+SD_Buffalo_13_ESE,50 cm,"GRU_V2 (multi-seed, <=60 epochs)",unpurged_historical,28,0.1383825636927098,0.1307138016930333
+SD_Buffalo_13_ESE,50 cm,GRU_V3 [purged],purged_corrected,28,0.13591859406895107,0.1325683395067851
+SD_Buffalo_13_ESE,50 cm,LGBM_V3 [purged],purged_corrected,28,0.1612064294398777,0.14685836103227404
+SD_Buffalo_13_ESE,50 cm,"GRU_V3 (multi-seed, <=60 epochs)",unpurged_historical,28,0.13011816274079063,0.11739359740857724
+SD_Buffalo_13_ESE,50 cm,GRU_V4 [purged],purged_corrected,28,0.14563715103126706,0.11930392848120795
+SD_Buffalo_13_ESE,50 cm,LGBM_V4 [purged],purged_corrected,28,0.16443398287371983,0.16076567437913683
+SD_Buffalo_13_ESE,50 cm,"GRU_V4 (multi-seed, <=60 epochs)",unpurged_historical,28,0.1309169396836922,0.12020198835266961
+SD_Pierre_24_S,50 cm,B1,baseline,22,0.22550505050505054,0.1597222222222227
+SD_Pierre_24_S,50 cm,B2,baseline,22,0.3728124342382157,0.3016565393518522
+SD_Pierre_24_S,50 cm,C2,baseline,22,0.15602184983976686,0.1303802579997848
+SD_Pierre_24_S,50 cm,RECON,diagnostic_oracle,22,0.10173416242590312,0.0814448372035178
+SD_Pierre_24_S,50 cm,GRU_V1 [purged],purged_corrected,22,0.17271907642634227,0.1314186520046658
+SD_Pierre_24_S,50 cm,LGBM_V1 [purged],purged_corrected,22,0.16825282468338207,0.1476807991663615
+SD_Pierre_24_S,50 cm,"GRU_V1 (multi-seed, <=60 epochs)",unpurged_historical,22,0.14398483249675545,0.10831286509831747
+SD_Pierre_24_S,50 cm,GRU_V2 [purged],purged_corrected,22,0.13022481416813053,0.11532844437493218
+SD_Pierre_24_S,50 cm,LGBM_V2 [purged],purged_corrected,22,0.170019355085161,0.13568823205100167
+SD_Pierre_24_S,50 cm,"GRU_V2 (multi-seed, <=60 epochs)",unpurged_historical,22,0.16842727618988115,0.1419513059986962
+SD_Pierre_24_S,50 cm,GRU_V3 [purged],purged_corrected,22,0.11912280697413163,0.08333030343055725
+SD_Pierre_24_S,50 cm,LGBM_V3 [purged],purged_corrected,22,0.16588258652976065,0.13794298966725665
+SD_Pierre_24_S,50 cm,"GRU_V3 (multi-seed, <=60 epochs)",unpurged_historical,22,0.11935952110121949,0.10413336864224187
+SD_Pierre_24_S,50 cm,GRU_V4 [purged],purged_corrected,22,0.1259931426758718,0.11623959408866034
+SD_Pierre_24_S,50 cm,LGBM_V4 [purged],purged_corrected,22,0.1615206046838953,0.1448641618092855
+SD_Pierre_24_S,50 cm,"GRU_V4 (multi-seed, <=60 epochs)",unpurged_historical,22,0.12340532095243634,0.10665751717708727
+SD_Sioux_Falls_14_NNE,50 cm,B1,baseline,12,0.4699074074074074,0.3590277777777777
+SD_Sioux_Falls_14_NNE,50 cm,B2,baseline,12,0.5968026620370375,0.5203233506944459
+SD_Sioux_Falls_14_NNE,50 cm,C2,baseline,12,0.4342656423090879,0.2730185011226076
+SD_Sioux_Falls_14_NNE,50 cm,RECON,diagnostic_oracle,12,0.26263040193979376,0.1917893418126812
+SD_Sioux_Falls_14_NNE,50 cm,GRU_V1 [purged],purged_corrected,12,0.3598757137854894,0.23253843519422746
+SD_Sioux_Falls_14_NNE,50 cm,LGBM_V1 [purged],purged_corrected,12,0.38910973430783663,0.3050687710444132
+SD_Sioux_Falls_14_NNE,50 cm,"GRU_V1 (multi-seed, <=60 epochs)",unpurged_historical,12,0.36182990798979636,0.23760953655949346
+SD_Sioux_Falls_14_NNE,50 cm,GRU_V2 [purged],purged_corrected,12,0.37751523294934514,0.2593265904320611
+SD_Sioux_Falls_14_NNE,50 cm,LGBM_V2 [purged],purged_corrected,12,0.3690697909505279,0.2849245071411133
+SD_Sioux_Falls_14_NNE,50 cm,"GRU_V2 (multi-seed, <=60 epochs)",unpurged_historical,12,0.37628124944037866,0.2526220635131553
+SD_Sioux_Falls_14_NNE,50 cm,GRU_V3 [purged],purged_corrected,12,0.3692937818942246,0.2231857114368015
+SD_Sioux_Falls_14_NNE,50 cm,LGBM_V3 [purged],purged_corrected,12,0.3750938453056194,0.29065748055775964
+SD_Sioux_Falls_14_NNE,50 cm,"GRU_V3 (multi-seed, <=60 epochs)",unpurged_historical,12,0.3739893314095191,0.24220337249614576
+SD_Sioux_Falls_14_NNE,50 cm,GRU_V4 [purged],purged_corrected,12,0.37309603227509397,0.2794584300782945
+SD_Sioux_Falls_14_NNE,50 cm,LGBM_V4 [purged],purged_corrected,12,0.3781209726024557,0.2957592275407579
+SD_Sioux_Falls_14_NNE,50 cm,"GRU_V4 (multi-seed, <=60 epochs)",unpurged_historical,12,0.3680797092340611,0.27492320979083024
+TX_Muleshoe_19_S,50 cm,B1,baseline,22,0.5787878787878789,0.5173611111111115
+TX_Muleshoe_19_S,50 cm,B2,baseline,22,0.5642749105639728,0.4565538194444453
+TX_Muleshoe_19_S,50 cm,C2,baseline,22,0.5933582262759411,0.5119392425136795
+TX_Muleshoe_19_S,50 cm,RECON,diagnostic_oracle,22,0.3547456673710329,0.2892610329006813
+TX_Muleshoe_19_S,50 cm,GRU_V1 [purged],purged_corrected,22,0.4947066565956733,0.4198756482866075
+TX_Muleshoe_19_S,50 cm,LGBM_V1 [purged],purged_corrected,22,0.3791108793682522,0.36221016777886283
+TX_Muleshoe_19_S,50 cm,"GRU_V1 (multi-seed, <=60 epochs)",unpurged_historical,22,0.531713706074339,0.4233534512696443
+TX_Muleshoe_19_S,50 cm,GRU_V2 [purged],purged_corrected,22,0.4009263563637782,0.35433055294884575
+TX_Muleshoe_19_S,50 cm,LGBM_V2 [purged],purged_corrected,22,0.38554266065058074,0.38286179966396755
+TX_Muleshoe_19_S,50 cm,"GRU_V2 (multi-seed, <=60 epochs)",unpurged_historical,22,0.4794127144396105,0.35513010289933944
+TX_Muleshoe_19_S,50 cm,GRU_V3 [purged],purged_corrected,22,0.3594320886062854,0.32097136974334717
+TX_Muleshoe_19_S,50 cm,LGBM_V3 [purged],purged_corrected,22,0.4052737987402714,0.3883316914240519
+TX_Muleshoe_19_S,50 cm,"GRU_V3 (multi-seed, <=60 epochs)",unpurged_historical,22,0.41529606207452646,0.3168809413909912
+TX_Muleshoe_19_S,50 cm,GRU_V4 [purged],purged_corrected,22,0.41518353753619724,0.4007030725479126
+TX_Muleshoe_19_S,50 cm,LGBM_V4 [purged],purged_corrected,22,0.40716161089714126,0.37402262952592635
+TX_Muleshoe_19_S,50 cm,"GRU_V4 (multi-seed, <=60 epochs)",unpurged_historical,22,0.4023672618247845,0.28439298382511846
+TX_Port_Aransas_32_NNE,50 cm,B1,baseline,15,0.16782733437663006,0.1236111111111122
+TX_Port_Aransas_32_NNE,50 cm,B2,baseline,15,0.20377548883275523,0.1762369791666698
+TX_Port_Aransas_32_NNE,50 cm,C2,baseline,15,0.40340649099120374,0.3421570441316878
+TX_Port_Aransas_32_NNE,50 cm,RECON,diagnostic_oracle,15,0.31202571522424394,0.2638908351020363
+TX_Port_Aransas_32_NNE,50 cm,GRU_V1 [purged],purged_corrected,15,0.17497253092117587,0.17206168174743652
+TX_Port_Aransas_32_NNE,50 cm,LGBM_V1 [purged],purged_corrected,15,0.23313435317951375,0.19520715872446695
+TX_Port_Aransas_32_NNE,50 cm,"GRU_V1 (multi-seed, <=60 epochs)",unpurged_historical,15,0.21202151792564716,0.23607123339617697
+TX_Port_Aransas_32_NNE,50 cm,GRU_V2 [purged],purged_corrected,15,0.1927457503123276,0.15158171123928493
+TX_Port_Aransas_32_NNE,50 cm,LGBM_V2 [purged],purged_corrected,15,0.26283013433855396,0.2426366541120741
+TX_Port_Aransas_32_NNE,50 cm,"GRU_V2 (multi-seed, <=60 epochs)",unpurged_historical,15,0.19277123978937674,0.18613819281260172
+TX_Port_Aransas_32_NNE,50 cm,GRU_V3 [purged],purged_corrected,15,0.20548969553234553,0.20220098230573866
+TX_Port_Aransas_32_NNE,50 cm,LGBM_V3 [purged],purged_corrected,15,0.25455805019096095,0.25449879964192706
+TX_Port_Aransas_32_NNE,50 cm,"GRU_V3 (multi-seed, <=60 epochs)",unpurged_historical,15,0.18780419593208916,0.16168224370038067
+TX_Port_Aransas_32_NNE,50 cm,GRU_V4 [purged],purged_corrected,15,0.1804706344146808,0.17334045304192436
+TX_Port_Aransas_32_NNE,50 cm,LGBM_V4 [purged],purged_corrected,15,0.25160269620957076,0.22896925608317056
+TX_Port_Aransas_32_NNE,50 cm,"GRU_V4 (multi-seed, <=60 epochs)",unpurged_historical,15,0.17709322935849595,0.15927209236003734
+WY_Sundance_8_NNW,50 cm,B1,baseline,17,0.15678104575163393,0.0805555555555555
+WY_Sundance_8_NNW,50 cm,B2,baseline,17,0.24093477668845353,0.2175925925925911
+WY_Sundance_8_NNW,50 cm,C2,baseline,17,0.2697389996854876,0.1789768255598352
+WY_Sundance_8_NNW,50 cm,RECON,diagnostic_oracle,17,0.2347613565156408,0.1310177702286833
+WY_Sundance_8_NNW,50 cm,GRU_V1 [purged],purged_corrected,17,0.1435466891799877,0.1074074043167962
+WY_Sundance_8_NNW,50 cm,LGBM_V1 [purged],purged_corrected,17,0.1413798682829913,0.12173030111524794
+WY_Sundance_8_NNW,50 cm,"GRU_V1 (multi-seed, <=60 epochs)",unpurged_historical,17,0.14921470677930543,0.10773185447410301
+WY_Sundance_8_NNW,50 cm,GRU_V2 [purged],purged_corrected,17,0.16118715713226717,0.1610026094648573
+WY_Sundance_8_NNW,50 cm,LGBM_V2 [purged],purged_corrected,17,0.13081896519349295,0.11390282048119439
+WY_Sundance_8_NNW,50 cm,"GRU_V2 (multi-seed, <=60 epochs)",unpurged_historical,17,0.15214479743849998,0.12507928300786902
+WY_Sundance_8_NNW,50 cm,GRU_V3 [purged],purged_corrected,17,0.14247131386613535,0.10673994488186306
+WY_Sundance_8_NNW,50 cm,LGBM_V3 [purged],purged_corrected,17,0.13285554312413037,0.11692150433858235
+WY_Sundance_8_NNW,50 cm,"GRU_V3 (multi-seed, <=60 epochs)",unpurged_historical,17,0.1429913677680986,0.1478440010989154
+WY_Sundance_8_NNW,50 cm,GRU_V4 [purged],purged_corrected,17,0.13636626527200338,0.07905550135506524
+WY_Sundance_8_NNW,50 cm,LGBM_V4 [purged],purged_corrected,17,0.13106493174640182,0.10241203837924534
+WY_Sundance_8_NNW,50 cm,"GRU_V4 (multi-seed, <=60 epochs)",unpurged_historical,17,0.1388949922292061,0.11455613595468027

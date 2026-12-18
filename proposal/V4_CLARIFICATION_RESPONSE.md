@@ -380,25 +380,21 @@ DOI 10.1109/ACCESS.2018.2888505 (the DOI carries 2018; the volume is 2019). The 
 
 ---
 
-### 14.2 Widyastuti et al. 2026, *Soil & Tillage Research*
+### 14.2 Widyastuti et al. 2026, *Soil & Tillage Research* 265 (2027) 107452 — CORRECTED 2026-11-04 after reading the full text
 
-**(a) What is established.** The paper is not on disk.
-- The publisher record, as you relayed it, describes 33 Tasmanian sites.
-- **[web]** Search summaries (unreliable on details) give the title as "Mapping spatiotemporal soil temperature using physics-informed neural networks with the heat transfer equation". They list authors Widyastuti, Minasny, Sharififar, Padarian, Webb and Taufik, and *Soil Tillage Res.* vol. 265, article 107452. Treat the volume and article number as unverified.
-- Nothing I could retrieve mentions USCRN, an LSTM, or a Crank-Nicolson solver. The title indicates a **PINN with the heat-transfer equation, aimed at spatiotemporal mapping**, which is a different task.
+**Correction to the earlier version of this subsection.** An earlier reader reported the paper as "not on disk" and, from a web-search title, as "likely not LSTM + Crank-Nicolson". That was wrong. The full text is on disk at `literature/full_texts_verified/Widyastuti_2026_STR_PINN.txt`, and the project's PDF-based survey (`reports/05_literature/soil_literature_survey_master.md`, paper 11) described the architecture correctly. What the full text says:
 
-| Item | Matrix / v3 claim | Evidence | Status |
-|---|---|---|---|
-| Dataset | "USCRN-style multi-depth … multiple US stations" | 33 Tasmanian sites (publisher record, per caller) | ❌ contradicted |
-| Architecture | "Differentiable hybrid LSTM + Crank-Nicolson solver, end-to-end" | The title says PINN with the heat-transfer equation. No LSTM or CN is found. | ❌ likely contradicted; ❓ details unverified |
-| Time resolution, depths | "5–100 cm, 24–72 h forecasts" | Not retrievable | ❓ unresolved |
-| Task | "Outperforms … at 50/100 cm for 24–72 h forecasts" | The title says "mapping", which suggests spatiotemporal interpolation and not a 72 h forecast. | ❓ unresolved, leaning against |
-| Support for our USCRN 72 h architecture | LM line 138 and v3 line 209 cite it as support | Different region, probably a different task | ❌ **does not support it**. Cite only as "physics-informed soil-temperature modelling" after the full text is read. |
+| Item | Full-text content | Status |
+|---|---|---|
+| Dataset | 33 monitoring stations in **Tasmania**, 25,191 records, daily, soil temperature at 10 cm steps from the surface to 120 cm (12 depths), maps at 80 m; records Feb 2022 – Oct 2025 (Fig. 3). **Not USCRN, not US.** | confirmed; the matrix claim "USCRN-style" is wrong |
+| Architecture | **Differentiable model (DM)**: a neural network (LSTM + MLP) estimates the effective daily **soil surface temperature (SST)** from covariates; SST is the top boundary of a **1-D Crank–Nicolson heat solver**; gradients flow through the solver. The paper states DM "differs from PINNs" (Sec 1). Baselines: PBM (heat equation driven by air temperature, no calibration) and NN (LSTM+MLP predicting soil temperature at 12 depths directly). | confirmed (the published title says "physics-informed neural networks", but the method is a differentiable hybrid, not a PDE-residual PINN) |
+| Numerics | daily step 86,400 s, Δz = 0.10 m, dimensionless r = αΔt/Δz² ≈ 0.6–7; lower boundary at 3 m set to annual-mean air temperature; α, k and volumetric heat capacity from pedotransfer functions | confirmed |
+| Validation | spatiotemporal leave-one-station-out cross-validation (33 models, one per held-out station, scored on the held-out site and later period) | confirmed |
+| Results as stated | Abstract: DM reduced error by up to 25% relative to fully data-driven NN models and had lower variability. Sec 3.2: at 10 cm the DM reduced RMSE by about 25% relative to the PBM (PBM RMSE 1.9 °C); DM about 1.5 °C in the upper 40 cm; comparable to NN down to 80 cm and less variable below. Profile assessment (Fig. 6): MAE 1.32 °C (PBM) to 0.19 °C (DM); NN about 0.15–0.34 °C. The 1.32 to 0.19 figure belongs to that profile figure, not to a network-wide statistic. | confirmed, with scope note |
+| Task and horizon | Daily **spatiotemporal mapping** with covariates; not a 24–72 h hourly forecast from past soil histories | confirmed |
+| Support for our USCRN 72-hour architecture | **Does not support it directly**: different region, daily resolution, mapping task, and our selected learner is a GRU predicting measured profiles, not a boundary network. It is a precedent for "learned boundary + physical transport" only. | does not validate; valid precedent |
 
-**(c) Corrections**
-- **LM A2.** Rewrite as "Widyastuti, M.T.; Minasny, B.; Sharififar, A.; Padarian, J.; Webb, M.A.; Taufik, M. (2026) *Soil Tillage Res.* – PINN + heat-transfer equation for spatiotemporal soil temperature, Tasmanian network. NOT USCRN, NOT LSTM+CN, NOT a verified 24–72 h forecast. Verify bibliographic details and task against the full text."
-- **LM lines 28–32 (Method, Data, Key metrics, Relevance), line 138, and v3 line 209 plus the line 612 table row.** Remove "[V]" and "LSTM + Crank-Nicolson". Remove the claim that it "directly models the USCRN depth-temperature structure" and the claim that "72h horizon matches ampacity planning".
-- **Action.** Obtain the PDF and re-read it before any use.
+**Corrections needed.** LM A2 and v3 lines 209/612: change the dataset to Tasmania, daily; keep "differentiable LSTM-MLP surface-temperature estimator + Crank–Nicolson" (now verified from the full text); remove "USCRN", "72 h horizon matches ampacity planning" and "directly models the USCRN depth-temperature structure"; quote the two 25% statements with their different comparators. The V4 synthesis (Ch. 5.10, 5.16, 18.9) says the full paper was not in its archive; the full text is in this workspace under `literature/` (kept out of the git repository).
 
 ---
 
@@ -574,7 +570,7 @@ Claims in v3 §6.3 that already scope themselves correctly ("does NOT claim firs
 ### Summary of the biggest contradictions
 
 1. **Bracale:** the PSM beats persistence and the two data-driven models at 1–12 h. Persistence beats DDM-LR and DDM-RFR only at 13–36 h (LV cable, one UK site, model-derived targets, nothing beyond 36 h). The matrix claim that persistence beats all ML at 1–36 h, and the "unbeaten" claim, are wrong.
-2. **Widyastuti 2026:** the paper concerns 33 Tasmanian sites and (per the title) a PINN for spatiotemporal mapping. It is not USCRN, not LSTM + Crank-Nicolson, and not a verified 24–72 h forecast. It does not support our USCRN architecture.
+2. **Widyastuti 2026 (corrected after reading the full text):** 33 Tasmanian sites, daily, spatiotemporal mapping; a differentiable LSTM-MLP surface-temperature estimator coupled to a Crank–Nicolson heat solver (confirmed from the full text). Not USCRN and not a 24–72 h hourly forecast, so it does not validate our architecture; it is a precedent for learned boundary plus physical transport.
 3. **Darmstadt 25–35 %:** this compares a grouted duct with an unfilled air-filled duct. It is an ampacity or peak-load gain at equal ~90 °C (25 % constant load, 35 % dynamic), and not "over direct burial" and not a temperature reduction.
 4. **Bates:** the true title is "A Fresh Look at Addressing the Future Electric Grid", and "2021" appears nowhere in the text (Nov 2018 access dates; year unresolved). The error sign is negative = model hotter. The measurand is jacket temperature, and the Arizona case is a single-site 1 kV DC case with unmeasured moisture.
 5. **Bibliography and novelty:** the Ahmad DOI is `10.3390/en14238191` (LM has `…248191`), and several titles are wrong. Seven unsupported "first / only / nobody / complete review" claims need rescoping. The P1254 "expired" statement is dated c. 2018, and a P3522 PAR (Sept 2024, web-sourced) exists.

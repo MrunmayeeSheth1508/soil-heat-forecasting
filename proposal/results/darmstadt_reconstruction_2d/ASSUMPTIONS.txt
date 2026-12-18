@@ -1,0 +1,10 @@
+- ambient surface temperature = Darmstadt air temperature (no heat-transfer coefficient, no radiation)
+- undisturbed depth profile = piecewise linear between air temperature (0 m), measured soil temperature at 0.8 m, and the mean of that measurement at the bottom boundary
+- cable positions inside the duct: trefoil resting on the duct bottom (primary) or concentric (sensitivity); not published
+- duct interior air: effective conductivity from conduction in parallel with linearised radiation over a concentric annulus (0.16 W/mK); natural convection omitted
+- grout conductivity 2.5 W/mK (paper text 'around 2.5'); sensitivity 1.0
+- pipe sensor taken as the mean of the outer ring of the duct wall (sensor angular position unknown)
+- native-sand moisture is NOT measured in the duct sheet: scenarios from the MF_III sand sensors of another run (undisturbed 0.122, near-cable 0.049)
+- MF_IV: no moisture sensors; scenarios from MF_III sensors of the same bedding (a different run); previous load = the first measured current held for 30 days (the paper states the starting state was not steady)
+- domain depth 3 m, bottom temperature constant at the mean 0.8 m soil temperature; duct spacing and trench geometry unknown, so a single duct in a wide homogeneous sand
+- MV150 insulation outer radius 14.5 mm and conductor radius 6.9 mm are inferred from the paper's thicknesses; polymer resistivities 3.5 K m/W and heat capacities are assumed

@@ -1,0 +1,991 @@
+model,variable,depth_cm,cumulative_to_h,n_valid,MAE
+persistence,temperature,5,24,18441,2.33603
+persistence,temperature,5,48,36876,2.41398
+persistence,temperature,5,72,55274,2.46782
+persistence,temperature,10,24,18597,1.41163
+persistence,temperature,10,48,37177,1.52263
+persistence,temperature,10,72,55712,1.60744
+persistence,temperature,20,24,18621,0.61912
+persistence,temperature,20,48,37224,0.76336
+persistence,temperature,20,72,55782,0.87796
+persistence,temperature,50,24,17808,0.20729
+persistence,temperature,50,48,35600,0.30360
+persistence,temperature,50,72,53345,0.39241
+persistence,temperature,100,24,17830,0.12528
+persistence,temperature,100,48,35646,0.18986
+persistence,temperature,100,72,53412,0.24866
+persistence,moisture,5,24,17149,0.00785
+persistence,moisture,5,48,34284,0.01183
+persistence,moisture,5,72,51360,0.01552
+persistence,moisture,10,24,17408,0.00499
+persistence,moisture,10,48,34756,0.00785
+persistence,moisture,10,72,52041,0.01065
+persistence,moisture,20,24,17253,0.00374
+persistence,moisture,20,48,34444,0.00606
+persistence,moisture,20,72,51595,0.00812
+persistence,moisture,50,24,16608,0.00323
+persistence,moisture,50,48,33180,0.00486
+persistence,moisture,50,72,49694,0.00629
+persistence,moisture,100,24,16347,0.00245
+persistence,moisture,100,48,32669,0.00359
+persistence,moisture,100,72,48935,0.00452
+GRU_V1[orig-1seed],temperature,5,24,18441,0.91149
+GRU_V1[orig-1seed],temperature,5,48,36876,1.14091
+GRU_V1[orig-1seed],temperature,5,72,55274,1.29260
+GRU_V1[orig-1seed],temperature,10,24,18597,0.64774
+GRU_V1[orig-1seed],temperature,10,48,37177,0.84752
+GRU_V1[orig-1seed],temperature,10,72,55712,0.98715
+GRU_V1[orig-1seed],temperature,20,24,18621,0.36819
+GRU_V1[orig-1seed],temperature,20,48,37224,0.52920
+GRU_V1[orig-1seed],temperature,20,72,55782,0.65805
+GRU_V1[orig-1seed],temperature,50,24,17808,0.17168
+GRU_V1[orig-1seed],temperature,50,48,35600,0.24484
+GRU_V1[orig-1seed],temperature,50,72,53345,0.31840
+GRU_V1[orig-1seed],temperature,100,24,17830,0.10204
+GRU_V1[orig-1seed],temperature,100,48,35646,0.13292
+GRU_V1[orig-1seed],temperature,100,72,53412,0.16441
+GRU_V1[orig-1seed],moisture,5,24,17149,0.06760
+GRU_V1[orig-1seed],moisture,5,48,34284,0.06839
+GRU_V1[orig-1seed],moisture,5,72,51360,0.06881
+GRU_V1[orig-1seed],moisture,10,24,17408,0.06815
+GRU_V1[orig-1seed],moisture,10,48,34756,0.06824
+GRU_V1[orig-1seed],moisture,10,72,52041,0.06834
+GRU_V1[orig-1seed],moisture,20,24,17253,0.07556
+GRU_V1[orig-1seed],moisture,20,48,34444,0.07558
+GRU_V1[orig-1seed],moisture,20,72,51595,0.07580
+GRU_V1[orig-1seed],moisture,50,24,16608,0.08516
+GRU_V1[orig-1seed],moisture,50,48,33180,0.08498
+GRU_V1[orig-1seed],moisture,50,72,49694,0.08495
+GRU_V1[orig-1seed],moisture,100,24,16347,0.09384
+GRU_V1[orig-1seed],moisture,100,48,32669,0.09374
+GRU_V1[orig-1seed],moisture,100,72,48935,0.09387
+GRU_V1[s1],temperature,5,24,18441,0.85928
+GRU_V1[s1],temperature,5,48,36876,1.10297
+GRU_V1[s1],temperature,5,72,55274,1.26227
+GRU_V1[s1],temperature,10,24,18597,0.60405
+GRU_V1[s1],temperature,10,48,37177,0.81509
+GRU_V1[s1],temperature,10,72,55712,0.96442
+GRU_V1[s1],temperature,20,24,18621,0.33479
+GRU_V1[s1],temperature,20,48,37224,0.49471
+GRU_V1[s1],temperature,20,72,55782,0.62725
+GRU_V1[s1],temperature,50,24,17808,0.16453
+GRU_V1[s1],temperature,50,48,35600,0.23256
+GRU_V1[s1],temperature,50,72,53345,0.30278
+GRU_V1[s1],temperature,100,24,17830,0.09867
+GRU_V1[s1],temperature,100,48,35646,0.12795
+GRU_V1[s1],temperature,100,72,53412,0.15858
+GRU_V1[s1],moisture,5,24,17149,0.06140
+GRU_V1[s1],moisture,5,48,34284,0.06238
+GRU_V1[s1],moisture,5,72,51360,0.06324
+GRU_V1[s1],moisture,10,24,17408,0.06110
+GRU_V1[s1],moisture,10,48,34756,0.06156
+GRU_V1[s1],moisture,10,72,52041,0.06198
+GRU_V1[s1],moisture,20,24,17253,0.06995
+GRU_V1[s1],moisture,20,48,34444,0.07037
+GRU_V1[s1],moisture,20,72,51595,0.07079
+GRU_V1[s1],moisture,50,24,16608,0.07374
+GRU_V1[s1],moisture,50,48,33180,0.07373
+GRU_V1[s1],moisture,50,72,49694,0.07391
+GRU_V1[s1],moisture,100,24,16347,0.07684
+GRU_V1[s1],moisture,100,48,32669,0.07670
+GRU_V1[s1],moisture,100,72,48935,0.07664
+GRU_V1[s2],temperature,5,24,18441,0.84448
+GRU_V1[s2],temperature,5,48,36876,1.08747
+GRU_V1[s2],temperature,5,72,55274,1.24596
+GRU_V1[s2],temperature,10,24,18597,0.62105
+GRU_V1[s2],temperature,10,48,37177,0.82406
+GRU_V1[s2],temperature,10,72,55712,0.96917
+GRU_V1[s2],temperature,20,24,18621,0.33813
+GRU_V1[s2],temperature,20,48,37224,0.49656
+GRU_V1[s2],temperature,20,72,55782,0.62701
+GRU_V1[s2],temperature,50,24,17808,0.16654
+GRU_V1[s2],temperature,50,48,35600,0.23702
+GRU_V1[s2],temperature,50,72,53345,0.30967
+GRU_V1[s2],temperature,100,24,17830,0.10061
+GRU_V1[s2],temperature,100,48,35646,0.13253
+GRU_V1[s2],temperature,100,72,53412,0.16534
+GRU_V1[s2],moisture,5,24,17149,0.05915
+GRU_V1[s2],moisture,5,48,34284,0.06002
+GRU_V1[s2],moisture,5,72,51360,0.06087
+GRU_V1[s2],moisture,10,24,17408,0.06003
+GRU_V1[s2],moisture,10,48,34756,0.06042
+GRU_V1[s2],moisture,10,72,52041,0.06073
+GRU_V1[s2],moisture,20,24,17253,0.06832
+GRU_V1[s2],moisture,20,48,34444,0.06851
+GRU_V1[s2],moisture,20,72,51595,0.06870
+GRU_V1[s2],moisture,50,24,16608,0.07076
+GRU_V1[s2],moisture,50,48,33180,0.07096
+GRU_V1[s2],moisture,50,72,49694,0.07111
+GRU_V1[s2],moisture,100,24,16347,0.07807
+GRU_V1[s2],moisture,100,48,32669,0.07805
+GRU_V1[s2],moisture,100,72,48935,0.07813
+GRU_V1[s3],temperature,5,24,18441,0.89527
+GRU_V1[s3],temperature,5,48,36876,1.12957
+GRU_V1[s3],temperature,5,72,55274,1.28798
+GRU_V1[s3],temperature,10,24,18597,0.63514
+GRU_V1[s3],temperature,10,48,37177,0.83811
+GRU_V1[s3],temperature,10,72,55712,0.98313
+GRU_V1[s3],temperature,20,24,18621,0.33911
+GRU_V1[s3],temperature,20,48,37224,0.50052
+GRU_V1[s3],temperature,20,72,55782,0.63245
+GRU_V1[s3],temperature,50,24,17808,0.16928
+GRU_V1[s3],temperature,50,48,35600,0.24015
+GRU_V1[s3],temperature,50,72,53345,0.31187
+GRU_V1[s3],temperature,100,24,17830,0.10046
+GRU_V1[s3],temperature,100,48,35646,0.13170
+GRU_V1[s3],temperature,100,72,53412,0.16308
+GRU_V1[s3],moisture,5,24,17149,0.05984
+GRU_V1[s3],moisture,5,48,34284,0.06067
+GRU_V1[s3],moisture,5,72,51360,0.06135
+GRU_V1[s3],moisture,10,24,17408,0.06304
+GRU_V1[s3],moisture,10,48,34756,0.06315
+GRU_V1[s3],moisture,10,72,52041,0.06327
+GRU_V1[s3],moisture,20,24,17253,0.07434
+GRU_V1[s3],moisture,20,48,34444,0.07434
+GRU_V1[s3],moisture,20,72,51595,0.07448
+GRU_V1[s3],moisture,50,24,16608,0.07633
+GRU_V1[s3],moisture,50,48,33180,0.07634
+GRU_V1[s3],moisture,50,72,49694,0.07634
+GRU_V1[s3],moisture,100,24,16347,0.08267
+GRU_V1[s3],moisture,100,48,32669,0.08285
+GRU_V1[s3],moisture,100,72,48935,0.08284
+GRU_V1[3-seed ens],temperature,5,24,18441,0.83047
+GRU_V1[3-seed ens],temperature,5,48,36876,1.07216
+GRU_V1[3-seed ens],temperature,5,72,55274,1.23244
+GRU_V1[3-seed ens],temperature,10,24,18597,0.59898
+GRU_V1[3-seed ens],temperature,10,48,37177,0.80426
+GRU_V1[3-seed ens],temperature,10,72,55712,0.95009
+GRU_V1[3-seed ens],temperature,20,24,18621,0.32203
+GRU_V1[3-seed ens],temperature,20,48,37224,0.48050
+GRU_V1[3-seed ens],temperature,20,72,55782,0.61258
+GRU_V1[3-seed ens],temperature,50,24,17808,0.16339
+GRU_V1[3-seed ens],temperature,50,48,35600,0.23145
+GRU_V1[3-seed ens],temperature,50,72,53345,0.30185
+GRU_V1[3-seed ens],temperature,100,24,17830,0.09882
+GRU_V1[3-seed ens],temperature,100,48,35646,0.12877
+GRU_V1[3-seed ens],temperature,100,72,53412,0.15966
+GRU_V1[3-seed ens],moisture,5,24,17149,0.05793
+GRU_V1[3-seed ens],moisture,5,48,34284,0.05885
+GRU_V1[3-seed ens],moisture,5,72,51360,0.05967
+GRU_V1[3-seed ens],moisture,10,24,17408,0.05952
+GRU_V1[3-seed ens],moisture,10,48,34756,0.05983
+GRU_V1[3-seed ens],moisture,10,72,52041,0.06008
+GRU_V1[3-seed ens],moisture,20,24,17253,0.06834
+GRU_V1[3-seed ens],moisture,20,48,34444,0.06857
+GRU_V1[3-seed ens],moisture,20,72,51595,0.06882
+GRU_V1[3-seed ens],moisture,50,24,16608,0.07019
+GRU_V1[3-seed ens],moisture,50,48,33180,0.07022
+GRU_V1[3-seed ens],moisture,50,72,49694,0.07029
+GRU_V1[3-seed ens],moisture,100,24,16347,0.07390
+GRU_V1[3-seed ens],moisture,100,48,32669,0.07397
+GRU_V1[3-seed ens],moisture,100,72,48935,0.07400
+LGBM_V1,temperature,5,24,18441,1.00920
+LGBM_V1,temperature,5,48,36876,1.40516
+LGBM_V1,temperature,5,72,55274,1.60551
+LGBM_V1,temperature,10,24,18597,0.66066
+LGBM_V1,temperature,10,48,37177,0.88713
+LGBM_V1,temperature,10,72,55712,1.03488
+LGBM_V1,temperature,20,24,18621,0.34486
+LGBM_V1,temperature,20,48,37224,0.51732
+LGBM_V1,temperature,20,72,55782,0.65245
+LGBM_V1,temperature,50,24,17808,0.15728
+LGBM_V1,temperature,50,48,35600,0.22738
+LGBM_V1,temperature,50,72,53345,0.30451
+LGBM_V1,temperature,100,24,17830,0.10232
+LGBM_V1,temperature,100,48,35646,0.13370
+LGBM_V1,temperature,100,72,53412,0.16684
+LGBM_V1,moisture,5,24,17149,0.06112
+LGBM_V1,moisture,5,48,34284,0.06249
+LGBM_V1,moisture,5,72,51360,0.06305
+LGBM_V1,moisture,10,24,17408,0.06263
+LGBM_V1,moisture,10,48,34756,0.06358
+LGBM_V1,moisture,10,72,52041,0.06385
+LGBM_V1,moisture,20,24,17253,0.07259
+LGBM_V1,moisture,20,48,34444,0.07296
+LGBM_V1,moisture,20,72,51595,0.07332
+LGBM_V1,moisture,50,24,16608,0.08065
+LGBM_V1,moisture,50,48,33180,0.08091
+LGBM_V1,moisture,50,72,49694,0.08102
+LGBM_V1,moisture,100,24,16347,0.08353
+LGBM_V1,moisture,100,48,32669,0.08383
+LGBM_V1,moisture,100,72,48935,0.08377
+GRU_V1[purged],temperature,5,24,18441,0.85045
+GRU_V1[purged],temperature,5,48,36876,1.09228
+GRU_V1[purged],temperature,5,72,55274,1.25386
+GRU_V1[purged],temperature,10,24,18597,0.61059
+GRU_V1[purged],temperature,10,48,37177,0.81850
+GRU_V1[purged],temperature,10,72,55712,0.96769
+GRU_V1[purged],temperature,20,24,18621,0.33608
+GRU_V1[purged],temperature,20,48,37224,0.50121
+GRU_V1[purged],temperature,20,72,55782,0.63691
+GRU_V1[purged],temperature,50,24,17808,0.16679
+GRU_V1[purged],temperature,50,48,35600,0.23443
+GRU_V1[purged],temperature,50,72,53345,0.30621
+GRU_V1[purged],temperature,100,24,17830,0.10062
+GRU_V1[purged],temperature,100,48,35646,0.13267
+GRU_V1[purged],temperature,100,72,53412,0.16465
+GRU_V1[purged],moisture,5,24,17149,0.06108
+GRU_V1[purged],moisture,5,48,34284,0.06196
+GRU_V1[purged],moisture,5,72,51360,0.06277
+GRU_V1[purged],moisture,10,24,17408,0.06275
+GRU_V1[purged],moisture,10,48,34756,0.06297
+GRU_V1[purged],moisture,10,72,52041,0.06336
+GRU_V1[purged],moisture,20,24,17253,0.07258
+GRU_V1[purged],moisture,20,48,34444,0.07296
+GRU_V1[purged],moisture,20,72,51595,0.07343
+GRU_V1[purged],moisture,50,24,16608,0.07651
+GRU_V1[purged],moisture,50,48,33180,0.07658
+GRU_V1[purged],moisture,50,72,49694,0.07688
+GRU_V1[purged],moisture,100,24,16347,0.07962
+GRU_V1[purged],moisture,100,48,32669,0.07964
+GRU_V1[purged],moisture,100,72,48935,0.07965
+LGBM_V1[purged],temperature,5,24,18441,1.01073
+LGBM_V1[purged],temperature,5,48,36876,1.40616
+LGBM_V1[purged],temperature,5,72,55274,1.60904
+LGBM_V1[purged],temperature,10,24,18597,0.66346
+LGBM_V1[purged],temperature,10,48,37177,0.88443
+LGBM_V1[purged],temperature,10,72,55712,1.03254
+LGBM_V1[purged],temperature,20,24,18621,0.34295
+LGBM_V1[purged],temperature,20,48,37224,0.51751
+LGBM_V1[purged],temperature,20,72,55782,0.65066
+LGBM_V1[purged],temperature,50,24,17808,0.15737
+LGBM_V1[purged],temperature,50,48,35600,0.22803
+LGBM_V1[purged],temperature,50,72,53345,0.30542
+LGBM_V1[purged],temperature,100,24,17830,0.10303
+LGBM_V1[purged],temperature,100,48,35646,0.13342
+LGBM_V1[purged],temperature,100,72,53412,0.16661
+LGBM_V1[purged],moisture,5,24,17149,0.06137
+LGBM_V1[purged],moisture,5,48,34284,0.06238
+LGBM_V1[purged],moisture,5,72,51360,0.06307
+LGBM_V1[purged],moisture,10,24,17408,0.06290
+LGBM_V1[purged],moisture,10,48,34756,0.06365
+LGBM_V1[purged],moisture,10,72,52041,0.06396
+LGBM_V1[purged],moisture,20,24,17253,0.07274
+LGBM_V1[purged],moisture,20,48,34444,0.07310
+LGBM_V1[purged],moisture,20,72,51595,0.07341
+LGBM_V1[purged],moisture,50,24,16608,0.08069
+LGBM_V1[purged],moisture,50,48,33180,0.08069
+LGBM_V1[purged],moisture,50,72,49694,0.08074
+LGBM_V1[purged],moisture,100,24,16347,0.08363
+LGBM_V1[purged],moisture,100,48,32669,0.08356
+LGBM_V1[purged],moisture,100,72,48935,0.08353
+GRU_V2[orig-1seed],temperature,5,24,18441,0.91541
+GRU_V2[orig-1seed],temperature,5,48,36876,1.13945
+GRU_V2[orig-1seed],temperature,5,72,55274,1.29589
+GRU_V2[orig-1seed],temperature,10,24,18597,0.62274
+GRU_V2[orig-1seed],temperature,10,48,37177,0.82469
+GRU_V2[orig-1seed],temperature,10,72,55712,0.97019
+GRU_V2[orig-1seed],temperature,20,24,18621,0.34999
+GRU_V2[orig-1seed],temperature,20,48,37224,0.51007
+GRU_V2[orig-1seed],temperature,20,72,55782,0.64136
+GRU_V2[orig-1seed],temperature,50,24,17808,0.16582
+GRU_V2[orig-1seed],temperature,50,48,35600,0.23457
+GRU_V2[orig-1seed],temperature,50,72,53345,0.30652
+GRU_V2[orig-1seed],temperature,100,24,17830,0.10247
+GRU_V2[orig-1seed],temperature,100,48,35646,0.13386
+GRU_V2[orig-1seed],temperature,100,72,53412,0.16514
+GRU_V2[orig-1seed],moisture,5,24,17149,0.05834
+GRU_V2[orig-1seed],moisture,5,48,34284,0.05967
+GRU_V2[orig-1seed],moisture,5,72,51360,0.06068
+GRU_V2[orig-1seed],moisture,10,24,17408,0.05796
+GRU_V2[orig-1seed],moisture,10,48,34756,0.05877
+GRU_V2[orig-1seed],moisture,10,72,52041,0.05938
+GRU_V2[orig-1seed],moisture,20,24,17253,0.06586
+GRU_V2[orig-1seed],moisture,20,48,34444,0.06642
+GRU_V2[orig-1seed],moisture,20,72,51595,0.06692
+GRU_V2[orig-1seed],moisture,50,24,16608,0.07251
+GRU_V2[orig-1seed],moisture,50,48,33180,0.07281
+GRU_V2[orig-1seed],moisture,50,72,49694,0.07308
+GRU_V2[orig-1seed],moisture,100,24,16347,0.08466
+GRU_V2[orig-1seed],moisture,100,48,32669,0.08488
+GRU_V2[orig-1seed],moisture,100,72,48935,0.08515
+GRU_V2[s1],temperature,5,24,18441,0.80922
+GRU_V2[s1],temperature,5,48,36876,1.06073
+GRU_V2[s1],temperature,5,72,55274,1.22904
+GRU_V2[s1],temperature,10,24,18597,0.56537
+GRU_V2[s1],temperature,10,48,37177,0.78141
+GRU_V2[s1],temperature,10,72,55712,0.93439
+GRU_V2[s1],temperature,20,24,18621,0.32239
+GRU_V2[s1],temperature,20,48,37224,0.48947
+GRU_V2[s1],temperature,20,72,55782,0.62564
+GRU_V2[s1],temperature,50,24,17808,0.16425
+GRU_V2[s1],temperature,50,48,35600,0.23149
+GRU_V2[s1],temperature,50,72,53345,0.30280
+GRU_V2[s1],temperature,100,24,17830,0.10040
+GRU_V2[s1],temperature,100,48,35646,0.13120
+GRU_V2[s1],temperature,100,72,53412,0.16231
+GRU_V2[s1],moisture,5,24,17149,0.05542
+GRU_V2[s1],moisture,5,48,34284,0.05654
+GRU_V2[s1],moisture,5,72,51360,0.05754
+GRU_V2[s1],moisture,10,24,17408,0.05981
+GRU_V2[s1],moisture,10,48,34756,0.06037
+GRU_V2[s1],moisture,10,72,52041,0.06074
+GRU_V2[s1],moisture,20,24,17253,0.07205
+GRU_V2[s1],moisture,20,48,34444,0.07241
+GRU_V2[s1],moisture,20,72,51595,0.07275
+GRU_V2[s1],moisture,50,24,16608,0.07822
+GRU_V2[s1],moisture,50,48,33180,0.07824
+GRU_V2[s1],moisture,50,72,49694,0.07836
+GRU_V2[s1],moisture,100,24,16347,0.08308
+GRU_V2[s1],moisture,100,48,32669,0.08300
+GRU_V2[s1],moisture,100,72,48935,0.08302
+GRU_V2[s2],temperature,5,24,18441,0.86790
+GRU_V2[s2],temperature,5,48,36876,1.10851
+GRU_V2[s2],temperature,5,72,55274,1.27247
+GRU_V2[s2],temperature,10,24,18597,0.61407
+GRU_V2[s2],temperature,10,48,37177,0.82120
+GRU_V2[s2],temperature,10,72,55712,0.97047
+GRU_V2[s2],temperature,20,24,18621,0.34100
+GRU_V2[s2],temperature,20,48,37224,0.50339
+GRU_V2[s2],temperature,20,72,55782,0.63669
+GRU_V2[s2],temperature,50,24,17808,0.15946
+GRU_V2[s2],temperature,50,48,35600,0.22904
+GRU_V2[s2],temperature,50,72,53345,0.30256
+GRU_V2[s2],temperature,100,24,17830,0.09987
+GRU_V2[s2],temperature,100,48,35646,0.13118
+GRU_V2[s2],temperature,100,72,53412,0.16412
+GRU_V2[s2],moisture,5,24,17149,0.05439
+GRU_V2[s2],moisture,5,48,34284,0.05541
+GRU_V2[s2],moisture,5,72,51360,0.05648
+GRU_V2[s2],moisture,10,24,17408,0.05635
+GRU_V2[s2],moisture,10,48,34756,0.05689
+GRU_V2[s2],moisture,10,72,52041,0.05726
+GRU_V2[s2],moisture,20,24,17253,0.06788
+GRU_V2[s2],moisture,20,48,34444,0.06793
+GRU_V2[s2],moisture,20,72,51595,0.06814
+GRU_V2[s2],moisture,50,24,16608,0.07506
+GRU_V2[s2],moisture,50,48,33180,0.07507
+GRU_V2[s2],moisture,50,72,49694,0.07513
+GRU_V2[s2],moisture,100,24,16347,0.08331
+GRU_V2[s2],moisture,100,48,32669,0.08326
+GRU_V2[s2],moisture,100,72,48935,0.08327
+GRU_V2[s3],temperature,5,24,18441,0.88912
+GRU_V2[s3],temperature,5,48,36876,1.12234
+GRU_V2[s3],temperature,5,72,55274,1.28198
+GRU_V2[s3],temperature,10,24,18597,0.60450
+GRU_V2[s3],temperature,10,48,37177,0.81777
+GRU_V2[s3],temperature,10,72,55712,0.96978
+GRU_V2[s3],temperature,20,24,18621,0.33415
+GRU_V2[s3],temperature,20,48,37224,0.49960
+GRU_V2[s3],temperature,20,72,55782,0.63405
+GRU_V2[s3],temperature,50,24,17808,0.16051
+GRU_V2[s3],temperature,50,48,35600,0.22980
+GRU_V2[s3],temperature,50,72,53345,0.30234
+GRU_V2[s3],temperature,100,24,17830,0.10020
+GRU_V2[s3],temperature,100,48,35646,0.13191
+GRU_V2[s3],temperature,100,72,53412,0.16459
+GRU_V2[s3],moisture,5,24,17149,0.05738
+GRU_V2[s3],moisture,5,48,34284,0.05840
+GRU_V2[s3],moisture,5,72,51360,0.05930
+GRU_V2[s3],moisture,10,24,17408,0.05999
+GRU_V2[s3],moisture,10,48,34756,0.06029
+GRU_V2[s3],moisture,10,72,52041,0.06062
+GRU_V2[s3],moisture,20,24,17253,0.07107
+GRU_V2[s3],moisture,20,48,34444,0.07118
+GRU_V2[s3],moisture,20,72,51595,0.07133
+GRU_V2[s3],moisture,50,24,16608,0.07627
+GRU_V2[s3],moisture,50,48,33180,0.07633
+GRU_V2[s3],moisture,50,72,49694,0.07637
+GRU_V2[s3],moisture,100,24,16347,0.08410
+GRU_V2[s3],moisture,100,48,32669,0.08408
+GRU_V2[s3],moisture,100,72,48935,0.08413
+GRU_V2[3-seed ens],temperature,5,24,18441,0.81669
+GRU_V2[3-seed ens],temperature,5,48,36876,1.06027
+GRU_V2[3-seed ens],temperature,5,72,55274,1.22753
+GRU_V2[3-seed ens],temperature,10,24,18597,0.57356
+GRU_V2[3-seed ens],temperature,10,48,37177,0.78554
+GRU_V2[3-seed ens],temperature,10,72,55712,0.93669
+GRU_V2[3-seed ens],temperature,20,24,18621,0.31925
+GRU_V2[3-seed ens],temperature,20,48,37224,0.48156
+GRU_V2[3-seed ens],temperature,20,72,55782,0.61511
+GRU_V2[3-seed ens],temperature,50,24,17808,0.15748
+GRU_V2[3-seed ens],temperature,50,48,35600,0.22371
+GRU_V2[3-seed ens],temperature,50,72,53345,0.29475
+GRU_V2[3-seed ens],temperature,100,24,17830,0.09899
+GRU_V2[3-seed ens],temperature,100,48,35646,0.12933
+GRU_V2[3-seed ens],temperature,100,72,53412,0.16070
+GRU_V2[3-seed ens],moisture,5,24,17149,0.05297
+GRU_V2[3-seed ens],moisture,5,48,34284,0.05414
+GRU_V2[3-seed ens],moisture,5,72,51360,0.05516
+GRU_V2[3-seed ens],moisture,10,24,17408,0.05653
+GRU_V2[3-seed ens],moisture,10,48,34756,0.05697
+GRU_V2[3-seed ens],moisture,10,72,52041,0.05730
+GRU_V2[3-seed ens],moisture,20,24,17253,0.06797
+GRU_V2[3-seed ens],moisture,20,48,34444,0.06820
+GRU_V2[3-seed ens],moisture,20,72,51595,0.06840
+GRU_V2[3-seed ens],moisture,50,24,16608,0.07347
+GRU_V2[3-seed ens],moisture,50,48,33180,0.07351
+GRU_V2[3-seed ens],moisture,50,72,49694,0.07354
+GRU_V2[3-seed ens],moisture,100,24,16347,0.07941
+GRU_V2[3-seed ens],moisture,100,48,32669,0.07943
+GRU_V2[3-seed ens],moisture,100,72,48935,0.07945
+LGBM_V2,temperature,5,24,18441,0.99896
+LGBM_V2,temperature,5,48,36876,1.39512
+LGBM_V2,temperature,5,72,55274,1.59800
+LGBM_V2,temperature,10,24,18597,0.65407
+LGBM_V2,temperature,10,48,37177,0.87257
+LGBM_V2,temperature,10,72,55712,1.02606
+LGBM_V2,temperature,20,24,18621,0.33996
+LGBM_V2,temperature,20,48,37224,0.51114
+LGBM_V2,temperature,20,72,55782,0.64688
+LGBM_V2,temperature,50,24,17808,0.16176
+LGBM_V2,temperature,50,48,35600,0.22985
+LGBM_V2,temperature,50,72,53345,0.30505
+LGBM_V2,temperature,100,24,17830,0.10655
+LGBM_V2,temperature,100,48,35646,0.13598
+LGBM_V2,temperature,100,72,53412,0.16794
+LGBM_V2,moisture,5,24,17149,0.05658
+LGBM_V2,moisture,5,48,34284,0.05799
+LGBM_V2,moisture,5,72,51360,0.05919
+LGBM_V2,moisture,10,24,17408,0.05957
+LGBM_V2,moisture,10,48,34756,0.06056
+LGBM_V2,moisture,10,72,52041,0.06127
+LGBM_V2,moisture,20,24,17253,0.07026
+LGBM_V2,moisture,20,48,34444,0.07086
+LGBM_V2,moisture,20,72,51595,0.07130
+LGBM_V2,moisture,50,24,16608,0.08088
+LGBM_V2,moisture,50,48,33180,0.08110
+LGBM_V2,moisture,50,72,49694,0.08113
+LGBM_V2,moisture,100,24,16347,0.08454
+LGBM_V2,moisture,100,48,32669,0.08492
+LGBM_V2,moisture,100,72,48935,0.08488
+GRU_V2[purged],temperature,5,24,18441,0.84675
+GRU_V2[purged],temperature,5,48,36876,1.09451
+GRU_V2[purged],temperature,5,72,55274,1.25675
+GRU_V2[purged],temperature,10,24,18597,0.59782
+GRU_V2[purged],temperature,10,48,37177,0.81160
+GRU_V2[purged],temperature,10,72,55712,0.96114
+GRU_V2[purged],temperature,20,24,18621,0.34103
+GRU_V2[purged],temperature,20,48,37224,0.50868
+GRU_V2[purged],temperature,20,72,55782,0.64194
+GRU_V2[purged],temperature,50,24,17808,0.16560
+GRU_V2[purged],temperature,50,48,35600,0.23261
+GRU_V2[purged],temperature,50,72,53345,0.30437
+GRU_V2[purged],temperature,100,24,17830,0.10033
+GRU_V2[purged],temperature,100,48,35646,0.13056
+GRU_V2[purged],temperature,100,72,53412,0.16121
+GRU_V2[purged],moisture,5,24,17149,0.05476
+GRU_V2[purged],moisture,5,48,34284,0.05607
+GRU_V2[purged],moisture,5,72,51360,0.05717
+GRU_V2[purged],moisture,10,24,17408,0.05534
+GRU_V2[purged],moisture,10,48,34756,0.05598
+GRU_V2[purged],moisture,10,72,52041,0.05637
+GRU_V2[purged],moisture,20,24,17253,0.06629
+GRU_V2[purged],moisture,20,48,34444,0.06671
+GRU_V2[purged],moisture,20,72,51595,0.06694
+GRU_V2[purged],moisture,50,24,16608,0.07331
+GRU_V2[purged],moisture,50,48,33180,0.07343
+GRU_V2[purged],moisture,50,72,49694,0.07353
+GRU_V2[purged],moisture,100,24,16347,0.08170
+GRU_V2[purged],moisture,100,48,32669,0.08170
+GRU_V2[purged],moisture,100,72,48935,0.08179
+LGBM_V2[purged],temperature,5,24,18441,1.00499
+LGBM_V2[purged],temperature,5,48,36876,1.39764
+LGBM_V2[purged],temperature,5,72,55274,1.60049
+LGBM_V2[purged],temperature,10,24,18597,0.66012
+LGBM_V2[purged],temperature,10,48,37177,0.88274
+LGBM_V2[purged],temperature,10,72,55712,1.03353
+LGBM_V2[purged],temperature,20,24,18621,0.34067
+LGBM_V2[purged],temperature,20,48,37224,0.51257
+LGBM_V2[purged],temperature,20,72,55782,0.64687
+LGBM_V2[purged],temperature,50,24,17808,0.15995
+LGBM_V2[purged],temperature,50,48,35600,0.22869
+LGBM_V2[purged],temperature,50,72,53345,0.30422
+LGBM_V2[purged],temperature,100,24,17830,0.10609
+LGBM_V2[purged],temperature,100,48,35646,0.13682
+LGBM_V2[purged],temperature,100,72,53412,0.16866
+LGBM_V2[purged],moisture,5,24,17149,0.05701
+LGBM_V2[purged],moisture,5,48,34284,0.05840
+LGBM_V2[purged],moisture,5,72,51360,0.05934
+LGBM_V2[purged],moisture,10,24,17408,0.05983
+LGBM_V2[purged],moisture,10,48,34756,0.06061
+LGBM_V2[purged],moisture,10,72,52041,0.06119
+LGBM_V2[purged],moisture,20,24,17253,0.07049
+LGBM_V2[purged],moisture,20,48,34444,0.07121
+LGBM_V2[purged],moisture,20,72,51595,0.07151
+LGBM_V2[purged],moisture,50,24,16608,0.08116
+LGBM_V2[purged],moisture,50,48,33180,0.08111
+LGBM_V2[purged],moisture,50,72,49694,0.08122
+LGBM_V2[purged],moisture,100,24,16347,0.08485
+LGBM_V2[purged],moisture,100,48,32669,0.08518
+LGBM_V2[purged],moisture,100,72,48935,0.08518
+GRU_V3[orig-1seed],temperature,5,24,18441,0.86384
+GRU_V3[orig-1seed],temperature,5,48,36876,1.08999
+GRU_V3[orig-1seed],temperature,5,72,55274,1.24510
+GRU_V3[orig-1seed],temperature,10,24,18597,0.59440
+GRU_V3[orig-1seed],temperature,10,48,37177,0.79680
+GRU_V3[orig-1seed],temperature,10,72,55712,0.94158
+GRU_V3[orig-1seed],temperature,20,24,18621,0.33793
+GRU_V3[orig-1seed],temperature,20,48,37224,0.49696
+GRU_V3[orig-1seed],temperature,20,72,55782,0.62650
+GRU_V3[orig-1seed],temperature,50,24,17808,0.16394
+GRU_V3[orig-1seed],temperature,50,48,35600,0.23222
+GRU_V3[orig-1seed],temperature,50,72,53345,0.30435
+GRU_V3[orig-1seed],temperature,100,24,17830,0.10088
+GRU_V3[orig-1seed],temperature,100,48,35646,0.13279
+GRU_V3[orig-1seed],temperature,100,72,53412,0.16584
+GRU_V3[orig-1seed],moisture,5,24,17149,0.01314
+GRU_V3[orig-1seed],moisture,5,48,34284,0.01598
+GRU_V3[orig-1seed],moisture,5,72,51360,0.01905
+GRU_V3[orig-1seed],moisture,10,24,17408,0.00880
+GRU_V3[orig-1seed],moisture,10,48,34756,0.01087
+GRU_V3[orig-1seed],moisture,10,72,52041,0.01319
+GRU_V3[orig-1seed],moisture,20,24,17253,0.00722
+GRU_V3[orig-1seed],moisture,20,48,34444,0.00886
+GRU_V3[orig-1seed],moisture,20,72,51595,0.01047
+GRU_V3[orig-1seed],moisture,50,24,16608,0.00679
+GRU_V3[orig-1seed],moisture,50,48,33180,0.00807
+GRU_V3[orig-1seed],moisture,50,72,49694,0.00923
+GRU_V3[orig-1seed],moisture,100,24,16347,0.00597
+GRU_V3[orig-1seed],moisture,100,48,32669,0.00673
+GRU_V3[orig-1seed],moisture,100,72,48935,0.00741
+GRU_V3[s1],temperature,5,24,18441,0.83606
+GRU_V3[s1],temperature,5,48,36876,1.06690
+GRU_V3[s1],temperature,5,72,55274,1.22828
+GRU_V3[s1],temperature,10,24,18597,0.57593
+GRU_V3[s1],temperature,10,48,37177,0.78115
+GRU_V3[s1],temperature,10,72,55712,0.93130
+GRU_V3[s1],temperature,20,24,18621,0.32126
+GRU_V3[s1],temperature,20,48,37224,0.47739
+GRU_V3[s1],temperature,20,72,55782,0.60844
+GRU_V3[s1],temperature,50,24,17808,0.15472
+GRU_V3[s1],temperature,50,48,35600,0.21938
+GRU_V3[s1],temperature,50,72,53345,0.28884
+GRU_V3[s1],temperature,100,24,17830,0.09627
+GRU_V3[s1],temperature,100,48,35646,0.12583
+GRU_V3[s1],temperature,100,72,53412,0.15637
+GRU_V3[s1],moisture,5,24,17149,0.01181
+GRU_V3[s1],moisture,5,48,34284,0.01476
+GRU_V3[s1],moisture,5,72,51360,0.01796
+GRU_V3[s1],moisture,10,24,17408,0.00830
+GRU_V3[s1],moisture,10,48,34756,0.01032
+GRU_V3[s1],moisture,10,72,52041,0.01268
+GRU_V3[s1],moisture,20,24,17253,0.00783
+GRU_V3[s1],moisture,20,48,34444,0.00944
+GRU_V3[s1],moisture,20,72,51595,0.01104
+GRU_V3[s1],moisture,50,24,16608,0.00670
+GRU_V3[s1],moisture,50,48,33180,0.00795
+GRU_V3[s1],moisture,50,72,49694,0.00909
+GRU_V3[s1],moisture,100,24,16347,0.00637
+GRU_V3[s1],moisture,100,48,32669,0.00713
+GRU_V3[s1],moisture,100,72,48935,0.00780
+GRU_V3[s2],temperature,5,24,18441,0.85079
+GRU_V3[s2],temperature,5,48,36876,1.09092
+GRU_V3[s2],temperature,5,72,55274,1.25113
+GRU_V3[s2],temperature,10,24,18597,0.58808
+GRU_V3[s2],temperature,10,48,37177,0.79916
+GRU_V3[s2],temperature,10,72,55712,0.94824
+GRU_V3[s2],temperature,20,24,18621,0.33417
+GRU_V3[s2],temperature,20,48,37224,0.49676
+GRU_V3[s2],temperature,20,72,55782,0.63062
+GRU_V3[s2],temperature,50,24,17808,0.16417
+GRU_V3[s2],temperature,50,48,35600,0.23141
+GRU_V3[s2],temperature,50,72,53345,0.30417
+GRU_V3[s2],temperature,100,24,17830,0.09964
+GRU_V3[s2],temperature,100,48,35646,0.13074
+GRU_V3[s2],temperature,100,72,53412,0.16247
+GRU_V3[s2],moisture,5,24,17149,0.01338
+GRU_V3[s2],moisture,5,48,34284,0.01644
+GRU_V3[s2],moisture,5,72,51360,0.01960
+GRU_V3[s2],moisture,10,24,17408,0.00852
+GRU_V3[s2],moisture,10,48,34756,0.01073
+GRU_V3[s2],moisture,10,72,52041,0.01305
+GRU_V3[s2],moisture,20,24,17253,0.00846
+GRU_V3[s2],moisture,20,48,34444,0.01011
+GRU_V3[s2],moisture,20,72,51595,0.01169
+GRU_V3[s2],moisture,50,24,16608,0.00731
+GRU_V3[s2],moisture,50,48,33180,0.00852
+GRU_V3[s2],moisture,50,72,49694,0.00958
+GRU_V3[s2],moisture,100,24,16347,0.00679
+GRU_V3[s2],moisture,100,48,32669,0.00762
+GRU_V3[s2],moisture,100,72,48935,0.00830
+GRU_V3[s3],temperature,5,24,18441,0.83239
+GRU_V3[s3],temperature,5,48,36876,1.06898
+GRU_V3[s3],temperature,5,72,55274,1.22928
+GRU_V3[s3],temperature,10,24,18597,0.57000
+GRU_V3[s3],temperature,10,48,37177,0.77657
+GRU_V3[s3],temperature,10,72,55712,0.92526
+GRU_V3[s3],temperature,20,24,18621,0.31560
+GRU_V3[s3],temperature,20,48,37224,0.47554
+GRU_V3[s3],temperature,20,72,55782,0.60601
+GRU_V3[s3],temperature,50,24,17808,0.15240
+GRU_V3[s3],temperature,50,48,35600,0.21685
+GRU_V3[s3],temperature,50,72,53345,0.28649
+GRU_V3[s3],temperature,100,24,17830,0.09663
+GRU_V3[s3],temperature,100,48,35646,0.12865
+GRU_V3[s3],temperature,100,72,53412,0.16142
+GRU_V3[s3],moisture,5,24,17149,0.01186
+GRU_V3[s3],moisture,5,48,34284,0.01506
+GRU_V3[s3],moisture,5,72,51360,0.01831
+GRU_V3[s3],moisture,10,24,17408,0.00792
+GRU_V3[s3],moisture,10,48,34756,0.01003
+GRU_V3[s3],moisture,10,72,52041,0.01240
+GRU_V3[s3],moisture,20,24,17253,0.00747
+GRU_V3[s3],moisture,20,48,34444,0.00912
+GRU_V3[s3],moisture,20,72,51595,0.01073
+GRU_V3[s3],moisture,50,24,16608,0.00712
+GRU_V3[s3],moisture,50,48,33180,0.00840
+GRU_V3[s3],moisture,50,72,49694,0.00952
+GRU_V3[s3],moisture,100,24,16347,0.00666
+GRU_V3[s3],moisture,100,48,32669,0.00752
+GRU_V3[s3],moisture,100,72,48935,0.00828
+GRU_V3[3-seed ens],temperature,5,24,18441,0.81499
+GRU_V3[3-seed ens],temperature,5,48,36876,1.05375
+GRU_V3[3-seed ens],temperature,5,72,55274,1.21536
+GRU_V3[3-seed ens],temperature,10,24,18597,0.56433
+GRU_V3[3-seed ens],temperature,10,48,37177,0.77242
+GRU_V3[3-seed ens],temperature,10,72,55712,0.92216
+GRU_V3[3-seed ens],temperature,20,24,18621,0.31370
+GRU_V3[3-seed ens],temperature,20,48,37224,0.47297
+GRU_V3[3-seed ens],temperature,20,72,55782,0.60475
+GRU_V3[3-seed ens],temperature,50,24,17808,0.15340
+GRU_V3[3-seed ens],temperature,50,48,35600,0.21732
+GRU_V3[3-seed ens],temperature,50,72,53345,0.28723
+GRU_V3[3-seed ens],temperature,100,24,17830,0.09645
+GRU_V3[3-seed ens],temperature,100,48,35646,0.12676
+GRU_V3[3-seed ens],temperature,100,72,53412,0.15785
+GRU_V3[3-seed ens],moisture,5,24,17149,0.01156
+GRU_V3[3-seed ens],moisture,5,48,34284,0.01468
+GRU_V3[3-seed ens],moisture,5,72,51360,0.01794
+GRU_V3[3-seed ens],moisture,10,24,17408,0.00744
+GRU_V3[3-seed ens],moisture,10,48,34756,0.00961
+GRU_V3[3-seed ens],moisture,10,72,52041,0.01200
+GRU_V3[3-seed ens],moisture,20,24,17253,0.00720
+GRU_V3[3-seed ens],moisture,20,48,34444,0.00887
+GRU_V3[3-seed ens],moisture,20,72,51595,0.01052
+GRU_V3[3-seed ens],moisture,50,24,16608,0.00601
+GRU_V3[3-seed ens],moisture,50,48,33180,0.00733
+GRU_V3[3-seed ens],moisture,50,72,49694,0.00850
+GRU_V3[3-seed ens],moisture,100,24,16347,0.00557
+GRU_V3[3-seed ens],moisture,100,48,32669,0.00644
+GRU_V3[3-seed ens],moisture,100,72,48935,0.00720
+LGBM_V3,temperature,5,24,18441,1.07119
+LGBM_V3,temperature,5,48,36876,1.43840
+LGBM_V3,temperature,5,72,55274,1.63387
+LGBM_V3,temperature,10,24,18597,0.70503
+LGBM_V3,temperature,10,48,37177,0.91623
+LGBM_V3,temperature,10,72,55712,1.06306
+LGBM_V3,temperature,20,24,18621,0.34298
+LGBM_V3,temperature,20,48,37224,0.51318
+LGBM_V3,temperature,20,72,55782,0.64533
+LGBM_V3,temperature,50,24,17808,0.15951
+LGBM_V3,temperature,50,48,35600,0.22744
+LGBM_V3,temperature,50,72,53345,0.30180
+LGBM_V3,temperature,100,24,17830,0.10549
+LGBM_V3,temperature,100,48,35646,0.13628
+LGBM_V3,temperature,100,72,53412,0.16822
+LGBM_V3,moisture,5,24,17149,0.01000
+LGBM_V3,moisture,5,48,34284,0.01477
+LGBM_V3,moisture,5,72,51360,0.01896
+LGBM_V3,moisture,10,24,17408,0.00700
+LGBM_V3,moisture,10,48,34756,0.01049
+LGBM_V3,moisture,10,72,52041,0.01345
+LGBM_V3,moisture,20,24,17253,0.00536
+LGBM_V3,moisture,20,48,34444,0.00804
+LGBM_V3,moisture,20,72,51595,0.01027
+LGBM_V3,moisture,50,24,16608,0.00421
+LGBM_V3,moisture,50,48,33180,0.00611
+LGBM_V3,moisture,50,72,49694,0.00770
+LGBM_V3,moisture,100,24,16347,0.00345
+LGBM_V3,moisture,100,48,32669,0.00462
+LGBM_V3,moisture,100,72,48935,0.00563
+GRU_V3[purged],temperature,5,24,18441,0.81064
+GRU_V3[purged],temperature,5,48,36876,1.04561
+GRU_V3[purged],temperature,5,72,55274,1.20547
+GRU_V3[purged],temperature,10,24,18597,0.56819
+GRU_V3[purged],temperature,10,48,37177,0.77254
+GRU_V3[purged],temperature,10,72,55712,0.91804
+GRU_V3[purged],temperature,20,24,18621,0.32467
+GRU_V3[purged],temperature,20,48,37224,0.47911
+GRU_V3[purged],temperature,20,72,55782,0.60645
+GRU_V3[purged],temperature,50,24,17808,0.15569
+GRU_V3[purged],temperature,50,48,35600,0.22316
+GRU_V3[purged],temperature,50,72,53345,0.29356
+GRU_V3[purged],temperature,100,24,17830,0.09952
+GRU_V3[purged],temperature,100,48,35646,0.12936
+GRU_V3[purged],temperature,100,72,53412,0.15950
+GRU_V3[purged],moisture,5,24,17149,0.01242
+GRU_V3[purged],moisture,5,48,34284,0.01552
+GRU_V3[purged],moisture,5,72,51360,0.01874
+GRU_V3[purged],moisture,10,24,17408,0.00837
+GRU_V3[purged],moisture,10,48,34756,0.01049
+GRU_V3[purged],moisture,10,72,52041,0.01283
+GRU_V3[purged],moisture,20,24,17253,0.00792
+GRU_V3[purged],moisture,20,48,34444,0.00965
+GRU_V3[purged],moisture,20,72,51595,0.01128
+GRU_V3[purged],moisture,50,24,16608,0.00667
+GRU_V3[purged],moisture,50,48,33180,0.00796
+GRU_V3[purged],moisture,50,72,49694,0.00910
+GRU_V3[purged],moisture,100,24,16347,0.00672
+GRU_V3[purged],moisture,100,48,32669,0.00750
+GRU_V3[purged],moisture,100,72,48935,0.00818
+LGBM_V3[purged],temperature,5,24,18441,1.07003
+LGBM_V3[purged],temperature,5,48,36876,1.43898
+LGBM_V3[purged],temperature,5,72,55274,1.63282
+LGBM_V3[purged],temperature,10,24,18597,0.70032
+LGBM_V3[purged],temperature,10,48,37177,0.91169
+LGBM_V3[purged],temperature,10,72,55712,1.05898
+LGBM_V3[purged],temperature,20,24,18621,0.34148
+LGBM_V3[purged],temperature,20,48,37224,0.51354
+LGBM_V3[purged],temperature,20,72,55782,0.64661
+LGBM_V3[purged],temperature,50,24,17808,0.16105
+LGBM_V3[purged],temperature,50,48,35600,0.22721
+LGBM_V3[purged],temperature,50,72,53345,0.30178
+LGBM_V3[purged],temperature,100,24,17830,0.10631
+LGBM_V3[purged],temperature,100,48,35646,0.13590
+LGBM_V3[purged],temperature,100,72,53412,0.16709
+LGBM_V3[purged],moisture,5,24,17149,0.01001
+LGBM_V3[purged],moisture,5,48,34284,0.01482
+LGBM_V3[purged],moisture,5,72,51360,0.01894
+LGBM_V3[purged],moisture,10,24,17408,0.00702
+LGBM_V3[purged],moisture,10,48,34756,0.01047
+LGBM_V3[purged],moisture,10,72,52041,0.01351
+LGBM_V3[purged],moisture,20,24,17253,0.00536
+LGBM_V3[purged],moisture,20,48,34444,0.00797
+LGBM_V3[purged],moisture,20,72,51595,0.01027
+LGBM_V3[purged],moisture,50,24,16608,0.00419
+LGBM_V3[purged],moisture,50,48,33180,0.00604
+LGBM_V3[purged],moisture,50,72,49694,0.00762
+LGBM_V3[purged],moisture,100,24,16347,0.00343
+LGBM_V3[purged],moisture,100,48,32669,0.00463
+LGBM_V3[purged],moisture,100,72,48935,0.00563
+GRU_V4[orig-1seed],temperature,5,24,18441,0.87182
+GRU_V4[orig-1seed],temperature,5,48,36876,1.10040
+GRU_V4[orig-1seed],temperature,5,72,55274,1.25637
+GRU_V4[orig-1seed],temperature,10,24,18597,0.59599
+GRU_V4[orig-1seed],temperature,10,48,37177,0.80228
+GRU_V4[orig-1seed],temperature,10,72,55712,0.94953
+GRU_V4[orig-1seed],temperature,20,24,18621,0.33824
+GRU_V4[orig-1seed],temperature,20,48,37224,0.49864
+GRU_V4[orig-1seed],temperature,20,72,55782,0.63158
+GRU_V4[orig-1seed],temperature,50,24,17808,0.16335
+GRU_V4[orig-1seed],temperature,50,48,35600,0.22941
+GRU_V4[orig-1seed],temperature,50,72,53345,0.30004
+GRU_V4[orig-1seed],temperature,100,24,17830,0.10075
+GRU_V4[orig-1seed],temperature,100,48,35646,0.13150
+GRU_V4[orig-1seed],temperature,100,72,53412,0.16294
+GRU_V4[orig-1seed],moisture,5,24,17149,0.01097
+GRU_V4[orig-1seed],moisture,5,48,34284,0.01429
+GRU_V4[orig-1seed],moisture,5,72,51360,0.01767
+GRU_V4[orig-1seed],moisture,10,24,17408,0.00774
+GRU_V4[orig-1seed],moisture,10,48,34756,0.00992
+GRU_V4[orig-1seed],moisture,10,72,52041,0.01229
+GRU_V4[orig-1seed],moisture,20,24,17253,0.00656
+GRU_V4[orig-1seed],moisture,20,48,34444,0.00819
+GRU_V4[orig-1seed],moisture,20,72,51595,0.00984
+GRU_V4[orig-1seed],moisture,50,24,16608,0.00741
+GRU_V4[orig-1seed],moisture,50,48,33180,0.00876
+GRU_V4[orig-1seed],moisture,50,72,49694,0.00995
+GRU_V4[orig-1seed],moisture,100,24,16347,0.00595
+GRU_V4[orig-1seed],moisture,100,48,32669,0.00685
+GRU_V4[orig-1seed],moisture,100,72,48935,0.00758
+GRU_V4[s1],temperature,5,24,18441,0.81855
+GRU_V4[s1],temperature,5,48,36876,1.05556
+GRU_V4[s1],temperature,5,72,55274,1.21908
+GRU_V4[s1],temperature,10,24,18597,0.57569
+GRU_V4[s1],temperature,10,48,37177,0.78276
+GRU_V4[s1],temperature,10,72,55712,0.93139
+GRU_V4[s1],temperature,20,24,18621,0.32103
+GRU_V4[s1],temperature,20,48,37224,0.47388
+GRU_V4[s1],temperature,20,72,55782,0.60289
+GRU_V4[s1],temperature,50,24,17808,0.15864
+GRU_V4[s1],temperature,50,48,35600,0.22415
+GRU_V4[s1],temperature,50,72,53345,0.29458
+GRU_V4[s1],temperature,100,24,17830,0.09533
+GRU_V4[s1],temperature,100,48,35646,0.12509
+GRU_V4[s1],temperature,100,72,53412,0.15637
+GRU_V4[s1],moisture,5,24,17149,0.01041
+GRU_V4[s1],moisture,5,48,34284,0.01372
+GRU_V4[s1],moisture,5,72,51360,0.01708
+GRU_V4[s1],moisture,10,24,17408,0.00739
+GRU_V4[s1],moisture,10,48,34756,0.00955
+GRU_V4[s1],moisture,10,72,52041,0.01197
+GRU_V4[s1],moisture,20,24,17253,0.00675
+GRU_V4[s1],moisture,20,48,34444,0.00836
+GRU_V4[s1],moisture,20,72,51595,0.00997
+GRU_V4[s1],moisture,50,24,16608,0.00674
+GRU_V4[s1],moisture,50,48,33180,0.00802
+GRU_V4[s1],moisture,50,72,49694,0.00919
+GRU_V4[s1],moisture,100,24,16347,0.00648
+GRU_V4[s1],moisture,100,48,32669,0.00730
+GRU_V4[s1],moisture,100,72,48935,0.00798
+GRU_V4[s2],temperature,5,24,18441,0.83535
+GRU_V4[s2],temperature,5,48,36876,1.07730
+GRU_V4[s2],temperature,5,72,55274,1.23962
+GRU_V4[s2],temperature,10,24,18597,0.59397
+GRU_V4[s2],temperature,10,48,37177,0.80516
+GRU_V4[s2],temperature,10,72,55712,0.95337
+GRU_V4[s2],temperature,20,24,18621,0.32719
+GRU_V4[s2],temperature,20,48,37224,0.49075
+GRU_V4[s2],temperature,20,72,55782,0.62183
+GRU_V4[s2],temperature,50,24,17808,0.15453
+GRU_V4[s2],temperature,50,48,35600,0.21903
+GRU_V4[s2],temperature,50,72,53345,0.28855
+GRU_V4[s2],temperature,100,24,17830,0.09680
+GRU_V4[s2],temperature,100,48,35646,0.12728
+GRU_V4[s2],temperature,100,72,53412,0.15906
+GRU_V4[s2],moisture,5,24,17149,0.01040
+GRU_V4[s2],moisture,5,48,34284,0.01360
+GRU_V4[s2],moisture,5,72,51360,0.01686
+GRU_V4[s2],moisture,10,24,17408,0.00725
+GRU_V4[s2],moisture,10,48,34756,0.00947
+GRU_V4[s2],moisture,10,72,52041,0.01189
+GRU_V4[s2],moisture,20,24,17253,0.00652
+GRU_V4[s2],moisture,20,48,34444,0.00819
+GRU_V4[s2],moisture,20,72,51595,0.00983
+GRU_V4[s2],moisture,50,24,16608,0.00627
+GRU_V4[s2],moisture,50,48,33180,0.00753
+GRU_V4[s2],moisture,50,72,49694,0.00867
+GRU_V4[s2],moisture,100,24,16347,0.00597
+GRU_V4[s2],moisture,100,48,32669,0.00676
+GRU_V4[s2],moisture,100,72,48935,0.00745
+GRU_V4[s3],temperature,5,24,18441,0.85275
+GRU_V4[s3],temperature,5,48,36876,1.09804
+GRU_V4[s3],temperature,5,72,55274,1.26004
+GRU_V4[s3],temperature,10,24,18597,0.57806
+GRU_V4[s3],temperature,10,48,37177,0.78887
+GRU_V4[s3],temperature,10,72,55712,0.93761
+GRU_V4[s3],temperature,20,24,18621,0.32083
+GRU_V4[s3],temperature,20,48,37224,0.48194
+GRU_V4[s3],temperature,20,72,55782,0.61487
+GRU_V4[s3],temperature,50,24,17808,0.15783
+GRU_V4[s3],temperature,50,48,35600,0.22373
+GRU_V4[s3],temperature,50,72,53345,0.29416
+GRU_V4[s3],temperature,100,24,17830,0.09674
+GRU_V4[s3],temperature,100,48,35646,0.12761
+GRU_V4[s3],temperature,100,72,53412,0.15908
+GRU_V4[s3],moisture,5,24,17149,0.00973
+GRU_V4[s3],moisture,5,48,34284,0.01305
+GRU_V4[s3],moisture,5,72,51360,0.01647
+GRU_V4[s3],moisture,10,24,17408,0.00671
+GRU_V4[s3],moisture,10,48,34756,0.00893
+GRU_V4[s3],moisture,10,72,52041,0.01140
+GRU_V4[s3],moisture,20,24,17253,0.00640
+GRU_V4[s3],moisture,20,48,34444,0.00808
+GRU_V4[s3],moisture,20,72,51595,0.00971
+GRU_V4[s3],moisture,50,24,16608,0.00691
+GRU_V4[s3],moisture,50,48,33180,0.00817
+GRU_V4[s3],moisture,50,72,49694,0.00932
+GRU_V4[s3],moisture,100,24,16347,0.00559
+GRU_V4[s3],moisture,100,48,32669,0.00650
+GRU_V4[s3],moisture,100,72,48935,0.00729
+GRU_V4[3-seed ens],temperature,5,24,18441,0.81056
+GRU_V4[3-seed ens],temperature,5,48,36876,1.05376
+GRU_V4[3-seed ens],temperature,5,72,55274,1.21705
+GRU_V4[3-seed ens],temperature,10,24,18597,0.56615
+GRU_V4[3-seed ens],temperature,10,48,37177,0.77573
+GRU_V4[3-seed ens],temperature,10,72,55712,0.92414
+GRU_V4[3-seed ens],temperature,20,24,18621,0.31041
+GRU_V4[3-seed ens],temperature,20,48,37224,0.46869
+GRU_V4[3-seed ens],temperature,20,72,55782,0.59960
+GRU_V4[3-seed ens],temperature,50,24,17808,0.15402
+GRU_V4[3-seed ens],temperature,50,48,35600,0.21767
+GRU_V4[3-seed ens],temperature,50,72,53345,0.28668
+GRU_V4[3-seed ens],temperature,100,24,17830,0.09490
+GRU_V4[3-seed ens],temperature,100,48,35646,0.12462
+GRU_V4[3-seed ens],temperature,100,72,53412,0.15544
+GRU_V4[3-seed ens],moisture,5,24,17149,0.00916
+GRU_V4[3-seed ens],moisture,5,48,34284,0.01261
+GRU_V4[3-seed ens],moisture,5,72,51360,0.01606
+GRU_V4[3-seed ens],moisture,10,24,17408,0.00645
+GRU_V4[3-seed ens],moisture,10,48,34756,0.00871
+GRU_V4[3-seed ens],moisture,10,72,52041,0.01119
+GRU_V4[3-seed ens],moisture,20,24,17253,0.00565
+GRU_V4[3-seed ens],moisture,20,48,34444,0.00742
+GRU_V4[3-seed ens],moisture,20,72,51595,0.00911
+GRU_V4[3-seed ens],moisture,50,24,16608,0.00582
+GRU_V4[3-seed ens],moisture,50,48,33180,0.00715
+GRU_V4[3-seed ens],moisture,50,72,49694,0.00836
+GRU_V4[3-seed ens],moisture,100,24,16347,0.00482
+GRU_V4[3-seed ens],moisture,100,48,32669,0.00572
+GRU_V4[3-seed ens],moisture,100,72,48935,0.00650
+LGBM_V4,temperature,5,24,18441,1.07035
+LGBM_V4,temperature,5,48,36876,1.43245
+LGBM_V4,temperature,5,72,55274,1.62784
+LGBM_V4,temperature,10,24,18597,0.71144
+LGBM_V4,temperature,10,48,37177,0.91721
+LGBM_V4,temperature,10,72,55712,1.06166
+LGBM_V4,temperature,20,24,18621,0.34233
+LGBM_V4,temperature,20,48,37224,0.51032
+LGBM_V4,temperature,20,72,55782,0.64470
+LGBM_V4,temperature,50,24,17808,0.15933
+LGBM_V4,temperature,50,48,35600,0.22586
+LGBM_V4,temperature,50,72,53345,0.30037
+LGBM_V4,temperature,100,24,17830,0.10443
+LGBM_V4,temperature,100,48,35646,0.13475
+LGBM_V4,temperature,100,72,53412,0.16619
+LGBM_V4,moisture,5,24,17149,0.00826
+LGBM_V4,moisture,5,48,34284,0.01347
+LGBM_V4,moisture,5,72,51360,0.01774
+LGBM_V4,moisture,10,24,17408,0.00554
+LGBM_V4,moisture,10,48,34756,0.00944
+LGBM_V4,moisture,10,72,52041,0.01269
+LGBM_V4,moisture,20,24,17253,0.00407
+LGBM_V4,moisture,20,48,34444,0.00715
+LGBM_V4,moisture,20,72,51595,0.00947
+LGBM_V4,moisture,50,24,16608,0.00364
+LGBM_V4,moisture,50,48,33180,0.00553
+LGBM_V4,moisture,50,72,49694,0.00714
+LGBM_V4,moisture,100,24,16347,0.00298
+LGBM_V4,moisture,100,48,32669,0.00419
+LGBM_V4,moisture,100,72,48935,0.00519
+GRU_V4[purged],temperature,5,24,18441,0.80702
+GRU_V4[purged],temperature,5,48,36876,1.05220
+GRU_V4[purged],temperature,5,72,55274,1.21909
+GRU_V4[purged],temperature,10,24,18597,0.57430
+GRU_V4[purged],temperature,10,48,37177,0.78513
+GRU_V4[purged],temperature,10,72,55712,0.93455
+GRU_V4[purged],temperature,20,24,18621,0.31893
+GRU_V4[purged],temperature,20,48,37224,0.47886
+GRU_V4[purged],temperature,20,72,55782,0.61050
+GRU_V4[purged],temperature,50,24,17808,0.15750
+GRU_V4[purged],temperature,50,48,35600,0.22253
+GRU_V4[purged],temperature,50,72,53345,0.29421
+GRU_V4[purged],temperature,100,24,17830,0.09628
+GRU_V4[purged],temperature,100,48,35646,0.12620
+GRU_V4[purged],temperature,100,72,53412,0.15799
+GRU_V4[purged],moisture,5,24,17149,0.01053
+GRU_V4[purged],moisture,5,48,34284,0.01377
+GRU_V4[purged],moisture,5,72,51360,0.01702
+GRU_V4[purged],moisture,10,24,17408,0.00662
+GRU_V4[purged],moisture,10,48,34756,0.00870
+GRU_V4[purged],moisture,10,72,52041,0.01111
+GRU_V4[purged],moisture,20,24,17253,0.00625
+GRU_V4[purged],moisture,20,48,34444,0.00791
+GRU_V4[purged],moisture,20,72,51595,0.00955
+GRU_V4[purged],moisture,50,24,16608,0.00717
+GRU_V4[purged],moisture,50,48,33180,0.00850
+GRU_V4[purged],moisture,50,72,49694,0.00964
+GRU_V4[purged],moisture,100,24,16347,0.00674
+GRU_V4[purged],moisture,100,48,32669,0.00752
+GRU_V4[purged],moisture,100,72,48935,0.00816
+LGBM_V4[purged],temperature,5,24,18441,1.07681
+LGBM_V4[purged],temperature,5,48,36876,1.43868
+LGBM_V4[purged],temperature,5,72,55274,1.62714
+LGBM_V4[purged],temperature,10,24,18597,0.71170
+LGBM_V4[purged],temperature,10,48,37177,0.91636
+LGBM_V4[purged],temperature,10,72,55712,1.06058
+LGBM_V4[purged],temperature,20,24,18621,0.34120
+LGBM_V4[purged],temperature,20,48,37224,0.51097
+LGBM_V4[purged],temperature,20,72,55782,0.64421
+LGBM_V4[purged],temperature,50,24,17808,0.16001
+LGBM_V4[purged],temperature,50,48,35600,0.22719
+LGBM_V4[purged],temperature,50,72,53345,0.30093
+LGBM_V4[purged],temperature,100,24,17830,0.10516
+LGBM_V4[purged],temperature,100,48,35646,0.13454
+LGBM_V4[purged],temperature,100,72,53412,0.16642
+LGBM_V4[purged],moisture,5,24,17149,0.00804
+LGBM_V4[purged],moisture,5,48,34284,0.01324
+LGBM_V4[purged],moisture,5,72,51360,0.01755
+LGBM_V4[purged],moisture,10,24,17408,0.00564
+LGBM_V4[purged],moisture,10,48,34756,0.00941
+LGBM_V4[purged],moisture,10,72,52041,0.01267
+LGBM_V4[purged],moisture,20,24,17253,0.00403
+LGBM_V4[purged],moisture,20,48,34444,0.00706
+LGBM_V4[purged],moisture,20,72,51595,0.00940
+LGBM_V4[purged],moisture,50,24,16608,0.00367
+LGBM_V4[purged],moisture,50,48,33180,0.00556
+LGBM_V4[purged],moisture,50,72,49694,0.00713
+LGBM_V4[purged],moisture,100,24,16347,0.00293
+LGBM_V4[purged],moisture,100,48,32669,0.00417
+LGBM_V4[purged],moisture,100,72,48935,0.00516

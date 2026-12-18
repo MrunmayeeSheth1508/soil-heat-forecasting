@@ -1,0 +1,16 @@
+checkpoint_family,envname,count,mean,std,min,max
+purged_corrected,GRUp_V1,7,-0.058,0.858,-0.974,1.67
+purged_corrected,GRUp_V2,7,-0.121,0.651,-0.806,1.074
+purged_corrected,GRUp_V3,11,1.002,7.135,-11.279,15.146
+purged_corrected,GRUp_V4,11,1.194,7.366,-11.609,15.146
+purged_corrected,LGBMp_V3,11,1.409,7.141,-10.322,15.453
+purged_corrected,LGBMp_V4,11,1.344,7.14,-10.312,15.146
+reference_or_baseline,fixed_reference,9,3.203,6.168,-0.537,14.502
+reference_or_baseline,observed_future,9,-0.352,5.133,-11.279,9.023
+reference_or_baseline,persistence,11,1.751,6.901,-8.701,15.146
+unpurged_historical,GRUens_V1,7,-0.258,0.682,-1.106,1.074
+unpurged_historical,GRUens_V2,8,-1.605,4.076,-11.601,1.074
+unpurged_historical,GRUens_V3,11,1.118,7.107,-10.957,15.146
+unpurged_historical,GRUens_V4,11,1.052,7.109,-11.279,15.146
+unpurged_historical,LGBM_V3,11,1.453,7.138,-9.99,15.473
+unpurged_historical,LGBM_V4,11,1.319,7.092,-9.99,15.146

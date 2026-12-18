@@ -1,0 +1,25 @@
+case,physics,env,status,I_star_A,I_ref,err_A,peak_C,min_margin_C,evaluations,n_unresolved,runtime_s
+AR_Batesville_8_WNW 2018-05-09,liquid_vapour,fixed_reference,ok,552.900,553.867,-0.967,89.981,0.019,19,2,52.600
+AR_Batesville_8_WNW 2018-05-09,liquid_vapour,observed_future,ok,553.867,553.867,0.000,89.952,0.048,19,2,52.800
+AR_Batesville_8_WNW 2018-05-09,liquid_vapour,persistence,ok,555.479,553.867,1.611,89.942,0.058,19,2,40.200
+AR_Batesville_8_WNW 2018-05-09,liquid_vapour,trained:GRUens_V3,ok,554.189,553.867,0.322,89.933,0.067,19,2,48.400
+AR_Batesville_8_WNW 2018-05-09,thermal_only,fixed_reference,ok,555.886,557.090,-1.204,89.803,0.197,20,2,3.500
+AR_Batesville_8_WNW 2018-05-09,thermal_only,observed_future,ok,557.090,557.090,0.000,89.943,0.057,19,2,3.100
+AR_Batesville_8_WNW 2018-05-09,thermal_only,persistence,ok,558.057,557.090,0.967,89.951,0.049,19,2,2.900
+AR_Batesville_8_WNW 2018-05-09,thermal_only,trained:GRUens_V3,ok,557.412,557.090,0.322,89.978,0.022,19,2,6.200
+ND_Northgate_5_ESE 2018-05-25,liquid_vapour,fixed_reference,ok,581.260,576.104,5.156,89.967,0.033,19,2,51.000
+ND_Northgate_5_ESE 2018-05-25,liquid_vapour,observed_future,ok,576.104,576.104,0.000,89.977,0.023,19,2,45.800
+ND_Northgate_5_ESE 2018-05-25,liquid_vapour,persistence,ok,579.004,576.104,2.900,89.904,0.096,19,2,43.900
+ND_Northgate_5_ESE 2018-05-25,liquid_vapour,trained:GRUens_V3,ok,577.393,576.104,1.289,89.963,0.037,19,2,46.300
+ND_Northgate_5_ESE 2018-05-25,thermal_only,fixed_reference,ok,584.482,580.293,4.189,89.952,0.048,19,2,4.400
+ND_Northgate_5_ESE 2018-05-25,thermal_only,observed_future,ok,580.293,580.293,0.000,89.959,0.041,19,2,3.000
+ND_Northgate_5_ESE 2018-05-25,thermal_only,persistence,ok,582.549,580.293,2.256,89.885,0.115,19,2,4.200
+ND_Northgate_5_ESE 2018-05-25,thermal_only,trained:GRUens_V3,ok,581.260,580.293,0.967,89.924,0.076,19,2,7.300
+OK_Goodwell_2_SE 2018-05-29,liquid_vapour,fixed_reference,ok,546.509,543.286,3.223,89.957,0.043,19,0,88.100
+OK_Goodwell_2_SE 2018-05-29,liquid_vapour,observed_future,ok,543.286,543.286,0.000,89.979,0.021,19,0,82.600
+OK_Goodwell_2_SE 2018-05-29,liquid_vapour,persistence,ok,545.703,543.286,2.417,89.940,0.060,19,0,61.400
+OK_Goodwell_2_SE 2018-05-29,liquid_vapour,trained:GRUens_V3,ok,544.360,543.286,1.074,89.932,0.068,19,0,92.500
+OK_Goodwell_2_SE 2018-05-29,thermal_only,fixed_reference,ok,550.000,547.583,2.417,89.970,0.030,19,2,2.900
+OK_Goodwell_2_SE 2018-05-29,thermal_only,observed_future,ok,547.583,547.583,0.000,89.966,0.034,19,0,3.400
+OK_Goodwell_2_SE 2018-05-29,thermal_only,persistence,ok,549.194,547.583,1.611,89.971,0.029,19,0,3.600
+OK_Goodwell_2_SE 2018-05-29,thermal_only,trained:GRUens_V3,ok,548.389,547.583,0.806,89.980,0.020,19,0,6.900

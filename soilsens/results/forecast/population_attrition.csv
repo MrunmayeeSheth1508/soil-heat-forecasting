@@ -1,0 +1,18 @@
+population,split,protocol,n_issues_or_units,n_stations,attrition_from_prev,rule_or_reason
+USCRN processed archive (2012-2021),all_years,canonical_archive,39,39,0,39 USCRN stations with 5-depth hourly ST/SM and precipitation arrays
+Detected relative heat-spell episodes,dev+val (2012-2021),original_spell_inventory,1907,39,0,Warm anomaly episodes detected by station DOY 90th-percentile Tmax threshold
+Candidate heat-spell issues (development),dev (2012-2017),original_spell_inventory,1074,39,0,Candidate spell issues in 2012-2017 before T20/T50 completeness filter
+Original benchmark development issues,dev (2012-2017),original_T20_T50_benchmark,973,39,101,"Requires init_ok & past_ok & out20_ok & out50_ok (valid issue, history, and >=90% 1-72 h T20/T50)"
+Candidate heat-spell issues (validation),val (2018-2021),original_spell_inventory,833,39,0,Candidate spell issues in 2018-2021 before T20/T50 completeness filter
+Original benchmark validation issues,val (2018-2021),original_T20_T50_benchmark,716,38,117,"Identical 716-event benchmark (99 date clusters, 38 stations; 1 station has 0 qualifying 2018-2021 spells)"
+5-depth moisture-admissible val spell issues (from 727 val candidates),val (2018-2021),coupled_assessment_pool,536,38,191,Requires finite positive 5-depth ST and SM across 96 h warm-up (causal ffill <=24 h) and 72 h window
+Intersection of 716 benchmark & 5-depth moisture-admissible pool,val (2018-2021),coupled_assessment_pool,534,38,182,"Excluded benchmark spells lack valid moisture at >=1 of the 5 depths (5/10/20/50/100 cm) over [-96,+72] h"
+Stratified matched coupled-experiment sample,val (2018-2021),coupled_matched_experiments,20,17,516,"Predefined seed-42 draw: 4 cases x 5 strata (rain>=10mm, hot p75, dry p25, moist p75, ordinary), distinct stations first"
+Expanded 5-depth dataset: train,2012-2016,unpurged_historical,14069,39,0,"Daily 08:00 issues (stride 2 on train, 1 on val/eval); valid T cells=99.2%, valid M cells=86.9%"
+Expanded 5-depth dataset: val,2017,unpurged_historical,6711,39,0,"Daily 08:00 issues (stride 2 on train, 1 on val/eval); valid T cells=97.9%, valid M cells=87.0%"
+Expanded 5-depth dataset: eval_all,2018-2021 daily 08:00,unpurged_historical,17999,39,0,"Daily 08:00 issues (stride 2 on train, 1 on val/eval); valid T cells=96.7%, valid M cells=87.0%"
+Expanded 5-depth dataset: eval_spell,2018-2021 spell candidates,unpurged_historical,779,39,0,"Daily 08:00 issues (stride 2 on train, 1 on val/eval); valid T cells=97.5%, valid M cells=90.7%"
+Expanded 5-depth dataset: train,2012-2016,purged_corrected,14030,39,39,"Purged 39 boundary-crossing issues whose +1..+72 h targets crossed split cutoff; valid T cells=99.2%, valid M cells=86.9% (with persistence ref=86.6%)"
+Expanded 5-depth dataset: val,2017,purged_corrected,6674,39,37,"Purged 37 boundary-crossing issues whose +1..+72 h targets crossed split cutoff; valid T cells=97.9%, valid M cells=87.1% (with persistence ref=86.8%)"
+Expanded 5-depth dataset: eval_all,2018-2021 daily 08:00,purged_corrected,17999,39,0,"Purged 0 boundary-crossing issues whose +1..+72 h targets crossed split cutoff; valid T cells=96.7%, valid M cells=87.0% (with persistence ref=86.7%)"
+Expanded 5-depth dataset: eval_spell,2018-2021 spell candidates,purged_corrected,779,39,0,"Purged 0 boundary-crossing issues whose +1..+72 h targets crossed split cutoff; valid T cells=97.5%, valid M cells=90.7% (with persistence ref=90.4%)"

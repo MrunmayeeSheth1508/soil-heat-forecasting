@@ -1,0 +1,41 @@
+{
+ "station": "NE_Lincoln_8_ENE",
+ "issue": "2018-05-08 00:00:00",
+ "mode": "persistence",
+ "mode_label": "Persistence forecast (hold issue-time ground temperature)",
+ "model": null,
+ "installation": "PGE_ref_30in",
+ "installation_label": "PG&E reference single cable, 4 in Sch 40 PVC duct, 30 in cover, circle-equivalent backfill",
+ "burial_depth_m": 0.81915,
+ "T_limit_C": 90.0,
+ "prior_A": 250.0,
+ "proposed_A": 400.0,
+ "background_provenance": "persistence forecast issued 2018-05-08 00:00:00",
+ "scope": "thermal-only radial model; local moisture is a declared scenario; forecast moisture is not applied to any local cell",
+ "status": "ok",
+ "search": {
+  "feasible": true,
+  "I_star_A": 573.5805053710938,
+  "peak_C": 89.99812717327129,
+  "monotone_ok": true,
+  "note": "thermal-only radial model; local moisture states are scenarios; whole-window constraint, not hourly maxima"
+ },
+ "proposed": {
+  "peak_C": 43.63419214925733,
+  "t_peak_h": 72.00000000000477,
+  "min_margin_C": 46.36580785074267
+ },
+ "verification": {
+  "peak_at_I_star_C": 89.99812717327129,
+  "peak_at_I_star_plus_1A_C": 90.3668413126367,
+  "satisfies_limit": true,
+  "plus_1A_exceeds": true,
+  "max_step_C": 9.033212920967067
+ },
+ "I_star_A": 573.5805053710938,
+ "limit_peak_C": 89.99812717327129,
+ "t_peak_h": 72.00000000000477,
+ "min_margin_C": 0.0018728267287144718,
+ "runtime_s": 9.5,
+ "config_hash": "5038b6dbdaa1"
+}
